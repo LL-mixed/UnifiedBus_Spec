@@ -1,0 +1,303 @@
+% auto-generated from UB-Base-Specification-2.1.0-zh-marked.pdf
+
+\chapter{基于UB 链路的网络管理}
+
+\section{适用场景}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=180pt]{figures/appF/p556_f0.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=174pt]{figures/appF/p556_f1.png}
+\end{center}
+
+在传统服务器集群组网场景，服务器通过 UB 网卡接入到交换机网络，若需要兼容以太/IP 网络的主流管理方式，可使用基于 UB 链路的网络管理协议进行管理。
+
+UB 网卡的网络侧端口使用 UB 链路，UB 链路可直接对接 IP 网络层（硬件类型编号 38，UnifiedBus (UB)，IANA Address Resolution Protocol Parameters）。UB 网卡为软件栈提供网络接口设备，网络接口设备使用 GUID 作为硬件地址。
+
+\section{管理协议}
+
+\subsection{基于 UB 链路的管理协议包格式}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appF/p556_f2.png}
+\end{center}
+
+DGUID [15:0]
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=90pt]{figures/appF/p556_f3.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appF/p556_f4.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=126pt]{figures/appF/p557_f0.png}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{域段名} & \textbf{位宽\textbf{(bit)}} & \textbf{描述} \\
+\hline
+Protocol & 16 & 用于指示管理协议类型。 \\
+\hline
+DGUID & 128 & Destination GUID，目的网络设备GUID 或知名GUID，用于指示接收数据包的\newline{}网络设备身份。 \\
+\hline
+SGUID & 128 & Source GUID，源网络设备GUID，用于指示发送数据包的网络设备身份。 \\
+\hline
+\end{tabular}
+\end{center}
+
+承载在 UB 链路上的管理协议，链路层包头中应将 LPH.CFG 设置为 5，不同管理协议的数据包采用Protocol 域段区分，支持的管理协议如\textcolor{ubc0}{表 F-2 所示。：}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=86pt]{figures/appF/p557_f1.png}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{234pt}|>{\raggedright\arraybackslash}p{234pt}@{}|}
+\hline
+\textbf{\textbf{Protocol} 域段} & \textbf{0x0104} \\
+\hline
+协议名称 & ULAP \\
+\hline
+0x0100 & 0x0105 \\
+\hline
+UB DHCPv4 & RSVD \\
+\hline
+0x0101 & 0x0106 \\
+\hline
+UB DHCPv6 & NPIC \\
+\hline
+0x0102 & 0x0107-\allowbreak{}0x0109 \\
+\hline
+IP notify & RSVD \\
+\hline
+0x0103 & 0x010A-\allowbreak{}0x0118 \\
+\hline
+\textcolor{ubc0}{RSVDULDP} & 厂商自定义 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{动态主机配置协议}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=270pt]{figures/appF/p557_f2.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=122pt]{figures/appF/p557_f3.png}
+\end{center}
+
+网络地址动态管理采用 UB DHCPv4/\allowbreak{}DHCPv6 协议实现，涉及 UB DHCP Client、UB DHCP Relay（可选）和 DHCP Server 三个组件。如上图所示，服务器通过 UB 网卡连接到交换机，服务器侧部署 UB DHCP Client，接入交换机上部署 UB DHCP Relay。主机动态申请 IP 地址时，通过 UB DHCP client 发起请求。UB DHCP Relay 协助完成 Client 与 DHCP Server 之间的协商。UB DHCP Relay 与 DHCP Server 之间可以使用 UB 网络或以太网络连接。
+
+UB DHCP 基于 DHCP 协议（IETF RFC2131, IETF RFC8415），将 IP 数据包基于 UB 链路承载且明确了 DHCP PDU 部分域段的使用规则，具体如下：
+
+UB DHCP client 与直连的 relay/\allowbreak{}server 之间交互消息采用如下格式：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appF/p558_f0.png}
+\end{center}
+
+其中，域段填充信息如下：
+
+\begin{enumerate}[label=\arabic*.]
+\item LPH.CFG = 5；
+\item Protocol = 0x0100 标识 DHCPv4; Protocol = 0x0101 标识 DHCPv6；
+\item DGUID：目的网络设备 GUID 或知名 GUID，长度为 128 bits，使用知名 GUID 时其低 16 bits\textcolor{ubc0}{为 0x0100（DHCPv4）或 0x0101（DHCPv6）；}
+\item SGUID：为发出 DHCP 的网络设备 GUID，长度为 128 bits。；
+\end{enumerate}
+
+\textcolor{ubc0}{DGUID：目的网络设备 GUID 或知名 GUID，长度为 128 bits，使用知名 GUID 时其低 16 bits 为 0x0100}\textcolor{ubc0}{（DHCPv4）或 0x0101（DHCPv6）。}
+
+DHCP PDU 域段遵循以下规则：
+
+\begin{enumerate}[label=\arabic*.]
+\item htype：应是 38（UB hardware type）；
+\item hlen：应是 16；
+\item chaddr：应是申请 IP 的网络设备的 GUID；
+\item client-\allowbreak{}identifier option：可选使用，内容应填入网络设备的 GUID。
+\end{enumerate}
+
+\subsection{IP 地址通告协议}
+
+IP 地址通告协议（IP notify）在配置网络设备的 IP 地址时触发，将该网络设备的 IP 地址通告给直连的邻居节点，邻居对收到的 IP notify 解析后可以在本地生成或刷新指向该 IP 的路由，可将该路由信息发布到全网。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=318pt]{figures/appF/p558_f1.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=112pt]{figures/appF/p558_f2.png}
+\end{center}
+
+IP notify 封装格式如下：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=291pt]{figures/appF/p558_f3.png}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\item LPH.CFG = 5；
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{1}
+\item Protocol = 0x0102 来标识 IP notify；
+\item DGUID 长度为 128 bits，知名 GUID，其低 16 bits 为 0x0102。
+\end{enumerate}
+
+IP notify 的 PDU 格式如下：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appF/p559_f0.png}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\item Version：指示 IP 地址类型，长度为 4 bits；1：IPv4 地址; 2：IPv6 地址; Others：保留；。
+\item Mask：长度为 8 bits,子网掩码 bit 位数；。
+\item IP Address：指示发出该数据包的网络设备已配置的 IP 地址，其长度与 Version 对应：IPv4 地址长度为 4 Bytes，IPv6 地址长度为 16 Bytes。
+\end{enumerate}
+
+\subsection{UB 链路发现协议}
+
+\textcolor{ubc0}{ULDP（UB Link Discovery Protocol）是 UB 链路链路层发现协议，可以将本端设备的管理标识信息}\textcolor{ubc0}{组织起来，并发布给自己的邻居设备。ULDP 基于链路层发现协议（IEEE Std802.\allowbreak{}1ABTM - 2016），将}\textcolor{ubc0}{LLDPDU（Link Layer Discovery Protocol Data Unit）基于 UB 链路承载，封装格式如下：}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=221pt]{figures/appF/p559_f1.png}
+\end{center}
+
+\textcolor{ubc0}{其中，域段填充信息如下：}
+
+\begin{enumerate}[label=\arabic*.]
+\item LPH.CFG = 5；
+\item Protocol = 0x0103 标识 ULDP；
+\item DGUID 长度为 128 bits，知名 GUID，其低 16 bits 为 0x0103；
+\item LLDPDU 中 Chassis ID TLV 的 TLV Value 域段填写 SGUID。
+\end{enumerate}
+
+\subsection{UB 链路聚合协议}
+
+ULAP(UB Link Aggregation Protocol)是 UB 链路动态聚合与解聚合的协议，使得网络设备能够根据自身配置自动形成聚合链路并使用聚合链路收发数据。ULAP 基于 LACP 协议（IEEE 802.1AX），将 LACP PDU 基于 UB 链路承载，封装格式如下：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=283pt]{figures/appF/p559_f2.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=119pt]{figures/appF/p560_f0.png}
+\end{center}
+
+其中，域段填充信息如下：
+
+\begin{enumerate}[label=\arabic*.]
+\item LPH.CFG = 5；
+\item Protocol = 0x0104 标识 ULAP；。
+\item DGUID 长度为 128 bits，知名 GUID，其低 16 bits 为 0x0104。
+\end{enumerate}
+
+当服务器与交换机 1 和 2 协商成功后，服务器将 bond（mode = 4）的多个网口配置成相同的 IP（即bond\_IP），并通过 IP notify 消息将其通告给交换机 1 和 2，交换机 1 和 2 生成对应的 bond 路由，再将路由发布到交换机 3。当 bond 链路发生故障时，再以相同的方式刷新交换机的 bond 路由。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=335pt]{figures/appF/p560_f1.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=124pt]{figures/appF/p560_f2.png}
+\end{center}
+
+\subsection{网络分区配置协议}
+
+NPI 作为网络分区的标识，应保证配置过程的可信。服务器软件无法保证配置可信时，可以从网络侧配置 UB 网卡的 NPI。NPIC(NPI Configuration Protocol)支持带内配置 NPI，通过直连交换机实现配置下发。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=274pt]{figures/appF/p560_f3.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=114pt]{figures/appF/p560_f4.png}
+\end{center}
+
+如上图所示，管理系统负责分配 UB 网卡的 NPI：
+
+步骤 1：管理系统通过可信的带内或带外通道将 NPI 配置信息下发到对应的交换机，NPI 配置信息可选包含交换机端口 NPI 配置信息。
+
+步骤 2：交换机将接收到的 UB 网卡的 NPI 配置信息通过 NPIC 下发到对应的 UB 网卡。由 UB 网卡执行配置，不经过任何服务器软件。
+
+NPIC 封装格式如下：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=281pt]{figures/appF/p561_f0.png}
+\end{center}
+
+其中，域段填充信息如下：
+
+\begin{enumerate}[label=\arabic*.]
+\item LPH.CFG = 5；
+\item Protocol = 0x0106 标识 NPIC；。
+\item DGUID 长度为 128 bits，知名 GUID，其低 16 bits 为 0x0106。
+\end{enumerate}
+
+NPIC 的 PDU 格式如下：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appF/p561_f1.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=122pt]{figures/appF/p561_f2.png}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\item Opcode：长度为 8 bits,指示操作类型，值为 1：配置下发；值为 2：配置清除（NPI=0）；其它值：保留\textcolor{ubc0}{；。}
+\item Sum：长度为 16 bits,指示数据包中<GUID，NPI>对的数量；。
+\item GUID：长度为 128 bits,用于指示 UB 网卡；。
+\item NPI：域段长度为 32 bits，指示 NPI 值，低 25 bits 有效。
+\end{enumerate}
+
+\subsection{User Defined Protocol}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=253pt]{figures/appF/p561_f3.png}
+\end{center}
+
+管理协议预留一段 Protocol 区间给用户自定义使用，域段填充信息如下：
+
+\begin{enumerate}[label=\arabic*.]
+\item LPH.CFG = 5；
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{1}
+\item Protocol 用户自定义的范围为 0x010A-\allowbreak{}0x0118。
+\end{enumerate}

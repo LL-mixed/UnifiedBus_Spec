@@ -1,0 +1,511 @@
+% auto-generated from UB-Base-Specification-2.1.0-zh-marked.pdf
+
+\chapter{功能层}
+
+\section{概述}
+
+功能层位于事务层之上，通过调用事务层能力实现各种功能。
+
+UB 功能层包含两类内容：编程模型以及基于编程模型构建的高级功能。开发者可通过编程模型直接调用事务层能力，完成各种事务操作；UB 功能层也提供了一些高级功能，简化用户开发，提升使用效率。UB 支持用户自定义编程模型以及高级功能，用户也可选使用 UB 功能层已定义内容。
+
+针对编程模型，UB 功能层支持 Load/Store 同步访问以及 URMA 异步访问两种编程模型。使用两种模型均可调用事务层事务操作，包括内存事务、消息事务、维护事务、管理事务。对于 Load/Store 同步访问，UB Controller 配合片上总线将 Load/Store 指令转换为事务操作（如 Read、Write、Atomic 等）；对于 URMA 异步访问，应用可调用 Jetty 提供的接口，完成通信对关系建立、事务操作提交与查询响应等功能。URMA 编程模型需要绑定事务队列或其它载体用于承载 Jetty 事务请求。
+
+UB 功能层也提供了三种高级功能，包括统一远程过程调用（URPC）、多 Entity 协同以及 Entity 管理。URPC 基于 Load/Store 或 URMA 编程模型提供的编程能力，支持 UBPU 之间通过统一的函数接口平等互访；多 Entity 协同通过灵活组合事务层机制实现更高效的通信任务，如融合操作、集合通信操作以及全局维护等；Entity 管理从单 UBPU 角度调用事务层能力完成 Entity 管理配置，包括本地 Entity 发现、池化 Entity 注册、配置管理、中断与消息通知、通信与远端内存注册控制、虚拟化等管理功能。
+
+\section{基本概念}
+
+\subsection{内存段}
+
+\subsubsection{内存段创建与删除}
+
+内存段是一段连续地址的内存。内存段提供方应用通过调用 OS 的内存分配接口，创建一个内存段对象，生成访问此内存段所需要的 EID、TokenID、UBA，以及内存段对象的大小。在创建内存段对象时，UB 内存管理单元（UMMU）为内存段分配物理内存，但内存管理系统也可能采用延迟分配策略，即并不在创建内存段时分配物理内存，而是在内存段真正被访问到时才分配。多个内存段可共享同一个 TokenID，也可以为一个内存段对象生成不同的 TokenID。
+
+内存段访问时，内存访问发起方（User）为 Initiator，向事务层提交事务请求，内存段提供方（Home）为 Target，接收并处理 Initiator 发起的内存事务。
+
+Home 侧在内存段创建过程中，UMMU 为该内存段配置地址转换表 MATT 和权限校验表 MAPT 的过程具体可见内存管理章节（见\textcolor{ubc0}{9.4} 节）。
+
+Home 侧删除内存段时，要保证 UB 网络中残留的与该内存段相关的事务层包不会导致数据不一致。因此，在清理 UMMU 内表项之前，需要注意与该内存段相关的所有内存访问事务都已经被处理完成。
+
+\subsubsection{内存段使用}
+
+Initiator 访问 Target 内存段前，需要先从 Target 获取内存段信息，获取方式见 8.2.5 节\textcolor{ubc0}{。}
+
+Initiator 获取到内存段信息后，有两种使用方式：
+
+\begin{enumerate}[label=\arabic*.]
+\item Initiator 将内存段的地址信息映射到本地进程的 VA 空间中，得到 MVA（Mapped Virtual Address）。Initiator 可使用同步或异步访存方式访问该内存空间，见 7.4 节；
+\item Initiator 只申请使用，不做映射。Initiator 可使用异步访问模型访问该内存空间，见 7.4 节。
+\end{enumerate}
+
+Initiator 访问内存段时，应向事务层传递内存段信息（含 EID、TokenID、UBA 等），并封装在事务层包中，便于 Target 内存地址访问。如果 Target 对于内存段开启安全保护，Initiator 应附加 TokenValue信息作为内存段信息发送给 Target 用于在 Target 做安全校验。访问安全机制见 8.2.4 节。
+
+\subsubsection{内存段访问方式}
+
+支持通过两种方式访问 Target 内存段：
+
+\begin{enumerate}[label=\arabic*.]
+\item 内存首地址以及长度当 Initiator 要访问内存段的某段连续地址时，可以指定访问的首地址以及访问长度信息。是否需要地址对齐，见具体事务要求（见 7.4 节），如 4 Bytes Atomic 事务中，要求 4 Bytes 地址对齐。
+\item ByteEnable当 Initiator 要访问内存段的某些字节时，如仅更新某个字节时，为提高访存效率，事务层支持通过 ByteEnable 方式指定要更新的具体字节，只有标记为有效的字节才更新，无效字节不更新，如 Write\allowbreak{}\_with\allowbreak{}\_be 事务。
+\end{enumerate}
+
+\subsection{Jetty}
+
+\subsubsection{Jetty 概述}
+
+Jetty 是 URMA 基本通信单元，位于事务层之上，开发者可通过 Jetty 发起事务操作。使用 Jetty 调用事务操作时，需要调用接口创建，并导入 Target Jetty 和内存段。通过 Jetty 可以发起内存事务以及消息事务等。同时，应绑定事务队列用于承载 Jetty 事务，详细使用方式见 8.2.3。
+
+根据 Jetty 的组成不同，用于事务发送/接收的 Jetty 可分为三种类型：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item Type 1：标准Jetty Jetty 既可以用于发送事务请求，也可以用于接收事务响应，由唯一的 Jetty ID 标识。使用标准Jetty 时，需要将 Jetty 绑定 SQ 以及 RQ，用于完成事务操作。
+\item Type 2：单边Jetty单边 Jetty 是标准 Jetty 的一种简化版，用于仅需要单向访问的场景中，与标准 Jetty 相比，可以只绑定到 SQ 或 RQ 中，以减少资源的占用。单边 Jetty 包括 JFS （Jetty For Sending）、JFR（Jetty For Receiving）。在使用单边 Jetty 访问时，Initiator 仅发送事务，Target 仅接收事务或处理事务请求。JFS 仅绑定 SQ，JFR 仅绑定 RQ。注：当 Initiator 使用 JFS 访问 Target 内存段时，无需 Target 创建 JFR。
+\item Type 3：Jetty Group Jetty Group 是一种特殊的 Jetty 类型，仅存在于 Target。Jetty Group 中包含多个 Jetty，并分配唯一的 Jetty Group ID。Jetty Group 中包含的 Jetty 可选择使用标准 Jetty 或者 JFR，Jetty Group需要绑定多个 RQ，即 RQ Group。Initiator 发送事务请求时，不需要指定单独的 Jetty，仅需要指定 Jetty Group 即可。Target 收到事务请求后，会根据策略将事务请求分发至不同的 Jetty。Jetty Group 的分发处理不需要 CPU 参与。使用 Jetty Group 有如下两个优点：(1) 从 Jetty 收到的事务请求分发到不同的线程去处理时，可以免 CPU 参与请求分发，避免独
+\end{itemize}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=184pt]{figures/ch08/p282_f0.png}
+\end{center}
+
+(2) 分发时选择和线程 NUMA 亲和的 Jetty 处理，避免跨 NUMA 访问。当 Target 多个 Jetty 满足要求时，Target 支持根据多种策略选择 Target Jetty（具体使用的策略在创建 Jetty Group 时指定），即选择 Target Jetty 或 JFR，包括：(1) Initiator 指定 Hint 并携带在包头中，Target 根据 Hint 域段进行哈希；(2) 按照 Round Robin 方式选择 Jetty；(3) 按照 RQ 深度动态做负载均衡，选择空闲 RQ 对应的 Jetty 处理。Jetty Group 模型如下所示。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=297pt]{figures/ch08/p282_f1.png}
+\captionof{figure}{图8-1 Jetty Group 模型}
+\end{center}
+
+除 Jetty 外，URMA 异步访问编程模型还提供 Jetty For Completion（JFC）、Jetty For Completion Event（JFCE）以及 Jetty For Asynchronous Event（JFAE）机制，方便用户获取事务执行结果或其他异常类事件。
+
+JFC 用于接收某一 Jetty 的事务完成通知，需要绑定一个唯一的 CQ。当事务操作完成后，事务层会按需向 JFC 中提交一个 CQE，用于通知事务完成并携带事务执行结果或状态信息。UB 支持多个 Jetty 共享一个 JFC，即 CQ 中可存储多个 Jetty 的完成通知。用户可通过轮询 JFC 的方式获取事务操作的完成状态。
+
+JFCE 用于通过中断的方式通知用户事务完成状态，与某一个 JFC 绑定，同时 JFCE 需要绑定一个唯一的 EQ，用于承载 Event 事件。当采用中断方式向上通知时，可以在事务请求中下发 FCE 标记，事务完成后立即产生一个 Event 事件，也可以通过定时器或完成通知数量超过阈值等机制产生 Event 事件。
+
+JFAE 用于接收异步事件上报，用户可通过 JFAE 获取各种异常事件，包括 Jetty 异常或者驱动硬件异常等。JFAE 需要绑定一个 EQ。
+
+\subsubsection{Jetty 通信关系}
+
+根据 Initiator 和 Target 通信时的通信关系，Jetty 可以分为多对多通信以及一对一通信两种类型。无论采用哪种类型，Initiator 和 Target 均需要交互 Jetty 类型以及 Jetty ID 等信息。
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 类型1：多对多通信模型Initiator 的 Jetty 与 Target Jetty 无一对一绑定关系，Initiator Jetty 可以和任意的 Target Jetty 通信，Target Jetty 也可以接收来自任意 Initiator Jetty 的事务请求。多对多通信模型也可称为 M2N通信模型。使用多对多通信模型，可大幅减少 Jetty 数量，避免 Jetty 资源浪费。由于 Initiator Jetty可与任意 Target Jetty 通信，因此当 Initiator 发起事务请求时，需要指定 Target Jetty。当 Target Jetty 返回响应时，需要将 Initiator Jetty 信息携带在事务响应中。标准 Jetty 以及单边 Jetty 均可使用多对多通信模型，模型如下：
+\end{itemize}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=170pt]{figures/ch08/p283_f0.png}
+\captionof{figure}{图8-2 Jetty 多对多通信模型}
+\end{center}
+
+当 Initiator 发起异步访问时，过程可参考如下。(1) Initiator 获取 Target 的 Jetty 信息并申请使用，包含 Jetty 类型以及 Jetty ID。Jetty 信息交互
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=91pt]{figures/ch08/p283_f1.png}
+\end{center}
+
+(2) Initiator 事务请求发送支持任意 Target，事务请求中应指定 Target Jetty 信息；(3) Target 支持接收来自任意 Initiator 的事务，事务响应中应携带 Initiator Jetty 信息，方便
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=78pt]{figures/ch08/p283_f2.png}
+\end{center}
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 类型2：一对一通信模型Initiator 的 Jetty 与 Target Jetty 有一对一绑定关系，Initiator Jetty 仅能和绑定的 Target Jetty 通信，Target Jetty 也仅能接收绑定的 Initiator Jetty 的事务请求。仅标准 Jetty 可以使用一对一通信模型，模型如下：
+\end{itemize}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=179pt]{figures/ch08/p284_f0.png}
+\captionof{figure}{图8-3 Jetty 一对一通信模型}
+\end{center}
+
+当 Initiator 发起异步访问时，访问过程同多对多通信模型相同，但限制 Initiator 和 Target Jetty仅能申请使用唯一的 Jetty。
+
+\subsubsection{Jetty 状态机}
+
+Jetty 状态机包含 Reset、Ready、Suspend 和 Error 四种状态。应用可以通过调用 Jetty 销毁接口从任何状态退出 Jetty 状态机。Jetty 状态机下图所示：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=272pt]{figures/ch08/p284_f1.png}
+\captionof{figure}{图8-4 Jetty 状态机}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\item Reset 状态新创建的 Jetty 应置于 Reset 状态。Reset 状态下会为 Jetty 分配相应的资源空间。当 Jetty 跳转到 Reset 状态时，Jetty 的属性将被初始化。Jetty 可以从任何状态跳转至 Reset 状态。应用通过调用 Jetty 修改接口从 Reset 状态跳转至Ready 状态。
+\end{enumerate}
+
+处于 Reset 状态下的 Jetty 接收到 Target 的事务层包时，该事务层包将被静默丢弃；处于 Reset状态下的 Jetty 接收到 Work Request 时，Jetty 会返回错误信息。
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{1}
+\item Ready 状态在转换到 Ready 状态之前，必须完成 Jetty 的建链协商。处于 Ready 状态下的 Jetty 接收到 Target 的事务层请求时，Jetty 应正常执行该事务层请求；处于 Ready 状态下的 Jetty 接收到 Work Request 时，Jetty 应正常执行该 Work Request。当发送过程中出现可恢复的故障，如传输通道出现故障，Jetty 将由 Ready 状态跳转至 Suspend状态。当发送过程中出现严重错误，如 Jetty 上下文遭到篡改，Jetty 将由 Ready 状态跳转至 Error状态。
+\item Suspend 状态Jetty 支持配置 Exception Mode。Exception Mode 分为 Exception continue 和 Exception suspend两种。Exception continue 表示 Jetty 出现错误后，不需要用户任何处理，Jetty 还可继续工作；Exception suspend 表示 Jetty 出现错误后，需要被用户处理后才可恢复继续工作。如果 Exception mode 配置为 Exception continue，当检测到 Send Queue Element（SQE）异常或接收到错误应答时 Jetty 状态将不受影响，并基于 SQE 粒度上报异常 CQE，后续 SQE 可继续正常执行。该模式下 Jetty 状态机不存在 Suspend 状态，即 Jetty 不会进入 Suspend 状态，出现上述错误时 Jetty 仍处于 Ready 状态。如果 Exception mode 配置为 Exception suspend，当检测到 SQE 异常或接收到错误应答时应上报相应的异常 CQE 或异步错误，Jetty 将由 Ready 状态跳转至 Suspend 状态。处于 Suspend状态下的 Jetty 会暂停处理新的 Work Request，停止调度新的 SQE 进入传输通道，并等待已经分发的 SQE 的执行结果，上报完 CQE 后对 SQ 进行排空处理。处于 Suspend 状态下的 Jetty仍可继续接收 Target 的事务层包。如果状态跳转时 SQ 未完全排空，则 Jetty 会上报错误。应用处理故障完成后，会将 Jetty 恢复。此时 Jetty 将由 Suspend 状态跳转至 Ready 状态，继续正常的收发工作。当 Jetty 无法恢复或应用主动置错时，Jetty 将由 Suspend 状态跳转至 Error 状态，此时 Jetty 将无法工作。
+\item Error 状态处于 Error 状态的 Jetty 将停止 SQE 的调度分发和事务层包的接收。处于 Error 状态下的 Jetty接收到 Target 的事务层包时，该事务层包将被静默丢弃；处于 Error 状态下的 Jetty 接收到 Work Request 时，Jetty 会返回错误信息。应用会通过调用 Jetty 修改接口从 Error 状态跳转至 Reset 状态。在状态跳转前，所有 SQE 需完成错误 CQE 的上报。
+\end{enumerate}
+
+\subsection{事务队列}
+
+事务队列是承载异步访问编程模型的载体之一，是软硬件操作媒介。当事务队列承载 URMA 异步访问编程模型时，需要将 Jetty、JFC 以及 JFCE 与事务队列绑定，用户通过 Jetty 即可使用事务队列。事务队列采用先入先出（First In First Out，FIFO）工作模式，因此处于相同队列的事务可以做事务序要求，即相同队列的事务可以有保序要求，不同队列的事务无保序要求。
+
+事务队列分为发送队列（Send Queue，SQ），接收队列（Receive Queue，RQ），完成队列（Complete Queue，CQ），事件队列（Event Queue，EQ）四种。四种队列是否使用根据事务请求决定，如当执行内存事务时，可直接指定内存，而不需要绑定接收队列 RQ。
+
+\begin{enumerate}[label=\arabic*.]
+\item 发送队列 SQ 用于保存用户提交的事务请求，可包含一个或多个事务请求，即 SQE，每个 SQ对应单独的 RCID（Requester Context ID）；
+\item 接收队列 RQ 用于保存待处理的事务请求，可包含一个或多个 RQE，每个 RQE 中保存事务接收后处理的上下文信息，每个 RQ 对应单独的 TCID（Target Context ID）。多个 RQ 可以绑定成一个 RQ Group，每个 RQ Group 对应单独的 TC Group ID；
+\item 完成队列 CQ 用于保存已经处理完成的事务，可包含一个或多个 CQE，每个 CQE 中包含事务执行的状态，和 SQ 以及 RQ 搭配使用，用户通过轮询 CQ 获得事务的执行状态；
+\item 事件队列 EQ 用于保存事件通知，可以中断方式通知用户处理。
+\end{enumerate}
+
+当事务队列调用事务层能力时，需要按需将 RCID 以及 TCID 下发给事务层，供事务层包封装使用，该信息用于标识事务发起单元，或者用于将事务传递到对应的 Jetty 上处理。
+
+\subsection{访问安全}
+
+Initiator 在发送事务请求前应获取 Target Jetty 或内存段的访问凭据，可采用三种方式查找：
+
+\begin{enumerate}[label=\arabic*.]
+\item 从 Initiator SQE 中获取 Target Jetty 的 TCID 和 TokenValue。
+\item 从 Initiator SQE 中获取内存段的 TokenID 和 TokenValue。
+\item 通过 UB Decoder 的转换结果获取到 TokenID 和 TokenValue。
+\end{enumerate}
+
+依据访问凭据进行权限校验的具体机制参见安全章节。
+
+\subsection{通信管理}
+
+Initiator 和 Target 需要交换信息，包括内存段以及 Jetty 的信息，可采用如下方式完成信息交换，也可扩展其它交换方式。不管哪种方式，信息交互前应已建立物理节点之间的传输通道。
+
+\begin{enumerate}[label=\arabic*.]
+\item 通过 UBFM 完成信息交换。
+\item Initiator 使用公知 Jetty 的通信操作与 Target 交互，获取 Target 的内存段信息或 Jetty 信息，流程如下图所示：
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=335pt]{figures/ch08/p287_f0.png}
+\captionof{figure}{图8-5 公知 Jetty 通信交互流程}
+\end{center}
+
+公知 Jetty 是指 Initiator 通过约定或配置的方式获取到的 Target Jetty。Target 在创建公知 Jetty 时，可指定公知 Jetty 号，Initiator 使用本地 Jetty 与 Target 的公知 Jetty 交互。公知 Jetty 只能被某个进程独占，如果有多个 Target 进程，则创建公知 Jetty 时应指定不同的 Jetty 号。预留的公知 Jetty 编号如下表所示。
+
+\begin{center}\small 表8-1 公知 Jetty 编号\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{255pt}|>{\raggedright\arraybackslash}p{213pt}@{}|}
+\hline
+\textbf{\textbf{Reserved Jetty ID}} & \textbf{2} \\
+\hline
+\textbf{Usage description} & Socket over UB \\
+\hline
+0 & 3-31 \\
+\hline
+交换传输层信息 & Reserved \\
+\hline
+1 & 32-1023 \\
+\hline
+交换事务层信息 & User defined \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{2}
+\item Initiator 使用 TCP/IP 连接来交换通信信息，获取 Target 的内存段信息或 Jetty 信息，流程如下图所示：
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=332pt]{figures/ch08/p287_f1.png}
+\captionof{figure}{图8-6 TCP/IP 通信交互流程}
+\end{center}
+
+\subsection{内存借用与共享}
+
+开发者可基于 UB 事务层以及功能层编程模型构建内存池，可提升单节点可用内存容量以及可用内存带宽。基于 UB 平等架构，构成内存池的每个 UBPU 节点既可以作为内存借用方，访问其它节点提供的内
+
+存，也可以作为内存借出方，为其它节点提供内存。并且内存访问关系是动态的，即根据业务需要灵活申请、释放，以提升内存使用效率。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=396pt]{figures/ch08/p288_f0.png}
+\captionof{figure}{图8-7 内存动态申请释放}
+\end{center}
+
+UB 支持内存借用以及内存共享两种方式构建内存池：
+
+\begin{enumerate}[label=\arabic*.]
+\item 内存借用方式，内存借用方可借用其它节点内存作为本地内存使用，且内存借出方某一内存段仅可被唯一的内存借用方访问；
+\item 内存共享方式，内存提供方某一内存段可以被多个内存使用方共享访问。
+\end{enumerate}
+
+Initiator 使用 Target 的内存时，可采用两种使用方式：
+
+\begin{enumerate}[label=\arabic*.]
+\item Cacheable 方式，即 Initiator 访问 Target 内存时，Cache 一致性能力和本地内存能力相同。
+\item Non-\allowbreak{}Cacheable 方式，即 Initiator 访问 Target 内存时，避免 Cache 一致性管理问题，简化访问通路。
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=439pt]{figures/ch08/p288_f1.png}
+\captionof{figure}{图8-8 内存池化使用方式}
+\end{center}
+
+对于具有局部性的程序，UB 支持以 Cacheable 方式访问远端内存，即把数据缓存在本地 Cache，有利于保持程序性能。对于以通信为主的程序，访问远端内存主要是交换数据，以 Non-\allowbreak{}Cacheable 方式访问远端内存可以带来更好的性能。
+
+通常情况下，内存借用场景下使用 Cacheable 方式，内存段仅由唯一的 Initiator 访问，不存在 Cache不一致问题。内存共享场景可选用 Cacheable 或 Non-\allowbreak{}Cacheable 方式，但对于内存共享方式下的Cacheable 方式，由于内存段被多个节点使用，需要保证多节点的 Cache 一致性。UB 提供 Ownership机制，提供对共享内存的读写控制访问权限，保证跨节点数据一致性。Ownership 管理机制可以基于硬件机制也可以采用软件实现，UB 协议对具体机制协议不做规定。
+
+Cacheable 模式下，多节点共享内存场景的软硬件协同缓存一致性的一种参考实现如下：
+
+软件定义 Ownership 概念，用来管理任意粒度内存段的持有状态。每个节点对于一个内存段均有独立的本地 Ownership 状态，分为三类：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item Invalid：本节点不能对内存进行读写操作；
+\item Write：本节点可以对内存进行读操作或者写操作；
+\item Read：本节点可以对内存进行读操作；
+\end{itemize}
+
+注意，同一时刻当有一个节点为 Write Ownership 状态时，其它所有节点必须为 Invalid Ownership状态。
+
+用户需要根据内存读写的诉求主动转换 Ownership 状态，保证软件对于内存的读写符合上述Ownership 状态的定义。Ownership 状态转移操作说明：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item Write->Invalid: Clean\&Invalidate，即确保修改的数据写回内存，并且对应的Cache 数据已经失效。
+\item Write->Read: Clean，即确保修改的数据写回内存，同时保留对应的Cache 数据，用于加速后续的 Read 操作。
+\item Read->Invalid: Invalidate，即确保对应的Cache 数据已经失效，且不影响内存数据。
+\item 其它：不作处理。
+\end{itemize}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=262pt]{figures/ch08/p289_f0.png}
+\captionof{figure}{图8-9 Ownership 状态转移图}
+\end{center}
+
+遵循上述流程，可以保证共享内存的基本可使用。
+
+\subsection{死锁避免}
+
+\subsubsection{概述}
+
+计算系统中存在语义依赖和资源依赖，如果处理不当，会导致出现死锁，系统停止工作。由于 UB 可支持多种组合场景，UB 芯片、软件设计以及开发人员应更加关注功能之间的耦合依赖，识别死锁的可能性。UB 提供了死锁避免的系统原则和机制，供设计人员使用，同时 UB 也支持设计人员自定义死锁避免机制。
+
+内存访问以及消息通信是 UB 两种基础事务行为，两种行为中可能产生死锁的原因以及避免行为存在差异。本章节针对两种死锁避免行为展开描述。
+
+\subsubsection{内存访问中的死锁避免}
+
+UB 在单一物理端口上，提供多种应用场景的内存和 IO 访问功能。这些功能在访问内存对象（即内存段）时，可能会产生次生内存相关操作。原生操作和次生操作在执行过程中，如果形成流程依赖或者电路资源依赖，会导致系统死锁。
+
+注：原生内存操作指处理器/加速器通过指令直接发起的内存操作，如 Load 指令而引起的总线读操作；次生内存操作指原生内存操作实现内存访问而触发的必要操作，如 Page Fault 处理，内存借用的 UMMU 处理等。
+
+下面是三种典型死锁场景，供 UB 实现者参考。
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 内存池化借用多 UBPU 平等工作时，UBPU 具有“内存使用方”和“内存提供方”双重角色，互为对方资源。Initiator 对 Target 的内存访问（下图中 Pooled Physical Memory Access），在 Target 转变为本地内存访问（下图中 Local Physical Memory Access）。两侧 UBPU 互相操作时，在 UB 实施的电路上，可能形成死锁依赖。示例：节点 A 借用节点 B 的内存，节点 B 借用节点 A 的内存。当 A 和 B 同时通过 Writeback 更新对端内存，并且都需要等待对应的 TAACK 返回 Writeback 事务才认为操作结束。如果 TAACK 被反向的 Writeback 阻塞，则可能出现 TAACK 无法返回造成 Initiator 资源耗尽出现死锁问题。
+\item 页表访问当内存访问中需要 UMMU 完成地址转换时，如果 UMMU 表项放到借用的内存上时，读取页表的操作也需要经过跟原始的 Memory 访问相同的端口，此时可能会产生死锁。并且，如果 UMMU表项放到本节点的内存上时，读取页表的操作可能触发次生对原始 Memory 访问相同的端口，此时也可能会产生死锁。示例：节点 A 节点借用节点 B 的内存，节点 A 向节点 B 发起内存操作时，节点 B 的 UMMU 页表在本节点内存上，节点 B 读取页表的响应如果触发对节点 A 的内存回写访问，而节点 A 正在等待节点 B 的内存访问，此时会导致双方都不能完成，形成死锁。
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item Page Fault 处理UB 内存访问支持内存动态管理。如果系统使能了内存动态管理，那么在访存路径上，可能产生Page Fault。UBPU 需要完成 Page Fault 处理，才能继续完成 Memory 访问。Page Fault 的处理，可能产生对外部存储的次生访问（下图中 Memory Hierarchy Swap），也可能产生对其它UBPU 内存的次生访问（下图中 Pooled Physical Memory Access），这些次生操作跟原始访存操作，经过共同电路，可能会导致系统死锁。示例：节点 A 访问节点 B 的内存，如果节点 B 内存访问时出现 Page Fault，节点 B 需要处理 Page Fault，否则节点 A 的内存操作无法进行。当节点 B 迁移 Page 处理 Page Fault 时，可能造成 Page Fault 流量被节点 A 的内存访问流量阻塞，形成死锁。
+\end{itemize}
+
+UB 提供了请求重试、虚通道隔离、不同事务类型区分的机制，供实现者选择使用以处理此类场景问题。UB 实现者也可以通过保证页表本地化，且不依赖任何 UB 事务的无条件完成，来应对页表访问等死锁场景。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=344pt]{figures/ch08/p291_f0.png}
+\captionof{figure}{图8-10 内存操作死锁避免}
+\end{center}
+
+\subsubsection{消息通信中的死锁避免}
+
+消息通信以队列的方式工作，当队列资源不足时，消息通信无法进行。不同 UBPU 上的消息队列，首尾相连，可能构成系统死锁的条件。场景如图 8-11 所示。
+
+例如：节点 A 和节点 B 互相发送 Send 事务，由于可能有很多节点向节点 A 和 B 发起请求，导致 RQ 资源不足（Jetty的多对多通信），此时节点 A 和 B 均会产生带有 RNR 的 TAACK。如果 TAACK 均被阻塞住（如节点 A 发送 B 的 TAACK被 Send 阻塞，节点 B 发往节点 A 的 TAACK 被 Send 阻塞），导致异常 TAACK 无法被处理，形成死锁。
+
+UB 系统实现者可以通过资源预留规划、设定消息处理专属资源等方式，从系统维度消除死锁条件。同时，UB 也提供三种基础机制，帮助避免消息通信死锁。UB 实现者可综合选择利用。
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 传输层和事务层分离机制消息事务处理过程中在功能层资源不足时，不会阻塞传输层以及之下协议层次的执行，避免单点的功能层资源不足，在电路上产生大范围的扩散反压。
+\item 事务层将资源状态返回事务响应，由发起侧重试事务层返回不同响应状态，供发起侧重试或者采取其它策略，以此避免在电路上产生死锁等待。当 UB 事务层资源不足无法反馈响应时，支持通过传输层应答携带异常事务响应。
+\item 设置超时机制，允许消息通信失败，以释放资源利用超时机制判定消息通信失败，并告知应用，由应用做进一步处理。UB 电路仍保持畅通。
+\end{itemize}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=255pt]{figures/ch08/p292_f0.png}
+\captionof{figure}{图8-11 消息操作死锁避免}
+\end{center}
+
+\section{Load/Store 同步访问}
+
+本规范的 Load/Store 同步访问，泛指处理器指令集直接发出的各类操作行为。指令集操作本身以及它在工作中产生的次生事务，通过片上总线传递到 UB Controller，UB Controller 转换成 UB 事务层的各类事务操作。UB 不限定指令集架构，不同的指令集 Load/Store 行为，通过映射的 UB 事务层基础操作可实现互通。
+
+UB 协议支持跨层协同优化以获得系统最优，所以，针对不同的端到端部署环境特征，UB Controller可以采用适宜的事务层以及下层的特性组合完成工作。比如，针对服务器内、机架内、小范围集群等网络质量好的场景，Load/Store 指令的事务操作使用 TP Bypass 的工作模式，依赖数据链路层重传保障事务可靠传输，无需消耗传输层资源，优化时延以及带宽利用率。UB Controller 也支持将 Load/Store 指令扩展到数据中心范围，此时，传输层的 TP Channel 为 Load/Store 同步访问的事务提供端到端独立工作的可靠管道。
+
+UB 也支持各指令集将 UB 事务作为原生组件，比如多对多消息发送、消息接收、事件通知、Order信息传递、全局同步操作等，以支持多 UBPU 更加高效的协同工作。
+
+另外，使用 Load/Store 同步访问调用事务层时，可使用事务层的 ROI，ROL 等事务服务模式（见7.3.3 节）。
+
+\section{URMA 异步访问}
+
+开发者可使用 URMA 异步访问编程模型发起对 Target 的事务操作。Jetty 作为 URMA 基本通信单元，开发者可通过 Jetty 发起事务操作。
+
+URMA 编程模型可采用事务队列方式接收并处理 Jetty 提交的事务请求，事务队列方式见 8.2.3。注意：事务队列是实现 URMA 异步访问的一种实现方式，也可使用更高效的交互方式。
+
+开发者使用 Jetty 完成事务功能时，主要流程如下：
+
+\begin{enumerate}[label=\arabic*.]
+\item 获取 EID，并创建 URMA 上下文；
+\item 基于 URMA 上下文，创建 Jetty、JFC 以及 JFCE 等，并建立通信关系，包括导入远端 Jetty 以及内存段等，创建过程中应绑定事务队列，并且指定选用的事务服务模式；
+\item 开发者通过 Jetty 接口下发事务请求到 SQ 中。下发完事务请求后，可异步等待响应；
+\item UB Controller 调度事务请求并转换为一次到多次的事务操作。用户下发的事务请求中应包含事务操作要求、Target 信息（内存段或 Target RQ 等）、保序要求、是否产生完成通知等；
+\item 事务层根据事务操作类型以及要求完成事务操作；
+\item 事务操作完成后，将完成信息上报到 CQ 中，如果完成后或者事务处理过程中出现异常等，需要产生事件通知，并需要上送到 EQ 中；
+\item 开发者通过查询 CQ 绑定的 JFC 或者通过 Event 中断获得事务完成状态。如果出现异常，开发者根据需要进行异常处理。
+\end{enumerate}
+
+UB Controller 根据事务请求调用事务层事务操作：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 当调用内存事务时，UB Controller 依次调度SQ 元素转换为内存事务（见7.4.2 节），事务请求中应指定事务操作类型（读、写等）、要访问的内存地址、地址长度、和前序事务是否保证执行序等。
+\item 当调用消息事务时，UB Controller 依次调度SQ 元素并完成发起消息操作（见7.4.3 节），事务请求中应指定事务类型（Send 等）、要处理消息事务的 Target RQ 信息，执行序、完成序要求等。
+\item 当调用维护事务时，如果待更新的状态可通过直接修改内存更新，事务操作中需要指定内存信息；如果待更新的状态需要 Target 处理，需要指定要处理维护事务的 Target RQ 信息。
+\end{itemize}
+
+使用 URMA 异步访问调用事务层时，可使用事务层的 ROI，ROT，ROL，UNO 等事务服务。并不是每种请求都可使用上述四种服务模式，具体支持情况见事务操作处理流程（见 7.4 节）。
+
+\section{URPC}
+
+\subsection{概述}
+
+URPC 是统一远程过程调用协议，其基于 UB 事务层提供的能力，支持任意 UBPU 之间直接发起平等函数调用。URPC 职能角色和协议流程如下：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=425pt]{figures/ch08/p294_f0.png}
+\captionof{figure}{图8-12 URPC 职能角色}
+\end{center}
+
+URPC 包含 3 个职能角色：Client、Server、Worker，分别聚焦于不同的职责：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item Client：URPC 的发起端和调用者，负责向Server 发起指定类型的远程函数调用；
+\item Server：URPC 的接收端和分配者，负责接收Client 发起的远程函数调用并将其分配给某一Worker 执行；
+\item Worker：URPC 的执行者，触发执行函数，在函数执行完毕后将结果返回Server，再由Server返回 Client；
+\end{itemize}
+
+注 1：Caller：基于 URPC 协议发起远程过程调用的用户；
+
+注 2：Callee：URPC 函数的具体实现方，根据诉求可与 Worker 合并；
+
+在 Client 和 Server 之间通过 URPC Message 交互信息，分为以下类型：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item URPC Request：由Client 发送给Server，发起函数调用行为；
+\item URPC Ack：从Server 返回Client，代表参数传递完成，触发Client 释放参数的内存空间；
+\item URPC Response：从Server 返回Client，代表函数执行完成并返回结果；
+\end{itemize}
+
+URPC Request 中携带标识用于在 Server/\allowbreak{}Worker 范围内唯一确定某一函数， URPC Message 和Function 的详细格式定义见附录 H 节。
+
+基于以上 URPC 角色和消息格式，URPC 协议流程如下：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 用户Caller 触发Client 发起远程函数调用；
+\item Client 向Sevrer 发送URPC Request 消息，携带函数唯一标识和参数信息；
+\item Server 接收到函数唯一标识和参数信息，向Client 回复URPC Ack 通知其参数传递完成；
+\item Server 将函数分配给某一Worker 执行；
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item Worker 基于函数唯一标识触发Callee 执行对应函数，在函数执行完毕后将结果通过URPC Response 返回给 Client；
+\item Client 收到URPC Response，将远程函数调用结果返回给用户Caller；
+\end{itemize}
+
+注 1：URPC Ack 是否需要由 Client 决定；
+
+注 2：URPC Ack 与 URPC Response 是否合并由 Server 决定。如果合并，函数执行完毕后 Server 将结果通过 URPC Ack\&Resonse 合并消息返回 Client，通知其参数传递完毕，同时一并将结果返回；
+
+同时，URPC 协议支持以下创新特性：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 平等函数调用：任意UBPU 之间可以直接发起函数调用；
+\item 引用传参：支持Worker 基于参数引用（参数数据地址）发起参数数据搬移；
+\end{itemize}
+
+\subsection{平等函数调用}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch08/p295_f0.png}
+\captionof{figure}{图8-13 URPC 平等协议架构}
+\end{center}
+
+基于 URPC 协议，Client/\allowbreak{}Server/\allowbreak{}Worker 可根据场景的诉求，实现为 UBPU 实体。受益于 UB 平等互访的架构设计，在任意 UBPU 上实现的 Client，都可以通过发送 URPC Message，向其它 UBPU 上实现的 Server/\allowbreak{}Worker 发起远程函数调用。典型应用如：UBPU（NPU）直接向 UBPU（SSU）发起远程存储写的函数调用，采用此方式，AI 训练或推理数据从 NPU 直接发到 SSU 上执行存储。
+
+\subsection{引用传参}
+
+URPC 支持如下三种参数传递方式：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=440pt]{figures/ch08/p296_f0.png}
+\captionof{figure}{图8-14 URPC 参数传递方式}
+\end{center}
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 值传递（内联）：参数数据和URPC 协议头合并到一条URPC Request 消息，由Client 发送给Server；
+\item 值传递（外联）：参数数据地址和URPC 协议头合并到一条URPC Request 消息，由Client 发送给Server，Server 在收到参数数据地址后通过 Read 或者 Load 语义向 Client 拉取完整的参数数据；
+\item 引用传递：参数数据地址和URPC 协议头合并到一条URPC Request 消息，由Client 发送给Server，Server 将参数数据地址传递给 Worker，由 Worker 通过 Read 或者 Load 语义向 Client拉取完整的参数数据；
+\end{itemize}
+
+相较于值传递的方式，引用传递将参数传递的时机开放给 Worker 控制，从而让其有更大的灵活性协调参数传递和函数执行时机。
+
+更多 URPC 参数传递方式的特点以及适用场景如下：
+
+\begin{center}\small 表8-2 URPC 参数传递方式适用场景\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{80pt}|>{\raggedright\arraybackslash}p{246pt}|>{\raggedright\arraybackslash}p{129pt}@{}|}
+\hline
+\textbf{参数传递方式} & \textbf{特点} & \textbf{适用场景} \\
+\hline
+值传递（内联） & ●参数数据大小受URPC Request 的大小上限约束；\newline{}●参数数据随URPC Request 传递，参数传递需0.5\newline{}个RTT；\newline{}●参数数据从Client 传递给Server，再传递给Worker & 参数数据小，内存资源充足\newline{}例如：存储场景，数据大小\newline{}40K 以下 \\
+\hline
+值传递（外联） & ●参数数据大小不受URPC Request 的大小上限约\newline{}束；\newline{}●Server 接收URPC Request 后，再发起参数传输，\newline{}参数传递需1.5 个RTT；\newline{}●参数数据从Client 传递给Server，再传递给Worker\newline{}●Server 拉取参数数据后，Worker 开始执行函数时，\newline{}Client 即可释放参数的内存资源； & 参数数据大，内存资源不足\newline{}例如：存储场景，数据大小\newline{}40K 以上 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{250pt}|>{\raggedright\arraybackslash}p{130pt}@{}|}
+\hline
+\textbf{参数传递方式} & \textbf{特点} & \textbf{适用场景} \\
+\hline
+引用传递 & ●参数数据大小不受URPC Request 的大小上限约\newline{}束；\newline{}●Worker 开始执行函数后，发起参数传输，参数传递\newline{}需1.5 个RTT；\newline{}●参数数据从Client 直接传递给Worker，传递时机由\newline{}Worker 灵活可控；\newline{}●Worker 执行函数拉取参数数据后，Client 才可释放\newline{}参数的内存资源； & 参数传递和函数执行时间\newline{}较接近\newline{}例如：AI 训练/推理场景，\newline{}数据传输和NPU 运算需相\newline{}互掩盖执行时间 \\
+\hline
+\end{tabular}
+\end{center}
+
+注：RTT（Round-Trip Time）表示往返时间
+
+\section{多 Entity 协同}
+
+UB 在事务类型、访问控制、传输方式和资源访问等方面实现了多 UBPU 之间的统一，显著提升了多UBPU 协同完成任务的效率。UB 芯片与软件的实施者能够灵活组合事务层机制，定义符合场景需求的多Entity 协同。协同操作通过单次功能调用发起，由 UB 体系将其分解并映射为多个底层 UB 事务，最终在一个或多个 UBPU 上协同执行。
+
+以下为几种典型的协同操作场景示例：
+
+\begin{enumerate}[label=\arabic*.]
+\item 融合操作通过将多个离散的事务组合并定义为统一的融合操作。该操作单次可处理更多操作数或实现更复杂的操作逻辑，有效缓解软件同步开销和单线程性能瓶颈。典型的融合操作包括多 UBPU 的广播操作、组播操作、任务均衡操作、任务调度操作、数据与同步复合操作等。
+\item 集合通信操作集合通信是并行计算中的经典范式。通过定义协同操作，一次集合通信操作可被抽象为单一的功能调用。该调用可根据实现被分解为多个 UB 事务，并在多 UBPU 并行环境中，将分解后的事务动态映射至各 UBPU 协同执行，从而有效减少数据移动次数，提升系统同步效率。
+\item 全局维护操作通过单次功能调用，可实现跨多个 UBPU 上的 Memory 一致性维护、UMMU 变更同步、通信状态管理等系统级维护功能。
+\end{enumerate}
+
+UB 功能层定义了模块化协同操作功能的框架，允许将新的场景化设计集成至 UB 体系中，提升 UB系统整体性能。
+
+\section{Entity 管理}
+
+UBPU 是 Entity 资源的使用者，除了实现对 Entity 所声明的功能或服务的调用，还应实现对 Entity 的相关管理，包括本地 Entity 发现、池化 Entity 注册、配置管理、中断与消息通知、通信与远端内存注册控制、虚拟化等管理功能，详见资源管理章节。

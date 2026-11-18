@@ -1,0 +1,146 @@
+% auto-generated from UB-Base-Specification-2.1.0-zh-marked.pdf
+
+\chapter{GUID 和Class Code 编码}
+
+\section{GUID 编码定义}
+
+Globally Unique Identifier（GUID）是 Entity 的永久身份标识，每个 Entity 都具有一个 GUID，在生产制造时生成，具备全局唯一性。GUID 长度为 128 bits，值为 0 时表示无效，结构如下图所示：
+
+\begin{center}
+\small
+\begin{tabular}{|@{}l|c|c|c|c|c|>{\raggedright\arraybackslash}p{92pt}@{}|}
+\hline
+\textbf{域段} & \textbf{Vendor ID} & \textbf{Device ID} & \textbf{Version} & \textbf{Type} & \textbf{Reserved} & \textbf{Sequence Number} \\
+\hline
+位宽(bit) & 16 & 16 & 4 & 4 & 24 & 64 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=98pt]{figures/appC/p421_f0.png}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\item Sequence Number：64 bits，序列号，由厂商自定义。
+\item Reserved：24 bits，协议保留。
+\item Device ID：16 bits，设备标识，由厂商自定义。
+\item Version：4 bits，设备版本信息的编码，由厂商自定义。
+\item Type：4 bits，设备类型的编码，由 UB 协议定义。Type 域段编码定义：(1) 0x0：Bus Instance (2) 0x1：independent UB Controller (3) 0x2：integrated UB Controller (4) 0x3：independent UB Switch (5) 0x4：integrated UB Switch (6) 0x5\textasciitilde{}0xF: 保留
+\item Vendor ID：16 bits，厂商唯一标识，由协议归属组织统一分配。
+\end{enumerate}
+
+UB 设备可实现为不同的物理形态，可以是独立的 SoC（independent type），也可以被集成在 SoC内（integrated type），也可以是虚拟化管理软件栈等软件生产的设备（如 Bus Instance）。UB 设备的物理类型在 Type 编码中描述，一个 UB 设备内的多个 Entity 应是相同的物理类型。
+
+注：本规范保留部分 GUID 值作为知名 GUID 使用，知名 GUID 的高 112 bits 为全 1。Entity 不能占用知名 GUID。
+
+\section{Class Code 编码定义}
+
+Class Code 标识 Entity 声明的功能或服务，分为 Base Code 和 Sub Code，各 8 bits。
+
+\begin{longtable}{|@{}l|c|c|c@{}|}
+\hline
+ &  &  &  \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\small 续表} \\
+\hline
+ &  &  &  \\
+\hline
+\endhead
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+\end{longtable}
+
+\section{编码使用}
+
+\subsection{UB Switch}
+
+UB Switch 作为一种实现 UB 协议栈的组件，可以被集成在 UBPU SoC 内，也可以实现为独立的 SoC，使用 Class Code 声明其提供的数据包路由服务。系统软件可根据 GUID 的 Type 编码为 0x3 或 0x4 识别UB Switch 组件，可根据 Class Code 识别其具体的数据包路由服务。
+
+\subsection{UB Controller}
+
+UB Controller 作为一类实现 UB 协议栈的组件，被集成在 UBPU SoC 内，其 Entity 使用 Class Code声明 SoC 可提供的功能或服务，系统软件可根据 GUID 的 Type 编码和 Class Code 编码进行识别。
+
+总线控制器是 UB Controller 的一种具体实现，集成在 UBPU SoC 内，可为 SoC 提供同步访问远端内存和收发管理消息的能力，是 UB 设备进入 OS 的初始入口，系统软件可根据 GUID 的 Type 编码为 0x2且 Class Code 编码为 0x0000 识别 UB 总线控制器。
+
+虚拟化管理软件栈可基于指定的一个或多个总线控制器创建总线控制器虚拟实例，并将其分配给虚机使用。总线控制器虚拟实例是 UB 设备进入虚机 OS 的初始入口，使虚机可与物理世界中的设备互通。总线控制器虚拟实例具有一个虚拟化 Entity（virtualized Entity），支持被分配 EID 和 UPI，共享对应总线控制器的端口。总线控制器虚拟实例在被创建时应拥有一个 GUID，由管理员根据 GUID 定义规则为其生成一个 GUID，系统软件可根据 GUID 的 Type 编码为 0x0 识别总线控制器虚拟实例。

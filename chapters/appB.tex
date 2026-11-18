@@ -1,0 +1,497 @@
+% auto-generated from UB-Base-Specification-2.1.0-zh-marked.pdf
+
+\chapter{包格式}
+
+\section{概述}
+
+本章列出 UB 支持的各种包格式排布（若某种包的格式排布包含在相关章节，则本节不列出对应包格式，而是指向相关章节），不包括各层包头格式及域段定义。各层包头格式，域段定义及使用说明请参考相关协议层章节。
+
+UB 包格式根据数据链路层包头中的 CFG 域段值分成几种类型，有些类型根据协议包头域段进一步细分，如下表：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=166pt]{figures/appB/p414_f0.png}
+\end{center}
+
+\begin{longtable}{|@{}l|c|c|c@{}|}
+\hline
+ &  &  &  \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\small 续表} \\
+\hline
+ &  &  &  \\
+\hline
+\endhead
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+\end{longtable}
+
+\section{包格式}
+
+各部分包头的颜色如下，除特殊说明外，适用于本节所有包格式：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p415_f0.png}
+\end{center}
+
+和 B.4 节,CIPH 详见 11.5.2.3 安全扩展包头。事务层包头（TAH）：包括基础事务层包头 BTAH 以及各种扩展事务层包头，在各种场景以及语义下包括的扩展事务包头不一样，详见 7.2 事务层包头。
+
+注 1：在各种包格式中，对于 Pad，Reserved（或者 Rsvd）域段，在发送端用全 0 填充；接收侧忽略该域段值。
+
+\subsection{LPH.CFG==0 包格式}
+
+LPH.CFG==0 的包是数据链路层控制块。数据链路层控制块用于链路两端端口的控制，状态及配置信息交互，实现数据链路层流控，重传，端口信息交互及其它功能。数据链路层控制块由数据链路层产生及处理，不包括 NTH、TPH、TAH。包格式及定义详见 4.3.3 数据链路层控制块（DLLCB）格式部分。
+
+\subsection{LPH.CFG==3/4 包格式}
+
+\subsubsection{基于 IP 地址的 UB 包格式}
+
+基于 IP 地址的 UB 包的 LPH.CFG 值等于 3（IPV4）或 4（IPV6），其 NTH 采用 IP 包头，修改和新定义了部分网络互连规则，详见网络层；格式中包括 UDP 包头，UDP 的目的端口号等于知名端口号 4792；其传输层使用 RTP 或者 UTP 模式，包格式中的 TPH 为 RTPH 或者 UTPH。
+
+依据物理机或者虚拟机通信，其包格式可选包括隔离（UPIH）及身份识别（EIDH）域段。若包含 UPIH，则 UPI 长度为 32 位；若包含 EIDH，则包括 128 位源 EID 和 128 位目的 EID。UPIH 和 EIDH 域段参见本章的 UPIH（见 B.3 节）和 EIDH（见 B.4 节）格式。
+
+基本格式如下，其中 TPH.NLP==0：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=298pt]{figures/appB/p415_f1.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=167pt]{figures/appB/p415_f2.png}
+\end{center}
+
+包括 UPIH 和 EIDH 域段，用于虚拟化场景，其中 TPH.NLP==1：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p416_f0.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=228pt]{figures/appB/p416_f1.png}
+\end{center}
+
+TPH 之后跟着安全头 CIPH，其中 TPH.NLP==3，CIPH.NLP==2：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p416_f2.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=187pt]{figures/appB/p416_f3.png}
+\end{center}
+
+CIPH 后带 UPIH 和 EIDH，其中：TPH.NLP==3，CIPH.NLP==0：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p416_f4.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=258pt]{figures/appB/p416_f5.png}
+\end{center}
+
+\subsubsection{TCP/IP 包格式}
+
+UB 支持 TCP/IP 协议栈，NTH 采用 TCP/IP 协议栈网络层包头，LPH.CFG==3 时使用 IPv4 包头；LPH.CFG==4 时使用 IPv6 包头。其包格式详见网络层 5.2.3。
+
+\subsection{LPH.CFG==5 包格式}
+
+LPH.CFG==5 的包是网络控制包。
+
+网络控制包支持 UB 网络对接 IP 网络管理协议\textcolor{ubc0}{和网络层可靠重路由，其格式详见附录 F.2 和 5.3.9.5}\textcolor{ubc0}{节，其格式详见附录 F.2}。
+
+\subsection{LPH.CFG==6 包格式}
+
+\subsubsection{Non-\allowbreak{}Coherent 内存空间访问包格式}
+
+LPH.CFG==6 的包用于 Non-\allowbreak{}Coherent 内存空间及设备资源空间访问，其 NTH 采用基于 16-bit CNA的网络层包头，NTH.NLP==0。
+
+此类型包的传输层采用 CTP 模式, CTPH.NLP==2。
+
+本小节包使用的 UPI 长度为 16 位；EIDH 包括 20 位源 EID 和 20 位目的 EID。UPI 和 EID 域段参见本章的 UPIH 和 EIDH 格式。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p417_f0.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=211pt]{figures/appB/p417_f1.png}
+\end{center}
+
+带 CIPH，UPIH，EIDH（CTPH.NLP==3，CIPH.NLP==1）:
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p417_f2.png}
+\end{center}
+
+\subsubsection{配置管理包格式}
+
+配置管理包用于配置空间访问及资源管理。
+
+配置管理包的 LPH.CFG==6，其 NTH.NLP==0。
+
+配置管理包格式参考 10.4.3 节。
+
+\subsubsection{枚举包格式}
+
+枚举包用于 UBFM 进行枚举及简短网络地址（CNA）分配及查询。
+
+枚举包的 LPH.CFG==6，其 NTH.NLP==1。
+
+枚举包格式参考 10.4.3 节。
+
+\subsection{LPH.CFG==7 包格式}
+
+LPH.CFG==7 的包是基于 24-bit CNA 网络层地址的 UB 包，其 NTH 采用基于 24-bit CNA 的网络层包头。
+
+此类包若包含 UPIH，则 UPI 长度为 32 位；若包含 EIDH，则包括 128 位源 EID 和 128 位目的 EID。UPIH 和 EIDH 域段参见本章的 UPIH 和 EIDH 格式。
+
+根据 NTH.NLP 值的不同可以带 CTPH 或 RTPH，参见 5.2.2 节。
+
+基于\textbf{24-bit CNA} 地址及\textbf{CTP} 的\textbf{UB} 包格式（\textbf{NTH.NLP==3'b000}）：
+
+CTPH.NLP==1，带 UPIH 和 EIDH：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p417_f3.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=278pt]{figures/appB/p417_f4.png}
+\end{center}
+
+CTPH.NLP==3，带 CIPH，通过 CIPH 指示后续包格式：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p417_f5.png}
+\end{center}
+
+图\textbf{B-9} 基于 24-bit CNA 地址+CIPH+CTPH+UPIH+EIDH 包格式
+
+基于\textbf{24-bit CNA} 地址及\textbf{RTP} 的\textbf{UB} 包格式（\textbf{NTH.NLP==3'b010}）：
+
+除使用基于 24-bit CNA 地址的 NTH 外，此模式的包格式种类及各域段含义都和基于 IP 地址的 UB 包格式（LPH.CFG==3,4）相同，参考基于 IP 地址的 UB 包格式（LPH.CFG==3,4）。
+
+\textcolor{ubc0}{基于}\textcolor{ubc0}{\textbf{24-bit CNA}}\textcolor{ubc0}{ 地址，}\textcolor{ubc0}{\textbf{TP Bypass}}\textcolor{ubc0}{ 的}\textcolor{ubc0}{\textbf{UB}}\textcolor{ubc0}{ 包格式（}\textcolor{ubc0}{\textbf{NTH.NLP==3'b100}}\textcolor{ubc0}{）：}
+
+\textcolor{ubc0}{此类包无传输层包头，无 EIDH、UPIH、ICRC。}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=222pt]{figures/appB/p418_f0.png}
+\end{center}
+
+\subsection{LPH.CFG==9 包格式}
+
+LPH.CFG==9 的包使用 16-bit CNA 网络头（NTH），NTH.NLP==0，无 ICRC。
+
+此类包无传输层包头，无 EIDH，无 UPIH。
+
+此小节按照请求和响应列出 LPH.CFG==9 的包格式，不同事务操作下 TAH 包括的具体扩展头类型及格式详见事务层。
+
+Request with payload 包格式（Write, Write with BE，Atomic）：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=192pt]{figures/appB/p418_f1.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=219pt]{figures/appB/p418_f2.png}
+\end{center}
+
+Request without payload 包格式（Read，PrefetchTgt）：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=147pt]{figures/appB/p418_f3.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=234pt]{figures/appB/p418_f4.png}
+\end{center}
+
+Response with payload 包格式（Read response ，Atomic Response（除 Atomic Store Response之外））：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=199pt]{figures/appB/p418_f5.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=227pt]{figures/appB/p418_f6.png}
+\end{center}
+
+Response without payload 包格式（Write Response，Atomic Store Response）：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=166pt]{figures/appB/p418_f7.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=242pt]{figures/appB/p419_f0.png}
+\end{center}
+
+\subsection{传输层包格式}
+
+传输层包用于传输层本身对业务包的响应及拥塞通知，由传输层产生及处理。
+
+CTP 模式下仅实现拥塞控制功能，只支持 CNP 包；对于请求不需要返回 TPACK，因此不支持各种TPACK 包。
+
+RTP 模式下支持所有类型的传输层包。
+
+其格式参考传输层 6.2 章节。
+
+\section{UPI Header（UPIH）}
+
+UPI 是若干个 Entity 集合的隔离标识符，承担 Entity 分区访问隔离功能，在 Domain 内具有唯一性，不同 UPI 标示的 Entity 分区不能互相通信。UPI 不参与交换机转发。接收侧 UPI 的校验规则如下：接收包时，本地的 UPI 与接收的包中携带的 UPI 进行比较，两者相同才允许访问本地资源。
+
+UPIH 格式和定义如下：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p419_f1.png}
+\end{center}
+
+\begin{longtable}{|@{}l|c|c|c@{}|}
+\hline
+ &  &  &  \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\small 续表} \\
+\hline
+ &  &  &  \\
+\hline
+\endhead
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+\end{longtable}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=137pt]{figures/appB/p419_f2.png}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{168pt}|>{\raggedright\arraybackslash}p{143pt}|>{\raggedright\arraybackslash}p{143pt}@{}|}
+\hline
+\textbf{域段名} & \textbf{●非压缩格式：} &  \\
+\hline
+位宽\textbf{(bit)} &  & ●压缩格式： \\
+\hline
+描述 &  &  \\
+\hline
+UPI & UPI[23:0]: 代表分区号; &  \\
+\hline
+32/16 &  & UPI[14:0]: 代表分区号; \\
+\hline
+UPI 有两种格式，定义如下： &  &  \\
+\hline
+ & UPI[31:24]: Reserved。 &  \\
+\hline
+ &  & UPI[15]: Reserved。 \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{EID Header（EIDH）}
+
+EID 头格式和定义如下：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p420_f0.png}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{148pt}|>{\raggedright\arraybackslash}p{130pt}|>{\raggedright\arraybackslash}p{177pt}@{}|}
+\hline
+\textbf{域段名} &  & \textbf{Destination EID，有两种格式：} \\
+\hline
+位宽\textbf{(bit)} & ●非压缩格式：128 Bits &  \\
+\hline
+描述 &  &  \\
+\hline
+SEID &  & ●非压缩格式：128 Bits \\
+\hline
+128/20 & ●压缩格式：20 Bits &  \\
+\hline
+Source EID，有两种格式： & DEID &  \\
+\hline
+ & 128/20 & ●压缩格式：20 Bits \\
+\hline
+\end{tabular}
+\end{center}

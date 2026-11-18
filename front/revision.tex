@@ -1,0 +1,39 @@
+\chapter*{修订历史}
+
+\begin{longtable}{|@{}l|c|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+版本 & 时间 & 变化 \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\small 续表} \\
+\hline
+版本 & 时间 & 变化 \\
+\hline
+\endhead
+2.0 & 2025-09 & 初始发布 \\
+\hline
+2.0.1 & 2026-04 & \begin{itemize}[leftmargin=1.4em,itemsep=0pt,parsep=0pt]
+\item 澄清扰码种子复位要求、FEC 译码失败统计描述、接收Lane Skew 要求、全乱序调整要求、AMCTL插入周期要求、部分LMSM超时值，补充bypass\allowbreak{}\_equalization 和bypass\allowbreak{}\_detect 的变量描述、变量start\allowbreak{}\_eq\allowbreak{}\_init 赋值描述、训练状态发送的AMCTL 类型、AMCTL 域段LID/ CTRL\_TYPE/ CTRL\allowbreak{}\_DETAIL 的symbol 传输顺序描述；
+\item 澄清init block bit location 编号、retry\allowbreak{}\_buf\allowbreak{}\_depth 和retry buffer size 的映射关系、retry block 的插入规则，补充CRC62 校验模式；
+\item 澄清RT 域段描述、FECN 标记规则；
+\item 澄清TPMSN 描述，补充超时机制要求；
+\item 澄清BTAH 中reserved 域段含义、Atomic response 字节序、事务序示例描述，补充事务层精简包头、完整包头、扩展头的使用要求、Payload 字节序格式；
+\item 澄清配置空间Slice 地址空间定义；
+\item 澄清配置管理包格式描述，补充CFG1\_CAP7 中UB 扩展资源空间，删除Datae Rate 9；
+\item 澄清、补充和删除部分缩略语；
+\item 修正编辑性错误以及优化部分表述。
+\end{itemize} \\
+\hline
+\textcolor{ubc0}{2.1} & \textcolor{ubc0}{2026-09} & \begin{itemize}[leftmargin=1.4em,itemsep=0pt,parsep=0pt]
+\item 增加自定义速率4（224.0G）、212.5G 及256.0G 速率；
+\item 增加RS (256, 240) FEC 模式；
+\item 增加UB Gearbox 模式；
+\item 增加动态包率控制机制；
+\item 增加可靠重路由机制；
+\item 增加Write\allowbreak{}\_with\allowbreak{}\_atomic\allowbreak{}\_store\allowbreak{}\_add、Write\allowbreak{}\_with\allowbreak{}\_remote\allowbreak{}\_sync、Write\allowbreak{}\_with\allowbreak{}\_remote\allowbreak{}\_sync\allowbreak{}\_with\allowbreak{}\_be 事务；
+\item 增加队列事务，包括Atomic\allowbreak{}\_store\allowbreak{}\_with\allowbreak{}\_return\allowbreak{}\_status 、Atomic\allowbreak{}\_sync 事务；
+\item 增加CFG7 支持事务层精简包格式；
+\item 增加内存管理的RAS 特性；
+\end{itemize} \\
+\hline
+\end{longtable}

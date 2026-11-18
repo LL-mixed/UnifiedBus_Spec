@@ -1,0 +1,14 @@
+# LaTeX build artifacts
+*.aux
+*.toc
+*.out
+*.log
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+main.pdf
+
+# cmake build directory
+build/

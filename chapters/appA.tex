@@ -1,0 +1,483 @@
+% auto-generated from UB-Base-Specification-2.1.0-zh-marked.pdf
+
+\chapter{缩略语}
+
+\begin{center}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+Addr & 地址（Address） \\
+\hline
+AE & 异步事件（Asynchronous Event） \\
+\hline
+AMCTL & 帧定界控制码字（Alignment Marker Control） \\
+\hline
+AR & 自适应路由（Adaptive Routing） \\
+\hline
+BCRC & 块循环冗余校验（Block Cyclic Redundancy Check） \\
+\hline
+BER & 误码率（Bit Error Ratio） \\
+\hline
+BMC & 主板管理控制单元（Baseboard Management Controller） \\
+\hline
+BMS & 裸金属服务器（Bare Metal Server） \\
+\hline
+CAQM & 拥塞感知队列管理（Congestion Aware Queue Management） \\
+\hline
+CC & 拥塞控制（Congestion Control） \\
+\hline
+CCI & 拥塞控制指示（Congestion Control Indicator） \\
+\hline
+CFG & 配置（Configuration） \\
+\hline
+CI & 消费者索引（Consumer Index） \\
+\hline
+CIP & 机密性和完整性保护（Confidentiality and Integrity Protection） \\
+\hline
+CLTB & 配置链路训练码（Config Link Training Block） \\
+\hline
+CNA & 简短网络地址（Compact Network Address） \\
+\hline
+CO & 完成序（Completion Order） \\
+\hline
+CPU & 中央处理单元（Central Processing Unit） \\
+\hline
+CQ & 完成队列（Completion Queue） \\
+\hline
+CQE & 完成队列元素（Complete Queue Element） \\
+\hline
+CRC & 循环冗余校验（Cyclic Redundancy Check） \\
+\hline
+CTP & 轻量级传输模式（Compact Transport） \\
+\hline
+CTLE & 连续时间线性均衡器（Continuous-\allowbreak{}Time Linear Equalizer） \\
+\hline
+DAC & 直连电缆（Direct Attach Cable） \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{longtable}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endfirsthead
+\multicolumn{2}{l}{\small 续表} \\
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endhead
+DCNA & 目的简短网络地址（Destination Compact Network Address） \\
+\hline
+\textcolor{ubc0}{DCQCN} & \textcolor{ubc0}{数据中心量化拥塞通知（Data Center Quantized Congestion Notification）} \\
+\hline
+DEID & 目的UB 实体身份标识（Destination UB Entity Identifier） \\
+\hline
+DGUID & 目的全局唯一标识符（Destination Globally Unique Identifier） \\
+\hline
+DHCP & 动态主机配置协议（Dynamic Host Configuration Protocol) \\
+\hline
+DLLCB & 数据链路层控制块（Data Link Layer Control Block） \\
+\hline
+DLLDB & 数据链路层数据块（Data Link Layer Data Block） \\
+\hline
+DLLDP & 数据链路层数据包（Data Link Layer Data Packet） \\
+\hline
+DLTB & 发现链路训练码（Discovery Link Training Block） \\
+\hline
+DMA & 直接内存访问（Direct Memory Access） \\
+\hline
+DPU & 数据处理单元（Data Processing Unit） \\
+\hline
+DSCP & 区分服务编码点(Differentiated Services Code Point) \\
+\hline
+DW & 双字（Double Word） \\
+\hline
+ECN & 显式拥塞通知(Explicit Congestion Notification) \\
+\hline
+EDF & 结束发送微片的标志（End of Data Flit） \\
+\hline
+EE\_bits & 执行环境标识位（execution environment bits） \\
+\hline
+EID & 实体身份标识（Entity identifier） \\
+\hline
+ELTB & 均衡链路训练码（Equalization Link Training Block） \\
+\hline
+EN & 启用（Enable） \\
+\hline
+EO & 仅存在（Exist Only） \\
+\hline
+EQ & 事件队列（Event Queue） \\
+\hline
+EQE & 事件队列元素（Event Queue Element） \\
+\hline
+ESN & 设备序列号（Equipment Sequence Number） \\
+\hline
+Exec & 执行（Execute） \\
+\hline
+EXT & 扩展（Extend） \\
+\hline
+FEC & 前向纠错（Forward Error Correction） \\
+\hline
+FECN & 前向显式拥塞通知(Forward Explicit Congestion Notification) \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endfirsthead
+\multicolumn{2}{l}{\small 续表} \\
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endhead
+FFE & 前馈均衡器（Feed-\allowbreak{}Forward Equalizer） \\
+\hline
+GB & 吉字节（Gigabyte） \\
+\hline
+GPU & 图形处理单元（Graphics Processing Unit） \\
+\hline
+GUID & 全局唯一身份标识（Globally Unique Identifier） \\
+\hline
+Hdr & 协议头（Header） \\
+\hline
+HSM & 硬件安全模块（Hardware Security Module） \\
+\hline
+HTEI & Home 侧可信实体的实例（Trusted Entity Instance in Home） \\
+\hline
+HTM & Home 侧的可信执行环境管理组件（Trusted execution environment Manager in Home） \\
+\hline
+HwInit & 硬件初始化（Hardware Initialization） \\
+\hline
+IANA & 因特网编号分配机构(Internet Assigned Numbers Authority) \\
+\hline
+ICMP & 互联网控制报文协议（Internet Control Message Protocol） \\
+\hline
+ICV & 完整性校验值（Integrity Check Value） \\
+\hline
+ICRC & 不变循环冗余校验（Invariant Cyclic Redundancy Check） \\
+\hline
+ID & 身份标识（Identifi\textcolor{ubc0}{i}er） \\
+\hline
+IETF & 互联网工程任务组(Internet Engineering Task Force) \\
+\hline
+IF & 界面（Interface） \\
+\hline
+IHL & 首部长度(Internet Header Length) \\
+\hline
+IP & 互联网协议（Internet Protocol） \\
+\hline
+IPA & 中间物理地址（Intermediate Physical Address） \\
+\hline
+IPAS & 中间物理地址位宽（Intermediate Physical Address Size） \\
+\hline
+IPsec & 互联网安全协议(Internet Protocol Security) \\
+\hline
+IV & 初始向量（Initialization Vector） \\
+\hline
+JFC & 用于存放Jetty 事务的完成事件（Jetty For Completion） \\
+\hline
+JFCE & 用于触发完成事件中断（Jetty For Completion Event） \\
+\hline
+JFR & 用于接收的Jetty（Jetty For Receiving） \\
+\hline
+JFS & 用于发送的Jetty（Jetty For Sending） \\
+\hline
+KB & 千字节（KiloByte） \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endfirsthead
+\multicolumn{2}{l}{\small 续表} \\
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endhead
+LBF & 负载均衡因子（Load Balance Factor） \\
+\hline
+LBH & 数据链路层块头（Link Block Header） \\
+\hline
+LMSM & 链路管理状态机（Link Management Sate Machine） \\
+\hline
+LoC & 位置（Location） \\
+\hline
+LPH & 数据链路层包头（Link Packet Header） \\
+\hline
+LTB & 链路训练码（Link Training Block） \\
+\hline
+MAPT & 内存访问权限表（Memory Address Permission Table） \\
+\hline
+MAPTE & 内存访问权限表表项（Memory Address Permission Table Entry） \\
+\hline
+MATT & 内存访问转换表（Memory Address Translation Table） \\
+\hline
+MATTE & 内存访问转换表表项（Memory Address Translation Table Entry） \\
+\hline
+MMIO & 内存映射输入输出（Memory-\allowbreak{}mapped I/O） \\
+\hline
+MSN & 消息序号(Message Sequence Number) \\
+\hline
+MTU & 最大传输单元（Maximum Transfer Unit） \\
+\hline
+NLP & 下层协议指示（Next Layer Protocol） \\
+\hline
+NO & 无序（No Order） \\
+\hline
+NoC & 片上网络（Network on Chip） \\
+\hline
+NOS & 网络操作系统(network operating system) \\
+\hline
+NPI & 网络分区识别符（Network Partition Identifier） \\
+\hline
+NPIC & 网络分区识别符配置（Network Partition Identifier Configuration） \\
+\hline
+NPU & 神经网络处理单元（Neural Processing Unit） \\
+\hline
+NTH & 网络层包头（Network Header） \\
+\hline
+PA & 物理地址（Physical Address） \\
+\hline
+PAS & 物理地址位宽（Physical Address Size） \\
+\hline
+PCS & 物理编码子层（Physical Coding Sublayer） \\
+\hline
+PDU & 协议数据单元（Protocol Data Unit） \\
+\hline
+PI & 生产者索引（Producer Index） \\
+\hline
+PLB & 权限旁路缓存（Permission Lookaside Buffer） \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endfirsthead
+\multicolumn{2}{l}{\small 续表} \\
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endhead
+PLD & 载荷（Payload） \\
+\hline
+PMA & 物理媒介适配（Physical Medium Attachment） \\
+\hline
+PSN & 包序列号（Packet Sequence Number） \\
+\hline
+PTE & 页表表项（Page Table Entry） \\
+\hline
+QoS & 服务质量（Quality of Service） \\
+\hline
+RC & 请求者上下文（Requester Context） \\
+\hline
+RCID & 请求者上下文标识符（Requester Context Identifier） \\
+\hline
+REQ & 请求（Request） \\
+\hline
+RLTB & 重训链路训练码（Retrain Link Training Block） \\
+\hline
+RNR & 接收端未就绪(Receiver Not Ready) \\
+\hline
+RO & 弱序（Relaxed Order） \\
+\hline
+ROE & 资源拥有者实体（Resource-\allowbreak{}Owner Entity） \\
+\hline
+ROI & 可靠和发送端保序模式（Reliable and Ordered by Initiator） \\
+\hline
+ROL & 可靠和下层保序模式（Reliable and Ordered by Lower Layer） \\
+\hline
+ROS & 粘性只读（Read Only Sticky） \\
+\hline
+ROT & 可靠和目的端保序模式（Reliable and Ordered by Target） \\
+\hline
+RQ & 接收队列（Receive Queue） \\
+\hline
+RQE & 接收队列元素（Receive Queue Element） \\
+\hline
+RSP & 响应（Response） \\
+\hline
+RST & 复位（Reset） \\
+\hline
+RSVD & 保留（Reserved） \\
+\hline
+RT & 路由类型（Routing Type） \\
+\hline
+RUE & 资源使用者实体（Resource-\allowbreak{}User Entity） \\
+\hline
+RW & 读写（Read Write） \\
+\hline
+RW1C & 读写且写1 清除(Read Write 1 to Clear) \\
+\hline
+RW1CS & 粘性读写且写1 清除(Read Write 1 to Clear Sticky) \\
+\hline
+RWS & 粘性读写（Read Write Sticky） \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endfirsthead
+\multicolumn{2}{l}{\small 续表} \\
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endhead
+RX & 接收器（Receiver） \\
+\hline
+SC & 序列上下文（Sequence Context） \\
+\hline
+SCID & 序列上下文标识符（Sequence Context ID） \\
+\hline
+SCNA & 源简短网络地址（Source Compact Network Address） \\
+\hline
+SDF & 开始发送Flit 的标志（Start of Data Flit） \\
+\hline
+SerDes & 串行器/解串器（Serializer/\allowbreak{}Deserializer） \\
+\hline
+SGE & 散集元素（Scatter/\allowbreak{}Gather Element） \\
+\hline
+SGL & 散集列表（Scatter/\allowbreak{}Gather List） \\
+\hline
+SGUID & 源全局唯一标识符（Source Globally Unique Identifier） \\
+\hline
+SL & 服务优先级（Service Level） \\
+\hline
+SO & 强序（Strong Order） \\
+\hline
+SoC & 片上系统（System on Chip） \\
+\hline
+SQ & 发送队列（Send Queue） \\
+\hline
+SQE & 发送队列元素（Send Queue Element） \\
+\hline
+SSU & 可扩展存储单元（Scalable Storage Unit） \\
+\hline
+TAACK & 事务响应（Transaction Acknowledgement） \\
+\hline
+TAH & 事务层包头（Transaction Header） \\
+\hline
+TASSN & 事务编号（Transaction Segment Sequence Number） \\
+\hline
+TC & 流类型（Traffic class） \\
+\hline
+TCB & 可信计算基（Trusted Computing Base） \\
+\hline
+TCO & 事务完成序（Transaction Completion Order） \\
+\hline
+TCT & 目标上下文表（Target Context Table） \\
+\hline
+TCTE & 目标上下文表表项（Target Context Table Entry） \\
+\hline
+TECT & 目标实例配置表（Target Entity Configuration Table） \\
+\hline
+TECTE & 目标实例配置表表项（Target Entity Configuration Table Entry） \\
+\hline
+TEE & 可信执行环境（Trusted Execution Environment） \\
+\hline
+TLB & 转换旁路缓存（Translation Lookaside Buffer） \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endfirsthead
+\multicolumn{2}{l}{\small 续表} \\
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+\endhead
+TEO & 事务执行序（Transaction Execute Order） \\
+\hline
+TLV & 类型长度值（Type-\allowbreak{}Length-\allowbreak{}Value） \\
+\hline
+ToS & 服务类型（Type of Service） \\
+\hline
+TP & 传输（Transport） \\
+\hline
+TP Packet & 传输层数据包（Transport data Packet） \\
+\hline
+TPACK & 传输正确应答（Transport Acknowledgement） \\
+\hline
+TPEP & 传输端点（Transport Endpoint） \\
+\hline
+TPG & 传输通道组（Transport Channel Group） \\
+\hline
+TPH & 传输层包头（Transport Header） \\
+\hline
+TPNAK & 传输错误应答（Transport Negative Acknowledgement） \\
+\hline
+TPSACK & 传输选择性应答（Transport Selective Acknowledgement） \\
+\hline
+\textcolor{ubc0}{LTB} & \textcolor{ubc0}{训练符号块（Link Training Block）} \\
+\hline
+TTL & 生存时间（Time to Live） \\
+\hline
+TX & 发送器（Transmitter） \\
+\hline
+UB2E & UB 转以太网（UB to Ethernet） \\
+\hline
+UBA & UB 地址（UB Address） \\
+\hline
+UBAS & UB 地址空间（UB Address Space） \\
+\hline
+UBBC & 灵衢块设备命令集（UB Block Command Set Specification） \\
+\hline
+UBFM & 灵衢互连结构管理器（UB Fabric Manager） \\
+\hline
+UBMD & UB 内存描述符（UB Memory Descriptor） \\
+\hline
+UBoE & UB 承载以太网（UB over Ethernet） \\
+\hline
+UBPC & 灵衢持久化日志存储设备命令集（UB PLOG Command Set Specification） \\
+\hline
+UDP & 用户数据报协议（User Datagram Protocol） \\
+\hline
+UEID & 用户的实体身份标识（User Entity identifier） \\
+\hline
+ULAP & UB 链路聚合协议（UB Link Aggregation Protocol） \\
+\hline
+UMAPTE & 唯一内存访问权限表表项（Unique Memory Address Permission Table Entry） \\
+\hline
+UMMU & UB 内存管理单元（UB Memory Management Unit） \\
+\hline
+\end{longtable}
+
+\begin{center}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+UNO & 不可靠无保序模式（Unreliable and Non-\allowbreak{}Ordering） \\
+\hline
+UPI & UB 分区标识符（UB Partition Identifier） \\
+\hline
+URMA & 统一远程内存访问（Unified Remote Memory Access） \\
+\hline
+USI & UB 信号中断（UB Signaled Interrupt） \\
+\hline
+UTEI & User 内可信实体的实例（Trusted Entity Instance in User） \\
+\hline
+UTM & User 侧的可信执行环境管理组件（Trusted execution environment Manager in User） \\
+\hline
+VL & 虚拟通道（Virtual Lane） \\
+\hline
+VM & 虚机（Virtual Machine） \\
+\hline
+VMM & 虚拟机监视器（Virtual Machine Monitor） \\
+\hline
+VMS & 虚机服务（Virtual Machine Service） \\
+\hline
+\end{tabular}
+\end{center}

@@ -1,0 +1,50 @@
+% auto-generated from UB-Base-Specification-2.1.0-zh-marked.pdf
+
+\chapter{以太互通}
+
+UB 网络可支持通过以下两种方式和以太网互通：
+
+\begin{enumerate}[label=\arabic*.]
+\item UBPU 通过 UBoE 直接接入以太网络；
+\item UB2E Switch 实现 UB 链路和以太链路之间的转换：(1) UB2E Switch 将 UB 链路层转换为以太网链路层时，应保留 IP 网络层及以上信息，\textcolor{ubc0}{剥离 UB}
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=286pt]{figures/appE/p555_f0.png}
+\end{center}
+
+(2) UB2E Switch 将以太网链路层转换为 UB 链路层时，应支持添加 UB 网络\textcolor{ubc0}{层域段（见表 5-3），}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=220pt]{figures/appE/p555_f1.png}
+\end{center}
+
+(3) UB2E Switch 可支持 FECN 与 ECN 拥塞标记转换，打通 UB 域和以太域的拥塞控制。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=317pt]{figures/appE/p555_f2.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=89pt]{figures/appE/p555_f3.png}
+\end{center}
+
+以上两种方式在以太网上均用 UBoE 数据包承载。UBoE 数据包是指 UB 事务层和传输层承载在以太网上的数据包格式。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appE/p555_f4.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=130pt]{figures/appE/p555_f5.png}
+\end{center}
+
+以太网设备应开启 Jumbo 帧功能，防止数据包长度超出最大值导致丢包。
+
+\textcolor{ubc0}{在图 E-1(b)中，当 UB2E 交换机需要在 UB 和 UBoE 的包格式之间进行转换时， UB 域内数据包应}\textcolor{ubc0}{使用基于 IP 地址格式的网络层包头（即 LPH.CFG 值等于 3 或 4），使其和以太域 UBoE 数据包的 IP 地}\textcolor{ubc0}{址进行双向映射。}

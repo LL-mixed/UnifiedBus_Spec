@@ -1,0 +1,72 @@
+% auto-generated from UB-Base-Specification-2.1.0-zh-marked.pdf
+
+\chapter{架构}
+
+\section{概述}
+
+灵衢（UnifiedBus，UB）是一种面向超节点的互联协议，将 IO、内存访问和各类处理单元间的通信统一在同一互联技术体系，实现高性能数据搬移、资源统一管理、资源灵活组合、处理单元间高效协同和高效编程。
+
+基于灵衢建立的计算系统，称之为灵衢系统，部署范围可以从单台服务器到全数据中心。基于统一互联，灵衢系统中的所有处理单元地位平等、所有资源均可池化。灵衢系统组成如图 2-1、图 2-2 所示：
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=439pt]{figures/ch02/p018_f0.png}
+\captionof{figure}{图2-1 UB Domain 系统组成}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=438pt]{figures/ch02/p018_f1.png}
+\captionof{figure}{图2-2 跨 UB Domain 系统组成}
+\end{center}
+
+UB 包含如下要素：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item UB Processing Unit（UBPU）是支持UB 协议栈的处理单元，实现特定功能。
+\item UB Controller 是UBPU 中执行UB 协议栈的组件，并提供软硬件接口。
+\item UB Memory Management Unit（UMMU）是UBPU 中执行内存地址映射和访问权限校验的组件。
+\item UB Switch 是UBPU 中的可选组件，支持在UB 端口间转发包。
+\item UB Link 是UBPU 间的点到点连接。
+\item UB Domain 是一个全部使用UB Link 连接起来的UBPU 集合。
+\item UB Fabric 是UB Domain 内所有UB Switch 和UB Link 的集合。
+\item UB over Ethernet（UBoE）通过以太/IP 网络承载UB 事务，实现跨UB Domain 互通。
+\end{itemize}
+
+UB 主要特征包括：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 协议归一，从计算硬件系统角度，用户所有的操作归为内存访问、消息传递、过程调用、资源管理。UB 使用单一协议栈支持上述所有操作，避免协议转换开销，为软件开发者提供利用硬件能力的高效方式。
+\item 平等协同，UBPU 自身处理能力各有所长，但在协议功能上地位平等。任意UBPU 均可直接访问其它 UBPU，其访问请求和对应的数据通路无需第三方 UBPU 介入。任意 UBPU 均可调用其它UBPU 提供的功能，实现多个 UBPU 协同完成任务。
+\item 全量池化，UB Domain 内任意UBPU 均可共享自己的计算、内存、存储资源或使用其它UBPU共享的资源，在满足业务的 SLA 下实现系统内资源的最大化利用。UBPU 支持以 Entity 粒度把资源划分给不同的用户使用，可按需组合特定配置的计算节点；计算资源池化允许同构计算资源弹性伸缩、异构计算资源按需组合完成特定任务；内存池化允许 UB Domain 内所有内存的借用和共享。互联池化涉及多样化的互联资源共享，如传输层通道面向多个 Entity 的共享、多端口聚合通信、端到端多路径等，可最大化互联带宽利用率。UB Domain 引入 UBFM，通过集中管理和调度让池化资源更有序和高效的使用。
+\item 全栈协同，UB 协议栈基于分层设计，每层根据可靠性、时延、带宽等需求提供协议配置项，并且可按需组合兼顾性能和可靠性的多种传输模式、同步和异步内存语义，满足大带宽、低时延的规模组网需求。
+\item 任意拓扑，UBPU 是计算/数据存储/交换的融合体，可综合吞吐、延迟、资源利用、能耗、可用性等多维度策略在合适的拓扑位置提供计算处理，使系统处理效率最优。UB 支持链路层的虚通道机制、网络层逐包/逐流多路径路由机制，传输层传输通道组共享机制，从而支持 nd-mesh、Clos、torus 等在内的任意拓扑或拓扑组合，以提升系统性能、增进容错性、支持大规模连接、降低部署成本。
+\item 高可用机制，UB 支持物理层故障时降速或降lane 以及故障恢复后升速或升lane、链路层点到点重传、网络多路径、传输层端到端重传、故障隔离和就近处理、分层和系统级 Reliability, Availability, and Serviceability（RAS）特性等多重技术，支撑系统高可用性。
+\end{itemize}
+
+\section{协议栈}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=376pt]{figures/ch02/p020_f0.png}
+\captionof{figure}{图2-3 UB 协议栈}
+\end{center}
+
+UB 协议简介如下：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 物理层，负责在物理介质上为数据链路层提供比特流传输。物理层支持自定义速率，充分利用SerDes 及信道最大能力。物理层支持多种 FEC 模式及 FEC 模式动态切换，匹配不同链路 BER特征，降低时延。物理层支持故障时降速或降 lane 以及故障恢复后升速或升 lane，使能光模块通路保护，增强链路可用性。
+\item 数据链路层，在UB Link 的两个端口间为网络层包提供可靠传送服务。为确保数据在点到点链路上可靠、无差错传送，链路层提供循环冗余校验（Cyclic Redundancy Check，CRC）检验、包重传、信用证流控、虚通道。
+\item 网络层，为上层协议提供UB Domain 内或跨UB Domain 的路由服务。网络层支持标准IP 地址格式和简短网络地址格式，满足上层协议对兼容性和效率的不同要求。网络层支持多路径通信能力，提供逐包和逐流两种负载均衡模式，支持由上层协议为业务流指定选路策略，最大化多路径网络的带宽利用率。
+\item 传输层，为事务层提供多种可选择的端到端传输服务。可靠传输模式（Reliable Transport，RTP）提供面向连接和可靠无冗余传输服务，一般用于端到端无损传输；轻量级传输模式（Compact Transport，CTP）借助下层协议如链路层提供传输的可靠性，可应用于端到端路径故障低的通信环境；不可靠传输模式（Unreliable Transport，UTP）提供无连接和不可靠传输的传输服务，一般用于对丢包不敏感的业务如带内建立连接等业务。传输层支持多个 TP Channel 统一调度，实现流量在多 TP Channel 间的负载均衡。传输层还提供负载均衡和拥塞管理机制，降低动态传输
+\end{itemize}
+
+时延，实现包的高效传输。此外，传输层可配置为旁路模式（Transport Bypass）支持事务层直接调用网络层服务，可降低协议开销。
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 事务层，为上层应用（含UB 协议定义的功能）提供内存操作、消息操作、维护操作以及管理操作四种事务操作，实现同步内存访问、异步内存访问、消息传递、状态维护、Entity 管理等应用。统一事务操作，屏蔽不同编程模型下事务交互流程的差异，提供可靠和发送端保序、可靠和目的端保序、可靠和下层保序、不可靠无保序四种事务服务模式。
+\item 功能层，提供Load/Store 同步访问和统一远程内存访问（Unified Remote Memory Access，URMA）异步访问两类编程模型。对于 Load/Store 同步访问，UB Controller 配合片上总线将Load/Store 指令转换为事务操作（如 read 、 write 、 atomic 等）；对于 URMA 异步访问，应用可调用 Jetty 提供的接口，完成通信对关系建立、事务操作提交与查询响应等功能。在编程模型基础上，还允许进一步的编程抽象，如统一远程过程调用（Unified Remote Procedure Call，URPC）提供基于内存对象的函数调用的描述，可实现任意 UBPU 间的功能调用。
+\item UBFM，UBFM 是UB Domain 的管理者，负责系统内的计算资源管理、互连资源管理和通信管理。根据 UB Domain 的规模，可部署多 UBFM 实例协同实现对 UB Domain 的管理。
+\item UMMU，UMMU 在内存访问过程中提供内存地址映射和访问权限校验，可支持UBPU 间内存资源的共享，以及确保对内存的合法访问。
+\item 安全，UB 允许数据中心范围的资源池化和组合，并支持多租户，需要确保资源访问安全。UB 提供设备身份认证、资源访问隔离、访问控制、数据通路传输机密性和完整性保护，和跨设备的可信执行环境扩展等安全特性，允许安全可信的共享和组合资源，保护内存数据使用安全、总线数据传输安全。
+\end{itemize}

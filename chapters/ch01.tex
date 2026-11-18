@@ -1,0 +1,201 @@
+% auto-generated from UB-Base-Specification-2.1.0-zh-marked.pdf
+
+\chapter{简介}
+
+\section{目的}
+
+本文档定义灵衢基础规范\textcolor{ubc0}{2.1} 版本，包括灵衢系统组成、协议、以及编程模型等。本文档帮助读者理解符合灵衢基础规范的设备和系统的交互行为、互操作要求、编程模型、资源管理等。
+
+本文档读者对象包括但不限于如下群体：
+
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 芯片/IP 设计、开发、测试工程师、验证工程师
+\item 软件设计与开发工程师
+\item 硬件设计与开发工程师
+\item 标准工程师
+\item 产品管理专家
+\end{itemize}
+
+\section{范围}
+
+本文档包括架构、物理层、数据链路层、网络层、传输层、事务层、功能层等内容。
+
+\section{结构}
+
+灵衢规范系列由基础规范和一组配套的规范组成。基础规范包括灵衢系统组成、协议栈、编程模型等技术细节。配套规范包括灵衢固件规范、灵衢使能操作系统参考设计等。
+
+\section{规范性引用文件}
+
+\begin{enumerate}[label=\arabic*.]
+\item IANA 地址解析协议（ARP）参数（Address Resolution Protocol (ARP) Parameters）
+\item IANA 服务名称与传输协议端口号注册表（Service Name and Transport Protocol Port Number Registry）
+\item IEEE Std 802.1ABTM - 2016 工作站和介质接入控制连接发现（ IEEE Standard for Local and \textcolor{ubc0}{Metropolitan Area Networks – Station and Media Access Control Connectivity Discovery）}
+\item IEEE Std 802.1AXTM - 2020 链路聚合（ IEEE Standard for Local and Metropolitan Area \textcolor{ubc0}{Networks--Link Aggregation）}
+\item IEEE Std 802.3™- 2022 IEEE 以太网标准（IEEE Standard for Ethernet）
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{5}
+\item IEEE Std 802.3ck™ ‐ 2022 IEEE 以太网每通道 100Gb/s 物理层标准（ IEEE Standard for Ethernet Amendment 4: Physical Layer Specifications and Management Parameters for 100 Gb/s, 200 Gb/s, and 400 Gb/s Electrical Interfaces Based on 100 Gb/s Signaling）
+\item IEEE Std 802.3dj™ IEEE 以太网每通道 200Gb/s 物理层标准（ IEEE Standard for Ethernet \textcolor{ubc0}{Amendment 13: Media Access Control Parameters for 1.6 Tb/s and Physical Layers and} \textcolor{ubc0}{Management Parameters for 200 Gb/s, 400 Gb/s, 800 Gb/s, and 1.6 Tb/s Operation）}
+\end{enumerate}
+
+\textcolor{ubc0}{IEEE 802.\allowbreak{}1AX-\allowbreak{}2020 链路聚合（ IEEE Standard for Local and Metropolitan Area Networks--Link} \textcolor{ubc0}{Aggregation）}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{7}
+\item IETF RFC 768 用户数据报协议（User Datagram Protocol (UDP)）
+\item IETF RFC 791 互联网协议（Internet Protocol）
+\item IETF RFC 2131 动态主机配置协议（Dynamic Host Configuration Protocol）
+\item IETF RFC 8200 互联网协议版本 6（Internet Protocol, Version 6 (IPv6) Specification）
+\end{enumerate}
+
+\textcolor{ubc0}{IETF RFC 2131 动态主机配置协议 (Dynamic Host Configuration Protocol)}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{11}
+\item IETF RFC 8415 IPv6 动态主机配置协议 (Dynamic Host Configuration Protocol for IPv6)
+\item DMTF DSP0236 管理组件传输协议（MCTP）基础规范（Management Component Transport Protocol (MCTP) Base Specification）
+\item DMTF DSP0274 安全协议与数据模型（ SPDM ）规范（ Security Protocol and Data Model (SPDM) Specification）
+\item IETF RFC 9334 远程证明程序架构（Remote ATtestation procedureS (RATS) Architecture）
+\item GM/T 0002-2012 SM4 分组密码算法
+\item NIST SP 800-38D 推荐使用分组密码操作模式：伽罗瓦 / 计数器模式（ GCM ）和 GMAC（ Recommendation for Block Cipher Modes of Operation: Galois/\allowbreak{}Counter Mode (GCM) and GMAC）
+\item OIF CEI-\allowbreak{}112G-\allowbreak{}LINEAR-\allowbreak{}PAM4 112G 线性光学组件电气标准
+\item OIF CEI-\allowbreak{}224G-\allowbreak{}LINEAR-\allowbreak{}PAM4 224G 线性光学组件电气标准
+\end{enumerate}
+
+\section{术语定义}
+
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{100pt}|>{\raggedright\arraybackslash}p{83pt}|>{\raggedright\arraybackslash}p{272pt}@{}|}
+\hline
+\textbf{术语} & \textbf{中文名称} & \textbf{定义} \\
+\hline
+Cell & 信元 & 信用证的基本单元，用于信用流控。 \\
+\hline
+Compact Network\newline{}Address（CNA） & 简短网络地址 & 支持16 bit 和24 bit 两种格式的网络地址。 \\
+\hline
+Compact Transport\newline{}（CTP） & 轻量级传输模式 & 一种传输层模式，借助下层协议共同提供可靠和拥塞控\newline{}制的传输服务。 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{128pt}|>{\raggedright\arraybackslash}p{83pt}|>{\raggedright\arraybackslash}p{245pt}@{}|}
+\hline
+\textbf{术语} & \textbf{中文名称} & \textbf{定义} \\
+\hline
+Configuration Space & 配置空间 & 用于存放设备的能力、状态、配置等信息的设备存储区\newline{}域，为软件提供Entity 配置管理接口。 \\
+\hline
+Data Link Layer Data\newline{}Block（DLLDB） & 数据链路层数据块 & 组成数据链路层数据包的数据单位，长度为1\textasciitilde{}32 个\newline{}Flits。 \\
+\hline
+Entity & 实体 & 设备分配其自身资源的基本单元，每个Entity 都是UB 域\newline{}内的一个通信对象。 \\
+\hline
+Entity Identifier（EID） & Entity 身份标识 & 分配给Entity 使用，唯一标识Entity 的通信对象身份。 \\
+\hline
+Execution Environment\newline{}bits（EE\_bits） & 执行环境标识位 & 标识可信执行环境安全通信请求来源所处计算环境的安\newline{}全状态。 \\
+\hline
+Flit & 微片 & 组成数据链路层包的基本单位，长度为20 个字节。 \\
+\hline
+Globally Unique Identifier\newline{}（GUID） & 全局唯一身份标识 & Entity 的永久身份标识，具备全局唯一性。 \\
+\hline
+Home & 待访问方 & Home-User 访问模型中内存的拥有者。 \\
+\hline
+Initiator & 发起端 & 发起事务请求的Entity。 \\
+\hline
+Jetty & 通信码头 & URMA 基本通信单元，提供异步事务操作下发和执行能\newline{}力，支持多对多和1 对1 等通信模式。 \\
+\hline
+Memory Segment & 内存段 & 一段连续地址的内存，是内存事务的基本操作对象，由\newline{}全局唯一的UBMD 标识。 \\
+\hline
+Maximum Transmission\newline{}Unit（MTU） & 传输层最大传输\newline{}单元 & UB 传输层packet 能够承载的最大事务层净荷大小 \\
+\hline
+Network Partition & 网络分区 & 一组IP 网络接口设备的集合，不同网络分区之间的网络\newline{}通信隔离。 \\
+\hline
+Reliable and Ordered by\newline{}Initiator（ROI） & 可靠和发送端保序\newline{}模式 & 可靠的、Initiator 完成事务保序的事务服务模式，该模式\newline{}下事务层包可乱序传输。 \\
+\hline
+Reliable and Ordered by\newline{}Lower Layer（ROL） & 可靠和下层保序\newline{}模式 & 可靠的、由下层协议完成事务保序的事务服务模式。该\newline{}模式下事务层包是否可乱序传输根据下层协议确定。 \\
+\hline
+Reliable and Ordered by\newline{}Target（ROT） & 可靠和目的端保序\newline{}模式 & 可靠的、Target 完成事务保序的事务服务模式，该模式\newline{}下事务层包可乱序传输。 \\
+\hline
+Reliable Transport\newline{}（RTP） & 可靠传输模式 & 一种传输层模式，提供端到端可靠无冗余传输服务。 \\
+\hline
+Resource Space & 资源空间 & 用于存放中断信息、设备功能相关的配置信息和厂商自\newline{}定义信息的设备存储区域，为软件操作提供Entity 配置\newline{}管理接口。 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{122pt}|c|>{\raggedright\arraybackslash}p{258pt}@{}|}
+\hline
+\textbf{术语} & \textbf{中文名称} & \textbf{定义} \\
+\hline
+RX Lane & 接收通道 & 端口的接收通道，一个端口的标准接收通道数是1，2，4，\newline{}8。UB 支持非对称链路，一个端口的接收通道数量可以\newline{}和发送通道数量不一样。 \\
+\hline
+Target & 目的端 & 接收并处理事务请求的Entity。 \\
+\hline
+Token & 令牌 & 用于鉴别请求发起者能否访问目标内存或Jetty 的凭据，\newline{}包括标识符TokenID 或代表接收队列的索引和凭据值\newline{}TokenValue。 \\
+\hline
+Transaction Complete\newline{}Order（TCO） & 事务完成序 & 一组事务在执行完成后上报事务完成的顺序，包含发送\newline{}完成序和接收完成序两种类型。 \\
+\hline
+Transaction Execute\newline{}Order（TEO） & 事务执行序 & 一组事务在Target 的执行顺序。 \\
+\hline
+Transport\newline{}Acknowledgement\newline{}（TPACK） & 传输正确应答 & Transport Receiver 返回给Transport Sender 的正确应\newline{}答信号，以指示成功接收的Transport Packet，用于保证\newline{}端到端传输的可靠性。 \\
+\hline
+Transport Channel Group\newline{}（TPG） & 传输通道组 & 多个传输通道的组合，实现流量在多个传输通道间的负\newline{}载均衡。 \\
+\hline
+Transport Channel（TP\newline{}Channel） & 传输通道 & 在两个传输端点间建立的端到端的连接，为事务层提供\newline{}端到端可靠通信。 \\
+\hline
+Transport Endpoint\newline{}（TPEP） & 传输端点 & 参与传输层通信的端点，用于发送和接收各种传输层包。 \\
+\hline
+Transport Negative\newline{}Acknowledgement\newline{}（TPNAK） & 传输错误应答 & 传输接收方返回给传输发送方的错误应答信号，以提供\newline{}明确的错误信息，用于保证端到端传输的可靠性。 \\
+\hline
+Transport Receiver（TP\newline{}Receiver） & 传输接收方 & 接收传输层数据包的传输端点。 \\
+\hline
+Transport Sender（TP\newline{}Sender） & 传输发送方 & 发送传输层数据包的传输端点。 \\
+\hline
+Trusted Execution\newline{}Environment（TEE） & 可信执行环境 & 基于硬件级隔离及安全启动机制，为确保安全敏感应用\newline{}相关数据和代码的机密性、完整性、真实性和不可否认\newline{}性目标构建的一种计算环境。[来源：GB/T\newline{}41388-2022 ,3.3,有修改] \\
+\hline
+TX Lane & 发送通道 & 端口的发送通道，一个端口的标准发送通道数是1，2，4，\newline{}8。UB 支持非对称链路，一个端口的发送通道数量可以\newline{}和接收通道数量不一样。 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{125pt}|>{\raggedright\arraybackslash}p{87pt}|>{\raggedright\arraybackslash}p{244pt}@{}|}
+\hline
+\textbf{术语} & \textbf{中文名称} & \textbf{定义} \\
+\hline
+UB Address（UBA） & UB 地址 & 待访问方提供给访问发起方的地址，用于访问待访问方\newline{}的内存段。 \\
+\hline
+UB Decoder & UB 译码器 & 负责将访问方物理地址转换为UB 地址的硬件。 \\
+\hline
+UB Domain & UB 域 & 一个全部使用UB Link 连接起来的UBPU 集合。 \\
+\hline
+UB Fabric & UB 互连结构 & UB Domain 内所有UB Switch 和UB Link 的集合。 \\
+\hline
+UB Link & UB 链路 & 两个端口以及他们之间相连的若干条TX Lane 和若干条\newline{}RX Lane 的集合。UB link 的TX Lane 数量和RX Lane\newline{}的数量可以不一样。 \\
+\hline
+UB Memory Descriptor\newline{}（UBMD） & UB 内存描述符 & UB 内存描述符包括EID、TokenID 和UBA，用于索引待访\newline{}问方的物理地址。 \\
+\hline
+UB Memory Management\newline{}Unit（UMMU） & UB 内存管理单元 & 将UB 内存描述符转换为待访问方的物理地址并进行权限\newline{}校验的组件。 \\
+\hline
+UB over Ethernet（UBoE） & 以太网承载UB & 一种通过以太/IP 网络传输UB 事务的方式，其包可以被\newline{}IP 网络路由。 \\
+\hline
+UB Partition & UB 分区 & 一组Entity 的集合，不同集合之间UB 事务通信隔离。 \\
+\hline
+UB Processing Unit\newline{}（UBPU） & UB 处理单元 & 支持UB 协议栈的处理单元，实现特定功能。 \\
+\hline
+Unified Remote Memory\newline{}Access（URMA） & 统一远程内存访问 & 一种支持异步访问编程的高速通信库，提供异步内存访\newline{}问和双边消息通信功能。 \\
+\hline
+Unified Remote\newline{}Procedure Call（URPC） & 统一远程过程调用 & 一套基于UB 事务层能力提供的函数访问协议，允许\newline{}UBPU 之间直接进行远程平等函数调用。 \\
+\hline
+UnifiedBus（UB） & 灵衢 & 一种面向超节点的互联协议，简称UB。 \\
+\hline
+Unreliable and\newline{}Non-\allowbreak{}Ordering（UNO） & 不可靠无保序模式 & 不可靠的、无事务序事务服务模式，该模式下事务层包\newline{}可乱序传输。 \\
+\hline
+Unreliable Transport\newline{}（UTP） & 不可靠传输模式 & 一种传输层模式，提供不可靠的传输服务。 \\
+\hline
+User & 访问方 & Home-User 访问模型中的内存访问者。 \\
+\hline
+\end{tabular}
+\end{center}

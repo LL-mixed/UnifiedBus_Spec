@@ -1,0 +1,151 @@
+% auto-generated from UB-Base-Specification-2.1.0-zh-marked.pdf
+
+\chapter{设备热插拔}
+
+\section{一般要求}
+
+在服务器内，UB 设备可支持热插入和热拔出操作。热插入是在系统工作期间，可将设备动态添加到系统中使用。热拔出允许在系统工作期间，将不再使用或出现错误的设备从系统中动态移除。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=419pt]{figures/appG/p563_f0.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=150pt]{figures/appG/p563_f1.png}
+\end{center}
+
+如上图所示，在支持热插拔的服务器中，应包括用户接口、热插拔服务、热插拔驱动、设备驱动、槽位、按键、指示灯等软硬件组件。支持热插拔的总线控制器应在 CFG0 中实现热插拔功能寄存器组，包括槽位描述、状态显示、热插拔控制等。槽位对应的 UB 设备端口链路状态变化后，应上报事件给热插拔控制器。
+
+\section{热插拔组件}
+
+如下表，描述了支持设备热插拔应实现的软硬件组件。
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=98pt]{figures/appG/p563_f2.png}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{组件} & \textbf{功能描述} \\
+\hline
+指示灯 & 指示该槽位的状态，具体见下文指示灯描述 \\
+\hline
+按键 & 通知系统该设备需要移除 \\
+\hline
+电源管理模块 & 系统软件控制电源管理模块，可以对槽位进行下电和上电操作 \\
+\hline
+槽位 & 热插拔操作以槽位为单位，提供热插拔能力。 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{组件} & \textbf{功能描述} \\
+\hline
+电源控制器 & 提供软件控制槽位电源的能力，并且可以检测槽位电源状态是否正常。 \\
+\hline
+用户接口 & 系统软件通过软硬件接口获取槽位状态，给用户呈现设备状态等信息。 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\item 指示灯
+\item 每个槽位存在两个指示灯：电源状态指示和设备工作状态指示，每个指示灯都有三个状态，亮，灭和闪烁。
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=138pt]{figures/appG/p564_f0.png}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{指示灯状态} & \textbf{描述} \\
+\hline
+灭 & 正常使用状态，此时不允许拔出设备。 \\
+\hline
+亮 & 设备停止使用或者设备正在故障中，需要用户关注，必要时需要人工排查\textcolor{ubc0}{故}故障。 \\
+\hline
+闪烁 & 当前正在被用户请求操作中，此时设备可以被安全的移除。 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=118pt]{figures/appG/p564_f1.png}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
+\hline
+\textbf{指示灯状态} & \textbf{描述} \\
+\hline
+灭 & 槽位下电状态，此时设备可以被插入或者拔出 \\
+\hline
+亮 & 槽位上电状态，此时设备不允许插入或者拔出 \\
+\hline
+闪烁 & 当前正在被用户请求操作中，此时设备不允许被插入或者拔出 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{2}
+\item 按键支持热插拔时，应为每个槽位配置一个通知按键，通过按键实现热拔出或热插入操作通知。按键触发系统软件处理设备在位状态，当软件收到按键操作，需要判断当前槽位设备状态，如果设备目前在位且在工作中，触发软件进行热拔出操作。当槽位设备不在位或者槽位为下电状态时，触发软件进行热插入操作。按键的具体实现不在协议中描述。
+\item 电源管理模块电源管理模块提供对槽位电源控制，通常由服务器单板的控制部件与系统软件配合控制槽位上电与下电。在槽位对应的设备需要热拔出时，宜先对槽位下电，再安全移除设备。当槽位没有设备时，系统软件可控制槽位下电，此时槽位不再工作。在槽位需要热插入设备时，宜在槽位下电状态时将设备连接到槽位，系统软件再启用槽位电源，随后开始初始化连接的设备。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{4}
+\item 槽位热插拔操作以槽位为单位进行。一个槽位可以包含一个或者多个连续编号的 Port，当槽位包含多个 Port 时，热插拔操作需要多个 Port 同时进行。设备支持的槽位数量以及每个槽位包含的 Port数量与设备的物理实施形态相关。Entity 0 的 CFG0\allowbreak{}\_CAP2\allowbreak{}\_SHP 寄存器中包含了支持的槽位数量，以及每个槽位包含的 Port 信息。
+\item 电源控制器电源控制器是热插拔组件中的可选组件，提供软件控制槽位电源状态的接口。电源控制器应检测槽位的电源状态。
+\item 用户接口用户接口提供了用户处理热插拔操作的接口。在支持多个可热插拔槽位的系统中，用户接口允许用户独立地初始化每一个槽位。
+\end{enumerate}
+
+\section{热拔出流程}
+
+当设备需要热拔出时，可通过如下流程进行：
+
+\begin{enumerate}[label=\arabic*.]
+\item 通知用户通过按键通知系统软件，某个槽位设备需要热拔出。当按键被按下时，应发送对应槽位的按键消息到热插拔控制器，通知热插拔控制器有热插拔事件即将产生。槽位号可通过按键消息中Slot Index 来获取。
+\item 检查设备状态在进行热拔出操作时，设备驱动程序应确保对应槽位的设备不再有任务需要执行。设备驱动程序可检查设备状态，是否还有未完成的任务，系统软件宜等待设备空闲后再进行热拔出操作。一个槽位支持多 Port 连接，设备驱动程序需要检查所有 Port 连接的设备都不存在未完成的任务时，才能认为设备为空闲状态。
+\item 判断设备是否可安全移除当系统软件确定设备空闲后，操作指示灯指示设备已停止使用，此时可卸载设备驱动。端口设备在位状态发生变化，触发设备在位中断。
+\item 移除设备，清理设备信息系统软件处理设备在位中断，确定设备不在位后，回收设备资源，清除端口对应的路由信息。完成设备资源回收后，系统软件可将槽位电源断开。至此，设备可安全拔出。
+\end{enumerate}
+
+\section{热插入流程}
+
+当槽位需要热插入设备时，可通过如下流程进行：
+
+\begin{enumerate}[label=\arabic*.]
+\item 确认槽位下电，插入设备
+\end{enumerate}
+
+设备热插入时，可通过槽位电源指示灯，确认槽位处于下电状态，再将设备插入到槽位上。
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{1}
+\item 按键操作，触发槽位上电当槽位为下电状态时，用户可通过按键操作，触发槽位上电，系统软件修改槽位设备在位状态，触发设备在位中断。
+\item 检查设备在位状态系统软件收到设备在位中断后，检查对应槽位状态，确认设备在位。进入设备热插入处理流程。
+\item 添加设备系统软件处理设备在位中断，对新上电槽位进行设备扫描操作，添加设备，并为设备分配资源，下发路由信息。
+\item 加载设备驱动系统软件加载设备驱动，初始化设备。至此，设备可正常使用。
+\end{enumerate}
+
+\section{热插拔事件}
+
+支持热插拔的槽位应支持如下事件处理：
+
+\begin{enumerate}[label=\arabic*.]
+\item 按键操作事件当热插拔控制器接收到按键操作事件后，应根据热插拔消息发送控制寄存器指示，上报 Hot-plug event 到指定的目的端。
+\item 设备在位检测事件当热插拔控制器接收到设备在位检测状态发生变化的事件后，应根据热插拔消息发送控制寄存器指示，上报 Hot-plug event 到指定的目的端。
+\item Port 链路状态检测事件当热插拔控制器接收到链路状态发生变化的事件后，应根据热插拔消息发送控制寄存器指示，上报 Hot-plug event 到指定的目的端。由于 Hot-plug event 可能在传输过程中丢失，导致上报失败，用户应确认接收到事件后作出插拔动作，否则需要重新触发热插拔。对于正处于热插拔过程中的设备，Hot-plug event 与其它消息可能存在先后达到指定目的端的情况，目的端在处理其它消息时应做容错处理。目的端如接收到已被热拔出的设备发送的其它消息时应丢弃。
+\end{enumerate}

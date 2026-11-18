@@ -1,0 +1,101 @@
+% UB Base Specification 2.1.0 (zh, marked) — converted from PDF
+% Build: xelatex main.tex  (3 passes) — see Makefile / CMakeLists.txt
+\documentclass[oneside,a4paper]{ctexbook}
+\zihao{-5}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{rotating}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{amssymb,amsmath}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+
+\geometry{a4paper,left=57pt,right=57pt,top=71pt,bottom=42pt,headheight=14pt}
+
+\captionsetup{labelformat=empty,font=small}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyfoot[L]{\small unifiedbus.com}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% heading sizes: 22 / 16 / 14 / 12 / 11 pt
+\ctexset{
+  chapter = {
+    format = {\centering\fontsize{22}{27}\selectfont\bfseries},
+    name = {\thechapter\quad},
+    beforeskip = {22pt},
+    afterskip = {14pt},
+  },
+  section = {
+    format = {\fontsize{16}{19}\selectfont\bfseries},
+    beforeskip = {16pt},
+    afterskip = {10pt},
+  },
+  subsection = {
+    format = {\fontsize{14}{17}\selectfont\bfseries},
+    beforeskip = {14pt},
+    afterskip = {8pt},
+  },
+  subsubsection = {
+    format = {\fontsize{12}{14.5}\selectfont\bfseries},
+    beforeskip = {12pt},
+    afterskip = {6pt},
+  },
+  paragraph = {
+    format = {\fontsize{11}{13}\selectfont\bfseries},
+    beforeskip = {10pt},
+    afterskip = {4pt},
+  },
+}
+
+\input{front/colors}
+
+\begin{document}
+
+\input{front/cover}
+\input{front/copyright}
+\input{front/revision}
+
+\tableofcontents
+\clearpage
+
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+\input{chapters/ch10}
+\input{chapters/ch11}
+
+\appendix
+\input{chapters/appA}
+\input{chapters/appB}
+\input{chapters/appC}
+\input{chapters/appD}
+\input{chapters/appE}
+\input{chapters/appF}
+\input{chapters/appG}
+\input{chapters/appH}
+\input{chapters/appI}
+
+\end{document}

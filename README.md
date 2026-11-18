@@ -1,0 +1,87 @@
+# UB 基础规范 2.1.0（中文 marked 版）— TeX 项目
+
+本项目由 `UB-Base-Specification-2.1.0-zh-marked.pdf`（611 页 A4）自动转换而来，
+按章节拆分为独立的 `.tex` 文件，基于 **XeLaTeX** 构建为 PDF。
+
+## 目录结构
+
+```
+main.tex            主文件（ctexbook，zihao=-5）
+chapters/           按章节拆分的 .tex 文件
+  ch01.tex … ch11.tex    第 1–11 章
+  appA.tex … appI.tex    附录 A–I（\appendix 之后）
+front/              前置部分
+  cover.tex           封面
+  copyright.tex       版权页
+  revision.tex        修订历史（longtable）
+  colors.tex          标记色定义（\textcolor{ubcN}）
+figures/<chapter>/  从 PDF 裁剪/提取的图片（pNNN_fM.png，2 倍采样）
+Makefile            make 构建（xelatex ×3）
+CMakeLists.txt      cmake 构建（pdf 目标）
+```
+
+## 构建
+
+要求 TeX Live（ctex、longtable、colortbl、enumitem、fancyhdr 等包）。
+
+### 方式一：make
+
+```sh
+make            # 等价于 make pdf
+make clean
+```
+
+### 方式二：cmake
+
+```sh
+cmake -B build
+cmake --build build --target pdf
+```
+
+### 方式三：手动
+
+```sh
+xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉引用
+```
+
+输出为 `main.pdf`。
+
+## 与原始 PDF 的差异说明
+
+- **版式**：转换基于 PDF 的版面结构还原文本与结构（章节标题、列表、表格、
+  图注、标记色）。转换后的 PDF 为自然排版，**页码、分页位置、个别行断行
+  与原始 PDF 不完全一致**，章节/附录内部无强制分页。
+- **表格**：还原为 `tabular`/`longtable`，单元格内换行以 `\\` 表示。
+  复杂矢量图（信号框图、寄存器位段图、PDU 格式图等）以 2 倍采样图片形式
+  裁剪嵌入 `figures/`。
+- **标记色**：原 PDF 中的彩色修订标记（青色系）保留为
+  `\textcolor{ubcN}{...}`，颜色定义见 `front/colors.tex`。
+- **公式**：源文档中的数学符号行以图片形式嵌入（保证与原文一致）。
+
+## 章节与页码对照（源 PDF 1-based 页码）
+
+| 文件 | 章节 | 源页 |
+|---|---|---|
+| ch01 | 简介 | 13–17 |
+| ch02 | 架构 | 18–21 |
+| ch03 | 物理层 | 22–98 |
+| ch04 | 数据链路层 | 99–154 |
+| ch05 | 网络层 | 155–176 |
+| ch06 | 传输层 | 177–226 |
+| ch07 | 事务层 | 227–279 |
+| ch08 | 功能层 | 280–298 |
+| ch09 | 内存管理 | 299–329 |
+| ch10 | 资源管理 | 330–386 |
+| ch11 | 安全 | 387–405 |
+| appA | 缩略语 | 406–413 |
+| appB | 包格式 | 414–420 |
+| appC | GUID 和 Class Code 编码 | 421–423 |
+| appD | 配置空间寄存器 | 424–554 |
+| appE | 以太互通 | 555 |
+| appF | 基于 UB 链路的网络管理 | 556–562 |
+| appG | 设备热插拔 | 563–566 |
+| appH | URPC 消息格式 | 567–572 |
+| appI | 应用示例 | 573–583 |
+
+源 PDF 第 3–10 页（目录）由 `\tableofcontents` 生成；第 584 页之后
+（图目录、表目录）未转换。
