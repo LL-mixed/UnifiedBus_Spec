@@ -62,11 +62,16 @@ Version & 4 & URPC PLOG EXT Request 版本号，当前版本号为1 \\
 \end{tabular}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{87pt}|c|>{\raggedright\arraybackslash}p{293pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{87pt}|c|>{\raggedright\arraybackslash}p{293pt}@{}|}
 \hline
 \textbf{域段名} & \textbf{位宽（\textbf{Bits}）} & \textbf{说明} \\
 \hline
+\endfirsthead
+\multicolumn{3}{l}{\small 续表} \\
+\hline
+\textbf{域段名} & \textbf{位宽（\textbf{Bits}）} & \textbf{说明} \\
+\hline
+\endhead
 Data Mode & 4 & 数据传输模式：\newline{}●0: Send (Push)，Client 使用Send 语义将请求数据推送给\newline{}Server；\newline{}●1: Send (Push or Pull)，Client 使用Send 语义将请求数据推送\newline{}给Server；当Server 内存不足时，由Server 使用Read 语义反\newline{}向从Client 拉取请求数据；\newline{}●2: Send + Read，Client 使用Send 语义将请求数据地址推送给\newline{}Server，由Server 使用Read 语义反向从Client 拉取请求数据；\newline{}●3: Send + Write, Client 使用Send 语义将响应存放的数据地址\newline{}推送给Server，由Server 使用Write 语义将响应返回Client，由\newline{}Server 确保先返回响应数据再返回响应结果；\newline{}●4: Send + Write\allowbreak{}\_with\allowbreak{}\_immediate, Client 使用Send 语义将响应\newline{}存放的数据地址推送给Server ，由Server 使用\newline{}Write\allowbreak{}\_with\allowbreak{}\_immediate 语义将响应返回Client, 由Client 确保先\newline{}返回响应数据再返回响应结果；\newline{}●5: Send + Read + Write，Client 使用Send 语义将请求数据地\newline{}址和响应存放的数据地址推送给Server ，由Server 使用Read\newline{}语义反向从Client 拉取请求数据，使用W\textcolor{ubc0}{i}r\textcolor{ubc0}{i}te 语义将响应返回\newline{}Client； \\
 \hline
 User Head Offset & 8 & 用户头区域（User Head）相对扩展头起始的偏移 \\
@@ -81,8 +86,7 @@ Server's URPC\newline{}Channel & 24 & Server 为Client 的连接分配的Channel
 \hline
 Early RSP & 1 & 指示Server 是否返回RSP：\newline{}●0：指示Server 需要返回RSP；\newline{}●1：指示Server 无需返回RSP； \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{82pt}|c|>{\raggedright\arraybackslash}p{299pt}@{}|}
@@ -276,6 +280,7 @@ User Data & - & 返回时响应携带的用户数据 \\
 \end{center}
 
 \begin{center}
+\setlength{\tabcolsep}{5.6pt}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{104pt}|>{\raggedright\arraybackslash}p{104pt}|>{\raggedright\arraybackslash}p{247pt}@{}|}
 \hline
 \textbf{\textbf{Data Mode}} & \textbf{推荐场景} & \textbf{特点} \\
@@ -289,6 +294,7 @@ Mode2：\newline{}Send+Read & 大IO Request 传输 & ●需1.5 个RTT 完成Requ
 Mode3：\newline{}Send+Write\newline{}(Server\newline{}Order-\allowbreak{}Preserving) & 大IO Respon\textcolor{ubc0}{s}e 传输\newline{}网络传输距离短 & ●需1.5 个RTT 完成Response 传输；\newline{}●Client 无需预占大量内存用于接收Response；\newline{}●消耗Server 端资源进行保序操作； \\
 \hline
 \end{tabular}
+\setlength{\tabcolsep}{6pt}
 \end{center}
 
 \begin{center}

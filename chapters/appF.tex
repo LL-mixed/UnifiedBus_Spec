@@ -66,27 +66,27 @@ SGUID & 128 & Source GUID，源网络设备GUID，用于指示发送数据包的
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{234pt}|>{\raggedright\arraybackslash}p{234pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{269pt}|c@{}|}
 \hline
-\textbf{\textbf{Protocol} 域段} & \textbf{0x0104} \\
+\textbf{\textbf{Protocol} 域段} & \textbf{协议名称} \\
 \hline
-协议名称 & ULAP \\
+0x0100 & UB DHCPv4 \\
 \hline
-0x0100 & 0x0105 \\
+0x0101 & UB DHCPv6 \\
 \hline
-UB DHCPv4 & RSVD \\
+0x0102 & IP notify \\
 \hline
-0x0101 & 0x0106 \\
+0x0103 & \textcolor{ubc0}{RSVDULDP} \\
 \hline
-UB DHCPv6 & NPIC \\
+0x0104 & ULAP \\
 \hline
-0x0102 & 0x0107-\allowbreak{}0x0109 \\
+0x0105 & RSVD \\
 \hline
-IP notify & RSVD \\
+0x0106 & NPIC \\
 \hline
-0x0103 & 0x010A-\allowbreak{}0x0118 \\
+0x0107-\allowbreak{}0x0109 & RSVD \\
 \hline
-\textcolor{ubc0}{RSVDULDP} & 厂商自定义 \\
+0x010A-\allowbreak{}0x0118 & 厂商自定义 \\
 \hline
 \end{tabular}
 \end{center}

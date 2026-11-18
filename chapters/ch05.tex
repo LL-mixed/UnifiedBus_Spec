@@ -140,9 +140,9 @@ UB 协议栈的通信流量使用 UDP 承载时，目的端口号固定为 4792�
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{333pt}@{}|}
 \hline
-\textbf{\textbf{IPv4} 头域段} & \textbf{IHL} \\
+\textbf{\textbf{IPv4} 头域段} & \textbf{支持情况} \\
 \hline
-支持情况 & 设置为5，不支持Option 选项 \\
+IHL & 设置为5，不支持Option 选项 \\
 \hline
 \end{tabular}
 \end{center}
@@ -355,57 +355,14 @@ UB Controller 和 UB Switch 可支持包括 Confined Active Queue Management（C
 \end{enumerate}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\scriptsize
+\begin{tabular}{|@{}l|c|c|c|>{\centering\arraybackslash}p{14pt}|>{\centering\arraybackslash}p{14pt}|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} \\
 \hline
- &  &  &  \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+\multicolumn{3}{l}{Mode} & Loc & D\newline{}V\newline{}S\newline{}R & e\newline{}l\newline{}b\newline{}a\newline{}n\newline{}E & C & I & \multicolumn{8}{l}{Hint} \\
 \hline
 \end{tabular}
 \end{center}
@@ -674,111 +631,26 @@ UB Controller 和 UB Switch 支持的最大数据包长度应大于等于数据�
 
 当故障链路接收端的对端 UBPU 采用 16-bit CNA 地址格式时，ReliableRerouting\allowbreak{}\_LastAckMsg 格式如图 5-21 所示。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{58pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{43pt}|c|c|c|c|c|c|c|c|c|c|c|>{\centering\arraybackslash}p{14pt}|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{16}{l}{LPH} & \multicolumn{2}{l}{RT} & \multicolumn{14}{l}{LPH} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{16}{l}{SCNA} & \multicolumn{16}{l}{DCNA} \\
 \hline
- &  &  &  \\
+\multicolumn{16}{l}{CCI} & \multicolumn{8}{l}{LBF} & \multicolumn{4}{l}{SL} & t\newline{}m\newline{}g\newline{}M & \multicolumn{3}{l}{NLP} \\
 \hline
- &  &  &  \\
+\multicolumn{16}{l}{RcvPtr\allowbreak{}\_Packet [15:0]} & \multicolumn{16}{l}{DstPort [15:0]} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 图\textbf{5-21} 基于 16-bit CNA 地址格式的 ReliableRerouting LastAckMsg 封装格式
 

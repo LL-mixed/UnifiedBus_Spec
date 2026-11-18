@@ -39,97 +39,45 @@ UB 设备可实现为不同的物理形态，可以是独立的 SoC（independen
 
 Class Code 标识 Entity 声明的功能或服务，分为 Base Code 和 Sub Code，各 8 bits。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{164pt}|>{\raggedright\arraybackslash}p{146pt}|>{\raggedright\arraybackslash}p{146pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{3}{l}{\textbf{\textbf{Class Code [15:0]}}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+\textbf{Base Code [7:0]} & \textbf{Sub Code [15:8]} & 描述 \\
 \hline
- &  &  &  \\
+0x00\newline{}总线控制器 & 0x00 & UB 总线控制器 \\
 \hline
-\endhead
- &  &  &  \\
+ & 0x01-0xFF & 保留 \\
 \hline
- &  &  &  \\
+0x01\newline{}存储控制器 & 0x00 & LPC 存储控制器 \\
 \hline
- &  &  &  \\
+ & 0x01 & LBC 存储控制器 \\
 \hline
- &  &  &  \\
+ & 0x02-0xFF & 保留 \\
 \hline
- &  &  &  \\
+0x02\newline{}网络控制器 & 0x00 & UB 网络控制器 \\
 \hline
- &  &  &  \\
+ & 0x01 & 以太网控制器 \\
 \hline
- &  &  &  \\
+ & 0x02-0xFF & 保留 \\
 \hline
- &  &  &  \\
+0x03\newline{}交换设备 & 0x00 & UB 交换设备 \\
 \hline
- &  &  &  \\
+ & 0x01-0xFF & 保留 \\
 \hline
- &  &  &  \\
+0x04\newline{}神经网络设备 & 0x00 & UB 神经网络设备 \\
 \hline
- &  &  &  \\
+ & 0x01-0xFF & 保留 \\
 \hline
- &  &  &  \\
+0x05–0xFE & 0x00-0xFF & 保留 \\
 \hline
- &  &  &  \\
+0xFF\newline{}其它功能的设备 & 0x00 & 未知功能的设备 \\
 \hline
- &  &  &  \\
+ & 0x01-0xFF & 保留 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 \section{编码使用}
 

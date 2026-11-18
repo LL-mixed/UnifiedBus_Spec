@@ -121,53 +121,15 @@ RS FEC 编码器工作在有限域
 \begin{center}\small 表3-2 RS FEC 模式列表\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{220pt}|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\textbf{\textcolor{ubc0}{码族}} & \textbf{\textcolor{ubc0}{\textbf{FEC}}\textcolor{ubc0}{ 模式}} & \textbf{\textcolor{ubc0}{\textbf{N}}} & \textbf{\textcolor{ubc0}{\textbf{K}}} & \textbf{\textcolor{ubc0}{\textbf{T}}} & \textbf{\textcolor{ubc0}{\textbf{m}}} \\
 \hline
- &  &  &  \\
+\textcolor{ubc0}{码族一} & \textcolor{ubc0}{RS(128,120,T=2)} & \textcolor{ubc0}{128} & \textcolor{ubc0}{120} & \textcolor{ubc0}{2} & \textcolor{ubc0}{8} \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{RS(128,120,T=4)} & \textcolor{ubc0}{128} & \textcolor{ubc0}{120} & \textcolor{ubc0}{4} & \textcolor{ubc0}{8} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+\textcolor{ubc0}{码族二} & \textcolor{ubc0}{RS(256,240,T=8)} & \textcolor{ubc0}{256} & \textcolor{ubc0}{240} & \textcolor{ubc0}{8} & \textcolor{ubc0}{8} \\
 \hline
 \end{tabular}
 \end{center}
@@ -302,7 +264,7 @@ FEC 符号分发规则如下：
 \includegraphics[width=119pt]{figures/ch03/p029_f0.png}
 \end{center}
 
-Lane<j,i> = CA<(N-1)-i*LaneNum-j>
+Lane<j,i> = CA<(N-1)-i*\allowbreak{}LaneNum-\allowbreak{}j>
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 当CodecNum=2 时（交织）：− if LaneNum=1:
@@ -317,7 +279,7 @@ for i=0 to (N*2-1)
 
 − if LaneNum=2/4/8:
 
-for i=0 to (N*2/\allowbreak{}LaneNum-\allowbreak{}1)
+for i=0 to (N*\allowbreak{}2/\allowbreak{}LaneNum-\allowbreak{}1)
 
 \begin{center}
 \vspace{2pt}
@@ -474,1150 +436,91 @@ eBCH-16 编码具有检错和纠错能力，每个 eBCH-16 码字具有如下能
 
 \begin{center}\small 表3-6 eBCH(16,5)码字集合\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\scriptsize
+\begin{longtable}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+ & \multicolumn{8}{l}{\textbf{\textbf{Byte\_A}}} & \multicolumn{8}{l}{\textbf{\textbf{Byte\_B}}} \\
 \hline
 \endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+\multicolumn{17}{l}{\small 续表} \\
 \hline
- &  &  &  \\
+ & \multicolumn{8}{l}{\textbf{\textbf{Byte\_A}}} & \multicolumn{8}{l}{\textbf{\textbf{Byte\_B}}} \\
 \hline
 \endhead
- &  &  &  \\
+ & \textbf{Bit7} & \textbf{Bit6} & \textbf{Bit5} & \textbf{Bit4} & \textbf{Bit3} & \textbf{Bit2} & \textbf{Bit1} & \textbf{Bit0} & \textbf{Bit7} & \textbf{Bit6} & \textbf{Bit5} & \textbf{Bit4} & \textbf{Bit3} & \textbf{Bit2} & \textbf{Bit1} & \textbf{Bit0} \\
 \hline
- &  &  &  \\
+\textbf{CW0} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW1} & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW2} & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW3} & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW4} & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW5} & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW6} & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW7} & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW8} & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW9} & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW10} & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW11} & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW12} & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW13} & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW14} & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW15} & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW16} & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW17} & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW18} & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW19} & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW20} & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW21} & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW22} & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW23} & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW24} & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW25} & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW26} & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 0 \\
 \hline
- &  &  &  \\
+\textbf{CW27} & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW28} & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 \\
 \hline
- &  &  &  \\
+\textbf{CW29} & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 0 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+\textbf{CW30} & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
 \hline
 \end{longtable}
+\normalsize
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\scriptsize
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+ & \multicolumn{8}{l}{\textbf{\textbf{Byte\_A}}} & \multicolumn{8}{l}{\textbf{\textbf{Byte\_B}}} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+\textbf{CW31} & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
 \hline
 \end{tabular}
 \end{center}
@@ -1667,132 +570,40 @@ Byte\_B\_new[0] = Byte\allowbreak{}\_B\allowbreak{}\_orig[0]
 \begin{center}\small 表3-7 eBCH-16 码字位序调整表\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}l|>{\centering\arraybackslash}p{32pt}|>{\raggedright\arraybackslash}p{128pt}|>{\raggedright\arraybackslash}p{166pt}|>{\centering\arraybackslash}p{77pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{No.}} & \textbf{\textbf{eBCH}}\newline{}\textbf{\textbf{Code}} & \textbf{\textbf{Original BCH Code}} & \textbf{\textbf{NRZ}} & \textbf{\textbf{PAM4}} \\
 \hline
- &  &  &  \\
+ &  & \textbf{(76543210\allowbreak{}\_76543210)} & \textbf{Orig: (43275160\allowbreak{}\_75432160)}\newline{}\textbf{New: (76543210\allowbreak{}\_76543210)} & \textbf{Symbol \#}\newline{}\textbf{(3210\_3210)} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+0 & CW8 & 01000111\allowbreak{}\_10101100 & 00100111\allowbreak{}\_11011000 & 0312\_2130 \\
 \hline
 \end{tabular}
 \end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}l|>{\centering\arraybackslash}p{32pt}|>{\raggedright\arraybackslash}p{128pt}|>{\raggedright\arraybackslash}p{166pt}|>{\centering\arraybackslash}p{77pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{No.}} & \textbf{\textbf{eBCH}}\newline{}\textbf{\textbf{Code}} & \textbf{\textbf{Original BCH Code}} & \textbf{\textbf{NRZ}} & \textbf{\textbf{PAM4}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+ &  & \textbf{(76543210\allowbreak{}\_76543210)} & \textbf{Orig: (43275160\allowbreak{}\_75432160)}\newline{}\textbf{New: (76543210\allowbreak{}\_76543210)} & \textbf{Symbol \#}\newline{}\textbf{(3210\_3210)} \\
 \hline
- &  &  &  \\
+1 & CW28 & 11100001\allowbreak{}\_01001101 & 00011011\allowbreak{}\_00011011 & 0132\_0132 \\
 \hline
-\endhead
- &  &  &  \\
+2 & CW3 & 00011110\allowbreak{}\_10110010 & 11100100\allowbreak{}\_11100100 & 2310\_2310 \\
 \hline
- &  &  &  \\
+3 & CW23 & 10111000\allowbreak{}\_01010011 & 11011000\allowbreak{}\_00100111 & 2130\_0312 \\
 \hline
- &  &  &  \\
+4 & CW9 & 01001101\allowbreak{}\_11000011 & 01100011\allowbreak{}\_10000111 & 1302\_3012 \\
 \hline
- &  &  &  \\
+5 & CW21 & 10101100\allowbreak{}\_10001110 & 01111000\allowbreak{}\_10011100 & 1230\_3120 \\
 \hline
- &  &  &  \\
+6 & CW10 & 01010011\allowbreak{}\_01110001 & 10000111\allowbreak{}\_01100011 & 3012\_1302 \\
 \hline
- &  &  &  \\
+7 & CW22 & 10110010\allowbreak{}\_00111100 & 10011100\allowbreak{}\_01111000 & 3120\_1230 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 \paragraph{eBCH-16 纠错能力}
 
@@ -1828,19 +639,19 @@ AMCTL 的结构如下表所示：
 \begin{center}\small 表3-8 AMCTL 域段结构表\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{150pt}|>{\raggedright\arraybackslash}p{318pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{133pt}|>{\raggedright\arraybackslash}p{335pt}@{}|}
 \hline
-\textbf{\textbf{Symbol Number}} & \textbf{16 \textasciitilde{} 23} \\
+\textbf{\textbf{Symbol Number}} & \textbf{\textbf{Description}} \\
 \hline
-\textbf{Description} & LID：Lane ID Indicator \\
+0 \textasciitilde{} 11 & BODY：CW21, CW28 \\
 \hline
-0 \textasciitilde{} 11 & 24 \textasciitilde{} 31 \\
+12 \textasciitilde{} 15 & END：CW22, CW22 \\
 \hline
-BODY：CW21, CW28 & CTRL\_TYPE：Control Command Type \\
+16 \textasciitilde{} 23 & LID：Lane ID Indicator \\
 \hline
-12 \textasciitilde{} 15 & 32 \textasciitilde{} 39 \\
+24 \textasciitilde{} 31 & CTRL\_TYPE：Control Command Type \\
 \hline
-END：CW22, CW22 & CTRL\allowbreak{}\_DETAIL：Control Command Detail \\
+32 \textasciitilde{} 39 & CTRL\allowbreak{}\_DETAIL：Control Command Detail \\
 \hline
 \end{tabular}
 \end{center}
@@ -1953,305 +764,113 @@ AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码如下表：
 
 \begin{center}\small 表3-11 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码功能映射表\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{91pt}|>{\raggedright\arraybackslash}p{112pt}|>{\raggedright\arraybackslash}p{112pt}|>{\raggedright\arraybackslash}p{128pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{CTRL\_TYPE}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[63:48] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [31:16]}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[47:32] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [15:0]}} & \textbf{详细分类} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+FEC Control & CW3 & CW9 & Reserved \\
 \hline
- &  &  &  \\
+ & CW8 & CW10 & Reserved \\
 \hline
-\endhead
- &  &  &  \\
+ & CW9 & CW21 & Reserved \\
 \hline
- &  &  &  \\
+ & CW10 & CW22 & Reserved \\
 \hline
- &  &  &  \\
+ & CW21 & CW23 & Reserved \\
 \hline
- &  &  &  \\
+ & CW22 & CW28 & Reserved \\
 \hline
- &  &  &  \\
+ & CW23 & CW3 & Dynamic Close FEC \\
 \hline
- &  &  &  \\
+ & CW28 & CW8 & Dynamic Open FEC \\
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{} \\
 \hline
- &  &  &  \\
+Link Width\newline{}Switch Indicator & CW3 & CW9 & \textcolor{ubc0}{xX}0（End of Data Flit） \\
 \hline
- &  &  &  \\
+ & CW8 & CW10 & x1 \\
 \hline
- &  &  &  \\
+ & CW9 & CW21 & x2 \\
 \hline
- &  &  &  \\
+ & CW10 & CW22 & x4 \\
 \hline
- &  &  &  \\
+ & CW21 & CW23 & x8 \\
 \hline
- &  &  &  \\
+ & CW22 & CW28 & Reserved \\
 \hline
- &  &  &  \\
+ & CW23 & CW3 & Reserved \\
 \hline
- &  &  &  \\
+ & CW28 & CW8 & Reserved \\
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{84pt}|>{\raggedright\arraybackslash}p{118pt}|>{\raggedright\arraybackslash}p{118pt}|>{\raggedright\arraybackslash}p{123pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{CTRL\_TYPE}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[63:48] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [31:16]}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[47:32] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [15:0]}} & \textbf{详细分类} \\
 \hline
 \endfirsthead
 \multicolumn{4}{l}{\small 续表} \\
 \hline
- &  &  &  \\
+\textbf{\textbf{CTRL\_TYPE}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[63:48] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [31:16]}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[47:32] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [15:0]}} & \textbf{详细分类} \\
 \hline
 \endhead
- &  &  &  \\
+EI Indicator & CW3 & CW9 & Reserved \\
 \hline
- &  &  &  \\
+ & CW8 & CW10 & Reserved \\
 \hline
- &  &  &  \\
+ & CW9 & CW21 & Reserved \\
 \hline
- &  &  &  \\
+ & CW10 & CW22 & Reserved \\
 \hline
- &  &  &  \\
+ & CW21 & CW23 & Reserved \\
 \hline
- &  &  &  \\
+ & CW22 & CW28 & Enter Electrical Idle\newline{}（EEI） \\
 \hline
- &  &  &  \\
+ & CW23 & CW3 & Reserved \\
 \hline
- &  &  &  \\
+ & CW28 & CW8 & Reserved \\
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{} \\
 \hline
- &  &  &  \\
+AMCTL Insert\newline{}Period Control & CW3 & CW9 & Period0 \\
 \hline
- &  &  &  \\
+ & CW8 & CW10 & Period1 \\
 \hline
- &  &  &  \\
+ & CW9 & CW21 & Reserved \\
 \hline
- &  &  &  \\
+ & CW10 & CW22 & Reserved \\
 \hline
- &  &  &  \\
+ & CW21 & CW23 & Reserved \\
 \hline
- &  &  &  \\
+ & CW22 & CW28 & Reserved \\
 \hline
- &  &  &  \\
+ & CW23 & CW3 & Reserved \\
 \hline
- &  &  &  \\
+ & CW28 & CW8 & Reserved \\
 \hline
- &  &  &  \\
+Remote TX Link\newline{}Width Switch\newline{}Indicator & CW3 & CW9 & Reserved \\
 \hline
- &  &  &  \\
+ & CW8 & CW10 & x1 \\
 \hline
- &  &  &  \\
+ & CW9 & CW21 & x2 \\
 \hline
- &  &  &  \\
+ & CW10 & CW22 & x4 \\
 \hline
- &  &  &  \\
+ & CW21 & CW23 & x8 \\
 \hline
- &  &  &  \\
+ & CW22 & CW28 & Reserved \\
 \hline
- &  &  &  \\
+ & CW23 & CW3 & Reserved \\
 \hline
- &  &  &  \\
+ & CW28 & CW8 & Reserved \\
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+No Command & CW3 & CW9 & No Command \\
 \hline
 \end{longtable}
 
@@ -2675,31 +1294,31 @@ LTB 中的 Reserved bit 要求如下：
 \begin{center}\small 表3-13 DLTB 定义表\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{234pt}|>{\raggedright\arraybackslash}p{234pt}@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
 \hline
-\textbf{\textbf{Symbol} 号} & \textbf{1} \\
+\textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-描述 & \textbf{Link\_ID} \\
+0 & \textbf{Type} \\
 \hline
-0 &  \\
+ & 0xA0: Discovery.\allowbreak{}Active； \\
 \hline
-\textbf{Type} & \textbf{Bits [7:0]:} 0-254, NULL； \\
+ & 0xA1: Discovery.\allowbreak{}Confirm； \\
 \hline
- &  \\
+ & 0xE0: RXEQ\allowbreak{}\_Optimize； \\
 \hline
-0xA0: Discovery.\allowbreak{}Active； & NULL 值是8’hFF。 \\
+ & Others: Reserved。 \\
 \hline
- & 2 \\
+1 & \textbf{Link\_ID} \\
 \hline
-0xA1: Discovery.\allowbreak{}Confirm； & \textbf{Lane\_ID} \\
+ & \textbf{Bits [7:0]:} 0-254, NULL； \\
 \hline
- &  \\
+ & NULL 值是8’hFF。 \\
 \hline
-0xE0: RXEQ\allowbreak{}\_Optimize； & \textbf{Bits [7:0]:} 0-7, NULL； \\
+2 & \textbf{Lane\_ID} \\
 \hline
- &  \\
+ & \textbf{Bits [7:0]:} 0-7, NULL； \\
 \hline
-Others: Reserved。 & NULL 值是8’hFF。 \\
+ & NULL 值是8’hFF。 \\
 \hline
 \end{tabular}
 \end{center}
@@ -2757,23 +1376,23 @@ Others: Reserved。 & NULL 值是8’hFF。 \\
 \begin{center}\small 表3-14 CLTB 定义表\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{213pt}|>{\raggedright\arraybackslash}p{255pt}@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
 \hline
-\textbf{\textbf{Symbol} 号} & \textbf{0xB2: Config.\allowbreak{}Confirm} \\
+\textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-描述 &  \\
+0 & \textbf{Type} \\
 \hline
-0 & Others: Reserved \\
+ & 0xB0: Config.\allowbreak{}Active \\
 \hline
-\textbf{Type} & 1 \\
+ & 0xB1: Config.\allowbreak{}Check \\
 \hline
- & \textbf{Link\_ID} \\
+ & 0xB2: Config.\allowbreak{}Confirm \\
 \hline
-0xB0: Config.\allowbreak{}Active &  \\
+ & Others: Reserved \\
+\hline
+1 & \textbf{Link\_ID} \\
 \hline
  & \textbf{Bits [7:0]:} 0-254, NULL \\
-\hline
-0xB1: Config.\allowbreak{}Check &  \\
 \hline
  & NULL 值为8’hFF \\
 \hline
@@ -2799,31 +1418,31 @@ Others: Reserved。 & NULL 值是8’hFF。 \\
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{179pt}|>{\raggedright\arraybackslash}p{289pt}@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
 \hline
-\textbf{\textbf{Symbol} 号} & \textbf{12} \\
+\textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-描述 & \textbf{Bits [7:0]: CRCL} \\
+7 & Bits [7:0]: Reserved \\
 \hline
-7 &  \\
+8 & Bits [7:0]: Reserved \\
 \hline
-Bits [7:0]: Reserved & CLTB Symbol0-\allowbreak{}Symbol11 的CRC[7:0] \\
+9 & Bits [7:0]: Reserved \\
 \hline
-8 & 13 \\
+10 & Bits [7:0]: Reserved \\
 \hline
-Bits [7:0]: Reserved & \textbf{Bits [7:0]: CRCH} \\
+11 & Bits [7:0]: Reserved \\
 \hline
-9 &  \\
+12 & \textbf{Bits [7:0]: CRCL} \\
 \hline
-Bits [7:0]: Reserved & CLTB Symbol0-\allowbreak{}Symbol11 的CRC[15:8] \\
+ & CLTB Symbol0-\allowbreak{}Symbol11 的CRC[7:0] \\
 \hline
-10 & 14 \\
+13 & \textbf{Bits [7:0]: CRCH} \\
 \hline
-Bits [7:0]: Reserved & 填充0x5A \\
+ & CLTB Symbol0-\allowbreak{}Symbol11 的CRC[15:8] \\
 \hline
-11 & 15 \\
+14 & 填充0x5A \\
 \hline
-Bits [7:0]: Reserved & 填充0x5A \\
+15 & 填充0x5A \\
 \hline
 \end{tabular}
 \end{center}
@@ -2831,23 +1450,23 @@ Bits [7:0]: Reserved & 填充0x5A \\
 \begin{center}\small 表3-15 RLTB 定义表\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{219pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
 \hline
-\textbf{\textbf{Symbol} 号} &  \\
+\textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-描述 & 0xC2: Retrain.\allowbreak{}LP1\allowbreak{}\_PHY\allowbreak{}\_Up \\
+0 & \textbf{Type} \\
 \hline
-0 &  \\
+ & 0xC0: Retrain.\allowbreak{}Active \\
 \hline
-\textbf{Type} & 0xC3: Retrain.\allowbreak{}EQ\allowbreak{}\_Initial \\
+ & 0xC1: Retrain.\allowbreak{}Confirm \\
 \hline
- &  \\
+ & 0xC2: Retrain.\allowbreak{}LP1\allowbreak{}\_PHY\allowbreak{}\_Up \\
 \hline
-0xC0: Retrain.\allowbreak{}Active & Others: Reserved \\
+ & 0xC3: Retrain.\allowbreak{}EQ\allowbreak{}\_Initial \\
 \hline
- & 1 \\
+ & Others: Reserved \\
 \hline
-0xC1: Retrain.\allowbreak{}Confirm & Bits [7:0]: Reserved \\
+1 & Bits [7:0]: Reserved \\
 \hline
 \end{tabular}
 \end{center}
@@ -2907,25 +1526,25 @@ Bits [7:0]: Reserved & 填充0x5A \\
 \begin{center}\small 表3-16 ELTB 定义表\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{222pt}|>{\raggedright\arraybackslash}p{246pt}@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{326pt}@{}|}
 \hline
-\textbf{\textbf{Symbol} 号} & \textbf{Bits [4:0]: Reserved} \\
+\textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-描述 &  \\
+0 & \textbf{Type} \\
 \hline
-0 & \textbf{Bit 5: EQ\_Reject} \\
+ & 0xD0: Equalization \\
 \hline
-\textbf{Type} &  \\
+ & Others: Reserved \\
+\hline
+1 & Bits [4:0]: Reserved \\
+\hline
+ & \textbf{Bit 5: EQ\_Reject} \\
 \hline
  & 1’b0: 接受； \\
 \hline
-0xD0: Equalization &  \\
-\hline
  & 1’b1: 拒绝。 \\
 \hline
-Others: Reserved &  \\
-\hline
-1 & Bits [7:6]: Reserved \\
+ & Bits [7:6]: Reserved \\
 \hline
 \end{tabular}
 \end{center}
@@ -2953,17 +1572,17 @@ Others: Reserved &  \\
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{150pt}|>{\raggedright\arraybackslash}p{318pt}@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
 \hline
-\textbf{\textbf{Symbol} 号} & \textbf{ELTB Symbol0-\allowbreak{}Symbol11 的CRC[15:8]。} \\
+\textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-描述 & 14 \\
+13 & \textbf{Bits [7:0]: CRCH} \\
 \hline
-13 & 填充0x5A \\
+ & ELTB Symbol0-\allowbreak{}Symbol11 的CRC[15:8]。 \\
 \hline
-\textbf{Bits [7:0]: CRCH} & 15 \\
+14 & 填充0x5A \\
 \hline
- & 填充0x5A \\
+15 & 填充0x5A \\
 \hline
 \end{tabular}
 \end{center}
@@ -2989,23 +1608,13 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \begin{center}\small 表3-17 2.\allowbreak{}578125/\allowbreak{}4.\allowbreak{}0 Gbps 的 EEIB 序列（NRZ）\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{159pt}|c|>{\raggedright\arraybackslash}p{258pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Symbol Number}} & \textbf{\textbf{Value}} & \textbf{\textbf{Description}} \\
 \hline
- &  &  &  \\
+0, 2, 4, 6, 8, 10, 12, 14 & 0x00 & 此EEIB 是由8 个0 和8 个1 交织的低频信号。 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+1, 3, 5, 7, 9, 11, 13, 15 & 0xFF &  \\
 \hline
 \end{tabular}
 \end{center}
@@ -3013,23 +1622,13 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \begin{center}\small 表3-18 25.78125 Gbps 的 EEIB 序列（NRZ）\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{159pt}|c|>{\raggedright\arraybackslash}p{259pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Symbol Number}} & \textbf{\textbf{Value}} & \textbf{\textbf{Description}} \\
 \hline
- &  &  &  \\
+0, 1, 2, 3, 8, 9, 10, 11 & 0x00 & 此EEIB 是由32 个0 和32 个1 交织的低频信号。 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+4, 5, 6, 7, 12, 13, 14, 15 & 0xFF &  \\
 \hline
 \end{tabular}
 \end{center}
@@ -3037,13 +1636,13 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \begin{center}\small 表3-19 53.125 Gbps 的 EEIB 序列（PAM4）\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{97pt}|>{\raggedright\arraybackslash}p{159pt}|>{\raggedright\arraybackslash}p{200pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{281pt}|c|>{\raggedright\arraybackslash}p{136pt}@{}|}
 \hline
-\textbf{\textbf{Symbol Number}} & \textbf{0, 1, 2, 3, 4, 5, 6, 7} & \textbf{8, 9, 10, 11, 12, 13, 14, 15} \\
+\textbf{\textbf{Symbol Number}} & \textbf{\textbf{Value}} & \textbf{\textbf{Description}} \\
 \hline
-\textbf{Value} & 0x00 & 0xFF \\
+0, 1, 2, 3, 4, 5, 6, 7 & 0x00 & 32 个UI 电平0 \\
 \hline
-\textbf{Description} & 32 个UI 电平0 & 32 个UI 电平3 \\
+8, 9, 10, 11, 12, 13, 14, 15 & 0xFF & 32 个UI 电平3 \\
 \hline
 \end{tabular}
 \end{center}
@@ -3051,13 +1650,13 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \begin{center}\small 表3-20 106.25 Gbps 的 EEIB 序列（PAM4）\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{152pt}|>{\raggedright\arraybackslash}p{152pt}|>{\raggedright\arraybackslash}p{152pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{198pt}|c|>{\raggedright\arraybackslash}p{198pt}@{}|}
 \hline
-\textbf{\textbf{Symbol Number}} & \textbf{0-15} & \textbf{16-31} \\
+\textbf{\textbf{Symbol Number}} & \textbf{\textbf{Value}} & \textbf{\textbf{Description}} \\
 \hline
-\textbf{Value} & 0x00 & 0xFF \\
+0-15 & 0x00 & 64 个UI 电平0 \\
 \hline
-\textbf{Description} & 64 个UI 电平0 & 64 个UI 电平3 \\
+16-31 & 0xFF & 64 个UI 电平3 \\
 \hline
 \end{tabular}
 \end{center}
@@ -3066,17 +1665,17 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 
 \begin{center}
 \small
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{74pt}|c|c|c|>{\raggedright\arraybackslash}p{79pt}|c|>{\raggedright\arraybackslash}p{79pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{154pt}|c|c|c|c|c|>{\raggedright\arraybackslash}p{165pt}@{}|}
 \hline
-\textbf{\textcolor{ubc0}{\textbf{Symbol Number}}} &  &  &  & \textbf{\textcolor{ubc0}{128 个UI 电平0}} &  &  \\
+\textbf{\textcolor{ubc0}{\textbf{Symbol Number}}} &  &  & \textbf{\textcolor{ubc0}{\textbf{Value}}} &  &  & \textbf{\textcolor{ubc0}{\textbf{Description}}} \\
 \hline
- & \textcolor{ubc0}{\textbf{Description}} &  &  &  &  & \textcolor{ubc0}{0xFF} \\
+ &  &  &  &  &  &  \\
 \hline
- &  &  & \textcolor{ubc0}{0x00} &  &  &  \\
+\textcolor{ubc0}{0-31} &  &  & \textcolor{ubc0}{0x00} &  &  & \textcolor{ubc0}{128 个UI 电平0} \\
 \hline
-\textcolor{ubc0}{\textbf{Value}} &  &  &  &  & \textcolor{ubc0}{32-63} &  \\
+ &  &  &  &  &  &  \\
 \hline
- &  & \textcolor{ubc0}{0-31} &  &  &  & \textcolor{ubc0}{128 个UI 电平3} \\
+\textcolor{ubc0}{32-63} &  &  & \textcolor{ubc0}{0xFF} &  &  & \textcolor{ubc0}{128 个UI 电平3} \\
 \hline
 \end{tabular}
 \end{center}

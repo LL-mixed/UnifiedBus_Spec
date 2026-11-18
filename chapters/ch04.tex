@@ -158,97 +158,28 @@ CRC30 模式下，DLLDP 中 First Block 的前 4 字节为 LPH（Link Packet Hea
 
 LPH 用于存放 DLLDP 的描述和控制信息，包括 DLLDP 的长度、是否返还信用证等信息。DLLDP 第一个 Flit 的格式见图 4-6，根据 Payload 长度不同，Payload[31:0]域段也可能为 BCRC。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{53pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Link Packet Header} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Payload[127:96]} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Payload[95:64]} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Payload[63:32]} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Payload[31:0]/BCRC} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图4-6 DLLDP 第一个 Flit 格式\end{center}
 
@@ -256,188 +187,102 @@ LPH 共占用 4 Bytes，其中各个域段的定义见表 4-1。
 
 \begin{center}\small 表4-1 CRC 模式 LPH 域段\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{265pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{LPH}}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+字节编号 & \textbf{bit} 编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+0 & 7 & CRD & 指示Block 是否返还信用证，1\textcolor{ubc0}{b’’b}0 表示不返还，1\textcolor{ubc0}{b’’b}1\newline{}表示返还，返还粒度在初始化过程中通过协商确定，参数\newline{}初始化协商相关内容见4.4 节。 \\
 \hline
-\endhead
- &  &  &  \\
+ & 6 & ACK & 指示Block 是否释放Retry Buffer 空间，1\textcolor{ubc0}{b’’b}0 表示不释\newline{}放，1\textcolor{ubc0}{b’’b}1 表示释放，释放粒度在初始化过程中通过协商\newline{}确定，参数初始化协商相关内容4.4 节。 \\
 \hline
- &  &  &  \\
+ & 5 & CRD\_VL[3:0] & 指示CRD 域段返还的信用证所对应的VL 编号。 \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 0 & VL[3:0] & Block 的VL 编号，VL 域段值由网络层携带到数据链路层，\newline{}VL 相关内容见4.5 节。 \\
 \hline
- &  &  &  \\
+1 & 7 &  &  \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 3 & CFG[3:0] & 数据链路层通过CFG 域段区分DLLCB 和DLLDP。 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{longtable}{|@{}l|c|>{\raggedright\arraybackslash}p{77pt}|>{\raggedright\arraybackslash}p{258pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{LPH}}} \\
 \hline
 \endfirsthead
 \multicolumn{4}{l}{\small 续表} \\
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{LPH}}} \\
 \hline
 \endhead
- &  &  &  \\
+字节编号 & \textbf{bit} 编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+ & 2 &  & CFG == 0 时为DLLCB，由数据链路层生成并填充；\newline{}CFG == 3/\allowbreak{}4/\allowbreak{}5/\allowbreak{}6/\allowbreak{}7/\allowbreak{}9 时为DLLDP，CFG 域段值由上层\newline{}传递到数据链路层，具体类型由上层定义，链路层不感\newline{}知。\newline{}CFG == 其它，保留。\newline{}注：DLLDP 中的CFG 值不应为0。 \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
+2 & 7 & RT & Routing Type，路由类型。RT 域段值由网络层携带到数\newline{}据链路层，相关内容见5.3.2 节。 \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 & PLENGTH[13:10] & 指示DLLDB 数量：0\textasciitilde{}15 分别指示1\textasciitilde{}16 个DLLDB。 \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 & PLENGTH[9:5] & 指示最后一个DLLDB 的Flit 数：0\textasciitilde{}31 分别指示1\textasciitilde{}32 个\newline{}Flits。 \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
+3 & 7 &  &  \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 & PLENGTH[4:0] & 指示尾DLLDB 中Payload 终止于哪个Flit，同时用于计\newline{}算该Flit中Payload的大小，CRC30、CRC62和Non-CRC\newline{}模式下含义不同。\newline{}CRC30 模式下：\newline{}1.当PLENGTH[4:0]为0\textasciitilde{}15 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload\newline{}大小为PLENGTH[4:0]+1 Bytes；\newline{}2.当PLENGTH[4:0]为16\textasciitilde{}19 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]+1 Bytes；\newline{}3.当PLENGTH[4:0]为24\textasciitilde{}27 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]-11 Bytes；\newline{}4.PLENGTH[4:0]为其它，保留。\newline{}CRC62 模式下：\newline{}1.当PLENGTH[4:0]为0\textasciitilde{}11 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
 \end{longtable}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{292pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{LPH}}} \\
 \hline
- &  &  &  \\
+字节编号 & \textbf{bit} 编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+ &  &  & 大小为PLENGTH[4:0]+1 Bytes；\newline{}2.当PLENGTH[4:0]为16\textasciitilde{}19 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]+1 Bytes；\newline{}3.当PLENGTH[4:0]为20\textasciitilde{}27 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]-11 Bytes；\newline{}4.PLENGTH[4:0]为其它，保留。\newline{}Non-CRC 模式下：\newline{}1.当PLENGTH[4:0]为0\textasciitilde{}15 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload\newline{}大小为PLENGTH[4:0]+1 Bytes；\newline{}2.当PLENGTH[4:0]为17/19 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]+1 Bytes；\newline{}3.当PLENGTH[4:0]为27 时，指示Payload 在DLLDP\newline{}内倒数第二个Flit 位置终结，该Flit 的Payload 大小\newline{}为PLENGTH[4:0]-11 Bytes；\newline{}4.当PLENGTH[4:0]为28\textasciitilde{}30 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload\newline{}大小为PLENGTH[4:0]-11 Bytes；\newline{}5.PLENGTH[4:0]为其它，保留。 \\
 \hline
 \end{tabular}
 \end{center}
@@ -480,91 +325,20 @@ LPH 共占用 4 Bytes，其中各个域段的定义见表 4-1。
 
 LBH（Link Block Header）用于存储 DLLDB 的描述和控制信息，包括是否返还信用证等信息。LBH域段位置见图 4-5，LBH 位于 Middle Block 和 Last Block 的第一个 Flit，Flit 内部格式见图 4-10，根据Payload 长度不同，Payload[31:0]域段也可能为 BCRC。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{51pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{48pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{16}{l}{Link Block Header} & \multicolumn{16}{l}{Payload[143:128]} \\
 \hline
-\endhead
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}
 \vspace{2pt}
@@ -576,89 +350,47 @@ LBH 共 2 Bytes，其中各 bit 含义见表 4-2。
 
 \begin{center}\small 表4-2 CRC 模式 LBH 域段\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{265pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{LBH}}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+字节编号 & \textbf{bit} 编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+0 & 7 & CRD & 指示Block 是否返还信用证，1\textcolor{ubc0}{b’’b}0 表示不返还，1\textcolor{ubc0}{b’’b}1 表示\newline{}返还，返还粒度在初始化过程中通过协商确定，参数初始化协\newline{}商相关内容见4.4 节。若DLLDP 中多个CRD 域段置为1\textcolor{ubc0}{b’’b}1，\newline{}则表示返还多次信用证。 \\
 \hline
-\endhead
- &  &  &  \\
+ & 6 & ACK & 指示Block 是否释放Retry Buffer 空间，1\textcolor{ubc0}{b’’b}0 表示不释放，\newline{}1\textcolor{ubc0}{b’’b}1 表示释放，释放粒度在初始化过程中通过协商确定，参\newline{}数初始化协商相关内容见4.4 节。若DLLDP 中多个ACK 域\newline{}段置为1\textcolor{ubc0}{b’’b}1，则表示多次应答并释放Retry Buffer 空间。 \\
 \hline
- &  &  &  \\
+ & 5 & CRD\_VL[3:0] & 指示CRD 域段返还的信用证所对应的VL 编号。 \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 0 & VL[3:0] & Block 的VL 编号，VL 域段值由网络层携带到数据链路层，VL\newline{}相关内容见4.5 节。 \\
 \hline
- &  &  &  \\
+1 & 7 &  &  \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 3 & CFG[3:0] & 数据链路层通过CFG 域段区分DLLCB 和DLLDP。\newline{}CFG == 0 时为DLLCB，由数据链路层生成并填充；\newline{}CFG == 3/\allowbreak{}4/\allowbreak{}5/\allowbreak{}6/\allowbreak{}7/\allowbreak{}9 时为DLLDP，CFG 域段值由上层传递到\newline{}数据链路层，具体类型由上层定义，链路层不感知。\newline{}CFG == 其它，保留。\newline{}注：DLLDP 中的CFG 值不应为0。 \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 \paragraph{BCRC 格式}
 
@@ -685,208 +417,128 @@ CRC62 模式下，BCRC 域段共 64 bits，其中各 bit 含义见表 4-4。
 \begin{center}\small 表4-3 CRC30 模式 BCRC 域段\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{276pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{BCRC}}} \\
 \hline
- &  &  &  \\
+字节编号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+16 & 7 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+ & 6 & ERROR\_FLAG & 错误Packet标记，仅在DLLDP的最后一个DLLDB有效：\newline{}1’b0：指示此DLLDP为正确的Packet； \\
 \hline
 \end{tabular}
 \end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{270pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{BCRC}}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+字节编号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+ &  &  & 1’b1：指示此DLLDP为错误的Packet。\newline{}ERROR\_FLAG使用方法相关内容见4.8.3节 \\
 \hline
-\endhead
- &  &  &  \\
+ & 5 & CRC30[29:0] & 该域段为30 bits的CRC计算结果，CRC相关内容见\newline{}\textcolor{ubc0}{4.7.24.8.2}节。 \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
+17:19 & 7 &  &  \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 \begin{center}\small 表4-4 CRC6264 模式 BCRC 域段\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{270pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{BCRC}}} \\
 \hline
- &  &  &  \\
+字节编号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+12 & 7 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 6 & ERROR\_FLAG & 错误Packet标记，仅在DLLDP的最后一个DLLDB有效：\newline{}1’b0：指示此DLLDP为正确的Packet；\newline{}1’b1：指示此DLLDP为错误的Packet。\newline{}ERROR\_FLAG使用方法相关内容见4.8.3节 \\
 \hline
- &  &  &  \\
+ & 5 & CRC30[29:0] & 该域段为30 bits的CRC计算结果，CRC相关内容见\newline{}\textcolor{ubc0}{4.7.24.8.2}节。 \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
 \end{tabular}
 \end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{270pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{BCRC}}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+字节编号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+13:15 & 7 &  &  \\
 \hline
-\endhead
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
+16:19 & 7 & CRC32[31:0] & 该域段为32 bits的CRC计算结果，CRC相关内容见\newline{}\textcolor{ubc0}{4.7.24.8.2}节。 \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 \subsubsection{Non-CRC 模式}
 
@@ -900,170 +552,67 @@ Non-CRC 模式 DLLDP 的 First Block 前 4 字节为 LPH，Middle Block 和 Last
 
 Non-CRC 模式下的 LPH、LBH 格式与 CRC 模式一致，LPH 格式见 4.3.2.2.2 节，LBH 格式见 4.3.2.2.3节。见图 4-13，END 域段位于每个 DLLDP 的最后一个 Flit。Flit 格式见图 4-14，Payload 在 DLLDP 的结束位置分别为在 DLLDP 内倒数第二个 Flit 位置终结或者在倒数第一个 Flit 位置终结。如果此 Flit 为DLLDP/\allowbreak{}DLLDB 的第一个 Flit，则携带相应的 LPH/LBH 头部域段。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{45pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Payload/\allowbreak{}Padding} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Payload/\allowbreak{}Padding} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Payload/\allowbreak{}Padding} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Payload/\allowbreak{}Padding} \\
 \hline
- &  &  &  \\
+\multicolumn{24}{l}{Payload/\allowbreak{}Padding} & \multicolumn{8}{l}{END} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图4-14 Non-CRC 模式 DLLDP 最后一个 Flit 格式\end{center}
 
 \begin{center}\small 表4-5 END 域段\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}l|c|>{\centering\arraybackslash}p{65pt}|>{\raggedright\arraybackslash}p{275pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{END}}} \\
 \hline
- &  &  &  \\
+字节编号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+19 & 7 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+ & 6 & ERROR\_FL\newline{}AG & 错误Packet标记：\newline{}●1’b0：指示此DLLDP为正确的Packet； \\
 \hline
 \end{tabular}
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{286pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{END}}} \\
 \hline
- &  &  &  \\
+字节编号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+ &  &  & ●1’b1：指示此DLLDP为错误的Packet。\newline{}ERROR\_FLAG域段用于标记错误Packet，使用方法见4.8.3\newline{}节。 \\
 \hline
- &  &  &  \\
+ & 5 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
 \end{tabular}
 \end{center}
@@ -1090,130 +639,90 @@ LCH（Link Control Header）位于 DLLCB 的头部，域段具体含义见表 4-
 
 \begin{center}\small 表4-6 DLLCB 的 LCH 域段含义\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{longtable}{|@{}l|c|>{\raggedright\arraybackslash}p{145pt}|>{\raggedright\arraybackslash}p{195pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{LCH}}} \\
 \hline
 \endfirsthead
 \multicolumn{4}{l}{\small 续表} \\
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{LCH}}} \\
 \hline
 \endhead
- &  &  &  \\
+字节编号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+0 & 7 & N/A & 固定值1’b0。 \\
 \hline
- &  &  &  \\
+ & 6 & CLENGTH & 指示DLLCB的Flit长度：0\textasciitilde{}31分别指示1\textasciitilde{}32个Flits。 \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 & N/A & 固定值6’b100000。 \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
+1 & 7 &  &  \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 & CFG[3:0] & 数据链路层通过CFG域段区分DLLCB和DLLDP 。\newline{}CFG == 0时为DLLCB，由数据链路层生成并填充；\newline{}CFG == 3/\allowbreak{}4/\allowbreak{}5/\allowbreak{}6/\allowbreak{}7/\allowbreak{}9时为DLLDP，CFG域段值上层传递\newline{}到数据链路层，具体类型由上层定义，链路层不感知。\newline{}CFG == 其它，保留。\newline{}注：DLLCB中的CFG值必定为0。 \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
+2 & 7 & CTRL & 指示DLLCB类型，具体定义见表4-7。 \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 & SUB\_CTRL & 指示DLLCB子类型，具体定义见表4-7。 \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
+3 & 7 & \multicolumn{2}{l}{见4.3.3.2至4.3.3.9具体类型的DLLCB。} \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
 \end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|c|c@{}|}
 \hline
- & \textbf{含义} &  & \textbf{1} \\
+ &  &  & \textbf{\textbf{LCH}} \\
 \hline
- &  &  &  \\
+字节编号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
  & 4 &  &  \\
 \hline
-\textbf{LCH} &  & 2 &  \\
+ & 3 &  &  \\
 \hline
-字节编号 &  &  & 0 \\
+ & 2 &  &  \\
 \hline
-\textbf{bit}编号 &  &  &  \\
+ & 1 &  &  \\
 \hline
-域段名 & 3 &  &  \\
+ & 0 &  &  \\
 \hline
 \end{tabular}
 \end{center}
@@ -1222,101 +731,35 @@ LCH（Link Control Header）位于 DLLCB 的头部，域段具体含义见表 4-
 
 \begin{center}\small 表4-7 DLLCB 类型\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{194pt}|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{DLLCB}}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+\textbf{DLLCB} 类型 & \textbf{CTRL} & \textbf{SUB\_CTRL} & 含义 \\
 \hline
- &  &  &  \\
+Null Block & 4’b0000 & 4’b0000 & 见4.3.3.2 节 \\
 \hline
-\endhead
- &  &  &  \\
+No\allowbreak{}\_Operation Block & 4’b0000 & 4’b0001 & 见4.3.3.3 节 \\
 \hline
- &  &  &  \\
+Retry\_Idle Block & 4’b0001 & 4’b0000 & 见4.3.3.4 节 \\
 \hline
- &  &  &  \\
+Retry\_Req Block & 4’b0001 & 4’b0001 &  \\
 \hline
- &  &  &  \\
+Retry\_Ack Block & 4’b0001 & 4’b0010 &  \\
 \hline
- &  &  &  \\
+Crd\_Ack Block & 4’b0010 & 4’b0100 & 见4.3.3.5 节 \\
 \hline
- &  &  &  \\
+Param\allowbreak{}\_Exchg Block & 4’b0011 & 4’b0000 & 见4.3.3.6 节 \\
 \hline
- &  &  &  \\
+Lane\allowbreak{}\_Manage Block & 4’b0100 & 4’b0001 & 见4.3.3.7 节 \\
 \hline
- &  &  &  \\
+Block\allowbreak{}\_Mode\allowbreak{}\_Chg Block & 4’b0101 & 4’b0000 & 见4.3.3.8 节 \\
 \hline
- &  &  &  \\
+Init Block & 4’b1100 & 4’b1000 & 见4.3.3.9 节 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 见图 4-15 和图 4-16，在 CRC 和 Non-CRC 两种不同模式下，头部 LCH 域段格式一致，仅尾部有所区别。后续默认以 CRC 模式下的 DLLCB 格式举例，Non-CRC 模式只需将最后一个 Flit 的尾部替换，尾部区别如下：
 
@@ -1335,109 +778,28 @@ Retry\allowbreak{}\_Ack\allowbreak{}\_Set（重传应答序列）> Retry\allowbr
 
 Null Block 是在数据链路层无 DLLDP 传输时，即链路空闲时发送的 Block，对端接收到 Null Block 后直接将其丢弃。Null Block 的发送和丢弃可以实现在链路层或物理层，与实现相关，此处不做限定。Null Block 长度为 1 Flit，格式见图 4-17。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{27pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1  &  0 \\
 \hline
- &  &  &  \\
+0\newline{}b\newline{}'\newline{}1 & \multicolumn{5}{l}{CLENGTH} & \multicolumn{6}{l}{6’b100000} & \multicolumn{4}{l}{CFG} & \multicolumn{4}{l}{CTRL} & \multicolumn{4}{l}{SUB\_CTRL} & \multicolumn{8}{l}{Reserved} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{BCRC} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图4-17 CRC 模式 Null Block 格式\end{center}
 
@@ -1453,109 +815,28 @@ Null Block 是在数据链路层无 DLLDP 传输时，即链路空闲时发送�
 
 No\allowbreak{}\_Operation Block（NOB）\textcolor{ubc0}{用于实现包率控制，具体使用方式见 4.7 节。是在发送小包（这里的小}\textcolor{ubc0}{包指长度小于 PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL 的 DLLDP 包）时填充的 Block，由于接收端小包处理速率有限，}\textcolor{ubc0}{需要发送端降低小包发送速率，否则会出现流量激增导致接收端无法处理的情况。小包大小可根据实际业}\textcolor{ubc0}{务场景定义。发送方在小包后面紧跟着填充若干 NOB，以满足 Init Block 中的 PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL}\textcolor{ubc0}{域段规定的连续两个 DLLDP 间的最小间隔；接收方数据链路层收到 NOB 后将其丢弃。}NOB 发送时会在本端的 Retry Buffer 中保存，长度为 1 Flit，格式见图 4-18\textcolor{ubc0}{，接收方数据链路层收到 NOB 后将其丢弃。：}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{27pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1  &  0 \\
 \hline
- &  &  &  \\
+0\newline{}b\newline{}'\newline{}1 & \multicolumn{5}{l}{CLENGTH} & \multicolumn{6}{l}{6’b100000} & \multicolumn{4}{l}{CFG} & \multicolumn{4}{l}{CTRL} & \multicolumn{4}{l}{SUB\_CTRL} & \multicolumn{8}{l}{Reserved} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{BCRC} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图4-18 CRC 模式 NOB 格式\end{center}
 
@@ -1573,109 +854,28 @@ No\allowbreak{}\_Operation Block（NOB）\textcolor{ubc0}{用于实现包率控�
 
 Retry\_Idle Block 用于隔离 DLLDP 和 Retry\allowbreak{}\_Req/\allowbreak{}Retry\allowbreak{}\_Ack Block，防止接收端误将 Payload 识别为Retry\allowbreak{}\_Req/\allowbreak{}Retry\allowbreak{}\_Ack Block 导致处理错误。Retry\_Idle Block 长度为 1 Flit。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{27pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1  &  0 \\
 \hline
- &  &  &  \\
+0\newline{}b\newline{}'\newline{}1 & \multicolumn{5}{l}{CLENGTH} & \multicolumn{6}{l}{6’b100000} & \multicolumn{4}{l}{CFG} & \multicolumn{4}{l}{CTRL} & \multicolumn{4}{l}{SUB\_CTRL} & \multicolumn{8}{l}{Reserved} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{BCRC} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图4-19 CRC 模式 Retry\_Idle Block 格式\end{center}
 
@@ -1719,115 +919,28 @@ b01' CFG CTRL SUB\_CTRL Reserved
 
 Retry\_Ack Block 用于向对端返回重传应答，长度为 1 Flit。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{27pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+0\newline{}b\newline{}'\newline{}1 & \multicolumn{5}{l}{CLENGTH} & \multicolumn{6}{l}{6’b100000} & \multicolumn{4}{l}{CFG} & \multicolumn{4}{l}{CTRL} & \multicolumn{4}{l}{SUB\_CTRL} & \multicolumn{8}{l}{Reserved} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{8}{l}{Reserved} & \multicolumn{8}{l}{NUM\_RETRY} & \multicolumn{16}{l}{NumFreeBuf} \\
 \hline
- &  &  &  \\
+\multicolumn{16}{l}{RdPtr} & \multicolumn{16}{l}{WrPtr} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{BCRC} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图4-21 CRC 模式 Retry\_Ack Block 格式\end{center}
 
@@ -1878,7 +991,7 @@ b01'
 \item CTRL 值为 4’b0010，SUB\_CTRL 值为 4’b0100，表示 DLLCB 类型为 Crd\_Ack Block，其它类型见表 4-7；
 \item SD：SEND\_DONE，初始化信用证发送完成标志，1’b1 表示初始化信用证发送完成；1’b0 表示初始化信用证发送未完成。只有在 Type==1’b1 时此域段有效，Type 域段定义见下文 T 域段的描述；
 \item T：Type，信用证类型。1’b1 表示携带的是初始化信用证；1’b0 表示返还的是非初始化信用证。初始化阶段，可能需要发送多个 Crd\_Ack Block，当 SEND\_DONE==1’b1 且 Type==1’b1 时，指示发送的是最后一个 Crd\_Ack Block；
-\item ACK\_NUM ：位宽 16 bits ，指示 Retry Buffer 空间释放数量。 ACK\_NUM 对应粒度由CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，释放空间大小为 ACK\_NUM*CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 个 Flits，CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 大小在初始化中协商，参数初始化协商相关内容见 4.4 节；
+\item ACK\_NUM ：位宽 16 bits ，指示 Retry Buffer 空间释放数量。 ACK\_NUM 对应粒度由CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，释放空间大小为 ACK\allowbreak{}\_NUM*\allowbreak{}CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 个 Flits，CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 大小在初始化中协商，参数初始化协商相关内容见 4.4 节；
 \item 信用证数量分别为CRD\_NUM：共 96 bits\{Crd\allowbreak{}\_num\allowbreak{}\_VL15,，每 6 bits 表示一个 Crd\allowbreak{}\_num\allowbreak{}\_VL14,VL 携带或返还的信用证数量， ⋯⋯, Crd\allowbreak{}\_num\allowbreak{}\_VL0\}16 个。信用证粒度由VL 携带或返还的
 \end{enumerate}
 
@@ -1888,297 +1001,78 @@ CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，每个
 
 此 Block 专门为网络层提供服务，用于交换邻居通告信息。当数据链路层进入 DLL\_Normal 状态后，如果本端设备仍然需要和对端设备进行信息交互，数据链路层支持通过传输 Param\allowbreak{}\_Exchg Block 来进行信息交互。Param\allowbreak{}\_Exchg Block 长度为 1\textasciitilde{}32 个 Flits，假设某 Param\allowbreak{}\_Exchg Block 的 Flit 数为 N，格式如下图 4-24 到图 4-26。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{64pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1  &  0 \\
 \hline
- &  &  &  \\
+0\newline{}b\newline{}'\newline{}1 & \multicolumn{5}{l}{CLENGTH} & \multicolumn{6}{l}{6’b100000} & \multicolumn{4}{l}{CFG} & \multicolumn{4}{l}{CTRL} & \multicolumn{4}{l}{SUB\_CTRL} & \multicolumn{8}{l}{Reserved} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{PARAM\allowbreak{}\_EXCHG\allowbreak{}\_DATA[31:0]} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图4-24 CRC 模式 Param\allowbreak{}\_Exchg Block 格式 Flit0\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{64pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{PARAM\allowbreak{}\_EXCHG\allowbreak{}\_DATA[31:0]} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图4-25 CRC 模式 Param\allowbreak{}\_Exchg Block 格式 Flit1\textasciitilde{}Flit(N-2)\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{64pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{PARAM\allowbreak{}\_EXCHG\allowbreak{}\_DATA[31:0]} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Reserved} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{BCRC} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图4-26 CRC 模式 Param\allowbreak{}\_Exchg Block 格式 Flit(N-1)\end{center}
 
@@ -2195,103 +1089,22 @@ CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，每个
 
 UB 物理层支持动态升降 Lane 功能：本端物理层向本端数据链路层发起 Lane 切换请求，触发本端数据链路层通过 Lane\allowbreak{}\_Manage Block（LM Block）给两端的物理层传输动态升降 Lane 命令，详细流程见3.4.2.3 节。Lane\allowbreak{}\_Manage Block 长度为 1 Flit，格式如下图 4-27。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{32pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1  & 0 \\
 \hline
- &  &  &  \\
+0\newline{}b\newline{}'\newline{}1 & \multicolumn{5}{l}{CLENGTH} & \multicolumn{6}{l}{6’b100000} & \multicolumn{4}{l}{CFG} & \multicolumn{4}{l}{CTRL} & \multicolumn{4}{l}{SUB\_CTRL} & \multicolumn{8}{l}{Reserved} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{CMD[63:32]} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}
 \vspace{2pt}
@@ -2310,193 +1123,107 @@ UB 物理层支持动态升降 Lane 功能：本端物理层向本端数据链�
 
 \begin{center}\small 表4-8 CMD 域段\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{54pt}|c|c|>{\raggedright\arraybackslash}p{276pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{CMD}}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+字节编号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+0（对应\newline{}CMD[63:5\newline{}6]） & 7 & REQ\_ID & 切换Link Width请求标识，固定值为0x5。 \\
 \hline
-\endhead
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 2 & Power\_Down & 请求关闭所有Lane，1\textcolor{ubc0}{b’’b}1有效。 \\
 \hline
- &  &  &  \\
+ & 1 & Change\_RLW & 请求切换RLW（RX\allowbreak{}\_Link\allowbreak{}\_Width），1\textcolor{ubc0}{b’’b}1有效。 \\
 \hline
- &  &  &  \\
+ & 0 & Change\_TLW & 请求切换TLW（TX\allowbreak{}\_Link\allowbreak{}\_Width），1\textcolor{ubc0}{b’’b}1有效。 \\
 \hline
- &  &  &  \\
+1（对应\newline{}CMD[55:4\newline{}8]） & 7 & RSP\_ID & 响应标识，固定值为0xA。 \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 2 & RX\_Lane\_Up & 用于应答升Lane完成，1’b1表示升Lane完成。 \\
 \hline
- &  &  &  \\
+ & 1 & RSP\_RLW & 切换RLW请求的响应，1\textcolor{ubc0}{b’’b}0NAK，1\textcolor{ubc0}{b’’b}1ACK。 \\
 \hline
- &  &  &  \\
+ & 0 & RSP\_TLW & 切换TLW请求的响应，1\textcolor{ubc0}{b’’b}0NAK，1\textcolor{ubc0}{b’’b}1ACK。 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{76pt}|c|c|>{\raggedright\arraybackslash}p{264pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{CMD}}} \\
 \hline
 \endfirsthead
 \multicolumn{4}{l}{\small 续表} \\
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{CMD}}} \\
 \hline
 \endhead
- &  &  &  \\
+字节编号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+2（对应\newline{}CMD[47:4\newline{}0]） & 7 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 & TLW & 6’b000001：TLW值为X1；\newline{}6’b000010：TLW值为X2；\newline{}6’b000100：TLW值为X4；\newline{}6’b001000：TLW值为X8；\newline{}其它值：保留。 \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
+3（对应\newline{}CMD[39:3\newline{}2]） & 7 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 & RLW & 6’b000001：RLW值为X1；\newline{}6’b000010：RLW值为X2；\newline{}6’b000100：RLW值为X4；\newline{}6’b001000：RLW值为X8；\newline{}其它值：保留。 \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
- &  &  &  \\
+4:7（对应\newline{}CMD[31:2\newline{}4]：\newline{}CMD[7:0]） & 7 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 6 &  &  \\
 \hline
- &  &  &  \\
+ & 5 &  &  \\
 \hline
- &  &  &  \\
+ & 4 &  &  \\
 \hline
- &  &  &  \\
+ & 3 &  &  \\
 \hline
- &  &  &  \\
+ & 2 &  &  \\
 \hline
- &  &  &  \\
+ & 1 &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+ & 0 &  &  \\
 \hline
 \end{longtable}
 
@@ -2653,291 +1380,112 @@ Init Block 中 Flit0\textasciitilde{}\textcolor{ubc0}{Flit3Flit4} 携带了初�
 
 \begin{center}\small 表4-9 Init Block 域段信息\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{76pt}|>{\raggedright\arraybackslash}p{253pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{Init Block}}} \\
+\hline
+\textbf{Flit}号 & \textbf{bit}编号 & 域段名 & 含义 \\
+\hline
+0 & 127:104 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
+\hline
+ & 103:88 & FEATURE\_ID & 数据链路层协议版本号，本规范支持的值为1。 \\
+\hline
+ & 87:81 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
+\hline
+ & 80 & RXBUF\allowbreak{}\_VL\allowbreak{}\_SHARE & Receive Buffer是否支持VL共享，1’b1：支持；1’b0：不支\newline{}持。 \\
+\hline
+ & 79:72 & DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_\newline{}SIZE & DLLDP支持通过LPH/LBH的ACK域段释放Retry Buffer空\newline{}间，释放的粒度通过DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE协商确定\newline{}（单位：Flit）。每bit对应一个Flit数量，分别为\newline{}\{128,64,32,16,8,4,2,1\}。 \\
+\hline
+ & 71:64 & CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_\newline{}SIZE & Crd\_Ack Block支持通过ACK\_NUM域段释放Retry Buffer\newline{}空间，释放粒度通过CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE协商确定\newline{}（单位：Flit）。每bit对应一个Flit数量，分别为\newline{}\{128,64,32,16,8,4,2,1\}。 \\
+\hline
+ & 63:56 & FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE & 支持信用流控最小单元Cell对应的Flit数量：每bit对应一个\newline{}Flit数量，分别为\{128,64,32,16,8,4,2,1\}。 \\
+\hline
+ & 55:40 & VL\_ENABLE & 支持启用的最多16个虚拟通道，bit0\textasciitilde{}bit15分别对应\newline{}VL0\textasciitilde{}VL15，必须启用VL0。1’b1：表示支持启用此VL；1’b0：\newline{}表示不支持启用此VL。 \\
+\hline
+ & 39:32 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
+\hline
+ & 31:16 & RETRY\allowbreak{}\_BUF\allowbreak{}\_DEPTH & Retry Buffer深度（该域段不需要进行协商，直接设置为接\newline{}收到的数值即可）。Retry Buffer size等于\newline{}RETRY\allowbreak{}\_BUF\allowbreak{}\_DEPTH+1，单位：Flit。 \\
+\hline
+ & 15:0 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{longtable}{|@{}l|c|>{\raggedright\arraybackslash}p{83pt}|>{\raggedright\arraybackslash}p{247pt}@{}|}
+\hline
+\multicolumn{4}{l}{\textbf{\textbf{Init Block}}} \\
 \hline
 \endfirsthead
 \multicolumn{4}{l}{\small 续表} \\
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{Init Block}}} \\
 \hline
 \endhead
- &  &  &  \\
+\textbf{Flit}号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+1 & 159:128 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 127:16 & CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[111:0] & Crd\_Ack Block支持通过CRD\_NUM域段返还各个VL返还\newline{}信用证，其中VL0\textasciitilde{}VL13的信用证返还粒度通过\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[111:0]协商确定（单位\newline{}Cell）。每个Byte对应一个VL的信用证返还粒度\newline{}\{CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL13,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL12,⋯⋯,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL0 \}。Byte内每bit对应一\newline{}个Cell数量，分别为\{128,64,32,16,8,4,2,1\}。 \\
 \hline
- &  &  &  \\
+ & 15:0 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+2 & 159:128 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 127:32 & DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[95:0] & DLLDP支持通过LPH/LBH的CRD域段返还某个VL的信用\newline{}证，其中VL0\textasciitilde{}VL11的信用证返还粒度通过\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[95:0]协商确定（单位\newline{}Cell）。每个Byte对应一个VL的信用证返还粒度\newline{}\{DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL11,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL10,⋯⋯,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL0 \}。Byte内每bit对应一\newline{}个Cell数量，分别为\{128,64,32,16,8,4,2,1\}。 \\
 \hline
- &  &  &  \\
+ & 31:16 & CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[127:112] & Crd\_Ack Block支持通过CRD\_NUM域段返还各个VL的信\newline{}用证，其中VL14\textasciitilde{}VL15的信用证返还粒度通过\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[127:112]协商确定（单位\newline{}Cell）。每个Byte对应一个VL的信用证返还粒度\newline{}\{CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL15,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL14 \}。Byte内每bit对应\newline{}一个Cell数量，分别为\{128,64,32,16,8,4,2,1\}。 \\
 \hline
- &  &  &  \\
+ & 15:0 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+3 & 159:56 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+ & 55:48 & PACKET\allowbreak{}\_MIN\allowbreak{}\_INTER\newline{}VAL & 接收端支持接收到的连续两个DLLDP间的最小间隔，该域\newline{}段的值即为最小间隔值，指当前DLLDP的首Flit到下一个\newline{}DLLDP首Flit之间的间隔（不包含下一个DLLDP的首Flit）。\newline{}单位：Flit。（该域段不需要进行协商，直接设置为接收到\newline{}的数值即可） \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+ & 47:16 & DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[127:96] & DLLDP支持通过LPH/LBH的CRD域段返还某个VL的信用\newline{}证，其中VL12\textasciitilde{}VL15的信用证返还粒度通过\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[127:96]协商确定（单位\newline{}Cell）。每个byte对应一个VL的信用证返还粒度 \\
 \hline
 \end{longtable}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{59pt}|c|>{\raggedright\arraybackslash}p{86pt}|>{\raggedright\arraybackslash}p{248pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textbf{Init Block}}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+\textbf{Flit}号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  &  \\
+ &  &  & \{DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL15,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL14,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL13,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL12\}。Byte内每bit对应\newline{}一个Cell数量，分别为\{128,64,32,16,8,4,2,1\}。 \\
 \hline
-\endhead
- &  &  &  \\
+ & 15:0 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+\textcolor{ubc0}{4} & \textcolor{ubc0}{159:128} & \textcolor{ubc0}{Reserved} & \textcolor{ubc0}{保留字段，发送端默认填0，接收端忽略。} \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{127} & \textcolor{ubc0}{PACKET\allowbreak{}\_RATE\allowbreak{}\_CO}\newline{}\textcolor{ubc0}{NTROL\_MODE} & \begin{itemize}[leftmargin=1.4em,itemsep=0pt,parsep=0pt]
+\item 1’b0：静态包率控制模式；
+\item 1’b1：动态包率控制模式。
+\end{itemize} \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{126:80} & \textcolor{ubc0}{Reserved} & \textcolor{ubc0}{保留字段，发送端默认填0，接收端忽略。} \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{79:72} & \textcolor{ubc0}{DEVICE\allowbreak{}\_DU\allowbreak{}\_LENGT}\newline{}\textcolor{ubc0}{H} & \textcolor{ubc0}{设备内部数据单元长度，见4.7.2节。} \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{71:64} & \textcolor{ubc0}{AVERAGE\allowbreak{}\_DU\allowbreak{}\_LEN}\newline{}\textcolor{ubc0}{GTH} & \textcolor{ubc0}{平均数据单元长度，见4.7.2节。} \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{63:56} & \textcolor{ubc0}{Reserved} & \textcolor{ubc0}{保留字段，发送端默认填0，接收端忽略。} \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{55:48} & \textcolor{ubc0}{AVERAGE\allowbreak{}\_PACKET\_}\newline{}\textcolor{ubc0}{LENGTH} & \textcolor{ubc0}{平均包长度，见4.7.2节} \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{47:32} & \textcolor{ubc0}{Reserved} & \textcolor{ubc0}{保留字段，发送端默认填0，接收端忽略。} \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{31:16} & \textcolor{ubc0}{PACKET\allowbreak{}\_BURST\allowbreak{}\_SI}\newline{}\textcolor{ubc0}{ZE} & \textcolor{ubc0}{接收端能支持突发的Flit个数，见4.7.2节。} \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{15:0} & \textcolor{ubc0}{Reserved} & \textcolor{ubc0}{保留字段，发送端默认填0，接收端忽略。} \\
 \hline
- &  &  &  \\
+\textcolor{ubc0}{45}\textasciitilde{}N-\newline{}2 & 159:0 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
+N-1 & 159:32 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
-
-\begin{longtable}{|@{}l|c|c|c@{}|}
-\hline
- &  &  &  \\
-\hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
-\hline
- &  &  &  \\
-\hline
-\endhead
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 注：协议中定义的初始化参数内容必须在 Init Block 中发给对端链路层，不允许只发送部分初始化参数内容。
 
@@ -3252,9 +1800,9 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 \textcolor{ubc0}{注 2：AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH 以及 AVERAGE\allowbreak{}\_DU\allowbreak{}\_LENGTH 与设备的包处理能力、数据单元处理能力、链}\textcolor{ubc0}{路层满载运行带宽相关，由厂家实现决定。此处给出一种 AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH 以及 AVERAGE\allowbreak{}\_DU\allowbreak{}\_LENGTH}\textcolor{ubc0}{的计算方法示例。}
 
-\textcolor{ubc0}{假设设备接口物理层速率为 X 且 FEC 模式配置为 RS(128,120)，在扣除 FEC 以及 AMCTL 所占据的开销带宽后，数}\textcolor{ubc0}{据链路层能使用的最大带宽为 X*120/128*6656/6696。假设设备的包处理能力是 Y，则 AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH 为}\textcolor{ubc0}{[(X*120/128*6656/6696)/Y]，计算结果按 Flit 向上取整。}
+\textcolor{ubc0}{假设设备接口物理层速率为 X 且 FEC 模式配置为 RS(128,120)，在扣除 FEC 以及 AMCTL 所占据的开销带宽后，数}\textcolor{ubc0}{据链路层能使用的最大带宽为 X*\allowbreak{}120/\allowbreak{}128*\allowbreak{}6656/\allowbreak{}6696。假设设备的包处理能力是 Y，则 AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH 为}\textcolor{ubc0}{[(X*\allowbreak{}120/\allowbreak{}128*\allowbreak{}6656/\allowbreak{}6696)/Y]，计算结果按 Flit 向上取整。}
 
-\textcolor{ubc0}{同理，假设设备的数据单元处理能力是 Z，则 AVERAGE\allowbreak{}\_DU\allowbreak{}\_LENGTH 为[(X*120/128*6656/6696)/Z]，计算结果按}\textcolor{ubc0}{Flit 向上取整。}
+\textcolor{ubc0}{同理，假设设备的数据单元处理能力是 Z，则 AVERAGE\allowbreak{}\_DU\allowbreak{}\_LENGTH 为[(X*\allowbreak{}120/\allowbreak{}128*\allowbreak{}6656/\allowbreak{}6696)/Z]，计算结果按}\textcolor{ubc0}{Flit 向上取整。}
 
 \subsection{包率控制规则}
 
@@ -3451,7 +1999,7 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 
 \begin{enumerate}[label=\arabic*.]
 \item 基于 DLLDP 的随路 ACK 机制：即通过置位本端发送方向的 DLLDP 的 LPH.ACK 域段，或置位DLLDP 中 DLLDB 的 LBH.ACK 域段，通知对端释放数量为 DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 个 Flits的 Retry Buffer 空间；
-\item 基于 Crd\_Ack Block 的 ACK 机制：即发送 Crd\_Ack Block，通过其 ACK\_NUM 域段通知对端释放 ACK\_NUM*CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 个 Flits 的 Retry Buffer 空间。
+\item 基于 Crd\_Ack Block 的 ACK 机制：即发送 Crd\_Ack Block，通过其 ACK\_NUM 域段通知对端释放 ACK\allowbreak{}\_NUM*\allowbreak{}CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 个 Flits 的 Retry Buffer 空间。
 \end{enumerate}
 
 \paragraph{Retry Buffer 预防互锁}
@@ -3657,7 +2205,7 @@ NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD 建议阈值为 15，NUM\allowbr
 \begin{enumerate}[label=\arabic*.]
 \item 若数据链路层发起 Retry\allowbreak{}\_Req\allowbreak{}\_Set 后长时间未收到 Retry\allowbreak{}\_Ack\allowbreak{}\_Set，即发送端等待 Retry\allowbreak{}\_Ack\allowbreak{}\_Set超时，应上报 DL Retry ACK Timeout 错误；
 \item 若数据链路层对相同的 RcvPtr 重传 NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD 次后仍然重传失败，即重传超次，应上报 DL Retry Rollover 错误；
-\item 若数据链路层尝试 NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD*NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT\allowbreak{}\_THRESHOLD 次重传后仍然重传失败，重传请求状态机进入 ERROR 状态，应上报 DL Retry Error 错误；
+\item 若数据链路层尝试 NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD*\allowbreak{}NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT\allowbreak{}\_THRESHOLD 次重传后仍然重传失败，重传请求状态机进入 ERROR 状态，应上报 DL Retry Error 错误；
 \item 若数据链路层接收到 ACK 导致 Retry Buffer 的 NumFreeBuf 参数溢出，应上报 DL Protocol Error错误。
 \end{enumerate}
 

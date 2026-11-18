@@ -22,13 +22,13 @@
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x2C \\
+Slice Used Size & 0x2C \\
 \hline
 \end{tabular}
 \end{center}
@@ -142,79 +142,23 @@ Vendor ID & 127:112 & 厂商唯一标识 & RO & 0xE & HwInit \\
 \end{tabular}
 \end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{53pt}|c|>{\raggedright\arraybackslash}p{129pt}|c|>{\centering\arraybackslash}p{62pt}|>{\centering\arraybackslash}p{40pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+Device ID & 111:96 & 设备标识，由厂商自定义 & RO &  & HwInit \\
 \hline
- &  &  &  \\
+Version & 95:92 & 设备版本号，由厂商自定义。 & RO &  & HwInit \\
 \hline
-\endhead
- &  &  &  \\
+Type & 91:88 & 描述设备的类型，见C.1 节。 & RO &  & HwInit \\
 \hline
- &  &  &  \\
+Reserved & 87:64 & 保留 & RO &  & HwInit \\
 \hline
- &  &  &  \\
+Sequence\newline{}Number & 63:0 & 序列号，由厂商自定义 & RO &  & HwInit \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 \subsection{EID}
 
@@ -455,13 +399,13 @@ UCNA & 23:0 & User 的CNA & RW & 0x2B & 24’b0 \\
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{187pt}|>{\raggedright\arraybackslash}p{281pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{202pt}|>{\raggedright\arraybackslash}p{266pt}@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 基于Slot Number 填写 \\
+Slice Used Size & 基于Slot Number 填写 \\
 \hline
 \end{tabular}
 \end{center}
@@ -602,13 +546,13 @@ PDSC\_ST & 0 & 设备在位检测状态变化状态\newline{}0b：设备在位�
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x00} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x00 \\
 \hline
-Slice Version & 0x1E \\
+Slice Used Size & 0x1E \\
 \hline
 \end{tabular}
 \end{center}
@@ -751,11 +695,16 @@ Block Align Unlock & 1 & Block 失去锁定。 & RW1CS\allowbreak{}\_DE0\allowbr
 \end{tabular}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{94pt}|>{\centering\arraybackslash}p{45pt}|>{\raggedright\arraybackslash}p{103pt}|c|>{\centering\arraybackslash}p{62pt}|>{\centering\arraybackslash}p{40pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{94pt}|>{\centering\arraybackslash}p{45pt}|>{\raggedright\arraybackslash}p{103pt}|c|>{\centering\arraybackslash}p{62pt}|>{\centering\arraybackslash}p{40pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
 Elasticity Buffer\newline{}Overflow/\allowbreak{}Underflow & 2 & 弹性Buffer 上溢出\newline{}或下溢出。 & RW1CS\allowbreak{}\_DE0\allowbreak{}\_EO & 0x18 & 0x0 \\
 \hline
 Loss of\newline{}Lane-\allowbreak{}to-\allowbreak{}Lane\newline{}Deskew & 3 & Lane 间的Deskew\newline{}失锁。 & RW1CS\allowbreak{}\_DE0\allowbreak{}\_EO & 0x18 & 0x0 \\
@@ -792,8 +741,7 @@ DL Retry Rollover & 19 & DL 重传相同RcvPtr\newline{}的Packet 超次。 & RW
 \hline
 DL Protocol Error & 20 & 数据链路层协议错\newline{}误。\newline{}此错误被配置为CE\newline{}错误时，此寄存器才 & RW1CS\allowbreak{}\_DE0\allowbreak{}\_EO & 0x18 & 0x0 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{102pt}|>{\centering\arraybackslash}p{45pt}|>{\raggedright\arraybackslash}p{92pt}|c|>{\centering\arraybackslash}p{63pt}|>{\centering\arraybackslash}p{41pt}@{}|}
@@ -844,11 +792,17 @@ LTB CRC Error\newline{}Mask & 5 & LTB CRC 校验错误屏蔽寄 & RW\_DE0\_\newl
 \end{tabular}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{89pt}|>{\centering\arraybackslash}p{45pt}|>{\raggedright\arraybackslash}p{130pt}|>{\centering\arraybackslash}p{50pt}|>{\centering\arraybackslash}p{63pt}|>{\centering\arraybackslash}p{41pt}@{}|}
+\setlength{\tabcolsep}{5.6pt}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{89pt}|>{\centering\arraybackslash}p{45pt}|>{\raggedright\arraybackslash}p{130pt}|>{\centering\arraybackslash}p{50pt}|>{\centering\arraybackslash}p{63pt}|>{\centering\arraybackslash}p{41pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
  &  & 存器。 &  &  &  \\
 \hline
 Link speed reduce\newline{}Error Mask & 6 & 出现非预期的降速事件错误\newline{}屏蔽寄存器。 & RW\_DE0\_\newline{}EO & 0x1A & 0x0 \\
@@ -883,8 +837,8 @@ DL Protocol Error\newline{}Mask & 20 & 数据链路层协议错误屏蔽寄\newl
 \hline
 DL Retry Error\newline{}Mask & 21 & 重传过程发生异常，重传机制\newline{}无法恢复错误屏蔽寄存器。\newline{}此错误被配置为CE 错误时，\newline{}此寄存器才生效。 & RW\_DE0\_\newline{}EO & 0x1A & 0x1 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
+\setlength{\tabcolsep}{6pt}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{85pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{130pt}|>{\centering\arraybackslash}p{51pt}|>{\centering\arraybackslash}p{65pt}|>{\centering\arraybackslash}p{42pt}@{}|}
@@ -935,13 +889,13 @@ Correctable\newline{}Error Severity & 63:0 & 控制Correctable Status 中\newlin
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x00} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x00 \\
 \hline
-Slice Version & 0x31 \\
+Slice Used Size & 0x31 \\
 \hline
 \end{tabular}
 \end{center}
@@ -1061,13 +1015,13 @@ Vendor Defined\newline{}Error Information & 63:0 & 厂商自定义的异常信�
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x00} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x00 \\
 \hline
-Slice Version & 0x1B \\
+Slice Used Size & 0x1B \\
 \hline
 \end{tabular}
 \end{center}
@@ -1486,13 +1440,13 @@ CFG1\_BASIC 只有一个 Slice，整体结构如下图所示：
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x30 \\
+Slice Used Size & 0x30 \\
 \hline
 \end{tabular}
 \end{center}
@@ -1899,13 +1853,13 @@ dev\allowbreak{}\_rs\allowbreak{}\_access\allowbreak{}\_en & 0 & 访问资源空
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x25 \\
+Slice Used Size & 0x25 \\
 \hline
 \end{tabular}
 \end{center}
@@ -2094,51 +2048,15 @@ cmdq\_rd\_i\newline{}dx & 10:0 & CMDQ 读索引\newline{}rd\_idx[10:QS+1] is res
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{54pt}|>{\centering\arraybackslash}p{45pt}|>{\raggedright\arraybackslash}p{157pt}|c|>{\centering\arraybackslash}p{62pt}|>{\centering\arraybackslash}p{41pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
- &  &  &  \\
+RSVD & 63:48 & Reserved & RO\_DE0\_EO & 0x13 & - \\
 \hline
- &  &  &  \\
+cmdq\_base\newline{}\_addr & 47:6 & CMDQ 队列起始地址的[47:6]\newline{}注：当\newline{}DECODER\allowbreak{}\_CMDQ\allowbreak{}\_CFG.\allowbreak{}cmdq\allowbreak{}\_en 值\newline{}为0 时\textcolor{ubc0}{，,}该域段属性为RW\textcolor{ubc0}{，,}否则为\newline{}RO & RW\_DE0\_EO &  & 42’b0 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+RSVD & 5:0 & Reserved & RO\_DE0\_EO &  &  \\
 \hline
 \end{tabular}
 \end{center}
@@ -2216,51 +2134,15 @@ eventq\allowbreak{}\_rd\allowbreak{}\_idx & 10:0 & Event queue write index\newli
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{60pt}|c|>{\raggedright\arraybackslash}p{126pt}|c|>{\centering\arraybackslash}p{60pt}|>{\centering\arraybackslash}p{39pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
- &  &  &  \\
+RSVD & 63:48 & Reserved & - & 0x23 & - \\
 \hline
- &  &  &  \\
+eventq\allowbreak{}\_base\_\newline{}addr & 47:6 & Event queue 起始地址的\newline{}[47:6]\newline{}注:当\newline{}DECODER\allowbreak{}\_EVENTQ\allowbreak{}\_CFG.\newline{}eventq\_en 为0 时\textcolor{ubc0}{，,}该域段属\newline{}性为RW\textcolor{ubc0}{，,}否则为RO & RW\_DE0\_EO &  & 42’b0 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+RSVD & 5:0 & Reserved & - &  &  \\
 \hline
 \end{tabular}
 \end{center}
@@ -2273,13 +2155,13 @@ eventq\allowbreak{}\_rd\allowbreak{}\_idx & 10:0 & Event queue write index\newli
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x2 \\
+Slice Used Size & 0x2 \\
 \hline
 \end{tabular}
 \end{center}
@@ -2317,13 +2199,13 @@ JFS and Jetty\newline{}Max Number & 3:0 & 支持的JFS/Jetty 数量为\newline{}
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xA \\
+Slice Used Size & 0xA \\
 \hline
 \end{tabular}
 \end{center}
@@ -2377,13 +2259,13 @@ Interrupt\allowbreak{}\_P\newline{}ending & 31:0 & 指示对应的中断向量�
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xB \\
+Slice Used Size & 0xB \\
 \hline
 \end{tabular}
 \end{center}
@@ -2427,13 +2309,13 @@ Interrupt\newline{}Enable & 0 & 所有中断的启用控制\newline{}1：启用\
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x2 \\
+Slice Used Size & 0x2 \\
 \hline
 \end{tabular}
 \end{center}
@@ -2555,13 +2437,13 @@ CFG1\allowbreak{}\_CAP240 到 CFG1\allowbreak{}\_CAP255 为厂商自定义的 CA
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x11 \\
+Slice Used Size & 0x11 \\
 \hline
 \end{tabular}
 \end{center}
@@ -2710,13 +2592,13 @@ Port Reset & 0 & 端口复位控制\newline{}1:复位\newline{}0:正常状态 & 
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xc7 \\
+Slice Used Size & 0xc7 \\
 \hline
 \end{tabular}
 \end{center}
@@ -2748,11 +2630,16 @@ FEATURE\_ID & 15:0 & UB 协议版本匹配ID & RO\_DE0\_EO & 0x1 & NA \\
 \end{tabular}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{76pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{131pt}|c|>{\centering\arraybackslash}p{65pt}|>{\centering\arraybackslash}p{41pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{76pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{131pt}|c|>{\centering\arraybackslash}p{65pt}|>{\centering\arraybackslash}p{41pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
 Reserved & 31:16 & NA & RO\_DE0\_EO & 0x2 & NA \\
 \hline
 CTRL\allowbreak{}\_ACK\allowbreak{}\_GRA\newline{}IN\allowbreak{}\_SIZE\allowbreak{}\_pro & 15:8 & Crd\_Ack Block返还ACK支\newline{}持的粒度：每bit 对应一个\newline{}Flit 数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0x2 & NA \\
@@ -2767,14 +2654,18 @@ CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\
 \hline
 CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_3 & 31:0 & Crd\_Ack Block 支持\newline{}VL12\textasciitilde{}VL15 的credit 返还\newline{}粒度（单位：\textcolor{ubc0}{CellCELL}） & RO\_DE0\_EO & 0x6 & NA \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{74pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{134pt}|c|>{\centering\arraybackslash}p{64pt}|>{\centering\arraybackslash}p{41pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{74pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{134pt}|c|>{\centering\arraybackslash}p{64pt}|>{\centering\arraybackslash}p{41pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
  &  & 每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL15,VL14, VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
 \hline
 DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_0 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL0\textasciitilde{}VL3 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL3,VL2,VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0x7 & NA \\
@@ -2785,14 +2676,18 @@ DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\
 \hline
 DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_3 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL12\textasciitilde{}VL15 的\newline{}credit 返还粒度（单位： & RO\_DE0\_EO & 0xa & NA \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{70pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{136pt}|c|>{\centering\arraybackslash}p{65pt}|>{\centering\arraybackslash}p{41pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{70pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{136pt}|c|>{\centering\arraybackslash}p{65pt}|>{\centering\arraybackslash}p{41pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
  &  & \textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL15,VL14,VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
 \hline
 PACKET\allowbreak{}\_MIN\allowbreak{}\_IN\newline{}TERVAL & 31:24 & 最小包间隙，单位为Flit\textcolor{ubc0}{。} & RO\_DE0\_EO & 0xb & NA \\
@@ -2819,8 +2714,7 @@ RETRY\allowbreak{}\_BUF\allowbreak{}\_DE\newline{}PTH & 19:0 & 重传BUF 深度 
 \hline
 \textcolor{ubc0}{PACKET\allowbreak{}\_BURST}\newline{}\textcolor{ubc0}{\_SIZE} & \textcolor{ubc0}{15:0} & \textcolor{ubc0}{本端RX 支持的突发的Flit}\newline{}\textcolor{ubc0}{个数} & \textcolor{ubc0}{RO\_DE0\_EO} & \textcolor{ubc0}{0xe} & \textcolor{ubc0}{NA} \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -2989,11 +2883,16 @@ RXBUF\_VL\_ & 16 & 本端RXBUF 是否支持VL 共享 & RW\_DE0\_EO & 0x40 & 0x1 
 \end{tabular}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{55pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{151pt}|c|>{\centering\arraybackslash}p{65pt}|>{\centering\arraybackslash}p{41pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{55pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{151pt}|c|>{\centering\arraybackslash}p{65pt}|>{\centering\arraybackslash}p{41pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
 SHARE\_cfg &  & 1’b1：支持；1’b0：不支持 &  &  &  \\
 \hline
 CTRL\_ACK\_\newline{}GRAIN\_SIZE\newline{}\_cfg & 15:8 & Crd\_Ack Block返还ACK支持\newline{}的粒度：每bit 对应一个Flit\newline{}数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x40 & 0x01 \\
@@ -3008,14 +2907,18 @@ CTRL\_CREDI\newline{}T\_GRAIN\_SI\newline{}ZE\_cfg\_2 & 31:0 & Crd\_Ack Block �
 \hline
 CTRL\_CREDI\newline{}T\_GRAIN\_SI\newline{}ZE\_cfg\_3 & 31:0 & Crd\_Ack Block 支持\newline{}VL12\textasciitilde{}VL15 的credit 返还粒\newline{}度（单位：\textcolor{ubc0}{CellCELL}） & RW\_DE0\_EO & 0x44 & 0x0101\newline{}0101 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{61pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{143pt}|c|>{\centering\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{42pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{61pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{143pt}|c|>{\centering\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{42pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
  &  & 每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL15,VL14,\newline{}VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
 \hline
 DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_0 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header 中\newline{}支持VL0\textasciitilde{}VL3 的credit 返还\newline{}粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL3,VL2,\newline{}VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x45 & 0x0404\newline{}0404 \\
@@ -3026,14 +2929,18 @@ DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_2 
 \hline
 DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_3 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header 中\newline{}支持VL12\textasciitilde{}VL15 的credit 返 & RW\_DE0\_EO & 0x48 & 0x0404\newline{}0404 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{58pt}|>{\centering\arraybackslash}p{48pt}|>{\raggedright\arraybackslash}p{143pt}|c|>{\centering\arraybackslash}p{69pt}|>{\centering\arraybackslash}p{42pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{58pt}|>{\centering\arraybackslash}p{48pt}|>{\raggedright\arraybackslash}p{143pt}|c|>{\centering\arraybackslash}p{69pt}|>{\centering\arraybackslash}p{42pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
  &  & 还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL15,VL14,\newline{}VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
 \hline
 PACKET\_MI\newline{}N\_INTERVAL & 31:24 & 支持最小包间隔，单\newline{}位:\textcolor{ubc0}{FLITFlit} & RW\_DE0\_EO & 0x49 & 0x1 \\
@@ -3064,8 +2971,7 @@ FEATURE\_ID\newline{}\_cfg & 15:0 & NA & RW\_DE0\_EO & 0x4b & 0x0001 \\
 \hline
 \textcolor{ubc0}{PACKET\_BU}\newline{}\textcolor{ubc0}{RST\_SIZE} & \textcolor{ubc0}{15:0} & \textcolor{ubc0}{本端RX 支持的突发的Flit 个}\newline{}\textcolor{ubc0}{数} & \textcolor{ubc0}{RW\_DE0\_EO} & \textcolor{ubc0}{0x4d} & \textcolor{ubc0}{NA} \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -3077,11 +2983,16 @@ FEATURE\_ID\newline{}\_cfg & 15:0 & NA & RW\_DE0\_EO & 0x4b & 0x0001 \\
 \includegraphics[width=235pt]{figures/appD/p482_f0.png}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{58pt}|>{\centering\arraybackslash}p{48pt}|>{\raggedright\arraybackslash}p{143pt}|c|>{\centering\arraybackslash}p{69pt}|>{\centering\arraybackslash}p{42pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{58pt}|>{\centering\arraybackslash}p{48pt}|>{\raggedright\arraybackslash}p{143pt}|c|>{\centering\arraybackslash}p{69pt}|>{\centering\arraybackslash}p{42pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
 Cfg Remote\newline{}crd vl15 & 255:240 & 分配给对端VL15 的初始信\newline{}用证数量（单位：\textcolor{ubc0}{CELLCell}） & RW\_DE0\_EO & 0x67 & 0x0 \\
 \hline
 Cfg Remote\newline{}crd vl14 & 239:224 & 分配给对端VL14 的初始信\newline{}用证数量（单位：\textcolor{ubc0}{CellCELL}） & RW\_DE0\_EO & 0x67 & 0x0 \\
@@ -3112,8 +3023,7 @@ Cfg Remote\newline{}crd vl2 & 47:32 & 分配给对端VL2 的初始信用\newline
 \hline
 Cfg Remote\newline{}crd vl1 & 31:16 & 分配给对端VL1 的初始信用 & RW\_DE0\_EO & 0x60 & 0x0 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{60pt}|>{\centering\arraybackslash}p{49pt}|>{\raggedright\arraybackslash}p{136pt}|c|>{\centering\arraybackslash}p{71pt}|>{\centering\arraybackslash}p{44pt}@{}|}
@@ -3610,11 +3520,16 @@ DATA\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\allowbreak{}\_SIZE\allowbre
 \end{tabular}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{68pt}|>{\centering\arraybackslash}p{47pt}|>{\raggedright\arraybackslash}p{135pt}|c|>{\centering\arraybackslash}p{68pt}|>{\centering\arraybackslash}p{42pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{68pt}|>{\centering\arraybackslash}p{47pt}|>{\raggedright\arraybackslash}p{135pt}|c|>{\centering\arraybackslash}p{68pt}|>{\centering\arraybackslash}p{42pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
 sta &  & 数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
 \hline
 CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_0\_sta & 31:0 & Crd\_Ack Block 支持\newline{}VL0\textasciitilde{}VL3 的credit 返还粒度\newline{}（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL3,VL2,\newline{}VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xa2 & NA \\
@@ -3627,14 +3542,18 @@ CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_3\_sta & 31:0 &
 \hline
 DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_ & 31:0 & 业务包Link Packet & RO\_DE0\_EO & 0xa6 & NA \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{138pt}|c|>{\centering\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{42pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{138pt}|c|>{\centering\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{42pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
 pro\_0\_sta &  & Header/\allowbreak{}Link Block Header\newline{}中支持VL0\textasciitilde{}VL3 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL3,VL2,VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
 \hline
 DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_1\_sta & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL4\textasciitilde{}VL7 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL7,VL6,VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xa7 & NA \\
@@ -3645,8 +3564,7 @@ DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_3\_sta & 31:0 &
 \hline
 PACKET\_MIN\_\newline{}INTERVAL\allowbreak{}\_sta & 31:24 & 支持最小包间隔，单 & RO\_DE0\_EO & 0xaa & NA \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{138pt}|c|>{\centering\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{42pt}@{}|}
@@ -4002,13 +3920,13 @@ Reserved & 31:2 & Reserved & RO\_DE0\_EO & 0xc6 & 0x0 \\
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x11 \\
+Slice Used Size & 0x11 \\
 \hline
 \end{tabular}
 \end{center}
@@ -4179,11 +4097,11 @@ Start Offset Address:0x9
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{194pt}|c|c@{}|}
+\begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{184pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{\textbf{Register Description}} & \textbf{Reserved} & \textbf{Reserved} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit Location}} & \textbf{\textbf{Register Description}} & \textbf{\textbf{Attribute}} \\
 \hline
-\textbf{Bit Location} & \textbf{Attribute} & 31:0 & - \\
+Reserved & 31:0 & Reserved & - \\
 \hline
 \end{tabular}
 \end{center}
@@ -4197,67 +4115,27 @@ Start Offset Address:0xa
 \includegraphics[width=207pt]{figures/appD/p503_f3.png}
 \end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{110pt}|c|>{\raggedright\arraybackslash}p{199pt}|c@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit Location}} & \textbf{\textbf{Register Description}} & \textbf{\textbf{Attribute}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+LTB Error\newline{}Counter Control & 31:6 & Reserved & RO\_DE0\_EO \\
 \hline
- &  &  &  \\
+ & 5 & LTB Error Log 5 Count enable & RW\_DE0\_EO \\
 \hline
-\endhead
- &  &  &  \\
+ & 4 & LTB Error Log 4 Count enable & RW\_DE0\_EO \\
 \hline
- &  &  &  \\
+ & 3 & LTB Error Log 3 Count enable & RW\_DE0\_EO \\
 \hline
- &  &  &  \\
+ & 2 & LTB Error Log 2 Count enable & RW\_DE0\_EO \\
 \hline
- &  &  &  \\
+ & 1 & LTB Error Log 1 Count enable & RW\_DE0\_EO \\
 \hline
- &  &  &  \\
+ & 0 & LTB Error Log 0 Count enable & RW\_DE0\_EO \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 \subsubsection{LTB Error Counter Status}
 
@@ -4385,13 +4263,13 @@ Reserved
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xA \\
+Slice Used Size & 0xA \\
 \hline
 \end{tabular}
 \end{center}
@@ -4596,13 +4474,13 @@ Reserved
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xA \\
+Slice Used Size & 0xA \\
 \hline
 \end{tabular}
 \end{center}
@@ -4820,13 +4698,13 @@ Reserved & 31:0 & Reserved & RO\_DE0\_EO \\
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xA \\
+Slice Used Size & 0xA \\
 \hline
 \end{tabular}
 \end{center}
@@ -5031,13 +4909,13 @@ Reserved
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xA \\
+Slice Used Size & 0xA \\
 \hline
 \end{tabular}
 \end{center}
@@ -5232,13 +5110,13 @@ Reserved
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xA \\
+Slice Used Size & 0xA \\
 \hline
 \end{tabular}
 \end{center}
@@ -5441,13 +5319,13 @@ Reserved
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xA \\
+Slice Used Size & 0xA \\
 \hline
 \end{tabular}
 \end{center}
@@ -5642,13 +5520,13 @@ Reserved
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xA \\
+Slice Used Size & 0xA \\
 \hline
 \end{tabular}
 \end{center}
@@ -5853,13 +5731,13 @@ Reserved
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0xA \\
+Slice Used Size & 0xA \\
 \hline
 \end{tabular}
 \end{center}
@@ -6066,43 +5944,17 @@ Reserved
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{321pt}|c|c|c@{}|}
+\hline
+\textbf{\textcolor{ubc0}{\textbf{Field Name}}} &  &  & \textbf{\textcolor{ubc0}{\textbf{Value}}} \\
 \hline
  &  &  &  \\
 \hline
- &  &  &  \\
+\multicolumn{2}{l}{\textcolor{ubc0}{Slice Version}} &  & \textcolor{ubc0}{0x0} \\
 \hline
  &  &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+\multicolumn{2}{l}{\textcolor{ubc0}{Slice Used Size}} &  & \textcolor{ubc0}{0xA} \\
 \hline
 \end{tabular}
 \end{center}
@@ -6311,13 +6163,13 @@ Reserved
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{164pt}|>{\raggedright\arraybackslash}p{304pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{178pt}|>{\raggedright\arraybackslash}p{290pt}@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x4+N (N=Max Lane Number) \\
+Slice Used Size & 0x4+N (N=Max Lane Number) \\
 \hline
 \end{tabular}
 \end{center}
@@ -6414,13 +6266,13 @@ Eye Monitor Test\newline{}Result & 31:16 & Eye Monitor test result。 & RO\_DE0\
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x4 \\
+Slice Used Size & 0x4 \\
 \hline
 \end{tabular}
 \end{center}
@@ -6518,13 +6370,13 @@ Reserved
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x5 \\
+Slice Used Size & 0x5 \\
 \hline
 \end{tabular}
 \end{center}
@@ -6625,13 +6477,13 @@ Reserved & 31:0 & Reserved & RO\_DE0\_EO \\
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{340pt}|c@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x1E \\
+Slice Used Size & 0x1E \\
 \hline
 \end{tabular}
 \end{center}
@@ -6770,11 +6622,16 @@ Uncorrectable\newline{}Error Severity & 63:0 & 控制Device Uncorrectable\newlin
 \includegraphics[width=228pt]{figures/appD/p545_f0.png}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{102pt}|>{\centering\arraybackslash}p{43pt}|>{\raggedright\arraybackslash}p{98pt}|c|>{\centering\arraybackslash}p{60pt}|>{\centering\arraybackslash}p{39pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{102pt}|>{\centering\arraybackslash}p{43pt}|>{\raggedright\arraybackslash}p{98pt}|c|>{\centering\arraybackslash}p{60pt}|>{\centering\arraybackslash}p{39pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
 RSVD & 0 & Reserved & RO & 0x18 & 0x0 \\
 \hline
 Block Align Unlock & 1 & Block 失去锁定。 & RW1CS\allowbreak{}\_DE0\allowbreak{}\_EO & 0x18 & 0x0 \\
@@ -6813,8 +6670,7 @@ DL Retry ACK\newline{}Timeout & 18 & DL 发送端等待Retry\newline{}ACK 超时
 \hline
 DL Retry Rollover & 19 & DL 重传相同RcvPtr\newline{}的Packet 超次。 & RW1CS\allowbreak{}\_DE0\allowbreak{}\_EO & 0x18 & 0x0 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{95pt}|>{\centering\arraybackslash}p{45pt}|>{\raggedright\arraybackslash}p{100pt}|c|>{\centering\arraybackslash}p{62pt}|>{\centering\arraybackslash}p{41pt}@{}|}
@@ -6863,11 +6719,16 @@ AMCTL decode\newline{}Error Mask & 4 & AMCTL 解码错误屏蔽。 & RW\_DE0\_EO
 \end{tabular}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{73pt}|>{\centering\arraybackslash}p{45pt}|>{\raggedright\arraybackslash}p{136pt}|c|>{\centering\arraybackslash}p{63pt}|>{\centering\arraybackslash}p{41pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{73pt}|>{\centering\arraybackslash}p{45pt}|>{\raggedright\arraybackslash}p{136pt}|c|>{\centering\arraybackslash}p{63pt}|>{\centering\arraybackslash}p{41pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
+\endfirsthead
+\multicolumn{6}{l}{\small 续表} \\
+\hline
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
+\hline
+\endhead
 LTB CRC Error\newline{}Mask & 5 & LTB CRC 校验错误屏蔽。 & RW\_DE0\_EO & 0x1A & 0x0 \\
 \hline
 Link speed\newline{}reduce Error\newline{}Mask & 6 & 非预期的降速事件错误屏蔽。 & RW\_DE0\_EO & 0x1A & 0x0 \\
@@ -6902,8 +6763,7 @@ DL Protocol\newline{}Error Mask & 20 & 数据链路层协议错误屏蔽。\newl
 \hline
 DL Retry Error\newline{}Mask & 21 & 重传过程发生异常，重传机制\newline{}无法恢复错误屏蔽。 & RW\_DE0\_EO & 0x1A & 0x1 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{69pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{139pt}|c|>{\centering\arraybackslash}p{64pt}|>{\centering\arraybackslash}p{41pt}@{}|}
@@ -6956,43 +6816,17 @@ Correctable\newline{}Error Severity & 63:0 & 控制Correctable Status\newline{}�
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{321pt}|c|c|c@{}|}
+\hline
+\textbf{\textcolor{ubc0}{\textbf{Field Name}}} &  &  & \textbf{\textcolor{ubc0}{\textbf{Value}}} \\
 \hline
  &  &  &  \\
 \hline
- &  &  &  \\
+\multicolumn{2}{l}{\textcolor{ubc0}{Slice Version}} &  & \textcolor{ubc0}{0x0} \\
 \hline
  &  &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+\multicolumn{2}{l}{\textcolor{ubc0}{Slice Used Size}} &  & \textcolor{ubc0}{0xA} \\
 \hline
 \end{tabular}
 \end{center}
@@ -7203,15 +7037,17 @@ Correctable\newline{}Error Severity & 63:0 & 控制Correctable Status\newline{}�
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\setlength{\tabcolsep}{5.6pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{249pt}|>{\raggedright\arraybackslash}p{218pt}@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & Vendor 自定义 \\
+Slice Used Size & Vendor 自定义 \\
 \hline
 \end{tabular}
+\setlength{\tabcolsep}{6pt}
 \end{center}
 
 预留 PORT\allowbreak{}\_CAP240\allowbreak{}\_XX 到 PORT\allowbreak{}\_CAP255\allowbreak{}\_XX 为 Vendor define\textcolor{ubc0}{d} 的 CAP。
@@ -7233,13 +7069,13 @@ Slice Version & Vendor 自定义 \\
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{249pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{241pt}|>{\raggedright\arraybackslash}p{226pt}@{}|}
 \hline
-\textbf{\textbf{Field Name}} & \textbf{0x0} \\
+\textbf{\textbf{Field Name}} & \textbf{\textbf{Value}} \\
 \hline
-\textbf{Value} & Slice Used Size \\
+Slice Version & 0x0 \\
 \hline
-Slice Version & 0x10+(N+1+1)*Y \\
+Slice Used Size & 0x10+(N+1+1)*Y \\
 \hline
 \end{tabular}
 \end{center}

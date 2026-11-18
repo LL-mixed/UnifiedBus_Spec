@@ -52,103 +52,20 @@ No\_TAACK INI\allowbreak{}\_RC\allowbreak{}\_Type
 
 \textcolor{ubc0}{CFG=9 时的}精简 BTAH 格式如下：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|>{\centering\arraybackslash}p{19pt}|c|>{\centering\arraybackslash}p{14pt}|c|>{\centering\arraybackslash}p{14pt}|>{\centering\arraybackslash}p{14pt}|>{\centering\arraybackslash}p{14pt}|>{\centering\arraybackslash}p{14pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{TAOpcode} & \multicolumn{2}{p{30pt}}{r\newline{}e\newline{}v\newline{}A\newline{}T} & \multicolumn{2}{p{24pt}}{s\newline{}t\newline{}i\newline{}b\newline{}\_\newline{}E\newline{}E} & N\newline{}E\newline{}\_\newline{}V\newline{}T & n\newline{}o\newline{}s\newline{}i\newline{}o\newline{}P & t\newline{}n\newline{}i\newline{}H\newline{}\_\newline{}t\newline{}e\newline{}g\newline{}r\newline{}a\newline{}T & g\newline{}a\newline{}l\newline{}F\newline{}\_\newline{}D\newline{}U & \multicolumn{16}{l}{INI\_TASSN} \\
 \hline
-\endhead
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图7-3 精简 BTAH 格式（CFG=9）\end{center}
 
@@ -251,199 +168,73 @@ INI\_RC\_ID & 20 & Initiator Requester Context ID：\newline{}●若INI\allowbre
 
 \begin{center}\small 表7-2 不同事务操作包格式\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{136pt}|>{\raggedright\arraybackslash}p{148pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{2}{l}{\textbf{事务类型}} & \textbf{\textbf{TAOpcode}} & \textbf{事务子类型} & \textbf{事务层包格式} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+内存事务 & Write & 0x3 & Write & BTAH,[UDETAH],MAETAH,\newline{}[TVETAH],Payload \\
 \hline
- &  &  &  \\
+ &  & 0x5 & Write\allowbreak{}\_with\allowbreak{}\_notify & BTAH,[UDETAH],MAETAH,\newline{}NTFETAH,[TVETAH], Payload \\
 \hline
-\endhead
- &  &  &  \\
+ &  & 0x14 & Write\allowbreak{}\_with\allowbreak{}\_be & BTAH,[UDETAH],MAETAH,\newline{}[TVETAH],BEETAH, Payload \\
 \hline
- &  &  &  \\
+ &  & 0x17 & Writeback & BTAH,[UDETAH],MAETAH,\newline{}[TVETAH],Payload \\
 \hline
- &  &  &  \\
+ &  & 0x18 & Writeback\allowbreak{}\_with\allowbreak{}\_be & BTAH, [UDETAH],MAETAH,\newline{}[TVETAH],BEETAH,Payload \\
 \hline
- &  &  &  \\
+ &  & \textcolor{ubc0}{0x19} & \textcolor{ubc0}{Write\allowbreak{}\_with\allowbreak{}\_atomic\allowbreak{}\_store}\newline{}\textcolor{ubc0}{\_add} & \textcolor{ubc0}{BTAH,[UDETAH],MAETAH,}\newline{}\textcolor{ubc0}{NTFETAH,[TVETAH], Payload} \\
 \hline
- &  &  &  \\
+ &  & \textcolor{ubc0}{0x1A} & \textcolor{ubc0}{Write\allowbreak{}\_with\allowbreak{}\_remote\allowbreak{}\_sync} & \textcolor{ubc0}{BTAH, UDETAH,MAETAH,}\newline{}\textcolor{ubc0}{[TVETAH],Payload} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{128pt}|>{\raggedright\arraybackslash}p{151pt}@{}|}
 \hline
- &  &  &  \\
+\multicolumn{2}{l}{\textbf{事务类型}} & \textbf{\textbf{TAOpcode}} & \textbf{事务子类型} & \textbf{事务层包格式} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+ &  & \textcolor{ubc0}{0x1B} & \textcolor{ubc0}{Write\allowbreak{}\_with\allowbreak{}\_remote\allowbreak{}\_sync}\newline{}\textcolor{ubc0}{\_with\_be} & \textcolor{ubc0}{BTAH, UDETAH,MAETAH,}\newline{}\textcolor{ubc0}{[TVETAH],BEETAH,Payload} \\
 \hline
- &  &  &  \\
+ & Read & 0x6 & Read & BTAH,[UDETAH],[TAIDETAH],\newline{}[OFSTETAH],MAETAH,[TVETAH] \\
 \hline
-\endhead
- &  &  &  \\
+ & Atomic & 0x7 & Atomic\allowbreak{}\_compare\allowbreak{}\_swap & BTAH,[UDETAH],[TAIDETAH],\newline{}MAETAH,[TVETAH],Payload \\
 \hline
- &  &  &  \\
+ &  & 0x8 & Atomic\allowbreak{}\_swap &  \\
 \hline
- &  &  &  \\
+ &  & 0x9 & Atomic\allowbreak{}\_store &  \\
 \hline
- &  &  &  \\
+ &  & 0xA & Atomic\allowbreak{}\_load &  \\
 \hline
- &  &  &  \\
+ &  & 0xB & Atomic\allowbreak{}\_fetch\allowbreak{}\_add &  \\
 \hline
- &  &  &  \\
+ &  & 0xC & Atomic\allowbreak{}\_fetch\allowbreak{}\_sub &  \\
 \hline
- &  &  &  \\
+ &  & 0xD & Atomic\allowbreak{}\_fetch\allowbreak{}\_and &  \\
 \hline
- &  &  &  \\
+ &  & 0xE & Atomic\allowbreak{}\_fetch\allowbreak{}\_or &  \\
 \hline
- &  &  &  \\
+ &  & 0xF & Atomic\allowbreak{}\_fetch\allowbreak{}\_xor &  \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{队列} & \textcolor{ubc0}{0x1C} & \textcolor{ubc0}{Atomic\_}\newline{}\textcolor{ubc0}{store\allowbreak{}\_with\allowbreak{}\_return\allowbreak{}\_stat}\newline{}\textcolor{ubc0}{us} & \textcolor{ubc0}{BTAH,[UDETAH] ,}\newline{}\textcolor{ubc0}{MAETAH,[TVETAH],Payload} \\
 \hline
- &  &  &  \\
+ &  & \textcolor{ubc0}{0x1D} & \textcolor{ubc0}{Atomic\allowbreak{}\_sync} & \textcolor{ubc0}{BTAH,[UDETAH],[TAIDETAH]}\newline{}\textcolor{ubc0}{MAETAH,[TVETAH],Payload} \\
 \hline
- &  &  &  \\
+\multicolumn{2}{l}{消息事务} & 0x0 & Send & BTAH,[UDETAH],MTETAH,OFSTE\newline{}TAH, [TVETAH],Payload \\
 \hline
- &  &  &  \\
+ &  & 0x1 & Send\allowbreak{}\_with\allowbreak{}\_immediate & BTAH,[UDETAH],MTETAH,OFSTE\newline{}TAH,IMM\textcolor{ubc0}{A}ETAH,[TVETAH],\newline{}Payload \\
 \hline
- &  &  &  \\
+ &  & 0x4 & Write\allowbreak{}\_with\allowbreak{}\_immediate & BTAH,[UDETAH],MTETAH,\newline{}MAETAH,IMMETAH,[TVETAH],\newline{}Payload \\
 \hline
- &  &  &  \\
+\multicolumn{2}{l}{维护事务} & 0x15 & Prefetch\allowbreak{}\_tgt & BTAH, [UDETAH],MAETAH \\
 \hline
- &  &  &  \\
+\multicolumn{2}{l}{管理事务} & 0x10 & Management & BTAH,[UDETAH],MGMTETAH,\newline{}Payload \\
 \hline
- &  &  &  \\
+\multicolumn{2}{l}{Else} & \multicolumn{3}{l}{RSVD} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 注：[*]为可选包头，是否携带见 7.4 节。
 
@@ -453,431 +244,30 @@ ATAH 是所有事务响应必须包含的事务层包头。包括完整格式以
 
 完整 ATAH 格式如下：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{56pt}|c|c|c|c|c|>{\centering\arraybackslash}p{14pt}|>{\centering\arraybackslash}p{14pt}|c|c|>{\centering\arraybackslash}p{14pt}|>{\centering\arraybackslash}p{19pt}|>{\centering\arraybackslash}p{14pt}|>{\raggedright\arraybackslash}p{56pt}|>{\centering\arraybackslash}p{14pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+ & \textbf{Byte0} &  &  &  &  &  &  &  &  &  &  & \multicolumn{2}{l}{\textbf{Byte1}} &  &  &  &  &  & \textbf{Byte2} &  &  &  &  &  & \multicolumn{2}{l}{\textbf{Byte3}} &  &  &  \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 65432 &  & 1 &  & 0 &  & 7 &  & 6 &  & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 543 & 2 & 10 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+ & TAOpcode &  &  &  &  &  &  & \multicolumn{2}{p{21pt}}{r\newline{}e\newline{}v\newline{}A\newline{}T} &  & \multicolumn{2}{p{36pt}}{D\newline{}V\newline{}S\newline{}R} & V\newline{}S & n\newline{}o\newline{}s\newline{}i\newline{}o\newline{}P & \multicolumn{2}{p{21pt}}{D\newline{}V\newline{}S\newline{}R} &  &  &  &  & \multicolumn{3}{l}{INI\_TASSN} &  &  &  &  &  &  \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{5}{l}{RSPSTRSPINFO} &  &  &  & \multicolumn{2}{p{21pt}}{D\newline{}V\newline{}S\newline{}R} &  & \_\newline{}C\newline{}R\newline{}\_\newline{}I\newline{}N\newline{}I & e\newline{}p\newline{}y\newline{}T &  &  &  &  &  &  & \multicolumn{3}{l}{INI\_RC\_ID} &  &  &  &  &  &  &  &  \\
 \hline
- &  &  &  \\
+ & \multicolumn{7}{l}{精简ATAH 格式如下：} &  &  &  &  &  &  & \multicolumn{6}{l}{图\textbf{7-5} 完整ATAH 格式} &  &  &  &  &  &  &  &  &  &  \\
 \hline
- &  &  &  \\
+ & Byte0 &  &  &  &  &  &  &  &  &  &  & \multicolumn{2}{l}{Byte1} &  &  &  &  &  & Byte2 &  &  &  &  &  & \multicolumn{2}{l}{Byte3} &  &  &  \\
 \hline
- &  &  &  \\
+7 & 65432 &  & 1 &  & 0 &  & 7 &  & 6 &  & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 543 & 2 & 10 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+ & TAOpcode &  &  &  &  &  & \multicolumn{2}{p{31pt}}{r\newline{}e\newline{}v\newline{}A\newline{}T} &  &  & \multicolumn{2}{p{36pt}}{s\newline{}u\newline{}t\newline{}a\newline{}t\newline{}S} & D\newline{}V\newline{}S\newline{}R & n\newline{}o\newline{}s\newline{}i\newline{}o\newline{}P & \multicolumn{2}{p{21pt}}{D\newline{}V\newline{}S\newline{}R} &  &  &  &  & \multicolumn{3}{l}{INI\_TASSN} &  &  &  &  &  &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图7-6 精简 ATAH 格式\end{center}
 
@@ -1023,95 +413,20 @@ MTETAH 用于描述 Target 处理消息事务的对象信息，即事务队列 R
 
 MTETAH 格式如下：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|>{\centering\arraybackslash}p{24pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7  &  6  &  5 & 4  &  3  &  2  &  1 & 0  &  7 & 6 & 5 & 4 & 3  &  2  &  1  &  0  &  7  &  6  &  5  &  4  &  3  &  2  &  1  &  0  &  7  &  6  &  5  &  4  &  3  &  2  &  1  &  0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Hint} & \multicolumn{2}{l}{RSVD} & \multicolumn{2}{p{31pt}}{TGT\_TC\_\newline{}Type} & \multicolumn{20}{l}{TGT\_TC\_ID} \\
 \hline
-\endhead
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图7-10 MTETAH 格式\end{center}
 
@@ -1169,91 +484,20 @@ TAIDETAH 携带 Task ID 信息，用于 Initiator 索引到对应的事务。
 
 TAIDETAH 格式如下：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{16}{l}{RSVD} & \multicolumn{16}{l}{TAID} \\
 \hline
-\endhead
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图7-12 TAIDETAH 格式\end{center}
 
@@ -1282,83 +526,18 @@ OFSTETAH 格式如下：
 \includegraphics[width=0.95\textwidth]{figures/ch07/p242_f1.png}
 \end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.9pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\textbf{7} & \textbf{6} & \textbf{5} & \textbf{4} & \textbf{3} & \textbf{2} & \textbf{1} & \textbf{0} & \textbf{7} & \textbf{6} & \textbf{5} & \textbf{4} & \textbf{3} & \textbf{2} & \textbf{1} & \textbf{0} & \textbf{7} & \textbf{6} & \textbf{5} & \textbf{4} & \textbf{3} & \textbf{2} & \textbf{1} & \textbf{0} & \textbf{7} & \textbf{6} & \textbf{5} & \textbf{4} & \textbf{3} & \textbf{2} & \textbf{1} & \textbf{0} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+\multicolumn{8}{l}{RSVD} & \multicolumn{24}{l}{Offset} \\
 \hline
- &  &  &  \\
-\hline
-\endhead
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图7-13 OFSTETAH 格式\end{center}
 
@@ -1420,103 +599,30 @@ NTFETAH 携带 Notify 数据和该数据要写入的地址信息以及访问凭�
 
 NTFETAH 格式如下：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{53pt}|c|c|c|c|>{\raggedright\arraybackslash}p{58pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{9}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & \multicolumn{2}{l}{3} & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{33}{l}{Address[63:32]} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{33}{l}{Address[31:0]} \\
 \hline
- &  &  &  \\
+\multicolumn{5}{l}{RSVD} & \multicolumn{20}{l}{Notify\allowbreak{}\_TokenID[19:0]} & \multicolumn{8}{l}{RSVD} \\
 \hline
- &  &  &  \\
+\multicolumn{33}{l}{Notify\allowbreak{}\_TokenValue} \\
 \hline
- &  &  &  \\
+\multicolumn{33}{l}{Notify\allowbreak{}\_Data[63:32]} \\
 \hline
- &  &  &  \\
+\multicolumn{33}{l}{Notify\allowbreak{}\_Data[31:0]} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图7-15 NTFETAH 格式\end{center}
 
@@ -1554,91 +660,22 @@ BEETAH 用于指示 Payload 的字节有效情况。Write\allowbreak{}\_with\all
 
 BEETAH 格式如下（以 8B 为例）：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{BE[63:32]} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{BE[31:0]} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图7-16 BEETAH 格式（以 8B 为例）\end{center}
 
@@ -1672,41 +709,17 @@ BE & 64\textasciitilde{}1024 & Byte Enable。BE[n]表示包的网络传输字节
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{85pt}|c|>{\raggedright\arraybackslash}p{271pt}|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{4}{l}{\textbf{\textcolor{ubc0}{表}\textcolor{ubc0}{\textbf{7-13}}\textcolor{ubc0}{ UDETAH 域段}}} \\
 \hline
- &  &  &  \\
+\textcolor{ubc0}{域段名} & \textcolor{ubc0}{位宽（}\textcolor{ubc0}{\textbf{bits}}\textcolor{ubc0}{）} & \textcolor{ubc0}{描述} &  \\
 \hline
- &  &  &  \\
+\textcolor{ubc0}{UD\_Type} & \textcolor{ubc0}{8} & \textcolor{ubc0}{UDETAH 类型：}\newline{}\textcolor{ubc0}{●8’h1：针对TAOpcode 为0x7-0xA 或0x1D 的Atomic 事务。}\newline{}\textcolor{ubc0}{●8'h2:Write\allowbreak{}\_with\allowbreak{}\_remote\allowbreak{}\_sync 或Write\allowbreak{}\_with\allowbreak{}\_remote\allowbreak{}\_sync\allowbreak{}\_with\allowbreak{}\_be}\newline{}\textcolor{ubc0}{事务。}\newline{}\textcolor{ubc0}{●Others：Reserved。} &  \\
 \hline
- &  &  &  \\
+\textcolor{ubc0}{UD\_Opcode} & \textcolor{ubc0}{4} & \textcolor{ubc0}{事务子操作码。}\newline{}\textcolor{ubc0}{当UD\_Type 为8’h1，且事务类型为Atomic\allowbreak{}\_store 和Atomic\allowbreak{}\_load 时，定}\newline{}\textcolor{ubc0}{义atomic 的子事务类型：}\newline{}\textcolor{ubc0}{●4’h0：ADD，将数据和指定数据进行加法运算。}\newline{}\textcolor{ubc0}{●4’h1：CLR，将数据和指定数据进行按位异或运算。}\newline{}\textcolor{ubc0}{●4’h2：EOR，将数据按位取反后，再和指定数据进行按位与运算。}\newline{}\textcolor{ubc0}{●4’h3：SET，将数据和指定数据进行按位或运算。}\newline{}\textcolor{ubc0}{●4’h4：SMAX，将有符号合数据和指定数据相比取最大值。}\newline{}\textcolor{ubc0}{●4’h5：SMIN，将有符号合数据和指定数据相比取最小值。}\newline{}\textcolor{ubc0}{●4’h6：UMAX，将无符号合数据和指定数据相比取最大值。}\newline{}\textcolor{ubc0}{●4’h7：UMIN，将无符号合数据和指定数据相比取最小值。}\newline{}\textcolor{ubc0}{●Others：Reserved。}\newline{}\textcolor{ubc0}{当UD\_Type 为其他类型时，该域段应设置为0。} &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+\textcolor{ubc0}{Addr} & \textcolor{ubc0}{6} & \textcolor{ubc0}{地址低位，与CFG=9 或CFG=7\&NTH.NLP=4 的MAETAH.\allowbreak{}Address 配合}\newline{}\textcolor{ubc0}{使用，仅当UD\_Type 为8’h1 时生效。} &  \\
 \hline
 \end{tabular}
 \end{center}
@@ -1731,103 +744,22 @@ Management 事务应携带该扩展头。包格式见 10.4.3.3 节。
 
 Payload 用于承载数据内容，搭配事务层包头使用，网络传输字节序格式如下（以 8 Bytes payload为例）。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{43pt}|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{43pt}|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{43pt}|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{43pt}|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Payload[7:0]} & \multicolumn{8}{l}{Payload[15:8]} & \multicolumn{8}{l}{Payload[23:16]} & \multicolumn{8}{l}{Payload[31:24]} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{8}{l}{Payload[39:32]} & \multicolumn{8}{l}{Payload[47:40]} & \multicolumn{8}{l}{Payload[55:48]} & \multicolumn{8}{l}{Payload[63:56]} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \section{事务服务}
 
@@ -1948,9 +880,9 @@ Initiator 除可利用这些保序标记在事务层实现保序外，也可通�
 \begin{center}
 \begin{tabular}{|@{}l|c|c|c|c@{}|}
 \hline
-\textbf{4：Read} & \textbf{2：Read} & \textbf{0：Write} & \textbf{NO（FENCE）} & \textbf{SO} \\
+\textbf{4：Read} & \textbf{3：Write} & \textbf{2：Read} & \textbf{1：Write} & \textbf{0：Write} \\
 \hline
-3：Write & 1：Write & NO & NO & RO \\
+NO & NO（FENCE） & NO & SO & RO \\
 \hline
 \end{tabular}
 \end{center}
@@ -2123,83 +1055,31 @@ UNO 模式下可使用 UTP、CTP 或 TP Bypass 模式。
 
 \begin{center}\small 表7-15 事务层和下层配合关系（针对有执行序要求的事务）\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{185pt}|>{\raggedright\arraybackslash}p{139pt}|c@{}|}
 \hline
- &  &  &  \\
+\textbf{模式} & \textbf{传输层} & \textbf{网络层} & \textbf{数据链路层} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+ROI、ROT & RTP：指定TPG 或多TP Channel & RT[0]: 可设置为0 或1 & 推荐可靠 \\
 \hline
- &  &  &  \\
+ & CTP/TP Bypass：无需指定 & RT[0]: 推荐设置为1 & 要求可靠 \\
 \hline
-\endhead
- &  &  &  \\
+ & UTP: 不支持 & / & / \\
 \hline
- &  &  &  \\
+ROL & RTP：指定单TP Channel & RT[0]：可设置为0 或1 & 推荐可靠 \\
 \hline
- &  &  &  \\
+ & CTP/TP Bypass：无需指定 & RT[0]：应设置为0 & 要求可靠 \\
 \hline
- &  &  &  \\
+ & UTP: 不支持 & / & / \\
 \hline
- &  &  &  \\
+UNO & CTP/TP Bypass：无需指定 & RT[0]：设置为0 或1 & 无要求 \\
 \hline
- &  &  &  \\
+ & UTP：无需指定 & RT[0]：设置为0 或1 & 无要求 \\
 \hline
- &  &  &  \\
+ & RTP：不推荐使用 & / & / \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 当事务无执行序要求时，事务默认可以多路径传输以及乱序执行，事务服务模式与传输层以及网络层、数据链路层的组合关系如下表所示。
 
@@ -2216,49 +1096,19 @@ ROI、ROT、ROL & RTP：指定TPG 或多TP Channel & RT[0]: 可设置为0 或1 &
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{193pt}|>{\raggedright\arraybackslash}p{153pt}|c@{}|}
 \hline
- &  &  &  \\
+\textbf{模式} & \textbf{传输层} & \textbf{网络层} & \textbf{数据链路层} \\
 \hline
- &  &  &  \\
+ & CTP/TP Bypass：无需指定 & RT[0]: 推荐设置为1 & 要求可靠 \\
 \hline
- &  &  &  \\
+ & UTP: 不支持 & / & / \\
 \hline
- &  &  &  \\
+UNO & CTP/TP Bypass：无需指定 & RT[0]：设置为0 或1 & 无要求 \\
 \hline
- &  &  &  \\
+ & UTP：无TP Channel & RT[0]：设置为0 或1 & 无要求 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+ & RTP：不推荐使用 & / & / \\
 \hline
 \end{tabular}
 \end{center}
@@ -2762,119 +1612,26 @@ Initiator 发起 Atomic Request 到 Target。Atomic Request 包通过 Payload �
 \item Payload 格式如下（以操作数长度为8 Bytes 的Atomic\allowbreak{}\_compare\allowbreak{}\_swap Request 为例）：
 \end{itemize}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{45pt}|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{45pt}|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{45pt}|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{45pt}|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Operand1[7:0]} & \multicolumn{8}{l}{Operand1[15:8]} & \multicolumn{8}{l}{Operand1[23:16]} & \multicolumn{8}{l}{Operand1[31:24]} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{8}{l}{Operand1[39:32]} & \multicolumn{8}{l}{Operand1[47:40]} & \multicolumn{8}{l}{Operand1[55:48]} & \multicolumn{8}{l}{Operand1[63:56]} \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Operand2[7:0]} & \multicolumn{8}{l}{Operand2[15:8]} & \multicolumn{8}{l}{Operand2[23:16]} & \multicolumn{8}{l}{Operand2[31:24]} \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Operand2[39:32]} & \multicolumn{8}{l}{Operand2[47:40]} & \multicolumn{8}{l}{Operand2[55:48]} & \multicolumn{8}{l}{Operand2[63:56]} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \paragraph{Atomic Response}
 
@@ -2894,103 +1651,22 @@ Atomic Response 包格式如下，详细信息见 7.2。
 
 当 Target 收到的 Atomic Request 的事务类型不为 Atomic\allowbreak{}\_store 时，Atomic Response 需要额外携带Payload。Payload 携带 Atomic 事务对应的\textcolor{ubc0}{原始数据返回数据}，数据长度与 Atomic Request 的操作数长度一致，长度支持 1/\allowbreak{}2/\allowbreak{}4/\allowbreak{}8/\allowbreak{}16/\allowbreak{}32/\allowbreak{}64 Bytes。以 8 Bytes 的原始数据为例，格式如下：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{53pt}|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{53pt}|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{53pt}|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{53pt}|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Origin\allowbreak{}\_data[7:0]} & \multicolumn{8}{l}{Origin\allowbreak{}\_data[15:8]} & \multicolumn{8}{l}{Origin\allowbreak{}\_data[23:16]} & \multicolumn{8}{l}{Origin\allowbreak{}\_data[31:24]} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{8}{l}{Origin\allowbreak{}\_data[39:32]} & \multicolumn{8}{l}{Origin\allowbreak{}\_data[47:40]} & \multicolumn{8}{l}{Origin\allowbreak{}\_data[55:48]} & \multicolumn{8}{l}{Origin\allowbreak{}\_data[63:56]} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 Initiator 收到 Atomic Response 后，事务操作结束。若返回的 Atomic Response 中 ATAH.\allowbreak{}Status 或ATAH.RSPST 显示 Atomic 事务处理异常，进入异常处理流程，见 7.3.1.1。
 

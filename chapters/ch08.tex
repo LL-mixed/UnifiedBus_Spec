@@ -193,19 +193,19 @@ Initiator 和 Target 需要交换信息，包括内存段以及 Jetty 的信息�
 \begin{center}\small 表8-1 公知 Jetty 编号\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{255pt}|>{\raggedright\arraybackslash}p{213pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{234pt}|>{\raggedright\arraybackslash}p{234pt}@{}|}
 \hline
-\textbf{\textbf{Reserved Jetty ID}} & \textbf{2} \\
+\textbf{\textbf{Reserved Jetty ID}} & \textbf{\textbf{Usage description}} \\
 \hline
-\textbf{Usage description} & Socket over UB \\
+0 & 交换传输层信息 \\
 \hline
-0 & 3-31 \\
+1 & 交换事务层信息 \\
 \hline
-交换传输层信息 & Reserved \\
+2 & Socket over UB \\
 \hline
-1 & 32-1023 \\
+3-31 & Reserved \\
 \hline
-交换事务层信息 & User defined \\
+32-1023 & User defined \\
 \hline
 \end{tabular}
 \end{center}

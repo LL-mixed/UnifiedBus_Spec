@@ -80,11 +80,16 @@ Compact Transport\newline{}（CTP） & 轻量级传输模式 & 一种传输层�
 \end{tabular}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{128pt}|>{\raggedright\arraybackslash}p{83pt}|>{\raggedright\arraybackslash}p{245pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{128pt}|>{\raggedright\arraybackslash}p{83pt}|>{\raggedright\arraybackslash}p{245pt}@{}|}
 \hline
 \textbf{术语} & \textbf{中文名称} & \textbf{定义} \\
 \hline
+\endfirsthead
+\multicolumn{3}{l}{\small 续表} \\
+\hline
+\textbf{术语} & \textbf{中文名称} & \textbf{定义} \\
+\hline
+\endhead
 Configuration Space & 配置空间 & 用于存放设备的能力、状态、配置等信息的设备存储区\newline{}域，为软件提供Entity 配置管理接口。 \\
 \hline
 Data Link Layer Data\newline{}Block（DLLDB） & 数据链路层数据块 & 组成数据链路层数据包的数据单位，长度为1\textasciitilde{}32 个\newline{}Flits。 \\
@@ -121,14 +126,18 @@ Reliable Transport\newline{}（RTP） & 可靠传输模式 & 一种传输层模�
 \hline
 Resource Space & 资源空间 & 用于存放中断信息、设备功能相关的配置信息和厂商自\newline{}定义信息的设备存储区域，为软件操作提供Entity 配置\newline{}管理接口。 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{122pt}|c|>{\raggedright\arraybackslash}p{258pt}@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{122pt}|c|>{\raggedright\arraybackslash}p{258pt}@{}|}
 \hline
 \textbf{术语} & \textbf{中文名称} & \textbf{定义} \\
 \hline
+\endfirsthead
+\multicolumn{3}{l}{\small 续表} \\
+\hline
+\textbf{术语} & \textbf{中文名称} & \textbf{定义} \\
+\hline
+\endhead
 RX Lane & 接收通道 & 端口的接收通道，一个端口的标准接收通道数是1，2，4，\newline{}8。UB 支持非对称链路，一个端口的接收通道数量可以\newline{}和发送通道数量不一样。 \\
 \hline
 Target & 目的端 & 接收并处理事务请求的Entity。 \\
@@ -157,8 +166,7 @@ Trusted Execution\newline{}Environment（TEE） & 可信执行环境 & 基于硬
 \hline
 TX Lane & 发送通道 & 端口的发送通道，一个端口的标准发送通道数是1，2，4，\newline{}8。UB 支持非对称链路，一个端口的发送通道数量可以\newline{}和接收通道数量不一样。 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{125pt}|>{\raggedright\arraybackslash}p{87pt}|>{\raggedright\arraybackslash}p{244pt}@{}|}

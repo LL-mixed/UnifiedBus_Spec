@@ -13,85 +13,39 @@ UB 包格式根据数据链路层包头中的 CFG 域段值分成几种类型，
 \includegraphics[width=166pt]{figures/appB/p414_f0.png}
 \end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\setlength{\tabcolsep}{5.6pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{41pt}|>{\raggedright\arraybackslash}p{202pt}|>{\raggedright\arraybackslash}p{213pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{CFG}} & \textbf{包类型判别} & \textbf{说明} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+0 & CFG==0 & 数据链路层控制块，用于UB 链路两个端口\newline{}之间\textcolor{ubc0}{的}的控制，状态及配置信息交互。 \\
 \hline
- &  &  &  \\
+3 & （CFG==3）\&（（非UDP 包）|（UDP 目的\newline{}Port != 4792）） & TCP/IP 协议栈包，基于IPv4。 \\
 \hline
-\endhead
- &  &  &  \\
+ & （CFG==3）\&（UDP 目的Port == 4792） & UB 包，基于IPv4。 \\
 \hline
- &  &  &  \\
+4 & （CFG==4）\&（（非UDP 包）|（UDP 目的\newline{}Port != 4792）） & TCP/IP 协议栈包，基于IPv6。 \\
 \hline
- &  &  &  \\
+ & （CFG==4）\&（UDP 目的Port == 4792） & UB 包，基于IPv6。 \\
 \hline
- &  &  &  \\
+5 & CFG==5 & 网络控制包。 \\
 \hline
- &  &  &  \\
+6 & （CFG==6）\&（(NTH.NLP==0) \&\newline{}(BTAH.\allowbreak{}Opcode!=0x10 )） & 用于Non-\allowbreak{}Coherent 内存空间及设备资源空\newline{}间访问。 \\
 \hline
- &  &  &  \\
+ & （CFG==6\textcolor{ubc0}{）}\&（(NTH.NLP==0) \&\newline{}(BTAH.\allowbreak{}Opcode==0x10 )） & 配置管理包，用于配置空间访问，资源管理\newline{}等各类消息。 \\
 \hline
- &  &  &  \\
+ & （CFG==6）\&（NTH.NLP==1） & 枚举包。 \\
 \hline
- &  &  &  \\
+7 & CFG==7 & UB 包，基于网络层CNA 地址。 \\
 \hline
- &  &  &  \\
+9 & CFG==9 & 用于Coherent 内存空间访问。 \\
 \hline
- &  &  &  \\
+1,2,8,\newline{}10\textasciitilde{}15 & Reserved & Reserved。 \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \section{包格式}
 
@@ -340,105 +294,18 @@ UPIH 格式和定义如下：
 \includegraphics[width=0.95\textwidth]{figures/appB/p419_f1.png}
 \end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+ &  &  & \multicolumn{2}{l}{\textbf{Byte0}} &  &  &  &  &  &  & \multicolumn{2}{l}{\textbf{Byte1}} &  &  &  \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+ &  &  &  &  &  &  & \multicolumn{2}{l}{UPI[15:0]} &  &  &  &  &  &  &  \\
 \hline
-\endhead
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 \begin{center}
 \vspace{2pt}
@@ -446,21 +313,21 @@ UPIH 格式和定义如下：
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{168pt}|>{\raggedright\arraybackslash}p{143pt}|>{\raggedright\arraybackslash}p{143pt}@{}|}
+\begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{295pt}@{}|}
 \hline
-\textbf{域段名} & \textbf{●非压缩格式：} &  \\
+\textbf{域段名} & \textbf{位宽\textbf{(bit)}} & \textbf{描述} \\
 \hline
-位宽\textbf{(bit)} &  & ●压缩格式： \\
+UPI & 32/16 & UPI 有两种格式，定义如下： \\
 \hline
-描述 &  &  \\
+ &  & ●非压缩格式： \\
 \hline
-UPI & UPI[23:0]: 代表分区号; &  \\
+ &  & UPI[23:0]: 代表分区号; \\
 \hline
-32/16 &  & UPI[14:0]: 代表分区号; \\
+ &  & UPI[31:24]: Reserved。 \\
 \hline
-UPI 有两种格式，定义如下： &  &  \\
+ &  & ●压缩格式： \\
 \hline
- & UPI[31:24]: Reserved。 &  \\
+ &  & UPI[14:0]: 代表分区号; \\
 \hline
  &  & UPI[15]: Reserved。 \\
 \hline
@@ -477,21 +344,21 @@ EID 头格式和定义如下：
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{148pt}|>{\raggedright\arraybackslash}p{130pt}|>{\raggedright\arraybackslash}p{177pt}@{}|}
+\begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{307pt}@{}|}
 \hline
-\textbf{域段名} &  & \textbf{Destination EID，有两种格式：} \\
+\textbf{域段名} & \textbf{位宽\textbf{(bit)}} & \textbf{描述} \\
 \hline
-位宽\textbf{(bit)} & ●非压缩格式：128 Bits &  \\
+SEID & 128/20 & Source EID，有两种格式： \\
 \hline
-描述 &  &  \\
+ &  & ●非压缩格式：128 Bits \\
 \hline
-SEID &  & ●非压缩格式：128 Bits \\
+ &  & ●压缩格式：20 Bits \\
 \hline
-128/20 & ●压缩格式：20 Bits &  \\
+DEID & 128/20 & Destination EID，有两种格式： \\
 \hline
-Source EID，有两种格式： & DEID &  \\
+ &  & ●非压缩格式：128 Bits \\
 \hline
- & 128/20 & ●压缩格式：20 Bits \\
+ &  & ●压缩格式：20 Bits \\
 \hline
 \end{tabular}
 \end{center}

@@ -355,33 +355,15 @@ L1 TCT Descriptor 数据结构格式中各域段含义见表 9-3。
 \begin{center}\small 表9-3 L1 目标上下文表表项域段描述\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{170pt}|c|c|>{\raggedright\arraybackslash}p{164pt}@{}|}
 \hline
- &  &  &  \\
+ & \textbf{域段名称} & \textbf{位宽（\textbf{Bits}）} & \textbf{描述} \\
 \hline
- &  &  &  \\
+ & V & 1 & Valid，指示当前L1 TCT Descriptor 是否有效。\newline{}1'b0：无效，此时忽略其它域段信息；\newline{}1'b1：有效。 \\
 \hline
- &  &  &  \\
+ & L2TCTPtr & 40 & L2 TCT Pointer，表示L2 TCT 的基地址中的[51:12]位。\newline{}若启用Stage 2，则该域段配置值不能超过IPAS；若未启用Stage 2，\newline{}则该域段配置值不能超过PAS。\textcolor{ubc0}{若超出取值范围，则上报}\newline{}\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOKENID 事件。} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+\multicolumn{4}{l}{L2 TCTE 的数据结构格式和域段含义与\textcolor{ubc0}{线性TCTEL1 TCT Descriptor} 相同。} \\
 \hline
 \end{tabular}
 \end{center}
@@ -806,6 +788,7 @@ UMMU 经过上下文查找获得 TCTE 后，应根据以下规则对 Input.\allo
 \begin{center}\small 表9-7 TCTE 排他性校验规则\end{center}
 
 \begin{center}
+\setlength{\tabcolsep}{5.6pt}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{155pt}|>{\raggedright\arraybackslash}p{146pt}|>{\raggedright\arraybackslash}p{155pt}@{}|}
 \hline
  & \textbf{TCTE.E\_Bit==1'b0} & \textbf{TCTE.E\_Bit ==1'b1} \\
@@ -815,6 +798,7 @@ Input.\allowbreak{}E\allowbreak{}\_Bit==1'b0 & pass & deny \\
 Input.\allowbreak{}E\allowbreak{}\_Bit==1'b1 & pass & pass \\
 \hline
 \end{tabular}
+\setlength{\tabcolsep}{6pt}
 \end{center}
 
 UMMU 经过权限查找获得 MAPTE 后，应根据以下规则对 Input.\allowbreak{}E\allowbreak{}\_Bit 进行校验（如表 9-8 所示）：
@@ -827,6 +811,7 @@ UMMU 经过权限查找获得 MAPTE 后，应根据以下规则对 Input.\allowb
 \begin{center}\small 表9-8 MAPTE 排他性校验规则\end{center}
 
 \begin{center}
+\setlength{\tabcolsep}{5.6pt}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{152pt}|>{\raggedright\arraybackslash}p{152pt}|>{\raggedright\arraybackslash}p{152pt}@{}|}
 \hline
  & \textbf{MAPTE.\allowbreak{}E\allowbreak{}\_Bit==1'b0} & \textbf{MAPTE.\allowbreak{}E\allowbreak{}\_Bit==1'b1} \\
@@ -836,6 +821,7 @@ Input.\allowbreak{}E\allowbreak{}\_Bit==1'b0 & pass & deny \\
 Input.\allowbreak{}E\allowbreak{}\_Bit==1'b1 & pass & pass \\
 \hline
 \end{tabular}
+\setlength{\tabcolsep}{6pt}
 \end{center}
 
 \paragraph{访问类型校验}

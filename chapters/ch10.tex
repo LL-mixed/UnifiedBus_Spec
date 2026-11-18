@@ -264,87 +264,24 @@ CFG1\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 2 中断，若支持�
 
 \begin{center}\small 表10-3 Type 2 中断地址表结构\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\small
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{73pt}|>{\raggedright\arraybackslash}p{94pt}|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Address Index}} & \multicolumn{6}{l}{\textbf{\textbf{Entry Structure}}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+ & \textbf{64 bits} & \textbf{11 bits} & \textbf{1 bit} & \textbf{20 bits} & \textbf{128 bits} & \textbf{32 bits} \\
 \hline
- &  &  &  \\
+0 & Interrupt Address & RSVD & Valid & TokenID & DEID & RSVD \\
 \hline
-\endhead
- &  &  &  \\
+1 & Interrupt Address & RSVD & Valid & TokenID & DEID & RSVD \\
 \hline
- &  &  &  \\
+… & … & … & … & … & … & … \\
 \hline
- &  &  &  \\
+M & Interrupt Address & RSVD & Valid & TokenID & DEID & RSVD \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
 中断地址表存放在 Entity 资源空间 0 中，每个表项占用 32 Bytes，由 Address Index 索引，结构如上表所示，各域段定义如下：
 
@@ -362,77 +299,29 @@ CFG1\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 2 中断，若支持�
 \begin{center}\small 表10-4 Type 2 中断向量表结构\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{135pt}|c|c|>{\raggedright\arraybackslash}p{118pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Vector Index}} & \multicolumn{4}{l}{\textbf{\textbf{Entry Structure}}} \\
 \hline
- &  &  &  \\
+ & \textbf{32 bits} & \textbf{15 bits} & \textbf{1 bit} & \textbf{16 bits} \\
 \hline
- &  &  &  \\
+0 & Interrupt Data & RSVD & Mask & Address Index \\
 \hline
- &  &  &  \\
+1 & Interrupt Data & RSVD & Mask & Address Index \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+… & … & … & … & … \\
 \hline
 \end{tabular}
 \end{center}
 
 \begin{center}
-\begin{tabular}{|@{}l|c|c|c@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{135pt}|c|c|>{\raggedright\arraybackslash}p{118pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Vector Index}} & \multicolumn{4}{l}{\textbf{\textbf{Entry Structure}}} \\
 \hline
- &  &  &  \\
+ & \textbf{32 bits} & \textbf{15 bits} & \textbf{1 bit} & \textbf{16 bits} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+N & Interrupt Data & RSVD & Mask & Address Index \\
 \hline
 \end{tabular}
 \end{center}
@@ -460,91 +349,22 @@ CFG1\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 2 中断，若支持�
 
 \subsubsection{中断消息}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{43pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Interrupt ID} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Interrupt Data} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-12 USI 消息 PDU 格式\end{center}
 
@@ -674,354 +494,128 @@ Slice Version & 3:0 & Slice 的版本号 & RO & 0x0 & - \\
 
 \begin{center}\small 表10-6 配置空间 Slice 的地址空间定义\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{105pt}|c|>{\raggedright\arraybackslash}p{203pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Category}} & \textbf{\textbf{Start Address}} & \textbf{\textbf{End Address}} & \textbf{\textbf{CAP Name}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+CFG0\_BASIC & 0x0000\allowbreak{}\_0000 & 0x0000\allowbreak{}\_00FF & CFG0\_BASIC \\
 \hline
- &  &  &  \\
+CFG0\_CAP & 0x0000\allowbreak{}\_0100 & 0x0000\allowbreak{}\_01FF & CFG0\allowbreak{}\_CAP1\allowbreak{}\_RSVD \\
 \hline
-\endhead
- &  &  &  \\
+ & 0x0000\allowbreak{}\_0200 & 0x0000\allowbreak{}\_02FF & CFG0\allowbreak{}\_CAP2\allowbreak{}\_SHP \\
 \hline
- &  &  &  \\
+ & 0x0000\allowbreak{}\_0300 & 0x0000\allowbreak{}\_03FF & CFG0\_CAP3\_\newline{}DEVICE\allowbreak{}\_ERR\allowbreak{}\_RECORD \\
 \hline
- &  &  &  \\
+ & 0x0000\allowbreak{}\_0400 & 0x0000\allowbreak{}\_04FF & CFG0\_CAP4\_ DEVICE\allowbreak{}\_ERR\allowbreak{}\_INFO \\
 \hline
- &  &  &  \\
+ & 0x0000\allowbreak{}\_0500 & 0x0000\allowbreak{}\_05FF & CFG0\_CAP5\_ EMQ \\
 \hline
- &  &  &  \\
+ & … & … &  \\
 \hline
- &  &  &  \\
+ & 0x0000\allowbreak{}\_FF00 & 0x0000\allowbreak{}\_FFFF &  \\
 \hline
- &  &  &  \\
+CFG1\_BASIC & 0x0001\allowbreak{}\_0000 & 0x0001\allowbreak{}\_00FF & CFG1\_BASIC \\
 \hline
- &  &  &  \\
+CFG1\_CAP & 0x0001\allowbreak{}\_0100 & 0x0001\allowbreak{}\_01FF & CFG1\allowbreak{}\_CAP1\allowbreak{}\_DECODER \\
 \hline
- &  &  &  \\
+ & 0x0001\allowbreak{}\_0200 & 0x0001\allowbreak{}\_02FF & CFG1\allowbreak{}\_CAP2\allowbreak{}\_JETTY \\
 \hline
- &  &  &  \\
+ & 0x0001\allowbreak{}\_0300 & 0x0001\allowbreak{}\_03FF & CFG1\allowbreak{}\_CAP3\allowbreak{}\_INT\allowbreak{}\_TYPE1 \\
 \hline
- &  &  &  \\
+ & 0x0001\allowbreak{}\_0400 & 0x0001\allowbreak{}\_04FF & CFG1\allowbreak{}\_CAP4\allowbreak{}\_INT\allowbreak{}\_TYPE2 \\
 \hline
- &  &  &  \\
+ & 0x0001\allowbreak{}\_0500 & 0x0001\allowbreak{}\_05FF & CFG1\allowbreak{}\_CAP5\allowbreak{}\_RSVD \\
 \hline
- &  &  &  \\
+ & 0x0001\allowbreak{}\_0600 & 0x0001\allowbreak{}\_06FF & CFG1\allowbreak{}\_CAP6\allowbreak{}\_UB\allowbreak{}\_MEM \\
 \hline
- &  &  &  \\
+ & … & … &  \\
 \hline
- &  &  &  \\
+ & 0x0001\allowbreak{}\_FF00 & 0x0001\allowbreak{}\_FFFF &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{longtable}{|@{}>{\raggedright\arraybackslash}p{108pt}|>{\raggedright\arraybackslash}p{89pt}|c|>{\raggedright\arraybackslash}p{177pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Category}} & \textbf{\textbf{Start Address}} & \textbf{\textbf{End Address}} & \textbf{\textbf{CAP Name}} \\
 \hline
 \endfirsthead
 \multicolumn{4}{l}{\small 续表} \\
 \hline
- &  &  &  \\
+\textbf{\textbf{Category}} & \textbf{\textbf{Start Address}} & \textbf{\textbf{End Address}} & \textbf{\textbf{CAP Name}} \\
 \hline
 \endhead
- &  &  &  \\
+CFG0\allowbreak{}\_PORT0\allowbreak{}\_BASIC & 0x0002\allowbreak{}\_0000 & 0x0002\allowbreak{}\_00FF & CFG0\allowbreak{}\_PORT0\allowbreak{}\_BASIC \\
 \hline
- &  &  &  \\
+CFG0\allowbreak{}\_PORT0\allowbreak{}\_CAP & 0x0002\allowbreak{}\_0100 & 0x0002\allowbreak{}\_01FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP1\allowbreak{}\_LINK \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0200 & 0x0002\allowbreak{}\_02FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP2\allowbreak{}\_LINK\allowbreak{}\_LOG \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0300 & 0x0002\allowbreak{}\_03FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP3\allowbreak{}\_RSVD \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0400 & 0x0002\allowbreak{}\_04FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP4\allowbreak{}\_DATA\allowbreak{}\_RATE1 \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0500 & 0x0002\allowbreak{}\_05FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP5\allowbreak{}\_DATA\allowbreak{}\_RATE2 \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0600 & 0x0002\allowbreak{}\_06FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP6\allowbreak{}\_DATA\allowbreak{}\_RATE3 \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0700 & 0x0002\allowbreak{}\_07FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP7\allowbreak{}\_DATA\allowbreak{}\_RATE4 \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0800 & 0x0002\allowbreak{}\_08FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP8\allowbreak{}\_DATA\allowbreak{}\_RATE5 \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0900 & 0x0002\allowbreak{}\_09FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP9\allowbreak{}\_DATA\allowbreak{}\_RATE6 \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0A00 & 0x0002\allowbreak{}\_0AFF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP10\allowbreak{}\_DATA\allowbreak{}\_RATE7 \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0B00 & 0x0002\allowbreak{}\_0BFF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP11\allowbreak{}\_DATA\allowbreak{}\_RATE8 \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0C00 & 0x0002\allowbreak{}\_0CFF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP12\_\textcolor{ubc0}{DATA\allowbreak{}\_RATE9R}\newline{}\textcolor{ubc0}{SVD} \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0D00 & 0x0002\allowbreak{}\_0DFF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP13\allowbreak{}\_RSVD \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0E00 & 0x0002\allowbreak{}\_0EFF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP14\allowbreak{}\_EYE\allowbreak{}\_MONITOR \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_0F00 & 0x0002\allowbreak{}\_0FFF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP15\allowbreak{}\_QDLWS \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_1000 & 0x0002\allowbreak{}\_10FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP16\allowbreak{}\_RSVD \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_1100 & 0x0002\allowbreak{}\_11FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP17\allowbreak{}\_RSVD \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_1200 & 0x0002\allowbreak{}\_12FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP18\allowbreak{}\_RSVD \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_1300 & 0x0002\allowbreak{}\_13FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP19\allowbreak{}\_RSVD \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_1400 & 0x0002\allowbreak{}\_14FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP20\allowbreak{}\_LMSM \_ST \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_1500 & 0x0002\allowbreak{}\_15FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP21\allowbreak{}\_PORT\allowbreak{}\_ERR\allowbreak{}\_RE\newline{}CORD \\
 \hline
- &  &  &  \\
+ & \textcolor{ubc0}{0x0002\allowbreak{}\_1600} & \textcolor{ubc0}{0x0002\allowbreak{}\_16FF} & \textcolor{ubc0}{CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP22\allowbreak{}\_DATA\allowbreak{}\_RATE10} \\
 \hline
- &  &  &  \\
+ & … & … &  \\
 \hline
- &  &  &  \\
+ & 0x0002\allowbreak{}\_FF00 & 0x0002\allowbreak{}\_FFFF &  \\
 \hline
- &  &  &  \\
+CFG0\allowbreak{}\_PORT1\allowbreak{}\_BASIC & 0x0003\allowbreak{}\_0000 & 0x0003\allowbreak{}\_00FF & CFG0\allowbreak{}\_PORT1\allowbreak{}\_BASIC \\
 \hline
- &  &  &  \\
+CFG0\allowbreak{}\_PORT1\allowbreak{}\_CAP & 0x0003\allowbreak{}\_0100 & 0x0003\allowbreak{}\_01FF & CFG0\allowbreak{}\_PORT1\allowbreak{}\_CAP1\allowbreak{}\_LINK \\
 \hline
- &  &  &  \\
+ & 0x0003\allowbreak{}\_0200 & 0x0003\allowbreak{}\_02FF & CFG0\allowbreak{}\_PORT1\allowbreak{}\_CAP2\allowbreak{}\_LINK\allowbreak{}\_LOG \\
 \hline
- &  &  &  \\
+ & … & … &  \\
 \hline
- &  &  &  \\
+ & 0x0003\allowbreak{}\_FF00 & 0x0003\allowbreak{}\_FFFF &  \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
+… & … & … &  \\
 \hline
 \end{longtable}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{109pt}|c|>{\raggedright\arraybackslash}p{132pt}|>{\raggedright\arraybackslash}p{132pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{132pt}|>{\raggedright\arraybackslash}p{109pt}|c|>{\raggedright\arraybackslash}p{132pt}@{}|}
 \hline
-\textbf{\textbf{Category}} & \textbf{\textbf{End Address}} & \textbf{CFG0\allowbreak{}\_ROUTE\allowbreak{}\_TABLE} & \textbf{0xFFFF\allowbreak{}\_FFFF} \\
+\textbf{\textbf{Category}} & \textbf{\textbf{Start Address}} & \textbf{\textbf{End Address}} & \textbf{\textbf{CAP Name}} \\
 \hline
-\textbf{Start Address} & \textbf{CAP Name} & 0xF000\allowbreak{}\_0000 & CFG0\allowbreak{}\_ROUTE\allowbreak{}\_TABLE \\
+CFG0\allowbreak{}\_ROUTE\allowbreak{}\_TABLE & 0xF000\allowbreak{}\_0000 & 0xFFFF\allowbreak{}\_FFFF & CFG0\allowbreak{}\_ROUTE\allowbreak{}\_TABLE \\
 \hline
 \end{tabular}
 \end{center}
@@ -1179,101 +773,24 @@ User 可将 Entity 资源空间以 MMIO 方式映射到自身的内存地址空�
 
 UBFM 在发起枚举时，UB Controller 和 UB Switch 还未被配置 CNA，枚举消息不具备通过路由转发直达的能力。枚举管理消息采用源路由进行转发，Scan Header 作为枚举管理消息的源路由扩展网络头，格式如下：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{11}{l}{RSVD} & R & \multicolumn{4}{l}{Type} & \multicolumn{8}{l}{Hops} & \multicolumn{8}{l}{Step} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Forward Path} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Return Path} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-22 Scan Header 格式\end{center}
 
@@ -1292,95 +809,20 @@ UB Controller 和 UB Switch 收到枚举管理消息后，根据 Scan Header 的
 
 Scan PDU 承载枚举管理命令，首 DW 定义如下：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{…} & \multicolumn{8}{l}{…} \\
 \hline
-\endhead
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-23 Scan PDU 首 DW 格式\end{center}
 
@@ -1394,17 +836,17 @@ Scan PDU 的前 2 个字节为命令头，用以识别不同的管理命令。
 \begin{center}\small 表10-8 管理命令字\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{301pt}|c@{}|}
+\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{301pt}@{}|}
 \hline
-\textbf{\textbf{CMD} 编码} & \textbf{配置CNA} \\
+\textbf{\textbf{CMD} 编码} & \textbf{管理命令字描述} \\
 \hline
-管理命令字描述 & 2 \\
+0 & 拓扑查询 \\
 \hline
-0 & 查询CNA \\
+1 & 配置CNA \\
 \hline
-拓扑查询 & 3\textasciitilde{}255 \\
+2 & 查询CNA \\
 \hline
-1 & 预留编码 \\
+3\textasciitilde{}255 & 预留编码 \\
 \hline
 \end{tabular}
 \end{center}
@@ -1449,111 +891,32 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \item 拓扑查询响应
 \end{enumerate}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{Opcode} & \multicolumn{8}{l}{Status} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{8}{l}{MSGQ\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID2} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID3} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{Resp\allowbreak{}\_content} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-25 拓扑查询响应 Scan PDU 格式\end{center}
 
@@ -1566,95 +929,22 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 
 (5) MSGQ\_ID：长度为 8 bits，返回拓扑查询请求携带的 MSGQ\_ID。(6) Length：长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，返回拓扑查询请求携带的 MSN。(8) GUID：长度为 128 bits，本节点的 GUID。(9) Resp\allowbreak{}\_content：拓扑查询响应的具体内容由多个连续 TLV 组成，TLV 结构如下：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Type} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{Value} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{Value} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-26 拓扑查询响应的 TLV 结构\end{center}
 
@@ -1694,95 +984,20 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 
 目的节点可以根据需要选择响应消息中携带的 TLV 类型和数量，下述为响应消息各类型 TLV 的详细定义：
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{0} & \multicolumn{8}{l}{4} & \multicolumn{8}{l}{Total\allowbreak{}\_slice} & \multicolumn{8}{l}{Slice\_ID} \\
 \hline
-\endhead
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-27 分片信息\end{center}
 
@@ -1793,97 +1008,22 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \item Slice\_ID：长度为8 bits，本次拓扑查询响应返回的设备信息分片ID。
 \end{itemize}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{45pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{1} & \multicolumn{8}{l}{8} & \multicolumn{16}{l}{Total\allowbreak{}\_num\allowbreak{}\_ports} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{16}{l}{Num\allowbreak{}\_port\allowbreak{}\_TLV} & \multicolumn{16}{l}{RSVD} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-28 端口数量信息\end{center}
 
@@ -1966,191 +1106,43 @@ RSVD
 \item 配置 CNA 响应
 \end{enumerate}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{Opcode} & \multicolumn{8}{l}{Status} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{8}{l}{MSGQ\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID0} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID1} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{GUID2} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID3} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-32 配置 CNA 响应 Scan PDU 格式\end{center}
 
@@ -2187,113 +1179,32 @@ RSVD
 \item 查询 CNA 响应
 \end{enumerate}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{Opcode} & \multicolumn{8}{l}{Status} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{8}{l}{MSGQ\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID2} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID3} \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{RSVD} & \multicolumn{24}{l}{CNA} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-34 查询 CNA 响应 Scan PDU 格式\end{center}
 
@@ -2305,99 +1216,20 @@ RSVD
 
 \begin{center}\small 表10-10 MGMTETAH 格式\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{32pt}|c|c|c|c|c|c|>{\centering\arraybackslash}p{14pt}|c|c|c|c|c|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{48pt}|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7  &  6  &  5  &  4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{4}{p{76pt}}{Sub\newline{}Code[3:0] } & \multicolumn{3}{l}{Code[2:0]} & p\newline{}s\newline{}R & \multicolumn{8}{l}{Status[7:0]} & \multicolumn{4}{l}{RSVD} & \multicolumn{12}{l}{PDU Length[11:0]} \\
 \hline
-\endhead
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 MGMTETAH 格式如上表所示，各域段定义如下：
 
@@ -2411,315 +1243,126 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 
 \begin{center}\small 表10-11 MGMTETAH Code and Sub Code 编码\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{127pt}|>{\raggedright\arraybackslash}p{104pt}|>{\raggedright\arraybackslash}p{225pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Code}} & \textbf{\textbf{Sub Code}} & \textbf{\textbf{Description}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+3’b000\newline{}Error Message & 4’b0000 & Correctable Error event \\
 \hline
- &  &  &  \\
+ & 4’b0001 & Non-Fatal Uncorrectable Error event \\
 \hline
-\endhead
- &  &  &  \\
+ & 4’b0010 & Fatal Uncorrectable Error event \\
 \hline
- &  &  &  \\
+ & 4’b0011-4’b1111 & Reserved \\
 \hline
- &  &  &  \\
+3’b001\newline{}Link Change Message & 4’b0000 & Link Up event \\
 \hline
- &  &  &  \\
+ & 4’b0001 & Link Down event \\
 \hline
- &  &  &  \\
+ & 4’b0010 & Hot-plug Button Pressed event \\
 \hline
- &  &  &  \\
+ & 4’b0011 & Hot-plug Presence Detect Changed event \\
 \hline
- &  &  &  \\
+ & 4’b0100-4’b1111 & Reserved \\
 \hline
- &  &  &  \\
+3’b010\newline{}Configuration Message & 4’b0000 & Configuration Space0 Read \\
 \hline
- &  &  &  \\
+ & 4’b0001 & Configuration Space0 Write \\
 \hline
- &  &  &  \\
+ & 4’b0010 & Configuration Space1 Read \\
 \hline
- &  &  &  \\
+ & 4’b0011 & Configuration Space1 Write \\
 \hline
- &  &  &  \\
+ & 4’b0100-4’b1111 & Reserved \\
 \hline
- &  &  &  \\
+3’b011\newline{}VDM Message & 4’b0000 & MCTP Over UB \\
 \hline
- &  &  &  \\
+ & 4’b0001 & Unified Virtual Bus \\
 \hline
- &  &  &  \\
+ & 4’b0010-4’b1110 & Reserved for UB Spec \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\end{center}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\setlength{\tabcolsep}{5.6pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{115pt}|>{\raggedright\arraybackslash}p{109pt}|>{\raggedright\arraybackslash}p{231pt}@{}|}
 \hline
- &  &  &  \\
+\textbf{\textbf{Code}} & \textbf{\textbf{Sub Code}} & \textbf{\textbf{Description}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+ & 4’b1111 & Reserved for Vendor \\
 \hline
- &  &  &  \\
+3’b100\newline{}Entity Information\newline{}Exchange Message & 4’b0000 & Reserved \\
 \hline
-\endhead
- &  &  &  \\
+ & 4’b0001 & Resource Space Information Exchange \\
 \hline
- &  &  &  \\
+ & 4’b0010 & Obtaining Entity Information \\
 \hline
- &  &  &  \\
+ & 4’b0011 & Reserved \\
 \hline
- &  &  &  \\
+ & 4’b0100 & Reserved \\
 \hline
- &  &  &  \\
+ & 4’b0101 & Reserved \\
 \hline
- &  &  &  \\
+ & 4’b0110 & Reserved \\
 \hline
- &  &  &  \\
+ & 4’b0111 & Link Neighbor Query \\
 \hline
- &  &  &  \\
+ & 4’b1000-4’b1111 & Reserved \\
 \hline
- &  &  &  \\
+3’b101\newline{}Device Security\newline{}Management Message & 4’b0000 & Reserved \\
 \hline
- &  &  &  \\
+ & 4’b0001 & Device Authentication Interaction \\
 \hline
- &  &  &  \\
+ & 4’b0010 & Token Check Configuration \\
 \hline
- &  &  &  \\
+ & 4’b0011 & Reserved \\
 \hline
- &  &  &  \\
+ & 4’b0100 & Reserved \\
 \hline
- &  &  &  \\
+ & 4’b0101-4’b1111 & Reserved \\
 \hline
- &  &  &  \\
+3’b110\newline{}Pooled Resource\newline{}Management Message & 4’b0000 & Entity Registration \\
 \hline
- &  &  &  \\
+ & 4’b0001 & Entity Deregistration \\
 \hline
- &  &  &  \\
+ & 4’b0010 & Bus Instance Create \\
 \hline
- &  &  &  \\
+ & 4’b0011 & Bus Instance Destroy \\
 \hline
- &  &  &  \\
+ & 4’b0100 & Configuration Completion Notification \\
 \hline
- &  &  &  \\
+ & 4’b0101 & Port Reset Notification \\
 \hline
- &  &  &  \\
+ & 4’b0110-4’b1111 & Reserved \\
 \hline
- &  &  &  \\
+3’b111\newline{}Reserved & 4’b0000-4’b1111 & Reserved \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \paragraph{Error Message}
 
 Error Message 用于上报 C 类错误事件给 UBFM，Correctable Error event、Non-Fatal Uncorrectable Error event、Fatal Uncorrectable Error event 的 PDU 格式均相同。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{RSVD} & \multicolumn{24}{l}{SCNA} \\
 \hline
-\endhead
- &  &  &  \\
+EL & \multicolumn{15}{l}{RSVD} & \multicolumn{16}{l}{Port\_idx} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-35 Error Message PDU 格式\end{center}
 
@@ -2841,105 +1484,36 @@ Resource Space Information Exchange 请求消息 PDU 如上表所示，各域段
 
 (2) ERS0\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(3) ERS1\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(4) ERS2\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS0\_SS} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{ERS0\_SA0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS0\_SA1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS1\_SS} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS1\_SA0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS1\_SA1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS2\_SS} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS2\_SA0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS2\_SA1} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-43 Resource Space Information Exchange 响应消息 PDU 格式\end{center}
 
@@ -2971,106 +1545,33 @@ Resource Space Information Exchange 响应消息 PDU 如上表所示，各域段
 \item Obtaining Entity Information
 \end{enumerate}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{53pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{58pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{RSVD} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{16}{l}{MUE nums} & \multicolumn{16}{l}{Entity nums} \\
 \hline
- &  &  &  \\
+\multicolumn{16}{l}{MUE0’s end UE idx} & \multicolumn{16}{l}{MUE0’s start UE idx} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{216pt}|c|>{\raggedright\arraybackslash}p{216pt}@{}|}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{206pt}|c|>{\raggedright\arraybackslash}p{227pt}@{}|}
 \hline
-\textbf{MUE1’s end UE idx} &  & \textbf{MUEx’s end UE idx} \\
+\textbf{MUE1’s end UE idx} &  & \textbf{MUE1’s start UE idx} \\
 \hline
  & … &  \\
 \hline
-MUE1’s start UE idx &  & MUEx’s start UE idx \\
+MUEx’s end UE idx &  & MUEx’s start UE idx \\
 \hline
 \end{tabular}
 \end{center}
@@ -3096,103 +1597,24 @@ Entity 信息获取请求消息不携带 PDU，Entity 信息获取响应消息 P
 \item Link Neighbor Query链路邻居查询允许 UBFM 查询目的节点的指定端口集合的邻居，响应消息 PDU 携带一个或多个拓扑查询响应的 Port\_info TLV，支持实现增量枚举等功能。
 \end{enumerate}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\_num} & \multicolumn{16}{l}{RSVD} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{16}{l}{Port\_idx0} & \multicolumn{16}{l}{Port\_idx1} \\
 \hline
- &  &  &  \\
+\multicolumn{16}{l}{Port\_idx2} & \multicolumn{16}{l}{…} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-45 链路邻居查询请求消息 PDU 格式\end{center}
 
@@ -3236,93 +1658,22 @@ Entity 信息获取请求消息不携带 PDU，Entity 信息获取响应消息 P
 
 Token 校验配置请求消息 PDU 如上表所示，各域段定义如下：Check\_En：是否启用 Token 校验，域段长度为 1 bit；0：关闭；1：启用。
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{12}{l}{RSVD} & \multicolumn{20}{l}{TokenID} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{TokenValue} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-48 Token 校验配置响应消息 PDU 格式\end{center}
 
@@ -3334,139 +1685,64 @@ Token 校验配置响应消息 PDU 如上表所示，各域段定义如下：(1)
 \item Entity Registration Entity 注册用于 UBFM 为 User 分配池化 Entity 资源，Entity 注册请求消息 PDU 长度固定为 92 Bytes，响应消息不携带 PDU。
 \end{enumerate}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{27pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+D\newline{}V\newline{}S\newline{}R & \multicolumn{15}{l}{UPI} & \multicolumn{16}{l}{Entity\_idx} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{EID0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{EID1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{EID2} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{EID3} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID2} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID3} \\
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{RSVD} & \multicolumn{24}{l}{CNA} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{UEID0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{UEID1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{UEID2} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{UEID3} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS0\_SS} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS0\_SA0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS0\_SA1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS1\_SS} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS1\_SA0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS1\_SA1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS2\_SS} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS2\_SA0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{ERS2\_SA1} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-49 Entity 注册请求 PDU 格式\end{center}
 
@@ -3518,107 +1794,36 @@ Entity 注销请求消息 PDU 如上表所示，各域段定义如下：(1) EID�
 \item Bus Instance Create Bus Instance 创建命令用于为虚机创建总线入口，Bus Instance 创建请求消息 PDU 固定为 36 Bytes，响应消息不携带 PDU。
 \end{enumerate}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID0} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{GUID1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID2} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID3} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{EID0} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{EID1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{EID2} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{EID3} \\
 \hline
- &  &  &  \\
+\multicolumn{17}{l}{RSVD} & \multicolumn{15}{l}{UPI} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-51 Bus Instance 创建请求消息 PDU 格式\end{center}
 
@@ -3629,95 +1834,26 @@ Bus Instance 创建请求消息 PDU 如上表所示，各域段定义如下：(1
 \item Bus Instance Destroy Bus Instance 销毁命令用于销毁虚机的总线入口，Bus Instance 销毁请求消息 PDU 固定为 16 Bytes，响应消息不携带 PDU。
 \end{enumerate}
 
-\begin{longtable}{|@{}l|c|c|c@{}|}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
 \hline
- &  &  &  \\
+\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
 \hline
-\endfirsthead
-\multicolumn{4}{l}{\small 续表} \\
+7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID0} \\
 \hline
-\endhead
- &  &  &  \\
+\multicolumn{32}{l}{GUID1} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID2} \\
 \hline
- &  &  &  \\
+\multicolumn{32}{l}{GUID3} \\
 \hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
- &  &  &  \\
-\hline
-\end{longtable}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{center}
 
 \begin{center}\small 图10-52 Bus Instance 销毁请求消息 PDU 格式\end{center}
 
@@ -4002,11 +2138,16 @@ UB 定义了一系列的错误检测、处理、记录和上报的机制，支�
 
 \begin{center}\small 表10-12 A 类错误列表\end{center}
 
-\begin{center}
-\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{71pt}|>{\raggedright\arraybackslash}p{154pt}|>{\raggedright\arraybackslash}p{164pt}@{}|}
+\begin{longtable}{|@{}l|>{\raggedright\arraybackslash}p{71pt}|>{\raggedright\arraybackslash}p{154pt}|>{\raggedright\arraybackslash}p{164pt}@{}|}
 \hline
 \textbf{错误编号} & \textbf{错误类型} & \textbf{错误含义} & \textbf{错误类别及行为} \\
 \hline
+\endfirsthead
+\multicolumn{4}{l}{\small 续表} \\
+\hline
+\textbf{错误编号} & \textbf{错误类型} & \textbf{错误含义} & \textbf{错误类别及行为} \\
+\hline
+\endhead
 A.1 & Unsupported\newline{}Opcode & SQE 中的Opcode 为非法值。 & A 类：通过CQE 上报错误，Status 为\newline{}0x01，Sub-Status=0x0。\newline{}若无法通过CQE 上报错误时，可退化\newline{}为上报B 类JFS Check Error。 \\
 \hline
 A.2.1 & Local Length\newline{}Error & SQE 或RQE 的Length 为非法值。 & A 类：通过CQE 上报错误，Status 为\newline{}0x02，Sub-Status=0x1。\newline{}若无法通过CQE 上报错误时，可退化\newline{}为上报B 类JFS Check Error 或JFR\newline{}Check Error。 \\
@@ -4027,8 +2168,7 @@ A.4 & Transaction\newline{}Retry Counter\newline{}Exceeded & 事务层RNR 重传
 \hline
 A.5 & Transaction\newline{}Ack Timeout & 事务应答超时。 & A 类：通过CQE 上报错误，Status 为\newline{}0x05，Sub-Status=0x0。 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\centering\arraybackslash}p{64pt}|>{\raggedright\arraybackslash}p{180pt}|>{\raggedright\arraybackslash}p{145pt}@{}|}
@@ -4114,11 +2254,16 @@ C.4 & Loss of\newline{}Lane-\allowbreak{}to-\allowbreak{}Lane\newline{}Deskew & 
 \end{tabular}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{79pt}|>{\raggedright\arraybackslash}p{162pt}|>{\raggedright\arraybackslash}p{148pt}@{}|}
+\begin{longtable}{|@{}l|>{\raggedright\arraybackslash}p{79pt}|>{\raggedright\arraybackslash}p{162pt}|>{\raggedright\arraybackslash}p{148pt}@{}|}
 \hline
 \textbf{错误编号} & \textbf{错误类型} & \textbf{错误含义} & \textbf{错误类别及行为} \\
 \hline
+\endfirsthead
+\multicolumn{4}{l}{\small 续表} \\
+\hline
+\textbf{错误编号} & \textbf{错误类型} & \textbf{错误含义} & \textbf{错误类别及行为} \\
+\hline
+\endhead
 C.5 & AMCTL decode\newline{}Error & AMCTL 解码错误。 & 默认上报CE 错误，通过Error\newline{}Message 上报Port 级错误。 \\
 \hline
 C.6 & LTB CRC Error & LTB CRC 校验错误。 & 默认上报CE 错误，通过Error\newline{}Message 上报Port 级错误。 \\
@@ -4153,8 +2298,7 @@ C.20 & DL Retry\newline{}Rollover & DL 重传相同RcvPtr 的Packet 超\newline{
 \hline
 C.21 & DL Protocol\newline{}Error & 数据链路层协议错误，包括：\newline{}1.信用证返还超时；\newline{}2.返还的ACK 导致Retry Buffer & 默认上报NFUE 错误，可通过Error\newline{}Message 上报Port 级错误。 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{77pt}|>{\raggedright\arraybackslash}p{159pt}|>{\raggedright\arraybackslash}p{154pt}@{}|}
