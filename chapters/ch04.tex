@@ -990,14 +990,7 @@ CLENGTH 6’b100000 CFG CTRL SUB\_CTRL SD Reserved T
 \item 信用证数量分别为CRD\_NUM：共 96 bits\{Crd\allowbreak{}\_num\allowbreak{}\_VL15,，每 6 bits 表示一个 Crd\allowbreak{}\_num\allowbreak{}\_VL14,\allowbreak{}VL 携带或返还的信用证数量， ⋯⋯, Crd\allowbreak{}\_num\allowbreak{}\_VL0\}16 个。信用证粒度由VL 携带或返还的
 \end{enumerate}
 
-CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，每个 VL 携带或返还信用证数量为 Crd\allowbreak{}\_num\allowbreak{}\_VL(\allowbreak{}N)*
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p120_f0.png}
-\end{center}
-
-N 表示对应的 VL 编号，Cell 为信用流控的基本单元，参数初始化协商相关内容见 4.4 节，信用证初始化相关内容见 4.6.1.1 节。
+CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，每个 VL 携带或返还信用证数量为 Crd\allowbreak{}\_num\allowbreak{}\_VL(\allowbreak{}N)* CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE(\allowbreak{}N)个 Cells，CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 大小在初始化中协商，N 表示对应的 VL 编号，Cell 为信用流控的基本单元，参数初始化协商相关内容见 4.4 节，信用证初始化相关内容见 4.6.1.1 节。
 
 \subsubsection{Param\allowbreak{}\_Exchg Block}
 

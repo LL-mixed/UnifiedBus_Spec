@@ -712,41 +712,10 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 注：在一般场景下，当 MAPTE 中的 TokenValue 发生修改时，需要由软件对 UMMU 下发无效化命令，避免过期 Permission Lookaside Buffer（PLB）表项影响权限校验流程的正确性。Positive PLB 特性要求 UMMU 在基于 PLB 表项进行 TokenValue校验不通过时，追加权限查找流程以保证正确性。这一特性允许 MAPTE 中的 TokenValue 发生修改时，软件无需下发无效化命令。相关流程的伪代码如下所示：
 
-\textcolor{ubc1}{\textbf{if}} (PLB 命中 )\{得到 TokenValue; \textcolor{ubc1}{\textbf{if}} (TokenValue 匹配 )通过 TokenValue 校验 ;
-
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=30pt]{figures/ch09/p326_f0.png}
+\includegraphics[width=178pt]{figures/ch09/p326_f0.png}
 \end{center}
-
-无效对应 PLB;通过权限查找获取 MAPTE; \textcolor{ubc1}{\textbf{if}} (TokenValue 匹配 )通过 TokenValue 校验 ;
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=27pt]{figures/ch09/p326_f1.png}
-\end{center}
-
-权限校验未通过 ;
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=13pt]{figures/ch09/p326_f2.png}
-\end{center}
-
-\}
-
-\textcolor{ubc1}{\textbf{else}}\{
-
-通过权限查找获取 MAPTE; \textcolor{ubc1}{\textbf{if}} (TokenValue 匹配)通过 TokenValue 校验 ;
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=28pt]{figures/ch09/p326_f3.png}
-\end{center}
-
-权限校验未通过 ;
-
-\}
 
 \paragraph{排他性校验}
 

@@ -411,12 +411,7 @@ PCS 应在发送方向周期性插入 AMCTL。
 
 由于不在 FEC 覆盖范围内，AMCTL 应采用具有检错和纠错能力的编码。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p034_f0.png}
-\end{center}
-
-编码。
+AMCTL 使用 eBCH-16 编码，eBCH 全称为 extended Bose-\allowbreak{}Chaudhuri-\allowbreak{}Hocquenghem，简写为 eBCH编码。
 
 eBCH-16 编码具有检错和纠错能力，每个 eBCH-16 码字具有如下能力：
 
@@ -429,14 +424,14 @@ eBCH-16 编码具有检错和纠错能力，每个 eBCH-16 码字具有如下能
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=227pt]{figures/ch03/p034_f1.png}
+\includegraphics[width=227pt]{figures/ch03/p034_f0.png}
 \end{center}
 
 15 比特，eBCH 编码的生成多项式表示为 BCH (15,5每个 eBCH-16 码字包含 16 比特，分为 Byte\_A 和 Byte\_B，其格式如下图所示。
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=318pt]{figures/ch03/p034_f2.png}
+\includegraphics[width=318pt]{figures/ch03/p034_f1.png}
 \captionof{figure}{图3-7 eBCH-16 码字格式}
 \end{center}
 
@@ -1669,12 +1664,7 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 
 每个 Port 中有一个随机数产生器用于在端口类型协商过程中通过产生随机数来竞争成为 Primary Port。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p067_f0.png}
-\end{center}
-
-(Symbol8.\allowbreak{}bits[\allowbreak{}7:1])表示本 Port 的随机数值。
+DLTB.\allowbreak{}Port\allowbreak{}\_Type (Symbol8.\allowbreak{}bit0) 代表本 Port 的当前类型， DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value (Symbol8.\allowbreak{}bits[\allowbreak{}7:1])表示本 Port 的随机数值。
 
 随机数值大的 Port 为 Primary Port。
 
@@ -1894,10 +1884,7 @@ UB 支持如下均衡模式，均衡模式在 Config 状态期间协商。
 
 在此模式链路从初始速率直接切换到两端所支持的最高速率，链路管理状态机不会在任何速率执行均衡过程。此模式用于以前执行过 EQ 过程的 Link，两端存储有协商好的均衡参数，节省链路训练时间。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=190pt]{figures/ch03/p075_f0.png}
-\end{center}
+\textbf{Only\allowbreak{}\_Highest\allowbreak{}\_Data\allowbreak{}\_Rate\allowbreak{}\_EQ} 模式：
 
 在此模式链路从初始速率直接切换到两端所支持的最高速率，并且只在此最高速率上执行均衡过程。例如两端支持的速率为 2.578125，25.78125，53.125，106.25 Gbps，LMSM 将直接从 2.578125 Gbps切换到 106.25 Gbps，并在 106.25 Gbps 速率上执行均衡过程。
 
@@ -1939,15 +1926,8 @@ UB LMSM 状态说明如下。
 − 光链路模式：这种模式不发出检测脉冲来检测对端接收器是否存在，此模式 bypass Probe 状态。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 在此状态变量初始化如下：
+\item 在此状态变量初始化如下：光链路模式下变量 over\allowbreak{}\_fibre\allowbreak{}\_optical\allowbreak{}\_enable 置为 1；其它情况下置为 0。光链路模式下或者链路不支持速率切换时，变量 fix\allowbreak{}\_data\allowbreak{}\_rate\allowbreak{}\_mode 置为 1；否则置为 0。固定速率模式下变量 bypass\allowbreak{}\_equalization 置为 1 ；其它情况下置为 0 。当变量bypass\allowbreak{}\_equalization 为 1 时，LMSM 不应经过 Equalization 状态。光链路模式下，或者无法或不需要支持 Probe 时，变量 bypass\allowbreak{}\_Probe 置为 1；其它情况下置为 0。当变量 bypass\allowbreak{}\_Probe 为 1 时，LMSM 不应经过 Probe 状态。变量 Tx\_M 等于寄存器 PHY Link Control 1 中 Target TX Link Width 域段的值。变量 Rx\_N 等于寄存器 PHY Link Control 1 中 Target RX Link Width 域段的值。注：在 PHY Mode-2 时，Tx\_M 等于Rx\_N。变量 LinkUp = 0；
 \end{itemize}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=352pt]{figures/ch03/p076_f1.png}
-\end{center}
-
-光链路模式下或者链路不支持速率切换时，变量 fix\allowbreak{}\_data\allowbreak{}\_rate\allowbreak{}\_mode 置为 1；否则置为 0。固定速率模式下变量 bypass\allowbreak{}\_equalization 置为 1 ；其它情况下置为 0 。当变量bypass\allowbreak{}\_equalization 为 1 时，LMSM 不应经过 Equalization 状态。光链路模式下，或者无法或不需要支持 Probe 时，变量 bypass\allowbreak{}\_Probe 置为 1；其它情况下置为 0。当变量 bypass\allowbreak{}\_Probe 为 1 时，LMSM 不应经过 Probe 状态。变量 Tx\_M 等于寄存器 PHY Link Control 1 中 Target TX Link Width 域段的值。变量 Rx\_N 等于寄存器 PHY Link Control 1 中 Target RX Link Width 域段的值。注：在 PHY Mode-2 时，Tx\_M 等于Rx\_N。变量 LinkUp = 0；
 
 变量 LinkReady = 0；变量 change\allowbreak{}\_speed = 0；变量 start\allowbreak{}\_eq\allowbreak{}\_init = 0;变量 symmetry\allowbreak{}\_link = 0；变量 Retrain\allowbreak{}\_num = 0；当不使用 Skip\_EQ 模式时（即需要执行 EQ 协商过程），变量 eq\allowbreak{}\_complete\allowbreak{}\_data\allowbreak{}\_rate1 - eq\allowbreak{}\_complete\allowbreak{}\_data\allowbreak{}\_ratex 复位为 0；变量 rx\allowbreak{}\_lane0\allowbreak{}\_id = 0；变量 tx\allowbreak{}\_lane0\allowbreak{}\_id = 0；准备激活的 TX Lane 编号是：Lane Tx\_0 到 Lane Tx\_M-1；准备激活的 RX Lane 编号是：Lane Rx\_0 到 Lane Rx\_N-1；
 
@@ -2026,37 +2006,12 @@ Data Rate 4 < Data rate <= Data Rate 6： 72ms Data Rate 6 < Data rate <= Data R
 
 NULL。
 
-− DLTB.\allowbreak{}Lane\allowbreak{}\_ID 值设置为当前 Lane 的物理 Lane ID。− DLTB.TLW 设置为最新的 Tx\_M。− DLTB.RLW 设置为 Rx\_N。− DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播包括本 Port 不准备使用的速率在内的所有支持的速率。− DLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Support symbol 广播本 Port 支持的所有 FEC 模式。− Primary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 1；Secondary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 0。
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p079_f0.png}
-\end{center}
-
-−\textcolor{ubc0}{当前 Link 的 Logic Lane0 的 DLTB.\allowbreak{}Lane\allowbreak{}\_ID 设为 0DLTB.\allowbreak{}RX\allowbreak{}\_Lane0\allowbreak{}\_ID 应设置为当前 Link 的}\textcolor{ubc0}{逻辑 Lane0 所在的物理 Lane ID}。
+− DLTB.\allowbreak{}Lane\allowbreak{}\_ID 值设置为当前 Lane 的物理 Lane ID。− DLTB.TLW 设置为最新的 Tx\_M。− DLTB.RLW 设置为 Rx\_N。− DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播包括本 Port 不准备使用的速率在内的所有支持的速率。− DLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Support symbol 广播本 Port 支持的所有 FEC 模式。− Primary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 1；Secondary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 0。− 如果端口类型协商没有被激活，则 DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 设置为 NULL。−\textcolor{ubc0}{当前 Link 的 Logic Lane0 的 DLTB.\allowbreak{}Lane\allowbreak{}\_ID 设为 0DLTB.\allowbreak{}RX\allowbreak{}\_Lane0\allowbreak{}\_ID 应设置为当前 Link 的}\textcolor{ubc0}{逻辑 Lane0 所在的物理 Lane ID}。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果收到的DLTB 中Port\_Type 和发送的Port\_Type 一样，则端口类型协商功能被激活。本Port
-\end{itemize}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p079_f1.png}
-\end{center}
-
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 如果收到的DLTB 中Port\_Type 和发送的Port\_Type 一样，则端口类型协商功能被激活。本Port产生一个 7 比特的随机数，并填入它发送的 DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 域段。
 \item 在此子状态应根据收到的AMCTL.LID 判断是否发生全乱序。若有全乱序，应根据3.2.3.3 节进行处理。
-\item 根据在任何激活的RX Lanes 上收到的DLTB 实时更新以下变量：
-\end{itemize}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=273pt]{figures/ch03/p079_f2.png}
-\end{center}
-
-− 根据在连续收到的 8 个 DLTB 中的 RX\allowbreak{}\_Lane0\allowbreak{}\_ID 值可能翻转 TX Lane0；− 根据当前 TX Lane0 位置更新变量 tx\allowbreak{}\_lane0\allowbreak{}\_id。
-
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 根据在任何激活的RX Lanes 上收到的DLTB 实时更新以下变量：− Tx\_M (Tx\_M = Min\{RX.\allowbreak{}DLTB.\allowbreak{}RLW,\allowbreak{}TX.\allowbreak{}DLTB.\allowbreak{}TLW\})；− 根据在连续收到的 8 个 DLTB 中的 RX\allowbreak{}\_Lane0\allowbreak{}\_ID 值可能翻转 TX Lane0；− 根据当前 TX Lane0 位置更新变量 tx\allowbreak{}\_lane0\allowbreak{}\_id。
 \item 如果Lane0 没有收到8 个连续的，且满足以上全部条件的DLTB，则根据激活的RX lanes 来翻转（reverse）RX Lane0 到 Lane7/3/1。
 \item 在全部激活的RX Lane 上收到8 个连续的DLTB，并且在收到1 个DLTB 之后发送了至少一定数量的 DLTB（当从 Retrain 状态进入此状态时此值为 256 个 DLTB；如果是从别的状态进入的，此值为 1024 个 DLTB），且收到的 DLTB 满足下列全部条件之后，下一个状态是 Discovery.\allowbreak{}Confirm：
 \end{itemize}
@@ -2065,15 +2020,7 @@ NULL。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 否则，在超时之后（如果是从Retrain 或者Config 状态进入本状态的，超时时间是10us；如果从别的状态进入的，超时时间是 24ms），如果在任何激活的 RX Lane 上收到连续 8 个满足下列全部条件的 DLTB，则下一个状态是 Discovery.\allowbreak{}Confirm：− DLTB.Type 是 Discovery.\allowbreak{}Active 或者 Discovery.\allowbreak{}Confirm。− DLTB.TLW 和 DLTB.RLW 是有效的。− 在收到 1 个 DLTB 之后发送了至少 1024 个 DLTB。− 收到的 DLTB 中的 Port\_Type 和发送的不一样。
-\item 当状态机跳转时，需要完成以下动作：− 根据当前 RX Lane0 更新变量 rx\allowbreak{}\_lane0\allowbreak{}\_id
-\end{itemize}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p080_f0.png}
-\end{center}
-
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 当状态机跳转时，需要完成以下动作：− 根据当前 RX Lane0 更新变量 rx\allowbreak{}\_lane0\allowbreak{}\_id − 更新变量 Rx\_N 留待后面使用，Rx\_N = Min\{RX.\allowbreak{}DLTB.\allowbreak{}TLW,\allowbreak{}TX.\allowbreak{}DLTB.\allowbreak{}RLW\}。
 \item 如果发送的DLTB.\allowbreak{}Port\allowbreak{}\_Type 是1，则本Port 是Primary Port。
 \item 激活的RX Lane 编号是Lane Rx\_0 到Lane Rx\_N-1。
 \item 否则下一个状态是Link\_Idle。
@@ -2087,23 +2034,11 @@ NULL。
 
 是 Secondary Port 时设置 DLTB.\allowbreak{}Link\allowbreak{}\_ID 为它从激活的 RX Lane0 上收到的 Link\_ID 值。
 
-− DLTB.TLW 设置为变量 Tx\_M。− DLTB.RLW 设置为变量 Rx\_N。− DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 保持和它在 Discovery.\allowbreak{}Active状态中所发送的值相同。− DLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Support 保持和它在 Discovery.\allowbreak{}Active 状态中所发送的值相同。− Primary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 1；Secondary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 0。
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p080_f1.png}
-\end{center}
+− DLTB.TLW 设置为变量 Tx\_M。− DLTB.RLW 设置为变量 Rx\_N。− DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 保持和它在 Discovery.\allowbreak{}Active状态中所发送的值相同。− DLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Support 保持和它在 Discovery.\allowbreak{}Active 状态中所发送的值相同。− Primary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 1；Secondary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 0。− DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 保持和在 Discovery.\allowbreak{}Active 状态发送的值一样。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果任何激活的RX Lane 收到8 个连续的满足以上条件的DLTB，但是Rx.\allowbreak{}DLTB.\allowbreak{}RLW != Tx\_M：− Port 可能根据收到的 8 个连续 DLTB 中的 RX\allowbreak{}\_Lane0\allowbreak{}\_ID 来翻转 TX Lane0。
+\item 如果任何激活的RX Lane 收到8 个连续的满足以上条件的DLTB，但是Rx.\allowbreak{}DLTB.\allowbreak{}RLW != Tx\_M：− Port 可能根据收到的 8 个连续 DLTB 中的 RX\allowbreak{}\_Lane0\allowbreak{}\_ID 来翻转 TX Lane0。− 更新变量 Tx\_M (Tx\_M=Min\{RX.\allowbreak{}DLTB.\allowbreak{}RLW,\allowbreak{}TX.\allowbreak{}DLTB.\allowbreak{}TLW\})。− 根据当前 TX Lane0 位置更新变量 tx\allowbreak{}\_lane0\allowbreak{}\_id。
 \end{itemize}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=311pt]{figures/ch03/p080_f2.png}
-\end{center}
-
-− 根据当前 TX Lane0 位置更新变量 tx\allowbreak{}\_lane0\allowbreak{}\_id。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 如果全部激活的RX Lane 收到8 个连续的DLTB，且在收到1 个DLTB 之后发送了至少16 个DLTB，且收到的 8 个连续的 DLTB 满足下列全部条件，则下一个状态是 Config：− DLTB.Type = Discovery.\allowbreak{}Confirm。− DLTB.\allowbreak{}Link\allowbreak{}\_ID 和发送的值相同。− RX.\allowbreak{}DLTB.\allowbreak{}TLW 是标准的 Link Width 且等于 Rx\_N。− RX.\allowbreak{}DLTB.\allowbreak{}RLW 是标准的 Link Width 且等于 Tx\_M。− 在端口类型协商激活的情况下 RX.\allowbreak{}DLTB.\allowbreak{}Port\allowbreak{}\_Type != TX.\allowbreak{}DLTB.\allowbreak{}Port\allowbreak{}\_Type。
@@ -2250,38 +2185,26 @@ Retrain.\allowbreak{}Active 状态。
 \item 如果Port 想做或者重做伴随着速率切换的equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.Type = Retrain.\allowbreak{}Active。
 \end{itemize}
 
-− RLTB 中的均衡系数值设置到当前链路速率相应的值。
+− RLTB 中的均衡系数值设置到当前链路速率相应的值。− 如果 Port 想重做 equalization，则 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 1。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset 被设置为下一个速率的 DATA\_RATEx Control 寄存器中相应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 域段值。− 如果寄存器 DATA\_RATEx Control 中相应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 的值是Reserved 或者不支持的值，TX 使用实现特定的方式选择一个支持的 Preset 值。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。（比如 Primary Port 和 Secondary Port 的共同最高速率为106.25 Gbps，工作在 PHY Mode-2，使用 Full\_EQ 模式，则 Primary Port 在此处的目标速率将依次分别为 25.78125 Gbps，53.125 Gbps，106.25 Gbps）。− 如果 Port 想要改变链路速率，或者在任何配置的 Lane 上收到 8 个连续的
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p085_f0.png}
-\end{center}
-
-应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 域段值。
-
-− 如果寄存器 DATA\_RATEx Control 中相应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 的值是Reserved 或者不支持的值，TX 使用实现特定的方式选择一个支持的 Preset 值。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。（比如 Primary Port 和 Secondary Port 的共同最高速率为106.25 Gbps，工作在 PHY Mode-2，使用 Full\_EQ 模式，则 Primary Port 在此处的目标速率将依次分别为 25.78125 Gbps，53.125 Gbps，106.25 Gbps）。− 如果 Port 想要改变链路速率，或者在任何配置的 Lane 上收到 8 个连续的
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=327pt]{figures/ch03/p085_f1.png}
+\includegraphics[width=327pt]{figures/ch03/p085_f0.png}
 \end{center}
 
 − 如果变量 change\allowbreak{}\_speed == 1，则 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为下一个速率要使用的 FEC 模式。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果Port 只想做速率切换，但不想做或者重做equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.Type = Retrain.\allowbreak{}Active。− RLTB 中的均衡系数值设置到当前链路速率相应的值。
+\item 如果Port 只想做速率切换，但不想做或者重做equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.Type = Retrain.\allowbreak{}Active。− RLTB 中的均衡系数值设置到当前链路速率相应的值。− RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 0。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset = 0。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要
 \end{itemize}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=216pt]{figures/ch03/p085_f2.png}
-\end{center}
+使用的全部速率。
 
-− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。（比如 Primary Port 和 Secondary Port 的共同最高速率为106.25 Gbps，工作在 PHY Mode-2，想要切速到 53.125 Gbps，则 Primary Port 在此处的目标速率是 53.125 Gbps 及以下速率，不广播 106.25 Gbps）。− 如果 Port 想要改变链路速率，或者在任何配置的 Lane 上收到 8 个连续的
+− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。（比如 Primary Port 和 Secondary Port 的共同最高速率为106.25 Gbps，工作在 PHY Mode-2，想要切速到 53.125 Gbps，则 Primary Port 在此处的目标速率是 53.125 Gbps 及以下速率，不广播 106.25 Gbps）。− 如果 Port 想要改变链路速率，或者在任何配置的 Lane 上收到 8 个连续的
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=319pt]{figures/ch03/p085_f3.png}
+\includegraphics[width=319pt]{figures/ch03/p085_f1.png}
 \end{center}
 
 − 如果变量 change\allowbreak{}\_speed == 1，则发送的 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为下一个速率要使用的 FEC 模式。
@@ -2290,14 +2213,7 @@ Retrain.\allowbreak{}Active 状态。
 \item 如果Port 想做刚刚完成速率切换及想做equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 1，则TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.Type = Retrain.\allowbreak{}Active。
 \end{itemize}
 
-− RLTB 中的均衡系数值设置到当前链路速率相应的值。
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=216pt]{figures/ch03/p086_f0.png}
-\end{center}
-
-− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播当前速率及当前速率以下的全部速率。− 变量 change\allowbreak{}\_speed = 0。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为当前 Port 使用的 FEC 模式。
+− RLTB 中的均衡系数值设置到当前链路速率相应的值。− RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 0。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset = 0。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播当前速率及当前速率以下的全部速率。− 变量 change\allowbreak{}\_speed = 0。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为当前 Port 使用的 FEC 模式。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 如果想要做或者重做equalization，对Primary Port 来说下一个状态是EQ.\allowbreak{}Coarsetune\allowbreak{}\_Confirm，对 Secondary Port 来说下一个状态是 EQ.\allowbreak{}Coarsetune\allowbreak{}\_Active：− Port 在跳进 Equalization 状态之前发送不超过 2 个 RLTB。− 操作在某个速率的 Port 使用本速率的 TX Preset 值发送数据，每条 Lane 的本速率 TX Preset
@@ -2327,41 +2243,21 @@ Retrain.\allowbreak{}Active 状态。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 如果在全部配置的Lane 上收到8 个连续的RLTB ，RLTB.\allowbreak{}Change\allowbreak{}\_Speed 值等于变量change\allowbreak{}\_speed 值；且在收到一个 RLTB 之后发出了至少 16 个 RLTB 之后，则下一个状态是Retrain.\allowbreak{}Confirm。
-\item 如果是从Equalization 状态进入本状态的，本Port 评估所有Lane 上收到的RLTB 中的均衡coefficients 或者 preset，判断它们是否和在 Equalization 状态中协商好的最终参数相同；如果不
-\end{itemize}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p087_f0.png}
-\end{center}
-
-TX 使用最近一次均衡过程中协商好的均衡 coefficients 设置进行发送。
-
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 如果是从Equalization 状态进入本状态的，本Port 评估所有Lane 上收到的RLTB 中的均衡coefficients 或者 preset，判断它们是否和在 Equalization 状态中协商好的最终参数相同；如果不同，则在 Retrain.\allowbreak{}Confirm 状态中发送的 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 1。TX 使用最近一次均衡过程中协商好的均衡 coefficients 设置进行发送。
 \item 如果满足下列条件，则下一个状态是Discovery：− 在任何配置的 Lane 上收到至少 2 个连续的 DLTB。
-\item 允许Primary Port 在此状态评估Pre-FEC BER 值以及重新协商FEC 模式，通过测量链路的Pre-FEC BER，Port 可以选择匹配当前 Pre-FEC BER 的 FEC 模式。Primary Port 允许通过统计LTB CRC 错误来测量 Pre-FEC BER。Port 测量 Pre-FEC BER 来选择 FEC 模式时满足下列要求：
+\item 允许Primary Port 在此状态评估Pre-FEC BER 值以及重新协商FEC 模式，通过测量链路的Pre-FEC BER，Port 可以选择匹配当前 Pre-FEC BER 的 FEC 模式。Primary Port 允许通过统计LTB CRC 错误来测量 Pre-FEC BER。Port 测量 Pre-FEC BER 来选择 FEC 模式时满足下列要求：− 如果想测量 Pre-FEC BER，Port 设置 RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status = 2’b01。− 在完成测量及 FEC 模式选择之后，设置
 \end{itemize}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p087_f1.png}
+\includegraphics[width=172pt]{figures/ch03/p087_f0.png}
 \end{center}
 
-− 在完成测量及 FEC 模式选择之后，设置
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=261pt]{figures/ch03/p087_f2.png}
-\end{center}
+RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status = 2’b10。
 
 注：Port 必须在 22ms 内完成 Pre-FEC BER 测量及 FEC 模式选择。
 
-− 在完成最终 FEC 模式选择后，Port 在 RLTB 中广播所选择的 FEC 模式。− 如果不想测量 Pre-FEC BER ，而想使用软件来配置 FEC 模式， Port 设置
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=261pt]{figures/ch03/p087_f3.png}
-\end{center}
+− 在完成最终 FEC 模式选择后，Port 在 RLTB 中广播所选择的 FEC 模式。− 如果不想测量 Pre-FEC BER ，而想使用软件来配置 FEC 模式， Port 设置RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status = 2’b00。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 否则，在24ms 超时之后：− 如果在任何配置的 Lane 上收到 8 个连续的 RLTB.\allowbreak{}Change\allowbreak{}\_Speed == 1 的 RLTB，且当前速
@@ -2382,13 +2278,8 @@ TX 使用最近一次均衡过程中协商好的均衡 coefficients 设置进行
 \paragraph{Retrain.\allowbreak{}Confirm}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果Port 想做或者重做伴随着速率切换的equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.Type = Retrain.\allowbreak{}EQ\allowbreak{}\_Initial。− 将当前 Lane 上 RLTB.\allowbreak{}Local\allowbreak{}\_HS 和 RLTB.\allowbreak{}Local\allowbreak{}\_LS 设置为下一个速率要用的值。
+\item 如果Port 想做或者重做伴随着速率切换的equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.Type = Retrain.\allowbreak{}EQ\allowbreak{}\_Initial。− 将当前 Lane 上 RLTB.\allowbreak{}Local\allowbreak{}\_HS 和 RLTB.\allowbreak{}Local\allowbreak{}\_LS 设置为下一个速率要用的值。− 如果 Port 想重做 equalization，则 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request 设置为 1。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset 被设置为下一个速率的 DATA\_RATEx Control 寄存器中相
 \end{itemize}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p088_f0.png}
-\end{center}
 
 应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 值。
 
@@ -2396,21 +2287,18 @@ TX 使用最近一次均衡过程中协商好的均衡 coefficients 设置进行
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=319pt]{figures/ch03/p088_f1.png}
+\includegraphics[width=319pt]{figures/ch03/p088_f0.png}
 \end{center}
 
 − 如果变量 change\allowbreak{}\_speed == 1，则发送的 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为下一个速率要使用的 FEC 模式。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 否则，TX 在所有配置的Lane 上发送具有如下特征的RLTB：− RLTB.Type = Retrain.\allowbreak{}Confirm。
+\item 否则，TX 在所有配置的Lane 上发送具有如下特征的RLTB：− RLTB.Type = Retrain.\allowbreak{}Confirm。− 如果 Port 想重做 equalization，则 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request 设置为 1。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要
 \end{itemize}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p088_f2.png}
-\end{center}
+使用的全部速率。
 
-− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。− 如果变量 change\allowbreak{}\_speed == 1，则发送的 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。
+− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。− 如果变量 change\allowbreak{}\_speed == 1，则发送的 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 如果满足以下全部条件，TX 在全部配置的Lane 上发送类型为Retrain.\allowbreak{}EQ\allowbreak{}\_Initial 的RLTB：− Primary Port 和 Secondary Port 在 Retrain 及 Discovery 状态广播了 Data RateX（X>0）速
@@ -2418,12 +2306,7 @@ TX 使用最近一次均衡过程中协商好的均衡 coefficients 设置进行
 
 率，且在进入此状态之前在任何配置的 Lane 上收到了连续 8 个 RLTB.\allowbreak{}Change\allowbreak{}\_Speed == 1的 RLTB。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p088_f3.png}
-\end{center}
-
-Equalization 域段为 1，或者实现特定的机制决定要执行 equalization。
+− 变量 eq\allowbreak{}\_complete\allowbreak{}\_data\allowbreak{}\_ratex(\allowbreak{}x>\allowbreak{}0) 为 0 ，或者寄存器 PHY Link Control 2 的 Perform Equalization 域段为 1，或者实现特定的机制决定要执行 equalization。
 
 − 当前操作的速率低于 Data RateX（X>0）。
 

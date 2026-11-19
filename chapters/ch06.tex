@@ -853,7 +853,7 @@ TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet
 
 赘述。
 
-(2) TP Sender 发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)的重传，和新包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)的传输。因为 TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)为重传 TP Packet 发送后发出的第一个 TP Packet，TP Sender需要记录 MarkPSN=m+4。(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被再次丢失。
+(2) TP Sender 发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)的重传，和新包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)的传输。因为 TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)为重传 TP Packet 发送后发出的第一个 TP Packet，TP Sender需要记录 MarkPSN=m+4。(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被再次丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)到达 TP Receiver，TP Receiver 回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1,1,1])。
 
 \begin{center}
 \vspace{2pt}

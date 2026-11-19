@@ -1293,28 +1293,20 @@ Writeback\allowbreak{}\_with\allowbreak{}\_be 处理遵循的原则和Writeback 
 
 \paragraph{Write\allowbreak{}\_with\allowbreak{}\_atomic\allowbreak{}\_store\allowbreak{}\_add}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p263_f0.png}
-\end{center}
-
-\textcolor{ubc0}{携带统计数据。Target 写入数据无异常后，将统计数据原子累加到指定内存空间中。可使用 ROI、ROT、}\textcolor{ubc0}{ROL 事务服务模式。该事务可应用于两种典型场景：}
+\textcolor{ubc0}{Initiator 使用 Write\allowbreak{}\_with\allowbreak{}\_atomic\allowbreak{}\_store\allowbreak{}\_add 事务将数据写入 Target 的指定内存空间，并且在每包中}\textcolor{ubc0}{携带统计数据。Target 写入数据无异常后，将统计数据原子累加到指定内存空间中。可使用 ROI、ROT、}\textcolor{ubc0}{ROL 事务服务模式。该事务可应用于两种典型场景：}
 
 \begin{enumerate}[label=\arabic*.]
 \item 多端口多路径下，以多包方式乱序并发传递大事务数据，统计已完成传输的数据数量，进行通信\textcolor{ubc0}{判断。一种可选的使用方式为，通过查询统计计数是否达到预期，判断是否已经收齐所有的数据，}\textcolor{ubc0}{可以节省单独的通知报文。}
 \item 多端口多路径下，以多包方式乱序并发传递大事务数据，统计已完成通信的任务数量，进行任务\textcolor{ubc0}{调度。}
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p263_f1.png}
-\end{center}
+\textcolor{ubc0}{和 Write\allowbreak{}\_with\allowbreak{}\_notify 事务中相比，Write\allowbreak{}\_with\allowbreak{}\_atomic\allowbreak{}\_store\allowbreak{}\_add 在每包中都携带统计数据，无单独}\textcolor{ubc0}{的通知数据包，在 ROI 模式下，可以节省 Notify 数据的等待时延。}
 
-\textcolor{ubc0}{的通知数据包，在 ROI 模式下，可以节省 Notify 数据的等待时延。}
+\textcolor{ubc0}{Write\allowbreak{}\_with\allowbreak{}\_atomic\allowbreak{}\_store\allowbreak{}\_add 事务处理流程如下：}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p263_f2.png}
+\includegraphics[width=285pt]{figures/ch07/p263_f0.png}
 \end{center}
 
 \begin{center}\small 图7-29 Write\allowbreak{}\_with\allowbreak{}\_atomic\allowbreak{}\_store\allowbreak{}\_add 事务处理流程\end{center}
@@ -1335,12 +1327,7 @@ Writeback\allowbreak{}\_with\allowbreak{}\_be 处理遵循的原则和Writeback 
 
 \textcolor{ubc0}{Initiator 使用 Write\_with\_ remote\allowbreak{}\_sync 事务将数据写入 Target 的指定内存空间，Target 写入数据无}\textcolor{ubc0}{异常后将每包要写入的数据量累加到 Target 的统计计数中。可使用 ROI、ROL 事务服务模式。}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p264_f0.png}
-\end{center}
-
-\textcolor{ubc0}{数的内存地址，而是通过相对 MAETAH 中的地址偏移指定保存统计计数的内存地址。同时，}\textcolor{ubc0}{Write\allowbreak{}\_with\allowbreak{}\_remote\allowbreak{}\_sync 未在报文格式中指定每包的统计计数，而是直接使用 MAETAH 中的写数据量，}\textcolor{ubc0}{报文格式更加精简。}
+\textcolor{ubc0}{和 Write\allowbreak{}\_with\allowbreak{}\_atomic\allowbreak{}\_store\allowbreak{}\_add 事务相比，Write\allowbreak{}\_with\allowbreak{}\_remote\allowbreak{}\_sync 未指定单独的用于保存统计计}\textcolor{ubc0}{数的内存地址，而是通过相对 MAETAH 中的地址偏移指定保存统计计数的内存地址。同时，}\textcolor{ubc0}{Write\allowbreak{}\_with\allowbreak{}\_remote\allowbreak{}\_sync 未在报文格式中指定每包的统计计数，而是直接使用 MAETAH 中的写数据量，}\textcolor{ubc0}{报文格式更加精简。}
 
 \textcolor{ubc0}{Write\_with\_ remote\allowbreak{}\_sync 事务处理流程如下：}
 
@@ -1589,20 +1576,17 @@ Initiator 收到 Atomic Response 后，事务操作结束。若返回的 Atomic 
 
 \paragraph{Atomic\allowbreak{}\_store\allowbreak{}\_with\allowbreak{}\_return\allowbreak{}\_status}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p272_f0.png}
-\end{center}
-
-\textcolor{ubc0}{目标内存空间的执行状态返回给 Initiator。}
+\textcolor{ubc0}{Initiator 使用 Atomic\allowbreak{}\_store\allowbreak{}\_with\allowbreak{}\_return\allowbreak{}\_status 事务将数据以原子方式写入 Target 侧内存空间，并将}\textcolor{ubc0}{目标内存空间的执行状态返回给 Initiator。}
 
 \textcolor{ubc0}{可应用的典型场景如下：}
 
 \textcolor{ubc0}{Target 侧的内存地址空间是位于 Non-\allowbreak{}Cacheable 空间上的一种特殊队列空间，或者是映射到内存地}\textcolor{ubc0}{址空间的硬件队列，此事务向目标队列添加任务。队列状态包含有满、排队深度、拥塞、流量等信息，这}\textcolor{ubc0}{些状态可以跟随事务 Response 实时返回给 Initiator 侧。}
 
+\textcolor{ubc0}{Atomic\allowbreak{}\_store\allowbreak{}\_with\allowbreak{}\_return\allowbreak{}\_status 事务处理流程如下：}
+
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p272_f1.png}
+\includegraphics[width=303pt]{figures/ch07/p272_f0.png}
 \captionof{figure}{图7-32 Atomic\allowbreak{}\_store\allowbreak{}\_with\allowbreak{}\_return\allowbreak{}\_status 事务处理流程}
 \end{center}
 
@@ -1612,7 +1596,7 @@ Initiator 收到 Atomic Response 后，事务操作结束。若返回的 Atomic 
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=360pt]{figures/ch07/p272_f2.png}
+\includegraphics[width=360pt]{figures/ch07/p272_f1.png}
 \end{center}
 
 \textcolor{ubc0}{其中：}\textcolor{ubc0}{− BTAH.\allowbreak{}TAOpcode：应设置为 0x1C；}\textcolor{ubc0}{− BTAH.\allowbreak{}INI\allowbreak{}\_TASSN：事务请求编号，Target 返回 TAACK 时需要携带，Initiator 根据该域段识}\textcolor{ubc0}{别哪个事务请求得到响应；}\textcolor{ubc0}{− BTAH.\allowbreak{}UD\allowbreak{}\_Flag：可设置为 0 或 1；}\textcolor{ubc0}{− BTAH.TV\_EN：可设置为 0 或 1；}\textcolor{ubc0}{− 当使用完整包格式时，包头中应额外包含如下信息。}

@@ -313,10 +313,9 @@ def is_prose(L):
     bad = _math_glyphs(t) + 20 * t.count("\ufffd")
     if bad > 2 or bad > 0.06 * len(t):
         return False
-    # formula/identifier lines stay figures: very long ASCII runs make
-    # unbreakable overfull lines once turned into text
-    if _LONG_TOKEN.search(t):
-        return False
+    # long identifiers inside prose are fine: _allowbreak_long inserts
+    # breakpoints at _ . - , ( ) [ ] = < > (only ASCII-only lines, handled
+    # by the caller, keep the long-run guard)
     # formula-heavy lines stay figures: stray math glyphs and repeated
     # operators make the extracted word order meaningless and unbreakable
     if any(c in t for c in "\u22ef\u2219\u2211\u220f\u221a\u2264\u2265\u2260\u2192\u2190\u2297\u00b7"):
@@ -335,6 +334,23 @@ def _in_drawing_box(L, draws):
                 and x0 - 3 <= L["x0"] and L["x1"] <= x1 + 3:
             return True
     return False
+
+_CODE_KW = re.compile(r"^(if|else|for|while|switch|case|return|break|continue)\b")
+
+def _code_line(L, prev=None):
+    """Line of a pseudocode block: short, indented, braces/semicolons/keyword."""
+    t = L["text"].strip()
+    if not t or len(t) > 60:
+        return False
+    if not (74 <= L["x0"] <= 165):
+        return False
+    if not re.search(r"[{};]", t) and not _CODE_KW.match(t):
+        return False
+    if prev is not None:
+        dy = L["y0"] - prev["y0"]
+        if not (10 <= dy <= 19):
+            return False
+    return True
 
 def line_runs(L):
     runs = []
@@ -430,7 +446,28 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
     lines = page_visual_lines(page)
     draws = draws or []
     nodes = []
-    for L in lines:
+    # pseudocode blocks: keep the whole listing as one figure instead of
+    # emitting its brace/semicolon lines as tiny image slivers
+    code_skips = set()
+    i = 0
+    while i < len(lines):
+        if not _code_line(lines[i]):
+            i += 1
+            continue
+        j = i + 1
+        while j < len(lines) and _code_line(lines[j], lines[j - 1]):
+            j += 1
+        run = lines[i:j]
+        if len(run) >= 3 and sum(1 for R in run if re.search(r"[{};]", R["text"])) >= 2:
+            x0 = min(R["x0"] for R in run); x1 = max(R["x1"] for R in run)
+            y0 = min(R["y0"] for R in run); y1 = max(R["y1"] for R in run)
+            if y1 - y0 < 420:
+                nodes.append(Elem(y0, x0, "code", x0=x0, x1=x1, y0=y0, y1=y1))
+                code_skips.update(range(i, j))
+        i = j
+    for li, L in enumerate(lines):
+        if li in code_skips:
+            continue
         if L["y0"] < 52 or L["y0"] > 788:
             continue
         cx = (L["x0"] + L["x1"]) / 2
@@ -1129,6 +1166,18 @@ def render_page(page, doc, key, pno, stats):
             flush_region(payload.y, None)
             cur_para = [payload.L]
             cur_para_y1 = payload.y1
+            continue
+        if kind == "code":
+            flush_items()
+            flush_para()
+            flush_region(payload.y, None)
+            rect = pymupdf.Rect(payload.x0 - 3, payload.y0 - 3,
+                                payload.x1 + 3, payload.y1 + 3)
+            figcounter[0] += 1
+            path = save_region(page, key, pno, figcounter[0] - 1, rect, stats)
+            out.append((payload.y0, fig_wrap(["\\includegraphics[%s]{%s}" %
+                                              (wspec_for(rect.width), path)])))
+            region_top = payload.y1
             continue
         # hard boundary: heading / figcap / tabcap / table
         flush_items()
