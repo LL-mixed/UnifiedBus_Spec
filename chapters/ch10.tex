@@ -411,17 +411,11 @@ Interrupt Data：标识上报的中断向量编号，Entity 发送 USI 消息时
 \item Inline Error (1) 响应包携带错误信息：
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p344_f1.png}
-\end{center}
+Target 在处理事务请求过程中发生错误时，可将错误信息携带在响应包的Status 域段内返回到Initiator，通知Initiator 其事务请求发生了错误。
 
 (2) 数据包携带 Poison 指示：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p344_f2.png}
-\end{center}
+使用BTAH 的Poison 域段指示数据包携带的数据是否存在错误，标记Poison 的数据在到达目的端后不能被视为正常数据进行处理。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -440,20 +434,14 @@ Interrupt Data：标识上报的中断向量编号，Entity 发送 USI 消息时
 \item CFG0：UBFM 具有读写权限，User 仅具有读权限，不具有写权限。(1) 管理消息的 NTH.Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p345_f0.png}
-\end{center}
+UPI 时，具有读权限，不具有写权限。管理消息的UPI 与Entity 的UPI 不匹配时，则为非法命令。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
 \item CFG1：UBFM 具有读写权限，User 具有读写权限。(1) 管理消息的 NTH.Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p345_f1.png}
-\end{center}
+UPI 时，具有读写权限。管理消息的UPI 与Entity 的UPI 不匹配时，则为非法命令。
 
 \subsubsection{访问机制}
 
@@ -1156,15 +1144,9 @@ RSVD
 
 查询 CNA 命令用于 UBFM 查询网络地址配置，查询 CNA 请求 Scan PDU 格式由上表所示：(1) CMD: 2。(2) Opcode：操作码
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=133pt]{figures/ch10/p358_f1.png}
-\end{center}
+-2：查询Primary CNA；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=117pt]{figures/ch10/p359_f0.png}
-\end{center}
+-3：查询Port CNA；-Others：保留。
 
 (3) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(4) MSGQ\_ID：发送该命令请求的消息队列号。(5) MSN：本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。(6) GUID：目的节点的 GUID。(7) Port\_idx：端口索引，opcode=3 时有效
 
@@ -1470,10 +1452,7 @@ Data：配置读响应返回数据，域段长度为 4 Bytes。
 
 Resource Space Information Exchange 请求消息 PDU 如上表所示，各域段定义如下：(1) Opcode：操作码：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=134pt]{figures/ch10/p365_f0.png}
-\end{center}
+0：获取资源空间信息；-1：配置资源空间信息；-
 
 (2) ERS0\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(3) ERS1\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(4) ERS2\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
 
@@ -1598,10 +1577,7 @@ D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\_num} & \multicolumn{16}{
 
 链路邻居查询请求消息 PDU 如上表所示，各域段定义如下：(1) D（Discrete）：指示查询模式，域段长度为 1 bit;
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p366_f2.png}
-\end{center}
+- 0：针对连续端口号的批量查询，Port\_idx0 表示起始端口号，Port\_idx1 表示结束端口号；- 1：针对离散端口号的批量查询，Port\_idx0、Port\_idx1、Port\_idx2、…分别对应要查询的端口号。
 
 (2) Port\_num：本请求要查询的端口数量，域段长度为 1 Byte，UBFM 应确保响应消息的大小不超过一个管理消息的承载能力。
 
@@ -1750,10 +1726,7 @@ Entity 注册请求消息 PDU 如上表所示，各域段定义如下：(1) Enti
 
 Entity 注销请求消息 PDU 如上表所示，各域段定义如下：(1) EID：已分配的 Entity EID，域段长度为 128 bits；(2) Reason：注销的原因，域段长度为 8 bits；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=138pt]{figures/ch10/p369_f4.png}
-\end{center}
+- 0x00：正常注销- 0x01：设备发生异常错误- 0x02：设备link 异常- 0x03-0xFF：保留
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -2090,10 +2063,7 @@ UB 定义了一系列的错误检测、处理、记录和上报的机制，支�
 \item C 类：此类错误的特征是设备级或端口级的公共资源发生错误。例如 UB Fabric 的物理拓扑损坏，通常可以上报错误事件，由 UBFM 进行处理。C 类错误可以进一步分为可纠正错误（Correctable Error）和不可纠正错误(Uncorrectable Error)两类：(1) 发生可纠正错误后可以自恢复，业务不会受到影响。(2) 发生不可纠正错误后无法自恢复，需要软件介入处理。不可纠正错误可进一步细分为
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p379_f0.png}
-\end{center}
+Non-Fatal Uncorrectable Error（NFUE）和Fatal Uncorrectable Error（FUE），其中FUE造成的影响更大。不可纠正错误中的部分错误（具体错误详见附录D）可以通过配置寄存器设置为NFUE 或FUE。
 
 设备应提供自下而上的分层错误检测能力，并将检测到的错误对应到本规范定义的错误类别。
 

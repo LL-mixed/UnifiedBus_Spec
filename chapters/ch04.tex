@@ -55,10 +55,7 @@
 
 (1) 处于 DLL\allowbreak{}\_Disabled 状态时：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p101_f0.png}
-\end{center}
+向网络层报告DLL\allowbreak{}\_Status\allowbreak{}\_Down 状态；−丢弃来自本端网络层下发的Packet 和本端物理层接收的DLLCB/\allowbreak{}DLLDP；−不生成DLLCB。−
 
 (2) 跳转到 DLL\allowbreak{}\_Param\allowbreak{}\_Init 的条件为：物理层报告信号 LinkUp==1’b1。
 
@@ -67,10 +64,7 @@
 \item DLL\allowbreak{}\_Param\allowbreak{}\_Init：(1) 处于 DLL\allowbreak{}\_Param\allowbreak{}\_Init 状态时：
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p101_f1.png}
-\end{center}
+向网络层报告DLL\allowbreak{}\_Status\allowbreak{}\_Down 状态；−丢弃来自本端网络层下发的Packet 和本端物理层接收的DLLDP；−首先发送重传请求序列，直到接收到对端的重传应答序列后，再收发Init Block 进行数据−链路层初始化自协商。重传序列相关内容见4.8.3 节4.7.3 节，Init Block 相关内容见4.3.3.9节，自协商相关内容见4.4 节。
 
 (2) 跳转到 DLL\allowbreak{}\_Credit\allowbreak{}\_Init 状态的条件为：数据链路层完成初始化自协商并且物理层持续宣告信号LinkUp==1’b1。
 
@@ -83,10 +77,7 @@
 \item DLL\allowbreak{}\_Credit\allowbreak{}\_Init：(1) 处于 DLL\allowbreak{}\_Credit\allowbreak{}\_Init 状态时：
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p101_f3.png}
-\end{center}
+向网络层报告DLL\allowbreak{}\_Status\allowbreak{}\_Down 状态；−丢弃来自本端网络层下发的Packet 和本端物理层接收的DLLDP；−收发Crd\_Ack Block 进行数据链路层信用证初始化，信用证初始化相关内容见4.6.1 节。−
 
 (2) 跳转到 DLL\_Normal 状态的条件为：数据链路层完成信用证初始化并且物理层持续宣告信号 LinkUp==1’b1。
 
@@ -99,10 +90,7 @@
 \item DLL\_Normal：(1) 处于 DLL\_Normal 状态时：
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=200pt]{figures/ch04/p101_f5.png}
-\end{center}
+向网络层报告DLL\allowbreak{}\_Status\allowbreak{}\_Up 状态；−发送和接收DLLCB 和DLLDP。−
 
 (2) 跳转到 DLL\allowbreak{}\_Disabled 状态的条件为：物理层报告信号 LinkUp==1’b0。
 
@@ -1680,10 +1668,7 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 基于上述自协商结果，初始化信用证总数应为 1MB/(8*20B)=6553 Cells（计算结果向下取整，保证 Receive Buffer
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p138_f0.png}
-\end{center}
+不会溢出），用户根据实际需要将6553 Cells 信用证分配给9 个VL 使用，记每个VL 的信用初值为INIT\_CRD0\textasciitilde{}INIT\_CRD8，原则上要求INIT\_CRD0+INIT\_CRD1+⋯⋯+INIT\_CRD8 的总数不超过6553 Cells，具体的分配策略可根据实际场景需要设计。
 
 设计。
 
@@ -1835,10 +1820,7 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 \item 计算待发送 DLLDP 满足平均数据单元长度要求时所占用的数据单元总长度
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p142_f1.png}
-\end{center}
+PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH=AVERAGE\allowbreak{}\_DU\allowbreak{}\_LENGTH×（）。
 
 \textcolor{ubc0}{[Floor(LPH.\allowbreak{}PLENGTH[13:5] / DEVICE\allowbreak{}\_DU\allowbreak{}\_LENGTH) + 1]；}
 
@@ -1849,15 +1831,9 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 \item 根据 CNT\_1 和 CNT\_2 的值，每发送一个 DLLDP 进行如下计算：\textcolor{ubc0}{(1) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE}
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p142_f2.png}
-\end{center}
+并且（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 都满足时：AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH>PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH ，NOB\_NUM=如果−AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH – （LPH.\allowbreak{}PLENGTH[13:5] + 1）；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p143_f0.png}
-\end{center}
+否则NOB\_NUM = PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH – （LPH.\allowbreak{}PLENGTH[13:5] + 1）；−
 
 \textcolor{ubc0}{(2) 当（ CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM ） ≤}
 
@@ -1868,10 +1844,7 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 \textcolor{ubc0}{(3) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p143_f2.png}
-\end{center}
+并且（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）≤PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 时，NOB\_NUM = AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH – （LPH.\allowbreak{}PLENGTH[13:5] + 1）；
 
 \textcolor{ubc0}{(4) 否则 NOB\_NUM = PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM – （LPH.\allowbreak{}PLENGTH[13:5] + 1）。}
 
@@ -1907,19 +1880,13 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 在 CRC30 模式下，发送端计算 DLLDB 的 CRC，CRC 计算的结果携带在 BCRC 域段中。接收端计算接收到的 DLLDB 的 CRC，并与 Block 中携带的 BCRC.CRC30 域段进行对比校验。该模式下，BCRC由 2 bits 信息位（bit[31]：Reserved，bit[30]： ERROR\_FLAG，用于标错）+ 30 bits 的 CRC30 构成，CRC 多
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p144_f0.png}
-\end{center}
+由2 bits 信息位（bit[31]：Reserved，bit[30]：ERROR\_FLAG，用于标错）+ 30 bits 的CRC30 构成，CRC 多30 + x 28 + x 26 + x 24 + x 23 + x 21 + x 19 + x 16 + x 14 + x 11 + x 9 + x 7 + x 6 + x 4 + x 2 + 1。项式为：x
 
 项式为：x
 
 在 CRC62 模式下，CRC 是由 CRC30 和 CRC32 组合而成，CRC30 和 CRC32 单独计算，计算方式与校验方式与 CRC30 模式一致。该模式下，BCRC 由 2 bits 信息位（bit[63]：Reserved，bit[62]：ERROR\_FLAG，用于标错）+ 30 bits 的 CRC30+ 32bits 的 CRC32 构成，CRC30 多项式与 CRC30 模式下多项式一致，CRC32
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p144_f1.png}
-\end{center}
+用于标错）+ 30 bits 的CRC30+ 32bits 的CRC32 构成，CRC30 多项式与CRC30 模式下多项式一致，CRC32 32 + x 29+ x 28 + x 25+ x 23 + x 22 + x 10 + x 9 + x 7 +x 4 + x 3+ 1。该模式下，CRC30 和CRC32 均校验通多项式为：x
 
 过，才能证明数据完整无误。
 
@@ -2018,20 +1985,14 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 \item NORMAL：正常状态，此状态下正常收发 Block。当出现 FEC 解码失败或 CRC 校验失败或物理层 Retrain 时（物理层会为数据链路层提供物理层 Retrain 标志位，数据链路层根据该标志位进入 RETRAIN 状态，相关内容见 3.4.3 节），触发状态迁移。(1) 在此状态设置计数器 NUM\_RETRY 的值为 0，用于记录同一重传事件内物理层 Retrain 之前
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p148_f1.png}
-\end{center}
+发起重传请求的次数，物理层Retrain 后清0，重新计数；设置计数器NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT的值为0，用于记录物理层Retrain 次数。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
 \item REQ：发送重传请求序列状态，此状态下判断是否满足进入 RETRAIN 的条件，如不满足则向对端发送重传请求序列。规定如下：(1) 为保证对端正确识别出重传请求，必须连续发送 1 个 Retry\_Idle Block 和 32 个 Retry\_Req Block，
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p148_f2.png}
-\end{center}
+即发送一个重传请求序列Retry\allowbreak{}\_Req\allowbreak{}\_Set（包括连续的1 个Retry\_Idle Block 和32 个Retry\_Ack Block），否则可能导致DLLDP 与重传请求识别混乱；
 
 (2) 此状态下数据链路层只支持接收 Retry\_Idle Block、Retry\_Req Block 和 Retry\_Ack Block 三种DLLCB，其它类型的DLLCB/\allowbreak{}DLLDP 均会丢弃；
 
@@ -2039,10 +2000,7 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 
 (3) 每次进入 REQ 状态， NUM\_RETRY 的值加 1 ，当 NUM\_RETRY 值大于等于
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p148_f4.png}
-\end{center}
+NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD 或物理层Retrain 时，触发状态迁移至RETRAIN ，NUM\_RETRY 值清0。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -2062,10 +2020,7 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 \item RETRAIN：此状态下判断是否满足进入 ERROR 状态的条件，如不满足则向物理层发送 Retrain命令，并等待物理层 Retrain 成功。若物理层长时间不响应 Retrain 命令，物理层将上报LinkUp==1’b0，数据链路层恢复到 DLL\allowbreak{}\_Disabled 状态。(1) 每次进入 RETRAIN 状态，NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT 计数器值加 1，当 NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT 值大
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p149_f2.png}
-\end{center}
+NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT\allowbreak{}\_THRESHOLD 时，触发状态迁移至ERROR ，于等于NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT 值清0；
 
 (2) 此状态下数据链路层不支持 Block 收发。
 

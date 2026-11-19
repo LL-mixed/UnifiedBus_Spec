@@ -611,24 +611,15 @@ TP Sender 在收到的错误应答 TPNAK 时，立即重传 TPNAK 所确认接�
 \item 首次 TP Packet 丢失GoBackN 重传-配合快速重传，在 TP Packet 首次丢失场景下的重传流程如图 6-18 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(PSN=m)到达 TP Receiver。TP Receiver 根据收到的 TP Packet 的 PSN 判断该
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p195_f0.png}
-\end{center}
+TP Packet 是否为正序包。因为TP Receiver 维护的EPSN=m 与TP Packet(PSN=m)携带的PSN 相同，TP Receiver 判断TP Packet(PSN=m)为正序包，正确接收TP Packet(PSN=m)并回复TPACK(PSN=m)后更新EPSN 为m+1。
 
 (3) TP Packet(PSN=m+1)在传输过程中被丢失。(4) TP Packet(PSN=m+2)到达 TP Receiver，因为此时 TP Receiver 维护的 EPSN 为 m+1，
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p195_f1.png}
-\end{center}
+TP Receiver 判断TP Packet(PSN=m+2)为乱序包，丢弃TP Packet(PSN=m+2)，并且回复TPNAK(PSN=m+1)，其中PSN=m+1 标识TP Receiver 期待接收到的PSN。
 
 (5) TP Packet(PSN=m+3)到达 TP Receiver，因为此时 TP Receiver 维护的 EPSN 为 m+1，
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p195_f2.png}
-\end{center}
+TP Receiver 判断TP Packet(PSN=m+3)为乱序包，丢弃TP Packet(PSN=m+3)。因为已经回复过TPNAK(PSN=m+1)，不重复回复应答包。
 
 (6) TP Sender 收到 TPNAK(PSN=m+1)后开始重传 PSN=m+1 之后的所有 TP Packet，即从 PSN=m+1 至PSN=m+3 的TP Packet。
 
@@ -655,10 +646,7 @@ TP Sender 在收到的错误应答 TPNAK 时，立即重传 TPNAK 所确认接�
 
 (2) TP Packet(PSN=m+1)在传输过程中被再次丢失。(3) TP Receiver 收到重传的 TP Packet(PSN=m+2) 和 TP Packet(PSN=m+3) 。因为此时 TP
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p196_f3.png}
-\end{center}
+Receiver 维护的EPSN 为m+1 ，TP Receiver 判断TP Packet(PSN=m+2) 和TP Packet(PSN=m+3) 为乱序包，丢弃packet ；而因为TP Receiver 已经回复过TPNAK(PSN=m+1)，TP Receiver 不重复回复应答包。
 
 (4) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 PSN=m+1 至 PSN=m+3的TP Packet。
 
@@ -705,10 +693,7 @@ TP Sender 在收到的错误应答 TPNAK 时，立即重传 TPNAK 所确认接�
 
 (3) TP Sender 收到 TPACK(PSN=m+2)，因为 TPACK(PSN=m+2)可以累计确认 PSN<=m+2
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p198_f2.png}
-\end{center}
+的TP Packet 被正确接收，所以TP Sender 会更新发送状态为PSN<=m+2 的TP Packet均被正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -774,24 +759,15 @@ TP Sender 需要根据收到的 TPACK 更新发送状态，维护收到的 TPACK
 
 (3) TP Packet(PSN=m+2) 和 TP Packet(PSN=m+3) 到达 TP Receiver ，此时 TP
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p201_f1.png}
-\end{center}
+Packet(PSN=m+1) 还未收到。因为TP Receiver 使能乱序接收能力，乱序包TP Packet(PSN=m+2)和TP Packet(PSN=m+3)被TP Receiver 正确接收。注意因为此时重传触发的条件是超时，TP Receiver 无需回复TPNAK。
 
 (4) TP Packet(PSN=m+1)在传输过程中因为网络拥塞等原因晚于 TP Packet(PSN=m+2)和 TP
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p201_f2.png}
-\end{center}
+Packet(PSN=m+3)到达TP Receiver，TP Packet(PSN=m+1)携带的PSN 和TP Receiver维护的EPSN 相同，即此时TP Receiver 收到顺序包，回复TPACK(PSN=m+3)。
 
 (5) TP Sender 收到 TPACK(PSN=m+3)，因为 TPACK(PSN=m+3)可以累计确认 PSN<=m+3
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p201_f3.png}
-\end{center}
+的TP Packet 被正确接收，所以TP Sender 会更新发送状态为PSN<=m+3 的TP Packet均被正确接收，TP Sender 取消超时重传计时。
 
 \begin{center}
 \vspace{2pt}
@@ -805,10 +781,7 @@ TP Sender 需要根据收到的 TPACK 更新发送状态，维护收到的 TPACK
 \item 首次检测到 TP Packet 乱序（丢包实际发生）GoBackN 重传-无快速重传，在首次检测到 TP Packet 乱序（丢包实际发生）场景下的重传流程如图 6-25 所示。需要指出的是，这种情况在链路质量较高、丢包率非常低的场景下出现的可能性较低。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(PSN=m)被 TP Receiver 正确接收，TP Receiver 回复 TPACK(PSN=m)。(3) TP Packet(PSN=m+1)在传输过程中被丢失。(4) TP Packet(PSN=m+2)和 TP Packet(PSN=m+3)到达 TP Receiver，因为 TP Receiver 使能
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p202_f1.png}
-\end{center}
+乱序接收能力，乱序包TP Packet(PSN=m+2)和TP Packet(PSN=m+3)被TP Receiver 正确接收。
 
 (5) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 PSN=m+1 至 PSN=m+3的TP Packet。
 
@@ -826,10 +799,7 @@ TP Sender 需要根据收到的 TPACK 更新发送状态，维护收到的 TPACK
 \includegraphics[width=351pt]{figures/ch06/p203_f0.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p203_f1.png}
-\end{center}
+图6-25 GoBackN 重传-无快速重传，首次检测到TP Packet 乱序（丢包实际发生）传输流程
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -849,10 +819,7 @@ GoBackN 重传-无快速重传时，TPACK 丢失的重传流程与 GoBackN 重�
 
 启用选择性重传时，TP Receiver 本地维护 BitMap，记录接收到的 TP Packet 的 PSN。TP Receiver收到 TP Packet 时需根据 TP Packet 携带的 PSN 判断其所在的区间（见 6.4.1 节）并回复应答包 TPACK或 TPSACK，其中 TPACK 为正确应答，TPSACK 为选择性应答。TP Receiver 回复的应答包中会携带 PSN信息，其标识了被 TP Receiver 正确并按序接收的 TP Packet 的最大序列号；TPSACK 中还额外携带了标识TP Packet
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p204_f0.png}
-\end{center}
+TP Packet SAETPH.\allowbreak{}BitMap [RTPH.PSN,详细接收情况的，表征序列号在
 
 RTPH.PSN+SAETPH.\allowbreak{}BitMapSize-\allowbreak{}1]范围内的 TP Packet 接收情况。TP Sender 通过 TP Receiver 的应答包确认 TP Packet 的发送状态，并根据 TPSACK 返回的 BitMap 域段重传未被确认接收的 TP Packet。
 
@@ -889,17 +856,11 @@ MarkPSN 机制周期性地快速识别和重传 TP Packet。MarkPSN 机制将整
 \item 首次 TP Packet 丢失当 TP Sender 收到指示 TP Packet 首次丢失的 TPSACK 应答时，会触发重传。为了避免重复重传，TP Sender 维护 HighRtxPSN，记录重传过的 TP Packet 的最大 PSN。收到新的 TPSACK时，从 HighRtxPSN 开始重传。选择性重传-配合快速重传，在 TP Packet 首次丢失场景下的重传流程如图 6-26 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(PSN=m)到达 TP Receiver。TP Receiver 根据收到的 TP Packet 的 PSN 判断该
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p206_f0.png}
-\end{center}
+TP Packet 是否为正序包。因为TP Receiver 维护的EPSN=m 与TP Packet(PSN=m)携带的PSN 相同，TP Receiver 判断TP Packet(PSN=m)为正序包，正确接收TP Packet(PSN=m)并回复TPACK(PSN=m)后更新EPSN 为m+1。
 
 (3) TP Packet(PSN=m+1)在传输过程中被丢失。(4) TP Packet(PSN=m+2)到达 TP Receiver，因为此时 TP Receiver 维护的 EPSN 为 m+1，TP
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p206_f1.png}
-\end{center}
+Receiver 判断TP Packet(PSN=m+2)为乱序包，接收TP Packet(PSN=m+2)，更新维护的Bitmap；并且回复TPSACK(PSN=m,[1,0,1])，其中PSN=m 标识TP Receiver 顺序接收到的最大PSN，bitMap[1,0,1]标识TP Packet(PSN=m+1)未被正确接收，TP Packet(PSN=m)和TP Packet(PSN=m+2) 均已被正确接收。为了方便描述，本章节中使用TPSACK(PSN,bitMap)的方式，在逻辑上表征TPSACK 中RTPH.PSN 和Bitmap 所携带的信息。
 
 (5) TP Packet(PSN=m+3)到达 TP Receiver，类似地，TP Receiver 回复 TPSACK(PSN=m,[1,0,1,1])，标识PSN=m+1 以外的其它PSN<=m+3 的TP Packet 均被正确接收。
 
@@ -911,10 +872,7 @@ MarkPSN 机制周期性地快速识别和重传 TP Packet。MarkPSN 机制将整
 
 (7) TP Sender 收到 TPSACK(PSN=m,[1,0,1,1])，指示 TP Packet(PSN=m+1)未收到，但因为
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p206_f4.png}
-\end{center}
+TP Sender 不进行重复重传。
 
 (8) TP Receiver 正确接收到 TP Packet(PSN=m+1)后回复 TPACK(PSN=m+3)并被 TP Sender正确接收。
 
@@ -937,10 +895,7 @@ MarkPSN 机制周期性地快速识别和重传 TP Packet。MarkPSN 机制将整
 
 (2) TP Sender 发起 TP Packet(PSN=m+1)的重传，和新包 TP Packet(PSN=m+4)的传输。(3) TP Packet(PSN=m+1)在传输过程中被再次丢失。(4) TP Packet(PSN=m+4)到达 TP Receiver，TP Receiver 回复 TPSACK(PSN=m, [1,0,1,1,1])。(5) TP Sender 收到 TPSACK(PSN=m, [1,0,1,1,1]) ，因为无法区分此 TPSACK 是否为重传 TP
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p207_f2.png}
-\end{center}
+Packet(PSN=m+1)到达前发出的应答包，因此不发起TP Packet(PSN=m+1)的二次重传。
 
 (6) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，重传 TP Packet(PSN=m+1)。(7) TP Receiver 正确接收到 TP Packet(PSN=m+1)，回复 TPACK(PSN=m+4)并被 TP Sender正确接收。
 
@@ -951,10 +906,7 @@ MarkPSN 机制周期性地快速识别和重传 TP Packet。MarkPSN 机制将整
 \includegraphics[width=431pt]{figures/ch06/p208_f0.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p208_f1.png}
-\end{center}
+图6-27 选择性重传-配合快速重传，非首次TP Packet（无MarkPSN 机制）丢失传输流程
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -965,17 +917,11 @@ MarkPSN 机制周期性地快速识别和重传 TP Packet。MarkPSN 机制将整
 
 (2) TP Sender 发起 TP Packet(PSN=m+1)的重传，和新包 TP Packet(PSN=m+4)的传输。因
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p208_f3.png}
-\end{center}
+为TP Packet(PSN=m+4)为重传TP Packet 发送后发出的第一个TP Packet，TP Sender需要记录MarkPSN=m+4。
 
 (3) TP Packet(PSN=m+1)在传输过程中被再次丢失。(4) TP Packet(PSN=m+4)到达 TP Receiver，TP Receiver 回复 TPSACK(PSN=m,[1,0,1,1,1])。(5) TP Sender 收到 TPSACK(PSN=m,[1,0,1,1,1])，确认了除 PSN=m+1 以外的 PSN<=m+4 的
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p208_f4.png}
-\end{center}
+TP Packet均被接收。因为此时TP Sender维护的MarkPSN=m+4，且TP Packet(PSN=m+4)被正确接收，此时可以重传TP Packet(PSN=m+1)。
 
 (6) TP Receiver 正确接收到 Packet(PSN=m+1)后回复 TPACK(PSN=m+4)并被 TP Sender 正
 
@@ -984,10 +930,7 @@ MarkPSN 机制周期性地快速识别和重传 TP Packet。MarkPSN 机制将整
 \includegraphics[width=0.95\textwidth]{figures/ch06/p209_f0.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p209_f1.png}
-\end{center}
+图6-28 选择性重传-配合快速重传，非首次TP Packet（使用MarkPSN 机制）丢失传输流程
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
@@ -1064,10 +1007,7 @@ MarkPSN 机制周期性地快速识别和重传 TP Packet。MarkPSN 机制将整
 \includegraphics[width=0.95\textwidth]{figures/ch06/p212_f3.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p212_f4.png}
-\end{center}
+图6-31 选择性重传-无快速重传，首次TP Packet 丢失（丢包未实际发生）传输流程
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1085,10 +1025,7 @@ MarkPSN 机制周期性地快速识别和重传 TP Packet。MarkPSN 机制将整
 \includegraphics[width=339pt]{figures/ch06/p213_f1.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p213_f2.png}
-\end{center}
+图6-32 选择性重传-无快速重传，首次TP Packet 丢失（丢包实际发生）传输流程
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}

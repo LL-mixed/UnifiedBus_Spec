@@ -422,10 +422,7 @@ Timestamp：发送端 UB Controller 填写的时间戳，UB Switch 可不感知�
 \item 拥塞检测和标记UB Switch 应支持根据出端口的拥塞状态对发送的数据包打上 FECN 标记。(1) 若 FECN 为不可标记，则不可对数据包进行 FECN 标记，无论是否存在拥塞。(2) 若 FECN 为可标记，当本节点的拥塞程度高于数据包携带的标记时，则对数据包进行 FECN
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch05/p165_f2.png}
-\end{center}
+和Loc 重新标记，反之则不更改标记，将网络路径上最拥塞位置的拥塞状态传递到目的端。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -495,10 +492,7 @@ UB Controller 和 UB Switch 支持的最大数据包长度应大于等于数据�
 
 \textcolor{ubc0}{当 UBPU 端口检测到断链（LinkUp==1’b0），且 UBPU 启用可靠重路由功能时，触发 UBPU 通过备用}\textcolor{ubc0}{路径进行重路由。故障链路的接收端通过备用路径发送 ReliableRerouting\allowbreak{}\_LastAckMsg （ Reliable} \textcolor{ubc0}{Rerouting Last Acknowledgement Message}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=256pt]{figures/ch05/p168_f1.png}
-\end{center}
+UBPU UBPU）到对端；对端根据
 
 \textcolor{ubc0}{ReliableRerouting\allowbreak{}\_LastAckMsg 中携带的信息确定重路由数据在 Retry Buffer 中的起始位置，并在读取}\textcolor{ubc0}{Retry Buffer 中的数据后进行重路由。}
 

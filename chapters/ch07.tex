@@ -810,10 +810,7 @@ Payload 用于承载数据内容，搭配事务层包头使用，网络传输字
 
 (2) 当传输层采用 RTP，事务服务模式为 ROI、ROT 以及 ROL（见 7.\allowbreak{}3.\allowbreak{}3.\allowbreak{}2-\allowbreak{}7.\allowbreak{}3.\allowbreak{}3.\allowbreak{}4）时，如果
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p249_f1.png}
-\end{center}
+事务层资源不足无法返回事务响应（包括TAACK、Read Response 以及Atomic Response），可通过传输层应答携带事务层执行状态。该场景事务响应不支持聚合。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -835,10 +832,7 @@ Payload 用于承载数据内容，搭配事务层包头使用，网络传输字
 
 (2) 针对不可处理的异常，如内存长度异常，权限校验不通过等，事务层不支持重传。Initiator
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p249_f3.png}
-\end{center}
+将异常信息递交给上层，由上层完成异常处理，如清除异常事务、事务请求重新下发等。事务异常情况列表见10.6.2 节。
 
 值得注意的是，如果事务层重传可能导致数据不一致，事务层不应重传异常事务。例如，针对 Atomic事务，如果处理 Atomic Response 时出现 RNR 或 Page Fault，不能重传 Atomic 事务，事务出现异常后直接上报异常。但处理 Atomic Request 时如果出现 RNR 或 Page Fault，重传 Atomic Request 不会出现数据不一致，可以重传。
 
@@ -902,10 +896,7 @@ NO & NO（FENCE） & NO & SO & RO \\
 \item 事务 1 标识了 SO，按照 SO 的规则，事务 1 必须等事务 0 完成后才能执行。这时根据不同的保序模式有两种情况：(1) Initiator 保序，Initiator 不能直接发送事务 1 对应的包。由于存在乱序可能，事务 1 虽然是后
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p251_f0.png}
-\end{center}
+发送，却有可能比事务0 的包先到达，因此需要等到收齐事务0 执行完成的事务响应包后才能发送事务1。
 
 (2) 非 Initiator 保序，Initiator 可直接发送事务 1 对应的包。当 Target 收到带有 SO 标记的事务 1 的包时，需等待事务0 执行完毕后才执行。
 
@@ -1159,10 +1150,7 @@ Write 事务流程图如下所示：
 
 其中：− BTAH.\allowbreak{}TAOpcode：应设置为 0x3；− BTAH.\allowbreak{}INI\allowbreak{}\_TASSN：事务请求编号，Target 返回 TAACK 时需要携带，Initiator 根据该域段识
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p258_f1.png}
-\end{center}
+别哪个事务请求得到响应；注：当传输层采用RTP 时，Write 事务支持事务切片，事务切片大小可超过一个包；当传输层采用CTP 或TP Bypass 时，Write 事务支持切片，一个切片对应一个包。
 
 − BTAH.\allowbreak{}UD\allowbreak{}\_Flag：可设置为 0 或 1；− BTAH. TV\_EN：可设置为 0 或 1；− MAETAH.\allowbreak{}Address：Target 被访问的内存地址，当 Write 事务数据长度超过一个传输层 MTU时，每个包的MAETAH. Address 应为上一个包的访问地址加传输层MTU；
 
@@ -1170,24 +1158,15 @@ Write 事务流程图如下所示：
 
 − MAETAH.\allowbreak{}Length：Target 被访问的内存长度；− MAETAH.SO：可设置为 0 或 1，仅精简包格式下有效；− 当使用完整包格式时，包头中应额外包含如下信息：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p258_f3.png}
-\end{center}
+BTAH.ODR：无保序要求时，应设置为3'b000，有保序要求时，BTAH.\allowbreak{}ODRORD 应设(1)
 
 置为 3'b001 或 3'b010；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p258_f4.png}
-\end{center}
+(2) BTAH.MT\_EN：应设置为0；(3) BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_Type：发起事务请求的context 类型，仅当事务服务模式为ROT 且申请
 
 到 SCID 后，才可设置为 2’b10，否则都应设置为 2’b00 或 2’b01；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p258_f5.png}
-\end{center}
+(4) BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID：Requester Context ID，用于标记事务请求发起的上下文信息，返回
 
 TAACK 时，需要携带该字段。
 
@@ -1198,10 +1177,7 @@ TAACK 时，需要携带该字段。
 
 其中，− ATAH.\allowbreak{}TAOpcode：应设置为 0x11；− ATAH.\allowbreak{}INI\allowbreak{}\_TASSN：应与 Write 包中的 INI\_TASSN 保持一致；− ATAH.\allowbreak{}Status：\textcolor{ubc0}{应设置为 Target 侧执行状态可设置为 0 或 1，，}仅在精简包格式中有效；− 当使用完整包格式时，包头中应额外包含如下信息：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p259_f0.png}
-\end{center}
+(1) ATAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_Type：应与Write 包中的BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_Type 字段相同；(2) ATAH. INI\_RC\_ID：应与Write 包中的BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID 字段相同；(3) ATAH.RSPST：事务完成状态，包括各种异常信息。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -1348,10 +1324,7 @@ Writeback\allowbreak{}\_with\allowbreak{}\_be 处理遵循的原则和Writeback 
 
 \textcolor{ubc0}{其中，}\textcolor{ubc0}{− BTAH.\allowbreak{}TAOpcode：应设置为 0x19；}\textcolor{ubc0}{− BTAH.\allowbreak{}UD\allowbreak{}\_Flag：可设置为 0 或 1；}\textcolor{ubc0}{− BTAH.MT\_EN：应设置为 0；}\textcolor{ubc0}{− MAETAH.\allowbreak{}Address：应设置为内存访问数据写入的内存地址，当要写入的数据长度超过一个}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p264_f0.png}
-\end{center}
+传输层MTU 时，每个包的MAETAH. Address 应为上一个包的访问地址加传输层MTU；
 
 \textcolor{ubc0}{− NTFETAH.\allowbreak{}Address：应设置为统计数据原子写入的内存地址；}\textcolor{ubc0}{− NTFETAH.\allowbreak{}Notify\allowbreak{}\_Data：应设置为要原子累加的统计数据。注：该值由 Initiator 指定，协议}
 
@@ -1377,17 +1350,11 @@ Writeback\allowbreak{}\_with\allowbreak{}\_be 处理遵循的原则和Writeback 
 
 \textcolor{ubc0}{其中，}\textcolor{ubc0}{− BTAH.\allowbreak{}TAOpcode：应设置为 0x1A；}\textcolor{ubc0}{− BTAH.\allowbreak{}UD\allowbreak{}\_Flag：应设置为 1；}\textcolor{ubc0}{− MAETAH.\allowbreak{}Address：应设置为内存访问数据写入的内存地址，当要写入的数据长度超过一个}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p265_f0.png}
-\end{center}
+传输层MTU 时，每个包的MAETAH. Address 应为上一个包的访问地址加传输层MTU；
 
 \textcolor{ubc0}{− UDETAH.\allowbreak{}UD\allowbreak{}\_Type：应设置为 0x2；}\textcolor{ubc0}{− UDETAH.\allowbreak{}UD\allowbreak{}\_Opcode：应设置为 0x0；}\textcolor{ubc0}{− UDETAH.\allowbreak{}Offset：应设置为统计计数保存的位置相对于 MAETAH.\allowbreak{}Address 的偏移位置。注意：}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p265_f1.png}
-\end{center}
+根据偏移位置计算统计数据内存地址的算法由实现确定，协议不做强制规定。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1431,50 +1398,29 @@ Read 事务的处理流程图如下所示：
 
 其中，− BTAH.\allowbreak{}TAOpcode：应设置为 0x6；− BTAH.\allowbreak{}INI\allowbreak{}\_TASSN：事务操作编号，Target 返回 Read Response 时，需要携带，Initiator 根
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p266_f1.png}
-\end{center}
+据该域段识别哪个事务请求得到响应；注：当传输层采用RTP 时，Read 事务支持Request 切片，该域段为每个Request 切片的编号，一个切片对应的响应可超过一个包；当传输层采用CTP 或TP Bypass 时，Read 事务支持Request 切片，一个切片对应的响应为一个包。Read 事务不支持对Read Response 切片，否则存在一个Read Request 编号对应多个Read Response 编号，出现异常。
 
 − BTAH.TV\_EN：可设置为 0 或 1；− MAETAH. Address：读取 Target 内存地址；− MAETAH.\allowbreak{}Length：读取 Target 内存数据长度；− MAETAH.SO：可设置为 0 或 1，仅精简包格式下有效；− 当使用完整包格式时，包头中应额外包含如下信息：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p266_f2.png}
-\end{center}
+(1) BTAH.ODR：无保序要求时，应设置为3'b000，有保序要求时，BTAH.\allowbreak{}ODRORD 应设
 
 置为 3'b001 或 3'b010；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=175pt]{figures/ch07/p266_f3.png}
-\end{center}
+(2) BTAH.MT\_EN：应设置为0；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p267_f0.png}
-\end{center}
+(3) BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_Type：发起事务请求的context 信息，仅当事务服务模式为ROT 且申请
 
 到 SCID 后，才可设置为 2’b10，否则都应设置为 2’b00 或 2’b01；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p267_f1.png}
-\end{center}
+(4) BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID：Target 返回Read Response 时，需要携带该字段；
 
 − TAIDETAH.\allowbreak{}TAID：任务 ID 标识，Target 返回 Read Response 时携带此域段。当 CFG 为 3/4/\textcolor{ubc0}{6}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p267_f2.png}
-\end{center}
+或CFG 为7 但NTH.NLP 不为47 时，应携带该域段，其他情况不应携带该域段；
 
 − OFSTETAH.\allowbreak{}Offset：表示请求包在事务层请求内的偏移量，Target 返回 Read Response 时
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p267_f3.png}
-\end{center}
+携带此域段，用于Initiator 将Read Response 数据写入本地内存。当CFG 为3/4/6 或CFG为7 但NTH.NLP 不为47 时，应携带该域段，其他情况不应携带该域段。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1483,10 +1429,7 @@ Read 事务的处理流程图如下所示：
 
 其中，− ATAH.\allowbreak{}TAOpcode：应设置为 0x12；− ATAH.\allowbreak{}INI\allowbreak{}\_TASSN：应与 Read 包中的 BTAH.\allowbreak{}INI\allowbreak{}\_TASSN 保持一致；− ATAH.\allowbreak{}Status：\textcolor{ubc0}{应设置为 Target 侧执行状态，仅在精简包格式中有效可设置为 0 或 1}；− 当使用完整包格式时，包头中应额外包含如下信息：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p267_f4.png}
-\end{center}
+(1) ATAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_Type：应与Read 包中的BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_Type 字段相同；(2) ATAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID：应与Read 包中的BTAH. INI\_RC\_ID 字段相同；(3) ATAH.RSPST：事务完成状态；
 
 − TAIDETAH.\allowbreak{}TAID：任务 ID 标识，应与 Read 包中的 TAIDETAH.\allowbreak{}TAID 字段相同，方便 Initiator定位哪个Read Request 或切片得到响应；
 
@@ -1695,24 +1638,15 @@ Initiator 收到 Atomic Response 后，事务操作结束。若返回的 Atomic 
 
 \textcolor{ubc0}{− BTAH.\allowbreak{}UD\allowbreak{}\_Flag：可设置为 0 或 1；}\textcolor{ubc0}{− BTAH.TV\_EN：可设置为 0 或 1；}\textcolor{ubc0}{− 当使用完整包格式时，包头中应额外包含如下信息。}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p272_f3.png}
-\end{center}
+(1) BTAH.MT\_EN：应设置为0；(2) BTAH.ODR：无保序要求时，应设置为3'b000，有保序要求时，BTAH.\allowbreak{}ODRORD 应设
 
 \textcolor{ubc0}{置为 3'b001 或 3'b010；}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p273_f0.png}
-\end{center}
+(3) BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_Type：发起事务请求的context 类型，仅当事务服务模式为ROT 且申请
 
 \textcolor{ubc0}{到 SCID 后，才可设置为 2’b10，否则都应设置为 2’b00 或 2’b01；}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p273_f1.png}
-\end{center}
+(4) BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID：Requester Context ID，用于标记事务请求发起的上下文信息，返
 
 \textcolor{ubc0}{回 TAACK 时，需要携带该字段。}
 
@@ -1723,10 +1657,7 @@ Initiator 收到 Atomic Response 后，事务操作结束。若返回的 Atomic 
 
 \textcolor{ubc0}{其中，}\textcolor{ubc0}{− ATAH.\allowbreak{}TAOpcode：应设置为 0x11；}\textcolor{ubc0}{− ATAH.\allowbreak{}INI\allowbreak{}\_TASSN：应与事务请求包中的 BTAH.\allowbreak{}INI\allowbreak{}\_TASSNH 保持一致；}\textcolor{ubc0}{− ATAH.\allowbreak{}Status：应设置为 Target 侧执行状态，仅在精简包格式中有效。}\textcolor{ubc0}{− 当使用完整包格式时，包头中应包含如下信息：}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=355pt]{figures/ch07/p273_f2.png}
-\end{center}
+(1) ATAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID：应与事务请求包中的BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID 字段相同；(2) ATAH.RSPST：应包含事务执行状态。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -1768,31 +1699,19 @@ Initiator 收到 Atomic Response 后，事务操作结束。若返回的 Atomic 
 
 \textcolor{ubc0}{− MAETAH.SO：可设置为 0 或 1，仅精简包格式下有效；}\textcolor{ubc0}{− 可使用 TAIDETAH 携带 Task ID，便于 Initiator 中查找具体事务，如果数据包中包含该扩展头}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p274_f3.png}
-\end{center}
+的话，需要在事务响应中返回该域段。当CFG 为3/4/6 或者CFG 为7 但NTH.NLP 不为4时，应携带该域段，其他情况不应携带该域段；
 
 \textcolor{ubc0}{− 当使用完整包格式时，包头中应额外包含如下信息。}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p274_f4.png}
-\end{center}
+(1) BTAH.MT\_EN：应设置为0；(2) BTAH.ODR：无保序要求时，应设置为3'b000，有保序要求时，BTAH.ODRRD 应设置
 
 \textcolor{ubc0}{为 3'b001 或 3'b010；}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p274_f5.png}
-\end{center}
+(3) BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_Type：发起事务请求的context 类型，仅当事务服务模式为ROT 且申请
 
 \textcolor{ubc0}{到 SCID 后，才可设置为 2’b10，否则都应设置为 2’b00 或 2’b01；}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p274_f6.png}
-\end{center}
+(4) BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID：Requester Context ID，用于标记事务请求发起的上下文信息，返
 
 \textcolor{ubc0}{回 TAACK 时，需要携带该字段。}
 
@@ -1808,10 +1727,7 @@ Initiator 收到 Atomic Response 后，事务操作结束。若返回的 Atomic 
 
 \textcolor{ubc0}{其中，}\textcolor{ubc0}{− ATAH.\allowbreak{}TAOpcode：应设置为 0x13；}\textcolor{ubc0}{− ATAH.\allowbreak{}INI\allowbreak{}\_TASSN：应与 Atomic\allowbreak{}\_sync 请求包中的 BTAH.\allowbreak{}INI\allowbreak{}\_TASSNH 保持一致；}\textcolor{ubc0}{− ATAH.\allowbreak{}Status：应设置为 Target 侧执行状态，仅在精简包格式中有效。}\textcolor{ubc0}{− 当使用完整包格式时，包头中应包含如下信息：}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p274_f8.png}
-\end{center}
+(1) ATAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID：应与Atomic\allowbreak{}\_sync 请求包中的BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID 字段相同；(2) ATAH.RSPST：应包含事务执行状态。
 
 \textcolor{ubc0}{− PLD：应设置为事务返回数据，返回数据内容，协议不做约束。}
 
@@ -1847,42 +1763,27 @@ Send 事务的处理流程图如下所示：
 
 其中：− BTAH.\allowbreak{}TAOpcode：应设置为 0x0 − BTAH.\allowbreak{}INI\allowbreak{}\_TASSN：事务操作编号，Target 返回 TAACK 时，需要携带，Initiator 根据该域段
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p275_f1.png}
-\end{center}
+识别哪个事务请求得到响应；注：当传输层采用RTP 时，事务仅包含一个切片，否则Target 在等待每个切片全部数据收齐时，可能等待时间过长导致耗费资源过多；当传输层采用CTP 或TP Bypass 时，Send 事务仅支持一个包。
 
 − BTAH.TV\_EN：可设置为 0 或 1；− BTAH.\allowbreak{}UD\allowbreak{}\_Flag：可设置为 0 或 1；
 
 − 当使用完整包格式时，包头中应额外包含如下信息：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p276_f0.png}
-\end{center}
+(1) BTAH.ODR：无执行序要求时，BTAH.ODR[1:0]应设置为2'b00，有保序要求时，
 
 BTAH.\textcolor{ubc0}{ODRORD}[1:0]应设置为 2'b01 或 2'b10；无完成序要求时，BTAH.ODR[2]应设置
 
 为 0，有完成序要求时，BTAH.ODR[2]应设置为 1；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p276_f1.png}
-\end{center}
+(2) BTAH.\allowbreak{}INI\allowbreak{}\_RC \_Type：仅当事务服务模式为ROT 且申请到SCID 后，才可设置为2’b10，
 
 否则都应设置为 2’b00 或 2’b01；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p276_f2.png}
-\end{center}
+(3) BTAH.\allowbreak{}INI\allowbreak{}\_RC\allowbreak{}\_ID：Requester Context 标识，Target 返回TAACK 时，需要携带该字段；(4) BTAH.MT\_EN: 应设置为1b’’b1；
 
 − MTETAH. TGT\allowbreak{}\_TC\allowbreak{}\_Type：可设置为 TC，或 TC Group；− MTETAH. TGT\_TC\_ID：Target Context 标识；− OFSTETAH.\allowbreak{}Offset: 表示 Send 包在事务层请求内的偏移量，以 1KB 为粒度，首个包 offset
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch07/p276_f3.png}
-\end{center}
+为0，第二个及后续包offset 按1KB 粒度依次递增。使用CTP 时，该域段为Reserved。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}

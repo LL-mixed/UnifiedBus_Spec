@@ -568,10 +568,7 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 (3) 若 UBA 未落入 L0 MAPTE 的 UBA 范围，且当前 L0 MAPTE 不包含 L1 MAPT 基地址相关
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch09/p320_f2.png}
-\end{center}
+信息（由L0 MAPTE.T 决定），则此次内存访问未通过权限校验，UMMU 将终止当前的内存访问。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -586,10 +583,7 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 (3) 若 UBA 未落入 L1 MAPTE 的 UBA 范围，且当前 L1 MAPTE 不包含 L2 MAPT 基地址相关
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch09/p320_f5.png}
-\end{center}
+信息（由L1 MAPTE.T 决定），则此次内存访问未通过权限校验，UMMU 将终止当前的内存访问。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -604,10 +598,7 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 (3) 若 UBA 未落入 L2 MAPTE 的 UBA 范围，且当前 L2 MAPTE 不包含 L3 MAPT 基地址相关
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch09/p320_f8.png}
-\end{center}
+信息（由L2 MAPTE.T 决定），则此次内存访问未通过权限校验，UMMU 将终止当前的内存访问。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
