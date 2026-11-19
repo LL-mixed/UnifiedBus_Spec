@@ -782,11 +782,44 @@ def save_raster(doc, im, key, pno, n, stats):
             pass
     if pix is None:
         return None
-    # normalize to grayscale/rgb (indexed palettes, CMYK, alpha all break tobytes("png"))
+    # normalize to RGB (indexed palettes, CMYK break tobytes("png"))
     csname = pix.colorspace.name if pix.colorspace else ""
-    if pix.alpha or csname not in ("DeviceGray", "gray", "DeviceRGB", "rgb"):
-        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
-    data = pix.tobytes("png")
+    if csname not in ("DeviceRGB", "rgb"):
+        try:
+            pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+        except Exception:
+            return None
+    w, h = pix.width, pix.height
+    import numpy as np
+    arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(h, w, pix.n)
+    rgb = arr[..., :3].astype(np.uint16)
+    alpha = None
+    if pix.alpha:
+        # PyMuPDF exposes a dummy all-opaque channel when the image only has
+        # a /SMask; use the real channel only if it carries information
+        a = arr[..., 3:4]
+        if a.min() < 255:
+            alpha = a
+    # PDF /SMask: 0 = fully transparent, 255 = fully opaque. Transparent
+    # figure areas must become the white page, not black: composite over
+    # white before writing the PNG.
+    sm = doc.xref_get_key(xref, "SMask")
+    if sm[0] == "xref":
+        try:
+            mp = pymupdf.Pixmap(doc, int(sm[1].split()[0]))
+            if mp.n == 1 and mp.width == w and mp.height == h \
+                    and len(mp.samples) == w * h:
+                alpha = np.frombuffer(mp.samples, dtype=np.uint8).reshape(h, w, 1)
+        except Exception:
+            pass
+    if alpha is not None:
+        a = alpha.astype(np.uint16)
+        out = (rgb * a + 255 * (255 - a)) // 255
+    else:
+        out = rgb
+    flat = pymupdf.Pixmap(pymupdf.csRGB, w, h,
+                          out.astype(np.uint8).tobytes(), False)
+    data = flat.tobytes("png")
     fn = "p%03d_f%d.png" % (pno + 1, n)
     with open(os.path.join(FIGDIR, key, fn), "wb") as f:
         f.write(data)
