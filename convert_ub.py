@@ -462,7 +462,8 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
             x0 = min(R["x0"] for R in run); x1 = max(R["x1"] for R in run)
             y0 = min(R["y0"] for R in run); y1 = max(R["y1"] for R in run)
             if y1 - y0 < 420:
-                nodes.append(Elem(y0, x0, "code", x0=x0, x1=x1, y0=y0, y1=y1))
+                nodes.append(Elem(y0, x0, "code", x0=x0, x1=x1, y0=y0, y1=y1,
+                                  lines=[(R["x0"], R["text"].strip()) for R in run]))
                 code_skips.update(range(i, j))
         i = j
     for li, L in enumerate(lines):
@@ -1171,12 +1172,17 @@ def render_page(page, doc, key, pno, stats):
             flush_items()
             flush_para()
             flush_region(payload.y, None)
-            rect = pymupdf.Rect(payload.x0 - 3, payload.y0 - 3,
-                                payload.x1 + 3, payload.y1 + 3)
-            figcounter[0] += 1
-            path = save_region(page, key, pno, figcounter[0] - 1, rect, stats)
-            out.append((payload.y0, fig_wrap(["\\includegraphics[%s]{%s}" %
-                                              (wspec_for(rect.width), path)])))
+            # cluster the source x0 values into indent levels (>=8pt apart
+            # starts a new level) so the listing keeps its structure
+            xs = sorted({round(x, 1) for x, _ in payload.lines})
+            lvl, cur, prev = {}, 0, None
+            for v in xs:
+                if prev is not None and v - prev > 8:
+                    cur += 1
+                lvl[v] = cur
+                prev = v
+            body = "\n".join("  " * lvl[round(x, 1)] + t for x, t in payload.lines)
+            out.append((payload.y0, "\\begin{verbatim}\n%s\n\\end{verbatim}" % body))
             region_top = payload.y1
             continue
         # hard boundary: heading / figcap / tabcap / table
