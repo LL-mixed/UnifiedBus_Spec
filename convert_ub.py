@@ -1,0 +1,1177 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Convert UB-Base-Specification-2.1.0-zh-marked.pdf into a chapter-split TeX project.
+
+Usage: python3 convert_ub.py [ch01 ch02 ... appA ... front]
+"""
+import pymupdf, re, os, sys, json
+
+SRC = "/Volumes/repos/docs/UB-Base-Specification-2.1.0-zh-marked.pdf"
+OUT = "/Volumes/repos/docs/ub_spec2.1"
+FIGDIR = os.path.join(OUT, "figures")
+
+PUA = {0xF028: "(", 0xF029: ")", 0xF02B: "+", 0xF03D: "=", 0xF061: "\u00b7"}
+BUL0, BUL1 = "\uf06c", "\uf0a7"
+
+CH = [
+    ("ch01", "1简介", 13), ("ch02", "2架构", 18), ("ch03", "3物理层", 22),
+    ("ch04", "4数据链路层", 99), ("ch05", "5网络层", 155), ("ch06", "6传输层", 177),
+    ("ch07", "7事务层", 227), ("ch08", "8功能层", 280), ("ch09", "9内存管理", 299),
+    ("ch10", "10资源管理", 330), ("ch11", "11安全", 387),
+    ("appA", "附录A缩略语", 406), ("appB", "附录B包格式", 414),
+    ("appC", "附录CGUID和Class Code编码", 421), ("appD", "附录D配置空间寄存器", 424),
+    ("appE", "附录E以太互通", 555), ("appF", "附录F基于UB链路的网络管理", 556),
+    ("appG", "附录G设备热插拔", 563), ("appH", "附录HURPC消息格式", 567),
+    ("appI", "附录I应用示例", 573),
+]
+LAST_PAGE = 584  # 图目录 starts here
+IS_APP = {k: 1 for k in ("appA", "appB", "appC", "appD", "appE", "appF",
+                         "appG", "appH", "appI")}
+LONGTABLE_ROWS = 25
+
+CJK = re.compile(r"[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef\u2018\u2019\u201c\u201d"
+                 r"\u2026\u00b7\u2013\u2014\u2022\u25aa]")
+
+def is_cjk(ch):
+    return bool(CJK.match(ch))
+
+_RUN_RE = re.compile(
+    r"[A-Za-z0-9]+(?:(?:\\_|[.\/*-])[A-Za-z0-9]+)*")
+
+def _allowbreak_long(s):
+    # s is already TeX-escaped. Long identifier-like runs (visible length
+    # >= 11) are otherwise unbreakable and overfull the line; give TeX
+    # break points: after ".", "/", "-", "*" and before "\_" (macro
+    # brace-terminated because backslash+letters is one control sequence).
+    def fix(m):
+        g = m.group(0)
+        if len(g) - g.count("\\_") < 11:
+            return g
+        g = g.replace("\\_", "\\allowbreak{}\\_")
+        for sep in (".", "/", "-", "*"):
+            g = g.replace(sep, sep + "\\allowbreak{}")
+        return g
+    return _RUN_RE.sub(fix, s)
+
+def esc(t):
+    t = t.replace("\\", r"\textbackslash{}")
+    for a, b in [("&", r"\&"), ("%", r"\%"), ("$", r"\$"), ("#", r"\#"),
+                 ("_", r"\_"), ("{", r"\{"), ("}", r"\}"),
+                 ("~", r"\textasciitilde{}"), ("^", r"\textasciicircum{}")]:
+        t = t.replace(a, b)
+    return _allowbreak_long(t)
+
+def pua_map(t):
+    return "".join(PUA.get(ord(c), c) for c in t)
+
+def map_bullet(c):
+    if c == BUL0:
+        return "\u2022"
+    if c == BUL1:
+        return "\u25aa"
+    return c
+
+def join_para(a, b):
+    if not a:
+        return b
+    if not b:
+        return a
+    if is_cjk(a[-1]) or is_cjk(b[0]):
+        return a + b
+    return a + " " + b
+
+def join_parts(texs, plains):
+    if not texs:
+        return ""
+    s = texs[0]
+    for i in range(1, len(texs)):
+        if is_cjk(plains[i - 1][-1]) or is_cjk(plains[i][0]):
+            s += texs[i]
+        else:
+            s += " " + texs[i]
+    return s
+
+COLOR_DEFS = {}
+def color_macro(c):
+    if c == 0:
+        return None
+    if c not in COLOR_DEFS:
+        r, g, b = (c >> 16) & 255, (c >> 8) & 255, c & 255
+        COLOR_DEFS[c] = ("ubc%d" % len(COLOR_DEFS), r, g, b)
+    return "\\textcolor{%s}{" % COLOR_DEFS[c][0]
+
+def color_preamble():
+    return "\n".join("\\definecolor{%s}{rgb}{%.3f,%.3f,%.3f}" % (n, r / 255.0, g / 255.0, b / 255.0)
+                     for n, r, g, b in [tuple(v) for v in COLOR_DEFS.values()])
+
+def tex_runs(runs):
+    out = []
+    for t, col, bold in runs:
+        t = map_bullet(t)
+        if not t:
+            continue
+        s = esc(t)
+        if bold:
+            s = "\\textbf{%s}" % s
+        cm = color_macro(col)
+        if cm:
+            s = cm + s + "}"
+        out.append(s)
+    return "".join(out)
+
+# --------------------------------------------------------------- extraction
+def page_visual_lines(page):
+    raw = []
+    d = page.get_text("dict")
+    for b in d["blocks"]:
+        if b["type"] != 0:
+            continue
+        for ln in b["lines"]:
+            spans = []
+            for s in ln["spans"]:
+                spans.append(dict(text=pua_map(s["text"]), color=s["color"],
+                                  size=s["size"], bold=bool(s["flags"] & 16),
+                                  font=s["font"], x0=s["bbox"][0], y0=s["bbox"][1],
+                                  x1=s["bbox"][2], y1=s["bbox"][3]))
+            if not spans:
+                continue
+            raw.append(dict(x0=min(s["x0"] for s in spans),
+                            y0=min(s["y0"] for s in spans),
+                            x1=max(s["x1"] for s in spans),
+                            y1=max(s["y1"] for s in spans),
+                            spans=spans))
+    raw.sort(key=lambda L: (L["y0"], L["x0"]))
+    vis = []
+    band_y0 = None
+    for L in raw:
+        if (band_y0 is not None and L["y0"] - band_y0 <= 6.5
+                and L["x0"] <= vis[-1]["x1"] + 40):
+            cur = vis[-1]
+            cur["spans"].extend(L["spans"])
+            cur["x0"] = min(cur["x0"], L["x0"])
+            cur["x1"] = max(cur["x1"], L["x1"])
+            cur["y1"] = max(cur["y1"], L["y1"])
+        else:
+            vis.append(L)
+            band_y0 = L["y0"]
+    def join_spans(spans):
+        t = ""
+        prev = None
+        for s in spans:
+            if not s["text"]:
+                continue
+            if prev is not None:
+                g = s["x0"] - prev["x1"]
+                pb = prev["text"][-1] if prev["text"] else ""
+                if (g > 0.5 and pb and pb != " "
+                        and (not is_cjk(pb) or not is_cjk(s["text"][0]))):
+                    t += " "
+            t += s["text"]
+            prev = s
+        return t.strip()
+    for L in vis:
+        L["spans"].sort(key=lambda s: (s["x0"], s["y0"]))
+        L["text"] = join_spans(L["spans"])
+        L["bold"] = any(s["bold"] for s in L["spans"])
+        L["size"] = max(s["size"] for s in L["spans"])
+    return vis
+
+def page_chars(page):
+    chars = []
+    rd = page.get_text("rawdict")
+    for b in rd["blocks"]:
+        if b["type"] != 0:
+            continue
+        for ln in b["lines"]:
+            for s in ln["spans"]:
+                col = s["color"]
+                bold = bool(s["flags"] & 16)
+                for c in s["chars"]:
+                    x = (c["bbox"][0] + c["bbox"][2]) / 2
+                    y = (c["bbox"][1] + c["bbox"][3]) / 2
+                    h = c["bbox"][3] - c["bbox"][1]
+                    chars.append((x, y, map_bullet(pua_map(c["c"])), col, bold,
+                                  ln["bbox"][1], h))
+    return chars
+
+def cellrect(r):
+    if r is None or isinstance(r, float):
+        return None
+    if isinstance(r, pymupdf.Rect):
+        return r
+    try:
+        vals = [float(v) for v in r]
+    except Exception:
+        return None
+    if len(vals) != 4 or any(v != v for v in vals):
+        return None
+    rr = pymupdf.Rect(vals)
+    return rr if not rr.is_empty else None
+
+def cell_lines(chars, rect):
+    cx0, cy0, cx1, cy1 = rect
+    sel = [(x, y, c, col, bold, h) for (x, y, c, col, bold, ly, h) in chars
+           if cx0 - 1.5 <= x <= cx1 + 1.5 and cy0 - 1.5 <= y <= cy1 + 1.5]
+    # Cluster on per-char CENTER y (robust to pathological span bboxes, e.g.
+    # CambriaMath vertical-ellipsis spans 58pt tall that drag a line's y0 down).
+    # Tolerance is relative to the MEDIAN char height of the current line so a
+    # single pathological char cannot inflate it and swallow the next line.
+    sel.sort(key=lambda t: (t[1], t[0]))
+    lines, cur, basey, hs = [], [], None, []
+    for x, y, c, col, bold, h in sel:
+        med = sorted(hs)[len(hs) // 2] if hs else 11.0
+        if basey is None or y - basey > max(2.5, 0.35 * med):
+            if cur:
+                lines.append(cur)
+            cur = [(x, c, col, bold)]
+            basey, hs = y, [h]
+        else:
+            cur.append((x, c, col, bold))
+            hs.append(h)
+    if cur:
+        lines.append(cur)
+    for i, ln in enumerate(lines):
+        lines[i] = [(c, col, bold) for _, c, col, bold in
+                    sorted(ln, key=lambda t: t[0])]
+    out = []
+    for ln in lines:
+        runs, lastc, lastcol, lastb = [], "", 0, False
+        for c, col, bold in ln:
+            if lastc and (col != lastcol or bold != lastb):
+                runs.append((lastc, lastcol, lastb))
+                lastc = ""
+            lastc += c
+            lastcol = col
+            lastb = bold
+        if lastc:
+            runs.append((lastc, lastcol, lastb))
+        if any(t.strip() for t, _, _ in runs):
+            out.append(runs)
+    return out
+
+# ------------------------------------------------------------ classification
+RE_CH     = re.compile(r"^(\d+)\s*(\S.*)$")
+RE_NUM    = re.compile(r"^(\d+(?:\.\d+)+)[\s\u00a0]*(\S.*)$")
+RE_APPCH  = re.compile(r"^附录\s*([A-Z])\s*(\S.*)$")
+RE_APPSEC = re.compile(r"^([A-Z])(?:\.\d+)+\s*(\S.*)$")
+RE_FIGCAP = re.compile(r"^图\s*([\d\-\.]+)\s*(.*)$")
+RE_TABCAP = re.compile(r"^表\s*([\d\-\.]+)\s*(.*)$")
+RE_ENUMM  = re.compile(r"^(\d{1,2})[\.、](?!\d)\s*(.*)$")
+RE_LABELS = re.compile(r"^\d{1,2}(\s+\d{1,2})+$")
+HEADCMD = {1: "\\chapter", 2: "\\section", 3: "\\subsection",
+           4: "\\subsubsection", 5: "\\paragraph"}
+
+def classify_heading(L, is_app):
+    t = L["text"]
+    if not ((L["bold"] or L["size"] >= 19) and L["size"] >= 11.0 and L["x0"] < 62):
+        return None
+    m = RE_CH.match(t)
+    if m and L["size"] >= 19:
+        return ("heading", 1, m.group(2))
+    m = RE_APPCH.match(t)
+    if m and L["size"] >= 19:
+        return ("heading", 1, m.group(2))
+    m = RE_NUM.match(t)
+    if m:
+        depth = m.group(1).count(".") + 1
+        return ("heading", min(depth, 5), m.group(2))
+    if is_app:
+        m = RE_APPSEC.match(t)
+        if m:
+            depth = len(re.findall(r"\.\d+", t))
+            return ("heading", min(depth + 1, 5), m.group(2))
+    return None
+
+def has_wingdings(L):
+    return any("Wingdings" in s["font"] for s in L["spans"])
+
+def is_mathy(L):
+    for s in L["spans"]:
+        if any(mf in s["font"] for mf in ("CambriaMath", "SymbolMT", "Garamond")):
+            return True
+        if "Wingdings" not in s["font"] and any(0xE000 <= ord(c) <= 0xF8FF for c in s["text"]):
+            return True
+    return False
+
+def line_runs(L):
+    runs = []
+    prev = None
+    for s in L["spans"]:
+        if not s["text"]:
+            continue
+        gap = ""
+        if prev is not None:
+            g = s["x0"] - prev["x1"]
+            pb = prev["text"][-1] if prev["text"] else ""
+            if (g > 0.5 and pb and pb != " "
+                    and (not is_cjk(pb) or not is_cjk(s["text"][0]))):
+                gap = " "
+        if runs and runs[-1][1] == s["color"] and runs[-1][2] == s["bold"]:
+            runs[-1] = (runs[-1][0] + gap + s["text"], s["color"], s["bold"])
+        else:
+            runs.append((s["text"], s["color"], s["bold"]))
+        prev = s
+    return runs
+
+def render_line(L):
+    return tex_runs(line_runs(L))
+
+def render_paras(lines):
+    if not lines:
+        return ""
+    texs = [render_line(L) for L in lines]
+    plains = [L["text"] for L in lines]
+    return join_parts(texs, plains)
+
+# --------------------------------------------------------------- page model
+class Elem:
+    def __init__(self, y, x, kind, **kw):
+        self.y, self.x, self.kind = y, x, kind
+        self.y1 = kw.pop("y1", y + 12)
+        self.__dict__.update(kw)
+
+def get_tables(page):
+    try:
+        return page.find_tables().tables
+    except Exception:
+        return []
+
+def get_imgs(page, tabrects):
+    imgs, seen = [], set()
+    for im in page.get_images(full=True):
+        xref = im[0]
+        try:
+            rects = page.get_image_rects(xref)
+        except Exception:
+            continue
+        for r in rects:
+            r = pymupdf.Rect(r)
+            if (xref, round(r.x0), round(r.y0)) in seen:
+                continue
+            seen.add((xref, round(r.x0), round(r.y0)))
+            if r.width < 30 or r.height < 20:
+                continue
+            if r.y0 < 52 or r.y0 > 788:
+                continue
+            if any(tr.contains(pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2)) for tr in tabrects):
+                continue
+            imgs.append(dict(xref=xref, r=r))
+    return imgs
+
+def get_draws(page):
+    ds = []
+    for dr in page.get_drawings():
+        r = dr["rect"]
+        a = r.get_area()
+        if 200 < a < 100000 and r.y0 >= 53:
+            ds.append((r.y0, r.y1, r.x0, r.x1, a))
+    return ds
+
+def _is_labelrow(L, lines, draws):
+    if not (96 <= L["x0"] <= 104 or 135 <= L["x0"] <= 146):
+        return False
+    n = 0
+    for M in lines:
+        if M is L:
+            continue
+        if abs(M["y0"] - L["y0"]) <= 2 and M["x0"] >= L["x1"] - 1:
+            n += 1
+            if n >= 2:
+                return True
+    for d in draws:
+        if d[1] >= L["y1"] - 1 and d[0] <= L["y0"] + 1 and d[3] - d[2] > 200:
+            return True
+    return False
+
+def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
+    lines = page_visual_lines(page)
+    draws = draws or []
+    nodes = []
+    for L in lines:
+        if L["y0"] < 52 or L["y0"] > 788:
+            continue
+        cx = (L["x0"] + L["x1"]) / 2
+        cy = (L["y0"] + L["y1"]) / 2
+        if any(tr.x0 - 2 <= cx <= tr.x1 + 2 and tr.y0 - 2 <= cy <= tr.y1 + 2 for tr in tabrects):
+            continue
+        t = L["text"]
+        if not t:
+            continue
+        if t.strip() in ("\u2026", "\u2026\u2026", "\u22ef", "\u22ef\u22ef"):
+            continue
+        h = classify_heading(L, is_app)
+        if h:
+            nodes.append(Elem(L["y0"], L["x0"], "heading", level=h[1], title=h[2],
+                              y1=L["y1"], L=L))
+            continue
+        if has_wingdings(L):
+            glyph = BUL0 if BUL0 in t else BUL1
+            lvl = 0 if glyph == BUL0 else 1
+            rest = "".join(s["text"] for s in L["spans"] if "Wingdings" not in s["font"]).strip()
+            nodes.append(Elem(L["y0"], L["x0"], "liststart", level=lvl, L=L,
+                              rest=rest, enum=False, y1=L["y1"]))
+            continue
+        if not L["bold"] and L["size"] <= 11 and L["x0"] < 85:
+            m = RE_ENUMM.match(t)
+            if m:
+                nodes.append(Elem(L["y0"], L["x0"], "liststart", level=0, L=L,
+                                  rest=m.group(2).strip(), enum=True,
+                                  num=m.group(1), y1=L["y1"]))
+                continue
+        if L["x0"] >= 150:
+            m = RE_FIGCAP.match(t)
+            if m:
+                nodes.append(Elem(L["y0"], L["x0"], "figcap", num=m.group(1),
+                                  title=m.group(2).strip(), y1=L["y1"], L=L))
+                continue
+            m = RE_TABCAP.match(t)
+            if m:
+                nodes.append(Elem(L["y0"], L["x0"], "tabcap", num=m.group(1),
+                                  title=m.group(2).strip(), y1=L["y1"], L=L))
+                continue
+        bx = (50 <= L["x0"] <= 62) or (74 <= L["x0"] <= 82) or \
+             (96 <= L["x0"] <= 104) or (135 <= L["x0"] <= 146)
+        if bx and not is_mathy(L) and not RE_LABELS.match(t) \
+                and not _is_labelrow(L, lines, draws):
+            nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
+            continue
+        nodes.append(Elem(L["y0"], L["x0"], "mat", L=L, y1=L["y1"]))
+    for t in tabs:
+        nodes.append(Elem(t.bbox[1], t.bbox[0], "table", t=t, y1=t.bbox[3]))
+    for im in imgs:
+        nodes.append(Elem(im["r"].y0, im["r"].x0, "img", im=im, y1=im["r"].y1))
+    nodes.sort(key=lambda e: (e.y, e.x))
+    # caption continuation (2nd line of a caption)
+    merged, i = [], 0
+    while i < len(nodes):
+        e = nodes[i]
+        if e.kind in ("figcap", "tabcap") and i + 1 < len(nodes):
+            n2 = nodes[i + 1]
+            if n2.kind == "mat" and 12 < n2.y - e.y < 28 and n2.L["x0"] >= 150 \
+               and n2.L["x1"] - n2.L["x0"] < 350:
+                e.title = (e.title + " " + n2.L["text"]).strip()
+                i += 2
+                merged.append(e)
+                continue
+        merged.append(e)
+        i += 1
+    return merged
+
+def group_flow(nodes):
+    flow = []
+    for e in nodes:
+        if e.kind == "liststart":
+            head = None
+            if flow and flow[-1][0] == "para":
+                pe = flow[-1][1]
+                tx = 99 if e.level == 0 else 139
+                if tx - 8 <= pe.x <= tx + 8 and 0 <= e.y - pe.y <= 5:
+                    head = pe.L
+                    flow.pop()
+            it = dict(level=e.level, y=e.y, y1=e.y1, L=e.L, rest=e.rest,
+                      enum=e.enum, num=getattr(e, "num", None), head=head, lines=[])
+            flow.append(("list", it))
+            continue
+        flow.append((e.kind, e))
+    out, open_it = [], None
+    for (kind, payload) in flow:
+        if kind == "list":
+            open_it = payload
+            out.append((kind, payload))
+            continue
+        if open_it is not None and kind == "para":
+            tx = 99 if open_it["level"] == 0 else 139
+            if tx - 8 <= payload.x <= tx + 8 and 0 <= payload.y - open_it["y1"] < 27:
+                open_it["lines"].append(payload.L)
+                open_it["y1"] = max(open_it["y1"], payload.y1)
+                continue
+        open_it = None
+        out.append((kind, payload))
+    return out
+
+# ------------------------------------------------------------ table rendering
+def colspec_for(grid, fscale=1.0):
+    ncols = max((len(r) for r in grid), default=0)
+    if ncols == 0:
+        return [], [], []
+    maxw = [0] * ncols
+    multi = [False] * ncols
+    for row in grid:
+        for ci in range(ncols):
+            cell = row[ci] if ci < len(row) else None
+            if not cell:
+                continue
+            if len(cell) > 1:
+                multi[ci] = True
+            for runs in cell:
+                w = 0
+                for t, _, _ in runs:
+                    w += sum(2 if is_cjk(c) else 1 for c in t)
+                maxw[ci] = max(maxw[ci], w)
+    W = 481.0
+    tot = sum(maxw) + ncols
+    specs = []
+    for ci, mx in enumerate(maxw):
+        w = W * (mx + 1) / tot
+        if mx > 12 or multi[ci]:
+            # multi-line cells need a p column: \\ inside l/c cells is a row
+            # break (row separator), \newline only works in paragraph cells.
+            minw = min(340.0, mx * 5.25 + 12.0)
+            # keep centered alignment only for columns that would have been c
+            center = (mx <= 12) and ci != 0
+            specs.append(("p", max(28.0, min(340.0, max(w, minw))), center))
+        elif ci == 0:
+            specs.append(("l", mx * 5.25 + 12.0, False))
+        else:
+            specs.append(("c", mx * 5.25 + 12.0, False))
+    # total table width must fit W: p widths + non-p natural widths +
+    # intercolumn spacing (outer tabcolsep removed via @{} in the preamble)
+    spacing = 12.0 * (ncols - 1) + (ncols + 1) * 0.4
+    nonp_w = sum(w for k, w, _ in specs if k != "p")
+    pw = sum(w for k, w, _ in specs if k == "p")
+    budget = W - spacing - nonp_w
+    if pw > budget and pw > 0:
+        scale = max(0.5, budget / pw)
+        specs = [(k, w * scale if k == "p" else w, c) for k, w, c in specs]
+    out = []
+    for k, w, center in specs:
+        if k == "p":
+            pre = "\\centering" if center else "\\raggedright"
+            out.append(">{%s\\arraybackslash}p{%.0fpt}" % (pre, w))
+        else:
+            out.append(k)
+    # natural (unpadded) width per column, at the applied font scale:
+    # used for total-width and multicolumn-span estimates. The +12pt
+    # padding in the l/c spec entries is a safety margin, not width.
+    natw = [(w - 12.0) * fscale if k != "p" else w for k, w, _ in specs]
+    return out, specs, natw
+
+def render_cell(cell, pcol, force_bold=False):
+    if not cell:
+        return ""
+    plain = ["".join(t for t, _, _ in ln) for ln in cell]
+    if pcol:
+        bstarts = [t.lstrip().startswith(("\u2022", "\u25aa")) for t in plain]
+        if any(bstarts):
+            items = []
+            for t in plain:
+                ts = t.strip()
+                if ts.startswith(("\u2022", "\u25aa")):
+                    items.append(ts[1:].strip())
+                elif items and ts:
+                    items[-1] = join_para(items[-1], ts)
+            if items:
+                it = "\\begin{itemize}[leftmargin=1.4em,itemsep=0pt,parsep=0pt]\n"
+                if force_bold:
+                    it += "".join("\\item \\textbf{%s}\n" % esc(a) for a in items)
+                else:
+                    it += "".join("\\item %s\n" % esc(a) for a in items)
+                it += "\\end{itemize}"
+                return it
+        parts = [tex_runs(ln) for ln in cell]
+        if force_bold:
+            parts = ["\\textbf{%s}" % p for p in parts]
+        # \newline{} (braces!): \\ inside cells is the row separator, and a
+        # bare \newline would swallow the next letter into one control word.
+        return "\\newline{}".join(parts)
+    parts = [tex_runs(ln) for ln in cell]
+    if force_bold:
+        parts = ["\\textbf{%s}" % p for p in parts]
+    return "\\newline{}".join(parts)
+
+def table_grid(t, chars):
+    # PyMuPDF 2.x: t.rows[ri].cells[ci] is the cell rect for grid position
+    # (ri, ci), or None where that position is covered by a merged cell
+    # (the merge owner's full rect appears in the top-left covered position).
+    # The flat t.cells list must not be indexed directly: it is deduplicated
+    # (len < nrows*ncols whenever the table has merged cells) and its order
+    # is not stable (row-major on some tables, column-major on others).
+    rows = t.rows
+    rects = [[cellrect(c) for c in row.cells] for row in rows]
+    grid = [[cell_lines(chars, r) if r is not None else None for r in row]
+            for row in rects]
+    # horizontal spans: spans[ri][ci] = number of consecutive columns the
+    # cell at (ri,ci) occupies (0 = position covered by a merge)
+    ncols = max((len(r) for r in grid), default=0)
+    xs = sorted({round(v, 1) for row in rects for r in row if r is not None
+                for v in (r.x0, r.x1)})
+    spans = [[1] * ncols for _ in grid]
+    if ncols and len(xs) == ncols + 1:
+        for ri, row in enumerate(rects):
+            for ci, r in enumerate(row):
+                if r is None:
+                    spans[ri][ci] = 0
+                else:
+                    j = ci
+                    while j + 1 < ncols and xs[j + 2] <= r.x1 + 0.6:
+                        j += 1
+                    spans[ri][ci] = j - ci + 1
+    return grid, spans
+
+def render_table(t, chars, cap):
+    grid, spans = table_grid(t, chars)
+    nrows = len(grid)
+    ncols = max((len(r) for r in grid), default=0)
+    if ncols == 0:
+        return ""
+    # font size for wide tables (applied around the environment; for
+    # longtable the state set in the surrounding group persists across
+    # page breaks). fscale scales the width estimates to the applied font.
+    if ncols > 8:
+        font, fscale = "\\scriptsize", 0.70
+    elif ncols > 6:
+        font, fscale = "\\small", 0.86
+    else:
+        font, fscale = None, 1.0
+    spec, specs, natw = colspec_for(grid, fscale)
+    # wide tables: the default tabcolsep (6pt -> 12pt gaps) can push the
+    # total width past the text block; shrink it so the natural estimate
+    # fits. Set before the environment (a length change inside longtable at
+    # row-start is illegal) and restored afterwards so following tables
+    # keep the default.
+    W = 481.0
+    ts = None
+    if ncols > 1 and sum(natw) + 12.0 * (ncols - 1) + (ncols + 1) * 0.4 > W:
+        ts = (W - sum(natw) - (ncols + 1) * 0.4) / (2.0 * (ncols - 1))
+        ts = max(1.0, int(ts * 0.95 * 10) / 10.0)
+    gap = 2.0 * (ts if ts is not None else 6.0) + 0.4
+    def row_tex(ri, boldrow=False):
+        row = grid[ri]
+        cells = []
+        ci = 0
+        while ci < ncols:
+            sp = spans[ri][ci] if ci < len(spans[ri]) else 1
+            cell = row[ci] if ci < len(row) else None
+            if sp >= 2:
+                # horizontally merged cell: owner text spans sp columns.
+                # Single-line bodies use a plain l multicolumn (no fixed
+                # width: the text fit the span in the source, so it cannot
+                # overflow). Multi-line bodies need a p column to wrap; its
+                # width is the estimated span width (natural column widths
+                # plus the intercolumn gaps, at the applied tabcolsep).
+                nlines = len(cell) if cell else 0
+                if nlines > 1:
+                    tot = sum(natw[j] for j in range(ci, ci + sp)) \
+                        + (sp - 1) * gap
+                    cells.append("\\multicolumn{%d}{p{%.0fpt}}{%s}"
+                                 % (sp, tot, render_cell(cell, True, boldrow)))
+                else:
+                    cells.append("\\multicolumn{%d}{l}{%s}"
+                                 % (sp, render_cell(cell, False, boldrow)))
+                ci += sp
+            else:
+                pcol = spec[ci].startswith(">")
+                cells.append(render_cell(cell, pcol, boldrow))
+                ci += 1
+        return " & ".join(cells) + " \\\\"
+    def emit_ts(out):
+        if ts is not None:
+            out.append("\\setlength{\\tabcolsep}{%.1fpt}" % ts)
+    # estimated typeset height. A tabular box taller than the text block
+    # (727.9pt) cannot break across pages: TeX overflows it into the bottom
+    # margin (the worst tables spill off the page, hiding their last rows)
+    # and can leave a whole blank page behind. Route such tables to
+    # longtable, which breaks at row boundaries and repeats the header.
+    # The estimate is deliberately pessimistic (5.5pt per half-width char
+    # for wrap, 13pt/line, 7pt/row padding) so borderline tables become
+    # longtables rather than overflow.
+    line_h = 13.0 if font is None else (10.8 if font == "\\small" else 8.5)
+    def est_lines(ri):
+        lines = 1
+        row = grid[ri]
+        ci = 0
+        while ci < ncols:
+            sp = spans[ri][ci] if ci < len(spans[ri]) else 1
+            cell = row[ci] if ci < len(row) else None
+            if cell:
+                if sp >= 2 and len(cell) > 1:
+                    cw = sum(natw[j] for j in range(ci, ci + sp)) \
+                        + (sp - 1) * gap - 2.0 * (ts if ts is not None else 6.0)
+                elif spec[ci].startswith(">"):
+                    cw = specs[ci][1] - 2.0 * (ts if ts is not None else 6.0)
+                else:
+                    cw = None  # natural-width l/c column: never wraps
+                if cw is None:
+                    lines = max(lines, len(cell))
+                else:
+                    n = 0
+                    for ln in cell:
+                        u = sum(2 if is_cjk(c) else 1
+                                for t, _, _ in ln for c in t)
+                        cw_i = int(max(20.0, cw))
+                        n += max(1, (int(u * 5.5) + cw_i - 1) // cw_i)
+                    lines = max(lines, n)
+            ci += max(1, sp)  # max(1,.) : vertical merges leave span-0 cells
+        return lines
+    tall = sum(est_lines(ri) for ri in range(nrows)) * line_h \
+        + nrows * 7.0 > 700.0
+    if nrows <= LONGTABLE_ROWS and not tall:
+        out = ["\\begin{center}"]
+        if cap:
+            out.append("\\captionof{table}{%s}" % cap)
+        if font:
+            out.append(font)
+        emit_ts(out)
+        out.append("\\begin{tabular}{|@{}%s@{}|}" % "|".join(spec))
+        out.append("\\hline")
+        out.append(row_tex(0, True))
+        out.append("\\hline")
+        for ri in range(1, nrows):
+            out.append(row_tex(ri))
+            out.append("\\hline")
+        out.append("\\end{tabular}")
+        if ts is not None:
+            out.append("\\setlength{\\tabcolsep}{6pt}")
+        out.append("\\end{center}")
+        return "\n".join(out)
+    else:
+        # font size and tabcolsep go BEFORE \begin{longtable}: a change
+        # inside the environment (at row-start) would start cell content
+        # and make the following \hline a "Misplaced \noalign". The state
+        # set in the surrounding group persists across longtable page
+        # breaks; tabcolsep is restored after the table.
+        out = []
+        if font:
+            out.append(font)
+        emit_ts(out)
+        out.append("\\begin{longtable}{|@{}%s@{}|}" % "|".join(spec))
+        if cap:
+            out.append("\\caption{%s} \\\\" % cap)
+        out.append("\\hline")
+        out.append(row_tex(0, True))
+        out.append("\\hline")
+        out.append("\\endfirsthead")
+        out.append("\\multicolumn{%d}{l}{\\small 续表} \\\\" % ncols)
+        out.append("\\hline")
+        out.append(row_tex(0, True))
+        out.append("\\hline")
+        out.append("\\endhead")
+        for ri in range(1, nrows):
+            out.append(row_tex(ri))
+            out.append("\\hline")
+        out.append("\\end{longtable}")
+        # the font switch made before \begin{longtable} (outside any group)
+        # would otherwise leak into the rest of the chapter; restore it.
+        if font:
+            out.append("\\normalsize")
+        if ts is not None:
+            out.append("\\setlength{\\tabcolsep}{6pt}")
+        return "\n".join(out)
+
+# --------------------------------------------------------------- figures
+def save_region(page, key, pno, n, rect, stats):
+    os.makedirs(os.path.join(FIGDIR, key), exist_ok=True)
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=rect)
+    fn = "p%03d_f%d.png" % (pno + 1, n)
+    with open(os.path.join(FIGDIR, key, fn), "wb") as f:
+        f.write(pix.tobytes("png"))
+    stats["fig_crop"] += 1
+    return os.path.join("figures", key, fn)
+
+def save_raster(doc, im, key, pno, n, stats):
+    os.makedirs(os.path.join(FIGDIR, key), exist_ok=True)
+    xref = im["xref"]
+    pix = None
+    try:
+        pix = pymupdf.Pixmap(doc, xref)
+    except Exception:
+        try:
+            raw = doc.extract_image(xref)["image"]
+            pix = pymupdf.Pixmap(raw)
+        except Exception:
+            pass
+    if pix is None:
+        return None
+    # normalize to grayscale/rgb (indexed palettes, CMYK, alpha all break tobytes("png"))
+    csname = pix.colorspace.name if pix.colorspace else ""
+    if pix.alpha or csname not in ("DeviceGray", "gray", "DeviceRGB", "rgb"):
+        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+    data = pix.tobytes("png")
+    fn = "p%03d_f%d.png" % (pno + 1, n)
+    with open(os.path.join(FIGDIR, key, fn), "wb") as f:
+        f.write(data)
+    stats["fig_raster"] += 1
+    return os.path.join("figures", key, fn)
+
+def fig_wrap(texs, cap=None):
+    out = ["\\begin{center}", "\\vspace{2pt}"]
+    out += texs
+    if cap:
+        out.append("\\captionof{figure}{%s}" % cap)
+    out.append("\\end{center}")
+    return "\n".join(out)
+
+def wspec_for(w):
+    return "width=0.95\\textwidth" if w > 470 else "width=%.0fpt" % w
+
+def cap_tex(cap_el):
+    if cap_el.kind == "figcap":
+        return "图%s %s" % (cap_el.num, esc(cap_el.title))
+    return "表%s %s" % (cap_el.num, esc(cap_el.title))
+
+# ------------------------------------------------------------ list rendering
+def item_plain(it):
+    parts = []
+    if it.get("rest"):
+        parts.append(it["rest"])
+    if it.get("head"):
+        parts.append(it["head"]["text"])
+    for L in it["lines"]:
+        parts.append(L["text"])
+    s = ""
+    for p in parts:
+        s = join_para(s, p)
+    return s
+
+def item_text(it):
+    texs, plains = [], []
+    if it.get("rest"):
+        texs.append(esc(map_bullet(it["rest"])))
+        plains.append(it["rest"])
+    if it.get("head"):
+        texs.append(render_line(it["head"]))
+        plains.append(it["head"]["text"])
+    for L in it["lines"]:
+        texs.append(render_line(L))
+        plains.append(L["text"])
+    return join_parts(texs, plains)
+
+def render_items(its):
+    enum = its[0]["enum"]
+    out = []
+    def rec(items, depth):
+        env = "enumerate" if enum else "itemize"
+        if depth == 0:
+            if enum:
+                firstnum = None
+                for it in its:
+                    if it.get("num"):
+                        firstnum = int(it["num"])
+                        break
+                out.append("\\begin{enumerate}[label=\\arabic*.]")
+                if firstnum and firstnum > 1:
+                    out.append("\\setcounter{enumi}{%d}" % (firstnum - 1))
+            else:
+                out.append("\\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]")
+        else:
+            out.append("\\begin{%s}" % env)
+        base = min(it["level"] for it in items)
+        groups = []
+        for it in items:
+            if it["level"] == base or not groups:
+                groups.append([it, []])
+            else:
+                groups[-1][1].append(it)
+        for it, nested in groups:
+            out.append("\\item %s" % item_text(it))
+            if nested:
+                rec(nested, depth + 1)
+        out.append("\\end{%s}" % env)
+    rec(its, 0)
+    return "\n".join(out)
+
+# ------------------------------------------------------------ page rendering
+def render_page(page, doc, key, pno, stats):
+    is_app = key in IS_APP
+    tabs = get_tables(page)
+    tabrects = [pymupdf.Rect(t.bbox) for t in tabs]
+    chars = page_chars(page)
+    imgs = get_imgs(page, tabrects)
+    draws = get_draws(page)
+    tabext = [pymupdf.Rect(r.x0 - 3, r.y0 - 3, r.x1 + 3, r.y1 + 3) for r in tabrects]
+    def in_tab(y0, y1, x0, x1):
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        return any(r.x0 <= cx <= r.x1 and r.y0 <= cy <= r.y1 for r in tabext)
+    nodes = build_nodes(page, tabrects, tabs, imgs, is_app, draws)
+    flow = group_flow(nodes)
+    figcounter = [0]
+    out = []
+    region = []
+    cur_items = []
+    cur_para = None
+    cur_para_y1 = None
+    region_top = 55.0
+
+    def flush_items():
+        nonlocal cur_items
+        if cur_items:
+            out.append((cur_items[0]["y"], render_items(cur_items)))
+        cur_items = []
+
+    def flush_para():
+        nonlocal cur_para, cur_para_y1
+        if cur_para:
+            out.append((cur_para[0]["y0"], render_paras(cur_para)))
+        cur_para = None
+        cur_para_y1 = None
+
+    def flush_region(bottom_y, cap_el=None):
+        nonlocal region, region_top
+        top = region_top
+        rnodes = sorted(region, key=lambda e: e.y)
+        region = []
+        region_top = bottom_y
+        dsel = [d for d in draws if d[1] > top + 2 and d[0] < bottom_y - 2
+                and not in_tab(d[0], d[1], d[2], d[3])]
+        if os.environ.get("CUB_DBG"):
+            print("REGION p%d top=%.1f bottom=%.1f nodes=%s dsel=%s" % (
+                pno + 1, top, bottom_y,
+                [(e.kind, round(e.y, 1)) for e in rnodes],
+                [(round(d[0], 1), round(d[1], 1), round(d[2], 1), round(d[3], 1), round(d[4], 1)) for d in dsel]),
+                flush=True)
+        clusters = []
+        for e in rnodes:
+            if clusters and e.y - clusters[-1][-1].y <= 35:
+                clusters[-1].append(e)
+            else:
+                clusters.append([e])
+        draw_clusters = []
+        if not clusters and dsel:
+            tot_a = sum(d[4] for d in dsel)
+            if len(dsel) >= 2 and tot_a > 3000:
+                draw_clusters.append((min(d[0] for d in dsel), max(d[1] for d in dsel),
+                                      min(d[2] for d in dsel), max(d[3] for d in dsel)))
+        last = len(clusters) - 1
+        for ci, cl in enumerate(clusters):
+            imgs_in = [e for e in cl if e.kind == "img"]
+            mats_in = [e for e in cl if e.kind == "mat"]
+            want_cap = (cap_el is not None and ci == last)
+            minx = min((e.L["x0"] if e.kind == "mat" else e.im["r"].x0) for e in cl)
+            maxx = max((e.L["x1"] if e.kind == "mat" else e.im["r"].x1) for e in cl)
+            miny = min((e.L["y0"] if e.kind == "mat" else e.im["r"].y0) for e in cl)
+            maxy = max((e.L["y1"] if e.kind == "mat" else e.im["r"].y1) for e in cl)
+            if len(imgs_in) == 1 and not mats_in and imgs_in[0].im["r"].height >= 40:
+                im = imgs_in[0].im
+                figcounter[0] += 1
+                path = save_raster(doc, im, key, pno, figcounter[0] - 1, stats)
+                if path is None:
+                    continue
+                cap = cap_tex(cap_el) if want_cap else None
+                if want_cap:
+                    cap_el = None
+                out.append((imgs_in[0].y,
+                            fig_wrap(["\\includegraphics[%s]{%s}" %
+                                      (wspec_for(im["r"].width), path)], cap)))
+                continue
+            ov = [d for d in draws if d[1] >= miny - 5 and d[0] <= maxy + 5
+                  and not in_tab(d[0], d[1], d[2], d[3])]
+            wide = (maxx - minx) > 350
+            if ov and (max(d[3] for d in ov) - min(d[2] for d in ov)) > 350:
+                wide = True
+            if wide:
+                y0c, y1c = miny - 3, maxy + 3
+                if ov:
+                    y0c = min(y0c, min(d[0] for d in ov))
+                    y1c = max(y1c, max(d[1] for d in ov))
+                rect = pymupdf.Rect(50, max(55, y0c), 545, min(788, y1c))
+            else:
+                rect = pymupdf.Rect(max(50, minx - 5), miny - 4, min(545, maxx + 5), maxy + 4)
+            if rect.height < 8:
+                continue
+            figcounter[0] += 1
+            path = save_region(page, key, pno, figcounter[0] - 1, rect, stats)
+            cap = cap_tex(cap_el) if want_cap else None
+            if want_cap:
+                cap_el = None
+            out.append((miny, fig_wrap(["\\includegraphics[%s]{%s}" %
+                                        (wspec_for(rect.width), path)], cap)))
+        for (dy0, dy1, dx0, dx1) in draw_clusters:
+            rect = pymupdf.Rect(max(50, dx0 - 3), max(55, dy0 - 3),
+                                min(545, dx1 + 3), min(788, dy1 + 3))
+            if rect.height < 25:
+                continue
+            figcounter[0] += 1
+            path = save_region(page, key, pno, figcounter[0] - 1, rect, stats)
+            cap = cap_tex(cap_el) if cap_el is not None else None
+            if cap_el is not None:
+                cap_el = None
+            out.append((dy0, fig_wrap(["\\includegraphics[%s]{%s}" %
+                                       (wspec_for(rect.width), path)], cap)))
+        if cap_el is not None:
+            out.append((bottom_y - 14, "\\begin{center}\\small %s\\end{center}" % cap_tex(cap_el)))
+
+    for (kind, payload) in flow:
+        if kind in ("mat", "img"):
+            flush_items()
+            flush_para()
+            region.append(payload)
+            continue
+        if kind == "list":
+            flush_para()
+            if cur_items and cur_items[0]["enum"] != payload["enum"]:
+                flush_items()
+            flush_region(payload["y"], None)
+            cur_items.append(payload)
+            continue
+        if kind == "para":
+            flush_items()
+            cont = False
+            if cur_para and cur_para_y1 is not None and 0 <= payload.y - cur_para_y1 <= 27:
+                if payload.x <= 62:
+                    cont = True
+                elif 96 <= payload.x <= 104 and (
+                        any(96 <= Q["x0"] <= 104 for Q in cur_para)
+                        or 74 <= cur_para[-1]["x0"] <= 82):
+                    cont = True
+                elif 152 <= payload.x <= 164 and (
+                        any(152 <= Q["x0"] <= 164 for Q in cur_para)
+                        or 130 <= cur_para[-1]["x0"] <= 146):
+                    cont = True
+            if cont:
+                cur_para.append(payload.L)
+                cur_para_y1 = payload.y1
+                continue
+            flush_para()
+            flush_region(payload.y, None)
+            cur_para = [payload.L]
+            cur_para_y1 = payload.y1
+            continue
+        # hard boundary: heading / figcap / tabcap / table
+        flush_items()
+        flush_para()
+        cap_el = payload if kind == "figcap" else None
+        flush_region(payload.y, cap_el)
+        if kind == "heading":
+            out.append((payload.y, "%s{%s}" % (HEADCMD[payload.level], esc(payload.title))))
+        elif kind == "tabcap":
+            out.append((payload.y, ("tabcap", payload)))
+        elif kind == "table":
+            t = payload.t
+            gridcap = None
+            for (yy, pp) in reversed(out):
+                if isinstance(pp, tuple) and pp[0] == "tabcap":
+                    if 0 <= t.bbox[1] - yy <= 16:
+                        gridcap = cap_tex(pp[1])
+                    break
+            if gridcap:
+                for i in range(len(out) - 1, -1, -1):
+                    if isinstance(out[i][1], tuple) and out[i][1][0] == "tabcap":
+                        out.pop(i)
+                        break
+            out.append((t.bbox[1], render_table(t, chars, gridcap)))
+            region_top = t.bbox[3]
+        # figcap boundary itself emits nothing (caption handled in flush_region)
+    flush_items()
+    flush_para()
+    flush_region(788.0, None)
+    out.sort(key=lambda z: z[0])
+    res = []
+    for (y, p) in out:
+        if isinstance(p, tuple) and p[0] == "tabcap":
+            res.append("\\begin{center}\\small %s\\end{center}" % cap_tex(p[1]))
+        elif isinstance(p, str):
+            res.append(p)
+    return "\n\n".join(res)
+
+# --------------------------------------------------------------- chapters
+doc = None
+
+def convert_chapter(key, start, end, stats):
+    pages_tex = []
+    for pno in range(start - 1, end):
+        page = doc[pno]
+        pages_tex.append(render_page(page, doc, key, pno, stats))
+    return "\n\n".join(pages_tex)
+
+def convert_front():
+    os.makedirs(os.path.join(OUT, "front"), exist_ok=True)
+    cover = "\\begin{titlepage}\n\\centering\n"
+    cover += "\\vspace*{110pt}\n"
+    cover += "{\\fontsize{26}{32}\\selectfont\\bfseries 灵衢®基础规范}\\\\[40pt]\n"
+    cover += "{\\large 文档版本：2.0.12.1}\\\\[12pt]\n"
+    cover += "{\\large 发布日期：2026年9月}\n"
+    cover += "\\vfill\n\\end{titlepage}\n"
+    with open(os.path.join(OUT, "front", "cover.tex"), "w") as f:
+        f.write(cover)
+    # copyright (p2)
+    page = doc[1]
+    lines = page_visual_lines(page)
+    out = ["% auto-generated from p2\n", "\\begingroup\\small\n"]
+    for L in sorted(lines, key=lambda L: (L["y0"], L["x0"])):
+        if L["y0"] < 52 or L["y0"] > 788 or not L["text"]:
+            continue
+        out.append("%s\n" % render_line(L))
+    out.append("\\endgroup\n")
+    with open(os.path.join(OUT, "front", "copyright.tex"), "w") as f:
+        f.write("\n".join(out))
+    # revision history (p11-12)
+    page = doc[10]
+    tabs = get_tables(page)
+    t = tabs[0] if tabs else None
+    chars = page_chars(page)
+    grid, _spans = table_grid(t, chars) if t else ([], [])
+    # p12 continuation
+    page12 = doc[11]
+    tabs12 = get_tables(page12)
+    nodes12 = build_nodes(page12, [pymupdf.Rect(t2.bbox) for t2 in tabs12],
+                          tabs12, get_imgs(page12, [pymupdf.Rect(t2.bbox) for t2 in tabs12]),
+                          False)
+    flow12 = group_flow(nodes12)
+    extra = []
+    for (kind, payload) in flow12:
+        if kind == "list":
+            extra.append(("bul", item_plain(payload)))
+        elif kind == "para":
+            extra.append(("runs", line_runs(payload.L)))
+    if grid and grid[-1]:
+        lastrow = grid[-1]
+        ci = len(lastrow) - 1
+        base = lastrow[ci] if ci < len(lastrow) else None
+        if base is None:
+            base = []
+            lastrow[ci] = base
+        for (k, v) in extra:
+            if k == "bul":
+                base.append([("\u2022 " + v, 0, False)])
+            else:
+                base.append(v)
+    spec, _specs, _natw = colspec_for(grid) if grid else ([], [], [])
+    while len(spec) < 3:
+        spec.append("p{2cm}")
+    def cell(r, c):
+        if not grid or r >= len(grid) or c >= len(grid[r]):
+            return ""
+        cell_ = grid[r][c]
+        pcol = spec[c].startswith(">") if c < len(spec) else True
+        return render_cell(cell_, pcol)
+    hdr = lambda r: " & ".join(cell(r, c) for c in range(3)) + " \\\\"
+    out = ["\\chapter*{修订历史}", "", "\\begin{longtable}{|@{}%s@{}|}" % "|".join(spec),
+           "\\hline", hdr(0), "\\hline", "\\endfirsthead",
+           "\\multicolumn{3}{l}{\\small 续表} \\\\", "\\hline", hdr(0), "\\hline",
+           "\\endhead"]
+    for ri in range(1, len(grid)):
+        out.append(hdr(ri))
+        out.append("\\hline")
+    out.append("\\end{longtable}")
+    with open(os.path.join(OUT, "front", "revision.tex"), "w") as f:
+        f.write("\n".join(out) + "\n")
+
+def main():
+    global doc
+    doc = pymupdf.open(SRC)
+    only = sys.argv[1:]
+    report = {}
+    for i, (key, title, start) in enumerate(CH):
+        if only and key not in only:
+            continue
+        end = CH[i + 1][2] - 1 if i + 1 < len(CH) else LAST_PAGE - 1
+        stats = dict(fig_crop=0, fig_raster=0)
+        print("converting %s pages %d-%d ..." % (key, start, end), flush=True)
+        tex = convert_chapter(key, start, end, stats)
+        os.makedirs(os.path.join(OUT, "chapters"), exist_ok=True)
+        with open(os.path.join(OUT, "chapters", key + ".tex"), "w") as f:
+            f.write("% auto-generated from UB-Base-Specification-2.1.0-zh-marked.pdf\n\n")
+            f.write(tex + "\n")
+        report[key] = dict(title=title, pages=[start, end], chars=len(tex), **stats)
+        print("  %s done: %d chars, %s" % (key, len(tex), stats), flush=True)
+    if "front" in only or not only:
+        convert_front()
+        report["front"] = "ok"
+    os.makedirs(os.path.join(OUT, "front"), exist_ok=True)
+    with open(os.path.join(OUT, "front", "colors.tex"), "w") as f:
+        f.write(color_preamble() + "\n")
+    json.dump(report, open("/tmp/convert_report.json", "w"), ensure_ascii=False, indent=1)
+    print("DONE")
+
+if __name__ == "__main__":
+    main()
