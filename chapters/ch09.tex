@@ -557,20 +557,14 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 以 4KB 粒度为例，权限查找流程如图 9-20 所示，具体如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item 从 TCTE 中获得 L0 MAPT 基地址（见 TCTE.\allowbreak{}MAPT\allowbreak{}\_BBA），以 UBA[47:39]为索引，获得对应的 L0 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L0 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进
+\item 从 TCTE 中获得 L0 MAPT 基地址（见 TCTE.\allowbreak{}MAPT\allowbreak{}\_BBA），以 UBA[47:39]为索引，获得对应的 L0 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L0 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进行校验。
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=52pt]{figures/ch09/p320_f0.png}
-\end{center}
 
-(2) 若 UBA 未落入 L0 MAPTE 的 UBA 范围，且当前 L0 MAPTE 包含 L1 MAPT 基地址相关信
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=320pt]{figures/ch09/p320_f1.png}
-\end{center}
+(2) 若 UBA 未落入 L0 MAPTE 的 UBA 范围，且当前 L0 MAPTE 包含 L1 MAPT 基地址相关信息（由L0 MAPTE.T 决定），则UMMU 将对L1 MAPT 进行查找。
+
+
 
 (3) 若 UBA 未落入 L0 MAPTE 的 UBA 范围，且当前 L0 MAPTE 不包含 L1 MAPT 基地址相关
 
@@ -581,20 +575,14 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item 根据 L0 MAPTE 提供的信息获得 L1 MAPT 基地址，以 UBA[38:30]为索引，获得对应的 L1 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L1 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进
+\item 根据 L0 MAPTE 提供的信息获得 L1 MAPT 基地址，以 UBA[38:30]为索引，获得对应的 L1 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L1 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进行校验。
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=52pt]{figures/ch09/p320_f3.png}
-\end{center}
 
-(2) 若 UBA 未落入 L1 MAPTE 的 UBA 范围，且当前 L1 MAPTE 包含 L2 MAPT 基地址相关信
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=320pt]{figures/ch09/p320_f4.png}
-\end{center}
+(2) 若 UBA 未落入 L1 MAPTE 的 UBA 范围，且当前 L1 MAPTE 包含 L2 MAPT 基地址相关信息（由L1 MAPTE.T 决定），则UMMU 将对L2 MAPT 进行查找。
+
+
 
 (3) 若 UBA 未落入 L1 MAPTE 的 UBA 范围，且当前 L1 MAPTE 不包含 L2 MAPT 基地址相关
 
@@ -605,20 +593,14 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
-\item 根据 L1 MAPTE 提供的信息获得 L2 MAPT 基地址，以 UBA[29:21]为索引，获得对应的 L2 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L2 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进
+\item 根据 L1 MAPTE 提供的信息获得 L2 MAPT 基地址，以 UBA[29:21]为索引，获得对应的 L2 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L2 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进行校验。
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=52pt]{figures/ch09/p320_f6.png}
-\end{center}
 
-(2) 若 UBA 未落入 L2 MAPTE 的 UBA 范围，且当前 L2 MAPTE 包含 L3 MAPT 基地址相关信
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=320pt]{figures/ch09/p320_f7.png}
-\end{center}
+(2) 若 UBA 未落入 L2 MAPTE 的 UBA 范围，且当前 L2 MAPTE 包含 L3 MAPT 基地址相关信息（由L2 MAPTE.T 决定），则UMMU 将对L3 MAPT 进行查找。
+
+
 
 (3) 若 UBA 未落入 L2 MAPTE 的 UBA 范围，且当前 L2 MAPTE 不包含 L3 MAPT 基地址相关
 
@@ -629,13 +611,10 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
-\item 根据 L2 MAPTE 提供的信息获得 L3 MAPT 基地址，以 UBA[20:12]为索引，获得对应的 L3 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L3 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进
+\item 根据 L2 MAPTE 提供的信息获得 L3 MAPT 基地址，以 UBA[20:12]为索引，获得对应的 L3 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L3 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进行校验。
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=52pt]{figures/ch09/p320_f9.png}
-\end{center}
+
 
 (2) 若 UBA 未落入 L3 MAPTE 的 UBA 范围，则此次内存访问未通过权限校验，UMMU 将终止
 
@@ -883,10 +862,8 @@ L0 Page Table 中可能包含的表项类型有：
 \includegraphics[width=359pt]{figures/ch09/p328_f1.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=339pt]{figures/ch09/p328_f2.png}
-\end{center}
+\begin{center}\small 图9-28 L0 Page Table 查找结果为L0 PTRE 时，UB Decoder 转换流程\end{center}
+\addcontentsline{lof}{figure}{图9-28 L0 Page Table 查找结果为L0 PTRE 时，UB Decoder 转换流程}
 
 L0 PTE 和 L0 PTRE 均包含 L1 Page Table 的基地址。对于以下场景，UB Decoder 需要继续查找 L1 Page Table。
 

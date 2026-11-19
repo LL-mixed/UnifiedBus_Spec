@@ -207,13 +207,10 @@ CFG1\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 1 中断，若支持�
 \item Interrupt Enable：软件配置该寄存器控制 Entity 中断功能是否启用。
 \item Interrupt Number：指示 Entity 支持的中断向量数量。
 \item Interrupt Enable Number：软件将 Entity 启用的中断向量数量配置到该寄存器。
-\item Interrupt Data：软件将中断向量的起始编号配置到该寄存器，Entity 上报中断时 USI 消息应携带对应的中断向量编号，规则如下：(1) 当启用 1 个中断向量时，Entity 上报的中断数据为 X，X 为配置到 Interrupt Data 寄存器的值。(2) 当启用 N 个中断向量时，Entity 上报的中断数据为[X，X+N-1], 取值与中断向量顺序对应，
+\item Interrupt Data：软件将中断向量的起始编号配置到该寄存器，Entity 上报中断时 USI 消息应携带对应的中断向量编号，规则如下：(1) 当启用 1 个中断向量时，Entity 上报的中断数据为 X，X 为配置到 Interrupt Data 寄存器的值。(2) 当启用 N 个中断向量时，Entity 上报的中断数据为[X，X+N-1], 取值与中断向量顺序对应， X 为配置到Interrupt Data 寄存器的值
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=183pt]{figures/ch10/p338_f0.png}
-\end{center}
+
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{4}
@@ -871,26 +868,17 @@ Scan PDU 的前 2 个字节为命令头，用以识别不同的管理命令。
 \captionof{figure}{图10-24 拓扑查询请求 Scan PDU 格式}
 \end{center}
 
-UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所示：(1) Version：值为 1; (2) CMD: 值为 0; (3) Opcode：长度为 8 bits，操作码，值为 1：拓扑查询请求。(4) Slice\_ID：长度为 8 bits，本次拓扑查询请求所请求的设备信息分片 ID，Slice\_ID 从 0 开始
+UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所示：(1) Version：值为 1; (2) CMD: 值为 0; (3) Opcode：长度为 8 bits，操作码，值为 1：拓扑查询请求。(4) Slice\_ID：长度为 8 bits，本次拓扑查询请求所请求的设备信息分片 ID，Slice\_ID 从 0 开始编码。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=41pt]{figures/ch10/p353_f1.png}
-\end{center}
 
-(5) MSGQ\_ID：长度为 8 bits，发送该命令请求的消息队列号，由本地 UB Controller 为该域段
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=41pt]{figures/ch10/p353_f2.png}
-\end{center}
+(5) MSGQ\_ID：长度为 8 bits，发送该命令请求的消息队列号，由本地 UB Controller 为该域段赋值。
 
-(6) Length：域段长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=83pt]{figures/ch10/p353_f3.png}
-\end{center}
+
+(6) Length：域段长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。
+
+
 
 (8) GUID：长度为 128 bits，目的节点的 GUID。
 
@@ -928,12 +916,9 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 
 \begin{center}\small 图10-25 拓扑查询响应 Scan PDU 格式\end{center}
 
-目的节点收到拓扑查询请求后收集本节点的设备信息，向 UBFM 返回拓扑查询响应。拓扑查询响应 Scan PDU 格式由上表所示：(1) Version：值为 1; (2) CMD：0; (3) Opcode：长度为 8 bits，操作码，0：拓扑查询响应。(4) Status：长度为 8 bits，完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见
+目的节点收到拓扑查询请求后收集本节点的设备信息，向 UBFM 返回拓扑查询响应。拓扑查询响应 Scan PDU 格式由上表所示：(1) Version：值为 1; (2) CMD：0; (3) Opcode：长度为 8 bits，操作码，0：拓扑查询响应。(4) Status：长度为 8 bits，完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见 10.4.3.1 节。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=71pt]{figures/ch10/p354_f0.png}
-\end{center}
+
 
 (5) MSGQ\_ID：长度为 8 bits，返回拓扑查询请求携带的 MSGQ\_ID。(6) Length：长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，返回拓扑查询请求携带的 MSN。(8) GUID：长度为 128 bits，本节点的 GUID。(9) Resp\allowbreak{}\_content：拓扑查询响应的具体内容由多个连续 TLV 组成，TLV 结构如下：
 
@@ -1397,12 +1382,9 @@ Error Message PDU 格式如上表所示，各域段定义如下：
 \captionof{figure}{图10-36 Link Change Message PDU 格式}
 \end{center}
 
-Link Change Message PDU 格式如上表所示，各域段定义如下：(1) SCNA ：发生 Link 状态变化的端口的网络地址，不存在端口网络地址配置时上报 UB
+Link Change Message PDU 格式如上表所示，各域段定义如下：(1) SCNA ：发生 Link 状态变化的端口的网络地址，不存在端口网络地址配置时上报 UBController 或UB Switch 的网络地址，域段长度为24 bits；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=282pt]{figures/ch10/p362_f1.png}
-\end{center}
+
 
 (2) Port\_idx：发生 Link 状态变化的端口索引，域段长度为 16 bits；
 
@@ -1528,26 +1510,17 @@ Resource Space Information Exchange 请求消息 PDU 如上表所示，各域段
 
 \begin{center}\small 图10-43 Resource Space Information Exchange 响应消息 PDU 格式\end{center}
 
-Resource Space Information Exchange 响应消息 PDU 如上表所示，各域段定义如下：(1) ERS0\_SS：资源空间 0 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS0，
+Resource Space Information Exchange 响应消息 PDU 如上表所示，各域段定义如下：(1) ERS0\_SS：资源空间 0 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS0，则该域段值为0；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=92pt]{figures/ch10/p365_f1.png}
-\end{center}
 
-(2) ERS1\_SS：资源空间 1 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS1，
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=92pt]{figures/ch10/p365_f2.png}
-\end{center}
+(2) ERS1\_SS：资源空间 1 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS1，则该域段值为0；
 
-(3) ERS2\_SS：资源空间 2 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS2，
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=92pt]{figures/ch10/p365_f3.png}
-\end{center}
+
+(3) ERS2\_SS：资源空间 2 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS2，则该域段值为0；
+
+
 
 (4) ERS0\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(5) ERS1\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(6) ERS2\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
 
@@ -1589,19 +1562,13 @@ MUEx’s end UE idx &  & MUEx’s start UE idx \\
 
 \begin{center}\small 图10-44 Entity 信息获取响应消息 PDU 格式\end{center}
 
-Entity 信息获取请求消息不携带 PDU，Entity 信息获取响应消息 PDU 如上表所示，各域段定义如下：(1) Entity nums：Entity 总数，域段长度为 2 Bytes；(2) MUE nums：MUE 数量，域段长度为 2 Bytes；(3) MUE[i]’s start UE idx：第 i 个 MUE 拥有的 UE 起始索引；若该域段值等于 i，表示未绑定
+Entity 信息获取请求消息不携带 PDU，Entity 信息获取响应消息 PDU 如上表所示，各域段定义如下：(1) Entity nums：Entity 总数，域段长度为 2 Bytes；(2) MUE nums：MUE 数量，域段长度为 2 Bytes；(3) MUE[i]’s start UE idx：第 i 个 MUE 拥有的 UE 起始索引；若该域段值等于 i，表示未绑定 UE 到该MUE 上，域段长度为2 Bytes；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=198pt]{figures/ch10/p366_f0.png}
-\end{center}
 
-(4) MUE[i]’s end UE idx：第 i 个 MUE 拥有的 UE 终止索引；若该域段值等于 i，表示未绑定 UE
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=181pt]{figures/ch10/p366_f1.png}
-\end{center}
+(4) MUE[i]’s end UE idx：第 i 个 MUE 拥有的 UE 终止索引；若该域段值等于 i，表示未绑定 UE到该MUE 上，域段长度为2 Bytes。
+
+
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -1636,12 +1603,9 @@ D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\_num} & \multicolumn{16}{
 \includegraphics[width=0.95\textwidth]{figures/ch10/p366_f2.png}
 \end{center}
 
-(2) Port\_num：本请求要查询的端口数量，域段长度为 1 Byte，UBFM 应确保响应消息的大小
+(2) Port\_num：本请求要查询的端口数量，域段长度为 1 Byte，UBFM 应确保响应消息的大小不超过一个管理消息的承载能力。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=168pt]{figures/ch10/p366_f3.png}
-\end{center}
+
 
 (3) Port\_idx：要查询的端口号，域段长度为 2 Bytes。
 
@@ -1759,26 +1723,17 @@ D\newline{}V\newline{}S\newline{}R & \multicolumn{15}{l}{UPI} & \multicolumn{16}
 
 Entity 注册请求消息 PDU 如上表所示，各域段定义如下：(1) Entity\_idx：注册给 User 使用的 Entity 索引，域段长度为 16 bits; (2) UPI：注册给 User 使用的 Entity 的 UPI，域段长度为 15 bits; (3) EID：注册给 User 使用的 Entity EID，域段长度为 128 bits; (4) GUID：注册给 User 使用的 Entity 的 GUID，域段长度为 128 bits; (5) CNA：注册给 User 使用的 Entity 的 CNA，域段长度为 24 bits; (6) UEID：User 的 EID，域段长度为 128 bits;
 
-(7) ERS0\_SS：资源空间 0 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存
+(7) ERS0\_SS：资源空间 0 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在RS0，则该域段值为0；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=136pt]{figures/ch10/p369_f0.png}
-\end{center}
 
-(8) ERS0\_SA：资源空间 0 起始地址，域段长度为 64 bits; (9) ERS1\_SS：资源空间 1 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=136pt]{figures/ch10/p369_f1.png}
-\end{center}
+(8) ERS0\_SA：资源空间 0 起始地址，域段长度为 64 bits; (9) ERS1\_SS：资源空间 1 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在RS1，则该域段值为0；
 
-(10) ERS1\_SA：资源空间 1 起始地址，域段长度为 64 bits; (11) ERS2\_SS：资源空间 2 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=136pt]{figures/ch10/p369_f2.png}
-\end{center}
+
+(10) ERS1\_SA：资源空间 1 起始地址，域段长度为 64 bits; (11) ERS2\_SS：资源空间 2 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在RS2，则该域段值为0；
+
+
 
 (12) ERS2\_SA：资源空间 2 起始地址，域段长度为 64 bits;
 
@@ -2039,13 +1994,10 @@ Hypervisor 虚拟化软件栈在拉起虚机时，应先为虚机创建独立的
 在 Host OS 为 Entity 分配资源后，Hypervisor 应完成如下功能以实现设备虚拟化：
 
 \begin{enumerate}[label=\arabic*.]
-\item 将 Entity 包装成一个设备给虚机使用，实现数据面直通、管理面接管。(1) Entity 的数据面直通虚机，包括资源空间访问、中断、设备功能数据流，虚机的宿主机无法
+\item 将 Entity 包装成一个设备给虚机使用，实现数据面直通、管理面接管。(1) Entity 的数据面直通虚机，包括资源空间访问、中断、设备功能数据流，虚机的宿主机无法访问Entity 数据面。
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=104pt]{figures/ch10/p377_f1.png}
-\end{center}
+
 
 (2) Entity 的管理面由 Hypervisor 接管，对 Entity 的管理通过配置空间的访问来完成。
 

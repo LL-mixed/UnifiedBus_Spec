@@ -318,20 +318,14 @@ UB Controller 应支持 NPI 的可信配置和防仿冒。发送端发送数据�
 
 \begin{enumerate}[label=\arabic*.]
 \item 严格模式（Mode-S）：UB Controller 不信任软件栈的网络接口设备。(1) 基于一个 Entity 创建的多个网络接口设备（包括子接口设备）都属于且仅属于一个 NPI。(2) 发送数据包时，NPI A 被封装在包头中，UB Controller 只允许发送携带 NPI A 的数据包。(3) 接收数据包时，UB Controller 进行 NPI 的检查，检查不通过则丢包。
-\item 宽松模式（Mode-L）：UB Controller 信任软件栈的网络接口设备。(1) 基于一个 Entity 创建的多个网络接口设备可以属于不同的 NPI，每个网络接口设备属于且仅
+\item 宽松模式（Mode-L）：UB Controller 信任软件栈的网络接口设备。(1) 基于一个 Entity 创建的多个网络接口设备可以属于不同的 NPI，每个网络接口设备属于且仅属于一个NPI。
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=83pt]{figures/ch05/p163_f1.png}
-\end{center}
 
-(2) 发送数据包时，对应网络接口设备的 NPI 被封装在包头中。(3) 接收数据包时由对应的网络接口设备进行 NPI 检查，检查不通过则丢包。UB Controller 可
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=318pt]{figures/ch05/p163_f2.png}
-\end{center}
+(2) 发送数据包时，对应网络接口设备的 NPI 被封装在包头中。(3) 接收数据包时由对应的网络接口设备进行 NPI 检查，检查不通过则丢包。UB Controller 可辅助进行NPI 过滤，丢弃NPI 非法的数据包，拦截拒绝服务攻击。
+
+
 
 \subsubsection{UB Switch 的网络隔离}
 
@@ -383,19 +377,13 @@ UB Controller 和 UB Switch 可支持包括 Confined Active Queue Management（C
 \item 0：未启用。
 \end{itemize}
 
-− Hint：发送端 UB Controller 请求增加的带宽，单位可由厂商自定义，UB Controller 和 UB Switch
+− Hint：发送端 UB Controller 请求增加的带宽，单位可由厂商自定义，UB Controller 和 UB Switch应保持一致。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=71pt]{figures/ch05/p164_f0.png}
-\end{center}
 
-− I：请求确认，UB Switch 的可用带宽若满足请求增加的带宽要求则 I 位置 1，否则置 0。− C：拥塞标记位，若数据包到达时存在拥塞，则 C 位置 1。− Loc：表示拥塞发生的位置，用于辅助发送端 UB Controller 的发送控制，1：接收端边缘 UB Switch；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=105pt]{figures/ch05/p164_f1.png}
-\end{center}
+− I：请求确认，UB Switch 的可用带宽若满足请求增加的带宽要求则 I 位置 1，否则置 0。− C：拥塞标记位，若数据包到达时存在拥塞，则 C 位置 1。− Loc：表示拥塞发生的位置，用于辅助发送端 UB Controller 的发送控制，1：接收端边缘 UB Switch； 0：中间UB Switch。
+
+
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -575,10 +563,8 @@ UB Controller 和 UB Switch 支持的最大数据包长度应大于等于数据�
 \includegraphics[width=241pt]{figures/ch05/p172_f0.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=346pt]{figures/ch05/p172_f1.png}
-\end{center}
+\begin{center}\small 图5-18 有直连备用路径时UBPU 2 向UBPU 0 数据发送方向的可靠重路由\end{center}
+\addcontentsline{lof}{figure}{图5-18 有直连备用路径时UBPU 2 向UBPU 0 数据发送方向的可靠重路由}
 
 \paragraph{无直连备用路径}
 

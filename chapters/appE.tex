@@ -6,20 +6,14 @@ UB 网络可支持通过以下两种方式和以太网互通：
 
 \begin{enumerate}[label=\arabic*.]
 \item UBPU 通过 UBoE 直接接入以太网络；
-\item UB2E Switch 实现 UB 链路和以太链路之间的转换：(1) UB2E Switch 将 UB 链路层转换为以太网链路层时，应保留 IP 网络层及以上信息，\textcolor{ubc0}{剥离 UB}
+\item UB2E Switch 实现 UB 链路和以太链路之间的转换：(1) UB2E Switch 将 UB 链路层转换为以太网链路层时，应保留 IP 网络层及以上信息，\textcolor{ubc0}{剥离 UB}网络层域段（见表5-3），可选择将NPI 转换到VLAN ID。
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=286pt]{figures/appE/p555_f0.png}
-\end{center}
 
-(2) UB2E Switch 将以太网链路层转换为 UB 链路层时，应支持添加 UB 网络\textcolor{ubc0}{层域段（见表 5-3），}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=220pt]{figures/appE/p555_f1.png}
-\end{center}
+(2) UB2E Switch 将以太网链路层转换为 UB 链路层时，应支持添加 UB 网络\textcolor{ubc0}{层域段（见表 5-3），}扩展头，域段信息可用默认值或其他配置值。
+
+
 
 (3) UB2E Switch 可支持 FECN 与 ECN 拥塞标记转换，打通 UB 域和以太域的拥塞控制。
 

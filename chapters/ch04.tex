@@ -72,12 +72,9 @@
 \includegraphics[width=0.95\textwidth]{figures/ch04/p101_f1.png}
 \end{center}
 
-(2) 跳转到 DLL\allowbreak{}\_Credit\allowbreak{}\_Init 状态的条件为：数据链路层完成初始化自协商并且物理层持续宣告
+(2) 跳转到 DLL\allowbreak{}\_Credit\allowbreak{}\_Init 状态的条件为：数据链路层完成初始化自协商并且物理层持续宣告信号LinkUp==1’b1。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=109pt]{figures/ch04/p101_f2.png}
-\end{center}
+
 
 (3) 跳转到 DLL\allowbreak{}\_Disabled 状态的条件为：物理层报告信号 LinkUp==1’b0。
 
@@ -91,12 +88,9 @@
 \includegraphics[width=0.95\textwidth]{figures/ch04/p101_f3.png}
 \end{center}
 
-(2) 跳转到 DLL\_Normal 状态的条件为：数据链路层完成信用证初始化并且物理层持续宣告信号
+(2) 跳转到 DLL\_Normal 状态的条件为：数据链路层完成信用证初始化并且物理层持续宣告信号 LinkUp==1’b1。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=85pt]{figures/ch04/p101_f4.png}
-\end{center}
+
 
 (3) 跳转到 DLL\allowbreak{}\_Disabled 状态的条件为：物理层报告信号 LinkUp==1’b0。
 
@@ -1526,13 +1520,10 @@ CRC 模式的 DLLCB/\allowbreak{}DLLDP 定界流程见图 4-3\textcolor{ubc0}{67
 需要注意：
 
 \begin{enumerate}[label=\arabic*.]
-\item 为保证定界成功，对发送端有以下要求：(1) DLLDP 内的 DLLDB 之间不能插入其它 DLLDP 的 DLLDB；(2) DLLCB 仅能在 DLLDB 间插入（Retry Block 除外，Retry Block 可在 DLLDB 内插入，重传
+\item 为保证定界成功，对发送端有以下要求：(1) DLLDP 内的 DLLDB 之间不能插入其它 DLLDP 的 DLLDB；(2) DLLCB 仅能在 DLLDB 间插入（Retry Block 除外，Retry Block 可在 DLLDB 内插入，重传优先级最高）。
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=83pt]{figures/ch04/p132_f0.png}
-\end{center}
+
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1832,13 +1823,10 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 \textcolor{ubc0}{本端发送端数据链路层获取到对端接收端给定的动态包率控制参数值后，按如下规则插入 NOB：}
 
 \begin{enumerate}[label=\arabic*.]
-\item 计算待发送 DLLDP 满足最小包间隔要求的发送长度（PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）：\textcolor{ubc0}{(1) 当 DLLDP 长度大于等于 PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL，则 PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM 等于 DLLDP 的长}
+\item 计算待发送 DLLDP 满足最小包间隔要求的发送长度（PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）：\textcolor{ubc0}{(1) 当 DLLDP 长度大于等于 PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL，则 PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM 等于 DLLDP 的长}度（即LPH.\allowbreak{}PLENGTH[13:5]域段的值加1）；
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=225pt]{figures/ch04/p142_f0.png}
-\end{center}
+
 
 \textcolor{ubc0}{(2) 否则 PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM 等于 PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL；}
 
@@ -1889,25 +1877,19 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{5}
-\item 更新计数器 CNT\_1，计数规则如下：\textcolor{ubc0}{(1) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE}
+\item 更新计数器 CNT\_1，计数规则如下：\textcolor{ubc0}{(1) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE}时，CNT\_1 保持不变；
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=125pt]{figures/ch04/p143_f3.png}
-\end{center}
+
 
 \textcolor{ubc0}{(2) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH）< PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM 时， CNT\_1 置 0；}\textcolor{ubc0}{(3) 否则，CNT\_1 = CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH – PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM。}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{6}
-\item 更新计数器 CNT\_2，计数规则如下：\textcolor{ubc0}{(1) 当（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 时，CNT\_2}
+\item 更新计数器 CNT\_2，计数规则如下：\textcolor{ubc0}{(1) 当（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 时，CNT\_2}保持不变；
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=62pt]{figures/ch04/p143_f4.png}
-\end{center}
+
 
 \textcolor{ubc0}{(2) 当（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH）< PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM 时，CNT\_2 置 0；}\textcolor{ubc0}{(3) 否则，CNT\_2 = CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH – PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM。}
 
@@ -2051,12 +2033,9 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 \includegraphics[width=0.95\textwidth]{figures/ch04/p148_f2.png}
 \end{center}
 
-(2) 此状态下数据链路层只支持接收 Retry\_Idle Block、Retry\_Req Block 和 Retry\_Ack Block 三
+(2) 此状态下数据链路层只支持接收 Retry\_Idle Block、Retry\_Req Block 和 Retry\_Ack Block 三种DLLCB，其它类型的DLLCB/\allowbreak{}DLLDP 均会丢弃；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=248pt]{figures/ch04/p148_f3.png}
-\end{center}
+
 
 (3) 每次进入 REQ 状态， NUM\_RETRY 的值加 1 ，当 NUM\_RETRY 值大于等于
 
@@ -2070,19 +2049,13 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 \item WAIT：等待重传应答状态，此状态下等待接收对端发送的重传应答序列。规定如下：
 \end{enumerate}
 
-(1) 此状态下数据链路层只支持接收 Retry\_Idle Block、Retry\_Req Block 和 Retry\_Ack Block 三
+(1) 此状态下数据链路层只支持接收 Retry\_Idle Block、Retry\_Req Block 和 Retry\_Ack Block 三种DLLCB，其它类型的DLLCB/\allowbreak{}DLLDP 均会丢弃；
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=248pt]{figures/ch04/p149_f0.png}
-\end{center}
 
-(2) 此状态下设置超时计数器，计数器的值超过阈值后触发状态迁移至 REQ。超时计数器阈值
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=346pt]{figures/ch04/p149_f1.png}
-\end{center}
+(2) 此状态下设置超时计数器，计数器的值超过阈值后触发状态迁移至 REQ。超时计数器阈值对应的时间建议设置为大于2 倍链路时延，推荐时间范围为1μs 到10s。
+
+
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
@@ -2111,13 +2084,10 @@ NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD 建议阈值为 15，NUM\allowbr
 \item 进入 NORMAL 状态条件：(1) 链路复位；(2) 在 WAIT 状态下，收到了对端发送的重传应答序列。
 \item 进入 REQ 状态条件：(1) 在 NORMAL 状态下，检测到 Flit 对应的物理层 FEC 解码失败或 Block 的 CRC 校验失败；(2) 在 WAIT 状态下，等待重传应答序列超时；(3) 在 RETRAIN 状态下，物理层 Retrain 成功。
 \item 进入 WAIT 状态条件：在 REQ 状态下，发送重传请求序列完成。
-\item 进入 RETRAIN 状态条件：(1) 在 NORMAL 状态下，物理层 Retrain；(2) 在 REQ 状态下，重传次数计数器 NUM\_RETRY >= NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD，或物理
+\item 进入 RETRAIN 状态条件：(1) 在 NORMAL 状态下，物理层 Retrain；(2) 在 REQ 状态下，重传次数计数器 NUM\_RETRY >= NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD，或物理层Retrain；
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=67pt]{figures/ch04/p149_f3.png}
-\end{center}
+
 
 (3) 在 WAIT 状态下，物理层 Retrain。
 

@@ -227,27 +227,18 @@ UB 访问控制功能存在两种粒度的访问权限无效化机制：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 权限组粒度无效化：权限组粒度无效化，是由 Home 发起，Home 侧 UMMU 相关软硬件具体执行，无效化 Home 侧UMMU 中的 TokenID 和对应的 TokenValue。此时，持有该 TokenID 和 TokenValue 的权限组内所有 User 访问权限均被无效化。
-\item 用户粒度无效化：用户粒度无效化是指无效化权限组内具体 User 的访问权限，同时保证最小化影响权限持续有效的 User，是由 User 发起。步骤如下：(1) 多个 User 均申请获得 Home 的内存访问凭据（可以是分别向 Home 申请，也可以是多个
+\item 用户粒度无效化：用户粒度无效化是指无效化权限组内具体 User 的访问权限，同时保证最小化影响权限持续有效的 User，是由 User 发起。步骤如下：(1) 多个 User 均申请获得 Home 的内存访问凭据（可以是分别向 Home 申请，也可以是多个 User 之间共享获得），包括TokenID 和相应的TokenValue。
 \end{itemize}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=293pt]{figures/ch11/p393_f0.png}
-\end{center}
 
-(2) Home 更新 TokenValue，向权限持续有效的 User 分发更新后的 Tokenvalue，权限失效的
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=196pt]{figures/ch11/p393_f1.png}
-\end{center}
+(2) Home 更新 TokenValue，向权限持续有效的 User 分发更新后的 Tokenvalue，权限失效的 User 将不会收到更新后的TokenValue。
 
-(3) Home 仅接受基于更新后的 TokenValue 申请内存访问，从而实现无效化未收到更新后的
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=188pt]{figures/ch11/p393_f2.png}
-\end{center}
+
+(3) Home 仅接受基于更新后的 TokenValue 申请内存访问，从而实现无效化未收到更新后的 TokenValue 的User 的内存访问权限。
+
+
 
 注：\textcolor{ubc0}{消息事务的 Jetty 访问场景，}权限无效化流程与上述过程类似。
 
@@ -505,10 +496,8 @@ User 和 Home 度量验证的对象至少包括：UBPU 固件（包含设备驱�
 
 4.\textbf{TEE} 可信扩展通信过程中，由可信扩展组件根据安全策略，对数据包进行访问控制过滤，依赖 UMMU 和 UB Decoder 对 EE\_bits 的硬件扩展。基于 EE\_bits 进行访问控制判断时，应遵循 UMMU 对内存的访问管理过程，见内存管理 9.4 节。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=73pt]{figures/ch11/p402_f2.png}
-\end{center}
+\begin{center}\small TEE 扩展过程\end{center}
+\addcontentsline{lot}{table}{TEE 扩展过程}
 
 \subsubsection{增强模式}
 
@@ -554,10 +543,8 @@ User 和 Home 度量验证的对象至少包括：UBPU 固件（包含设备驱�
 \includegraphics[width=0.95\textwidth]{figures/ch11/p404_f0.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=113pt]{figures/ch11/p404_f1.png}
-\end{center}
+\begin{center}\small TEE 扩展配置流程参考\end{center}
+\addcontentsline{lot}{table}{TEE 扩展配置流程参考}
 
 \textcolor{ubc0}{资源配置：创建 User 侧或 Home 侧所需资源，配置 User 与 Home 之间的互联信道。}
 
