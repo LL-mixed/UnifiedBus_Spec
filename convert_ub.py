@@ -768,41 +768,35 @@ def save_region(page, key, pno, n, rect, stats):
     stats["fig_crop"] += 1
     return os.path.join("figures", key, fn)
 
-def save_raster(doc, im, key, pno, n, stats):
-    os.makedirs(os.path.join(FIGDIR, key), exist_ok=True)
-    xref = im["xref"]
-    pix = None
+def flatten_white(doc, xref):
+    """Load image xref and composite its /SMask transparency over white.
+
+    PyMuPDF returns the base image only (with a dummy all-opaque alpha
+    channel when the image has a /SMask), so transparent regions would
+    otherwise stay black. Returns an RGB Pixmap without alpha, or None.
+    """
+    import numpy as np
     try:
         pix = pymupdf.Pixmap(doc, xref)
     except Exception:
         try:
-            raw = doc.extract_image(xref)["image"]
-            pix = pymupdf.Pixmap(raw)
+            pix = pymupdf.Pixmap(doc.extract_image(xref)["image"])
         except Exception:
-            pass
-    if pix is None:
-        return None
-    # normalize to RGB (indexed palettes, CMYK break tobytes("png"))
-    csname = pix.colorspace.name if pix.colorspace else ""
-    if csname not in ("DeviceRGB", "rgb"):
+            return None
+    if pix.colorspace is None or pix.colorspace.name not in ("DeviceRGB", "rgb"):
         try:
             pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
         except Exception:
             return None
     w, h = pix.width, pix.height
-    import numpy as np
     arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(h, w, pix.n)
     rgb = arr[..., :3].astype(np.uint16)
     alpha = None
     if pix.alpha:
-        # PyMuPDF exposes a dummy all-opaque channel when the image only has
-        # a /SMask; use the real channel only if it carries information
         a = arr[..., 3:4]
         if a.min() < 255:
             alpha = a
-    # PDF /SMask: 0 = fully transparent, 255 = fully opaque. Transparent
-    # figure areas must become the white page, not black: composite over
-    # white before writing the PNG.
+    # PDF /SMask: 0 = fully transparent, 255 = fully opaque
     sm = doc.xref_get_key(xref, "SMask")
     if sm[0] == "xref":
         try:
@@ -817,14 +811,34 @@ def save_raster(doc, im, key, pno, n, stats):
         out = (rgb * a + 255 * (255 - a)) // 255
     else:
         out = rgb
-    flat = pymupdf.Pixmap(pymupdf.csRGB, w, h,
+    return pymupdf.Pixmap(pymupdf.csRGB, w, h,
                           out.astype(np.uint8).tobytes(), False)
+
+def save_raster(doc, im, key, pno, n, stats):
+    os.makedirs(os.path.join(FIGDIR, key), exist_ok=True)
+    flat = flatten_white(doc, im["xref"])
+    if flat is None:
+        return None
     data = flat.tobytes("png")
     fn = "p%03d_f%d.png" % (pno + 1, n)
     with open(os.path.join(FIGDIR, key, fn), "wb") as f:
         f.write(data)
     stats["fig_raster"] += 1
     return os.path.join("figures", key, fn)
+
+def save_heading_rule():
+    """Chapter-heading ornament strip (very wide, thin image placed under
+    every chapter title in the source) -> figures/heading_rule.png."""
+    target = os.path.join(FIGDIR, "heading_rule.png")
+    for pno in range(12, min(30, len(doc))):
+        for im in doc[pno].get_images(full=True):
+            if im[2] > 3000 and im[3] < 300 and im[2] / max(1, im[3]) > 20:
+                pix = flatten_white(doc, im[0])
+                if pix is not None:
+                    os.makedirs(FIGDIR, exist_ok=True)
+                    pix.save(target)
+                    return True
+    return False
 
 def fig_wrap(texs, cap=None):
     out = ["\\begin{center}", "\\vspace{2pt}"]
@@ -1199,6 +1213,7 @@ def main():
         print("  %s done: %d chars, %s" % (key, len(tex), stats), flush=True)
     if "front" in only or not only:
         convert_front()
+        save_heading_rule()
         report["front"] = "ok"
     os.makedirs(os.path.join(OUT, "front"), exist_ok=True)
     with open(os.path.join(OUT, "front", "colors.tex"), "w") as f:
