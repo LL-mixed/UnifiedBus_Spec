@@ -193,7 +193,8 @@ UB 定义了 Type 1 和 Type 2 两种中断实现方式，在实际部署中应�
 
 \subsubsection{Type 1 中断寄存器}
 
-\begin{center}\small 表10-1 Type 1 中断配置寄存器组 Interrupt Enable\end{center}
+\begin{center}\small 表10-1 Type 1 中断配置寄存器组 Interrupt Enable\end{center}%
+\addcontentsline{lot}{table}{表10-1 Type 1 中断配置寄存器组 Interrupt Enable}
 
 \begin{center}
 \vspace{2pt}
@@ -236,7 +237,8 @@ CFG1\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 1 中断，若支持�
 
 \paragraph{中断能力寄存器组}
 
-\begin{center}\small 表10-2 Type 2 中断能力寄存器组 Max Index of Interrupt Address\end{center}
+\begin{center}\small 表10-2 Type 2 中断能力寄存器组 Max Index of Interrupt Address\end{center}%
+\addcontentsline{lot}{table}{表10-2 Type 2 中断能力寄存器组 Max Index of Interrupt Address}
 
 \begin{center}
 \vspace{2pt}
@@ -262,7 +264,8 @@ CFG1\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 2 中断，若支持�
 
 \paragraph{中断地址表}
 
-\begin{center}\small 表10-3 Type 2 中断地址表结构\end{center}
+\begin{center}\small 表10-3 Type 2 中断地址表结构\end{center}%
+\addcontentsline{lot}{table}{表10-3 Type 2 中断地址表结构}
 
 \begin{center}
 \small
@@ -296,7 +299,8 @@ M & Interrupt Address & RSVD & Valid & TokenID & DEID & RSVD \\
 
 \paragraph{中断向量表}
 
-\begin{center}\small 表10-4 Type 2 中断向量表结构\end{center}
+\begin{center}\small 表10-4 Type 2 中断向量表结构\end{center}%
+\addcontentsline{lot}{table}{表10-4 Type 2 中断向量表结构}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{135pt}|c|c|>{\raggedright\arraybackslash}p{118pt}@{}|}
@@ -476,7 +480,8 @@ Interrupt Data：标识上报的中断向量编号，Entity 发送 USI 消息时
 
 本规范将配置空间分为若干片区间，每片区间称为 Slice，存在强相关性的寄存器被定义在同一个 Slice内。如上图所示，Slice 由 Header 和 Body 组成，Header 定义版本号和该 Slice 实际占用的地址空间，Body内排布该 Slice 的寄存器，Offset Address 的单位为 4 Bytes。Slice 的地址空间为 1 KB 或 1 GB，ROUTE TABLE Slice 的地址空间为 1 GB，其余 Slice 的地址空间固定为 1 KB。
 
-\begin{center}\small 表10-5 Slice Header 寄存器定义\end{center}
+\begin{center}\small 表10-5 Slice Header 寄存器定义\end{center}%
+\addcontentsline{lot}{table}{表10-5 Slice Header 寄存器定义}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{68pt}|>{\centering\arraybackslash}p{45pt}|>{\raggedright\arraybackslash}p{141pt}|c|>{\centering\arraybackslash}p{63pt}|>{\centering\arraybackslash}p{41pt}@{}|}
@@ -492,7 +497,8 @@ Slice Version & 3:0 & Slice 的版本号 & RO & 0x0 & - \\
 
 访问 Slice 中未定义的地址空间时，即访问偏移地址位于[X,0xFF]或[X,0xFFF\_FFFF]范围内的地址空间，返回全 0 值，其中 X 为 Slice Used Size 寄存器的值。
 
-\begin{center}\small 表10-6 配置空间 Slice 的地址空间定义\end{center}
+\begin{center}\small 表10-6 配置空间 Slice 的地址空间定义\end{center}%
+\addcontentsline{lot}{table}{表10-6 配置空间 Slice 的地址空间定义}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{105pt}|c|>{\raggedright\arraybackslash}p{203pt}@{}|}
@@ -634,7 +640,8 @@ CFG0\_BASIC 中 Route Table Supported 寄存器指示 CFG0\allowbreak{}\_ROUTE\a
 
 \subsubsection{配置空间寄存器属性}
 
-\begin{center}\small 表10-7 配置空间寄存器属性定义\end{center}
+\begin{center}\small 表10-7 配置空间寄存器属性定义\end{center}%
+\addcontentsline{lot}{table}{表10-7 配置空间寄存器属性定义}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -833,7 +840,8 @@ Scan PDU 的前 2 个字节为命令头，用以识别不同的管理命令。
 \item CMD: 长度为 8 bits，管理命令字，支持用户在自定义编码区定制命令
 \end{enumerate}
 
-\begin{center}\small 表10-8 管理命令字\end{center}
+\begin{center}\small 表10-8 管理命令字\end{center}%
+\addcontentsline{lot}{table}{表10-8 管理命令字}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{301pt}@{}|}
@@ -954,7 +962,8 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \item Value：该TLV 携带的信息。
 \end{itemize}
 
-\begin{center}\small 表10-9 拓扑查询响应的 TLV 类型\end{center}
+\begin{center}\small 表10-9 拓扑查询响应的 TLV 类型\end{center}%
+\addcontentsline{lot}{table}{表10-9 拓扑查询响应的 TLV 类型}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{141pt}|>{\raggedright\arraybackslash}p{217pt}|c@{}|}
@@ -1214,7 +1223,8 @@ RSVD
 
 \paragraph{Management Extended TAH（MGMTETAH）}
 
-\begin{center}\small 表10-10 MGMTETAH 格式\end{center}
+\begin{center}\small 表10-10 MGMTETAH 格式\end{center}%
+\addcontentsline{lot}{table}{表10-10 MGMTETAH 格式}
 
 \begin{center}
 \scriptsize
@@ -1241,7 +1251,8 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 \item PDU Length：命令消息携带 PDU 的长度，单位 Byte，范围支持 0-1024。
 \end{enumerate}
 
-\begin{center}\small 表10-11 MGMTETAH Code and Sub Code 编码\end{center}
+\begin{center}\small 表10-11 MGMTETAH Code and Sub Code 编码\end{center}%
+\addcontentsline{lot}{table}{表10-11 MGMTETAH Code and Sub Code 编码}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{127pt}|>{\raggedright\arraybackslash}p{104pt}|>{\raggedright\arraybackslash}p{225pt}@{}|}
@@ -2136,7 +2147,8 @@ UB 定义了一系列的错误检测、处理、记录和上报的机制，支�
 
 \paragraph{A 类错误列表}
 
-\begin{center}\small 表10-12 A 类错误列表\end{center}
+\begin{center}\small 表10-12 A 类错误列表\end{center}%
+\addcontentsline{lot}{table}{表10-12 A 类错误列表}
 
 \begin{longtable}{|@{}l|>{\raggedright\arraybackslash}p{71pt}|>{\raggedright\arraybackslash}p{154pt}|>{\raggedright\arraybackslash}p{164pt}@{}|}
 \hline
@@ -2196,7 +2208,8 @@ A.5 & Transaction\newline{}Ack Timeout & 事务应答超时。 & A 类：通过C
 
 \paragraph{B 类错误列表}
 
-\begin{center}\small 表10-13 B 类错误列表\end{center}
+\begin{center}\small 表10-13 B 类错误列表\end{center}%
+\addcontentsline{lot}{table}{表10-13 B 类错误列表}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{104pt}|>{\raggedright\arraybackslash}p{97pt}|>{\raggedright\arraybackslash}p{188pt}@{}|}
@@ -2236,7 +2249,8 @@ C 类错误根据影响范围可区分为 Port 级和设备级。当错误无法
 
 C 类错误主要出现在物理层、数据链路层和网络层，物理层和数据链路层的所有错误均为 Port 级，错误记录到 Uncorrectable Error Status 或 Correctable Error Status 寄存器。
 
-\begin{center}\small 表10-14 C 类错误列表\end{center}
+\begin{center}\small 表10-14 C 类错误列表\end{center}%
+\addcontentsline{lot}{table}{表10-14 C 类错误列表}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{96pt}|>{\raggedright\arraybackslash}p{149pt}|>{\raggedright\arraybackslash}p{144pt}@{}|}

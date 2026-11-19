@@ -45,7 +45,8 @@ UB 的不对称链路支持静态配置，也支持在不中断业务时动态�
 
 物理层支持两种模式，如下表所示：
 
-\begin{center}\small 表3-1 UB 物理层模式\end{center}
+\begin{center}\small 表3-1 UB 物理层模式\end{center}%
+\addcontentsline{lot}{table}{表3-1 UB 物理层模式}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{89pt}|>{\raggedright\arraybackslash}p{157pt}|>{\raggedright\arraybackslash}p{210pt}@{}|}
@@ -118,7 +119,8 @@ RS FEC 编码器工作在有限域
 
 各种 RS FEC 模式如下表所示：
 
-\begin{center}\small 表3-2 RS FEC 模式列表\end{center}
+\begin{center}\small 表3-2 RS FEC 模式列表\end{center}%
+\addcontentsline{lot}{table}{表3-2 RS FEC 模式列表}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{220pt}|c|c|c|c@{}|}
@@ -181,7 +183,8 @@ RS FEC 编码后的符号从先到后依次是：mK-1,mK-2,…,m0,p\textcolor{ub
 
 \textcolor{ubc0}{RS(128,120)FEC} 编码器生成多项式系数表如下：
 
-\begin{center}\small 表3-3 RS(128,120)FEC 编码器生成多项式系数表 gi (十进制)\end{center}
+\begin{center}\small 表3-3 RS(128,120)FEC 编码器生成多项式系数表 gi (十进制)\end{center}%
+\addcontentsline{lot}{table}{表3-3 RS(128,120)FEC 编码器生成多项式系数表 gi (十进制)}
 
 \begin{center}
 \scriptsize
@@ -196,7 +199,8 @@ gi & 24 & 200 & 173 & 239 & 54 & 81 & 11 & 255 & 1 \\
 
 \textcolor{ubc0}{RS(255,240)编码器生成多项式系数表如下：}
 
-\begin{center}\small 表3-4 RS(255,240)编码器生成多项式系数表 gi (十进制)\end{center}
+\begin{center}\small 表3-4 RS(255,240)编码器生成多项式系数表 gi (十进制)\end{center}%
+\addcontentsline{lot}{table}{表3-4 RS(255,240)编码器生成多项式系数表 gi (十进制)}
 
 \begin{center}
 \scriptsize
@@ -330,7 +334,8 @@ TX 和 RX 方向的扰码规则应保持一致，扰码规则如下：
 
 当 AMCTL 锁定之后，接收侧根据各条 Lane 收到 AMCTL with SDF 的时序对各条 Lane 进行对齐处理，消除 Lane 之间的 skew。PCS 在不同速率下支持的最大 skew 如下表所示。
 
-\begin{center}\small 表3-5 RX Lane 在 deskew buffer 处的最大 skew 要求\end{center}
+\begin{center}\small 表3-5 RX Lane 在 deskew buffer 处的最大 skew 要求\end{center}%
+\addcontentsline{lot}{table}{表3-5 RX Lane 在 deskew buffer 处的最大 skew 要求}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{277pt}|c|c@{}|}
@@ -434,7 +439,8 @@ eBCH-16 编码具有检错和纠错能力，每个 eBCH-16 码字具有如下能
 
 整个 eBCH 码字集合共 32 个，任意两个码字之间的汉明距离为 8，如下表所示。
 
-\begin{center}\small 表3-6 eBCH(16,5)码字集合\end{center}
+\begin{center}\small 表3-6 eBCH(16,5)码字集合\end{center}%
+\addcontentsline{lot}{table}{表3-6 eBCH(16,5)码字集合}
 
 \scriptsize
 \begin{longtable}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
@@ -567,7 +573,8 @@ Byte\_B\_new[0] = Byte\allowbreak{}\_B\allowbreak{}\_orig[0]
 
 用于 AMCTL 的 8 个 eBCH-16 码字及其位序调整如下表所示：
 
-\begin{center}\small 表3-7 eBCH-16 码字位序调整表\end{center}
+\begin{center}\small 表3-7 eBCH-16 码字位序调整表\end{center}%
+\addcontentsline{lot}{table}{表3-7 eBCH-16 码字位序调整表}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\centering\arraybackslash}p{32pt}|>{\raggedright\arraybackslash}p{128pt}|>{\raggedright\arraybackslash}p{166pt}|>{\centering\arraybackslash}p{77pt}@{}|}
@@ -636,7 +643,8 @@ eBCH(16,5)在 BCH(15,5)基础上增加了 1 比特偶校验位，具备 3 比特
 
 AMCTL 的结构如下表所示：
 
-\begin{center}\small 表3-8 AMCTL 域段结构表\end{center}
+\begin{center}\small 表3-8 AMCTL 域段结构表\end{center}%
+\addcontentsline{lot}{table}{表3-8 AMCTL 域段结构表}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{133pt}|>{\raggedright\arraybackslash}p{335pt}@{}|}
@@ -662,7 +670,8 @@ AMCTL 的结构如下表所示：
 
 AMCTL.LID 编码如下：
 
-\begin{center}\small 表3-9 AMCTL.LID 编码表\end{center}
+\begin{center}\small 表3-9 AMCTL.LID 编码表\end{center}%
+\addcontentsline{lot}{table}{表3-9 AMCTL.LID 编码表}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{133pt}|c|c|c|c@{}|}
@@ -734,7 +743,8 @@ AMCTL 控制功能种类如下：
 
 AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 编码定义如下表：
 
-\begin{center}\small 表3-10 AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 编码功能映射表\end{center}
+\begin{center}\small 表3-10 AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 编码功能映射表\end{center}%
+\addcontentsline{lot}{table}{表3-10 AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 编码功能映射表}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{111pt}|>{\raggedright\arraybackslash}p{111pt}|>{\raggedright\arraybackslash}p{234pt}@{}|}
@@ -762,7 +772,8 @@ CW28 & CW3 & No Command \\
 
 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码如下表：
 
-\begin{center}\small 表3-11 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码功能映射表\end{center}
+\begin{center}\small 表3-11 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码功能映射表\end{center}%
+\addcontentsline{lot}{table}{表3-11 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码功能映射表}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{91pt}|>{\raggedright\arraybackslash}p{112pt}|>{\raggedright\arraybackslash}p{112pt}|>{\raggedright\arraybackslash}p{128pt}@{}|}
@@ -1186,7 +1197,8 @@ PAM4 信号有四个电平，每个电平映射到 2 比特，从低到高为 00
 
 下面是格雷编码映射表：
 
-\begin{center}\small 表3-12 PAM4 编码和电平映射表\end{center}
+\begin{center}\small 表3-12 PAM4 编码和电平映射表\end{center}%
+\addcontentsline{lot}{table}{表3-12 PAM4 编码和电平映射表}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{133pt}|>{\raggedright\arraybackslash}p{142pt}|>{\raggedright\arraybackslash}p{180pt}@{}|}
@@ -1291,7 +1303,8 @@ LTB 中的 Reserved bit 要求如下：
 
 上述 LTB 格式及其域段详细定义如下面\textcolor{ubc0}{表 3-13\textasciitilde{}表 3-16 表 3-12\textasciitilde{}表 3-15} 所示。
 
-\begin{center}\small 表3-13 DLTB 定义表\end{center}
+\begin{center}\small 表3-13 DLTB 定义表\end{center}%
+\addcontentsline{lot}{table}{表3-13 DLTB 定义表}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -1373,7 +1386,8 @@ LTB 中的 Reserved bit 要求如下：
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-14 CLTB 定义表\end{center}
+\begin{center}\small 表3-14 CLTB 定义表\end{center}%
+\addcontentsline{lot}{table}{表3-14 CLTB 定义表}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -1447,7 +1461,8 @@ LTB 中的 Reserved bit 要求如下：
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-15 RLTB 定义表\end{center}
+\begin{center}\small 表3-15 RLTB 定义表\end{center}%
+\addcontentsline{lot}{table}{表3-15 RLTB 定义表}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -1523,7 +1538,8 @@ LTB 中的 Reserved bit 要求如下：
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-16 ELTB 定义表\end{center}
+\begin{center}\small 表3-16 ELTB 定义表\end{center}%
+\addcontentsline{lot}{table}{表3-16 ELTB 定义表}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{326pt}@{}|}
@@ -1605,7 +1621,8 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 
 \textcolor{ubc0}{TX 应发送至少 1 个 EEIB 序列以唤醒对端处于电气空闲状态的 RX 通道（例如快速动态链路宽度切换}\textcolor{ubc0}{的升 Lane 场景）。}
 
-\begin{center}\small 表3-17 2.\allowbreak{}578125/\allowbreak{}4.\allowbreak{}0 Gbps 的 EEIB 序列（NRZ）\end{center}
+\begin{center}\small 表3-17 2.\allowbreak{}578125/\allowbreak{}4.\allowbreak{}0 Gbps 的 EEIB 序列（NRZ）\end{center}%
+\addcontentsline{lot}{table}{表3-17 2.\allowbreak{}578125/\allowbreak{}4.\allowbreak{}0 Gbps 的 EEIB 序列（NRZ）}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{159pt}|c|>{\raggedright\arraybackslash}p{258pt}@{}|}
@@ -1619,7 +1636,8 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-18 25.78125 Gbps 的 EEIB 序列（NRZ）\end{center}
+\begin{center}\small 表3-18 25.78125 Gbps 的 EEIB 序列（NRZ）\end{center}%
+\addcontentsline{lot}{table}{表3-18 25.78125 Gbps 的 EEIB 序列（NRZ）}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{159pt}|c|>{\raggedright\arraybackslash}p{259pt}@{}|}
@@ -1633,7 +1651,8 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-19 53.125 Gbps 的 EEIB 序列（PAM4）\end{center}
+\begin{center}\small 表3-19 53.125 Gbps 的 EEIB 序列（PAM4）\end{center}%
+\addcontentsline{lot}{table}{表3-19 53.125 Gbps 的 EEIB 序列（PAM4）}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{281pt}|c|>{\raggedright\arraybackslash}p{136pt}@{}|}
@@ -1647,7 +1666,8 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-20 106.25 Gbps 的 EEIB 序列（PAM4）\end{center}
+\begin{center}\small 表3-20 106.25 Gbps 的 EEIB 序列（PAM4）\end{center}%
+\addcontentsline{lot}{table}{表3-20 106.25 Gbps 的 EEIB 序列（PAM4）}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{198pt}|c|>{\raggedright\arraybackslash}p{198pt}@{}|}
@@ -1661,7 +1681,8 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-1 212.\allowbreak{}5/\allowbreak{}224.\allowbreak{}0/\allowbreak{}256.\allowbreak{}0 Gbps 的 EEIB（PAM4）\end{center}
+\begin{center}\small 表3-1 212.\allowbreak{}5/\allowbreak{}224.\allowbreak{}0/\allowbreak{}256.\allowbreak{}0 Gbps 的 EEIB（PAM4）\end{center}%
+\addcontentsline{lot}{table}{表3-1 212.\allowbreak{}5/\allowbreak{}224.\allowbreak{}0/\allowbreak{}256.\allowbreak{}0 Gbps 的 EEIB（PAM4）}
 
 \begin{center}
 \small
@@ -1856,7 +1877,8 @@ TX 边每条 Lane 上发送的 AMCTL 不翻转，如果对端 RX 检测到某条
 
 在 PAM4 模式，执行 Gray 解码之前完成 Lane 极性翻转。翻转时每一个 bit 直接翻转，如下表所示：
 
-\begin{center}\small 表3-2 PAM4 Lane 极性翻转示例\end{center}
+\begin{center}\small 表3-2 PAM4 Lane 极性翻转示例\end{center}%
+\addcontentsline{lot}{table}{表3-2 PAM4 Lane 极性翻转示例}
 
 \begin{center}
 \small
@@ -2142,7 +2164,8 @@ Primary Port 根据己方支持的 FEC 模式以及 Secondary Port 广播支持�
 
 EQ mode 的确定由收到的两个连续的 CLTB 中的 EQ\_Mode 值以及自身发送的 CLTB 中的 EQ\_Mode值来决定，如下表：
 
-\begin{center}\small 表3-3 EQ 模式协商表\end{center}
+\begin{center}\small 表3-3 EQ 模式协商表\end{center}%
+\addcontentsline{lot}{table}{表3-3 EQ 模式协商表}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{192pt}|>{\raggedright\arraybackslash}p{192pt}|c@{}|}

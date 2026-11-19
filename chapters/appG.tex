@@ -9,11 +9,7 @@
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=419pt]{figures/appG/p563_f0.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=150pt]{figures/appG/p563_f1.png}
+\captionof{figure}{图G-1 UB 系统热插拔软硬件}
 \end{center}
 
 如上图所示，在支持热插拔的服务器中，应包括用户接口、热插拔服务、热插拔驱动、设备驱动、槽位、按键、指示灯等软硬件组件。支持热插拔的总线控制器应在 CFG0 中实现热插拔功能寄存器组，包括槽位描述、状态显示、热插拔控制等。槽位对应的 UB 设备端口链路状态变化后，应上报事件给热插拔控制器。
@@ -22,10 +18,8 @@
 
 如下表，描述了支持设备热插拔应实现的软硬件组件。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=98pt]{figures/appG/p563_f2.png}
-\end{center}
+\begin{center}\small 表G-1 热插拔组件\end{center}%
+\addcontentsline{lot}{table}{表G-1 热插拔组件}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -60,10 +54,8 @@
 \item 每个槽位存在两个指示灯：电源状态指示和设备工作状态指示，每个指示灯都有三个状态，亮，灭和闪烁。
 \end{enumerate}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=138pt]{figures/appG/p564_f0.png}
-\end{center}
+\begin{center}\small 表G-2 设备工作状态指示灯\end{center}%
+\addcontentsline{lot}{table}{表G-2 设备工作状态指示灯}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -79,10 +71,8 @@
 \end{tabular}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=118pt]{figures/appG/p564_f1.png}
-\end{center}
+\begin{center}\small 表G-3 电源状态指示灯\end{center}%
+\addcontentsline{lot}{table}{表G-3 电源状态指示灯}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}

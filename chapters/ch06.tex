@@ -27,7 +27,8 @@ UB 传输层为事务层提供共享传输通道（Transport Channel，TP Channe
 \item TP Bypass 无传输层特性，无传输层协议栈开销，一般配合 Load/Store 同步访问内存事务使用。
 \end{enumerate}
 
-\begin{center}\small 表6-1 不同传输模式下支持的特性\end{center}
+\begin{center}\small 表6-1 不同传输模式下支持的特性\end{center}%
+\addcontentsline{lot}{table}{表6-1 不同传输模式下支持的特性}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{108pt}|>{\raggedright\arraybackslash}p{77pt}|>{\raggedright\arraybackslash}p{103pt}|>{\raggedright\arraybackslash}p{83pt}@{}|}
@@ -172,7 +173,8 @@ CTPH 格式如下：
 \captionof{figure}{图6-10 CTPH 格式}
 \end{center}
 
-\begin{center}\small 表6-2 RTPH/\allowbreak{}UTPH/\allowbreak{}CTPH 域段\end{center}
+\begin{center}\small 表6-2 RTPH/\allowbreak{}UTPH/\allowbreak{}CTPH 域段\end{center}%
+\addcontentsline{lot}{table}{表6-2 RTPH/\allowbreak{}UTPH/\allowbreak{}CTPH 域段}
 
 \begin{center}
 \vspace{2pt}
@@ -276,7 +278,8 @@ UB 可选支持多种拥塞控制算法（LDCP, CAQM, DCQCN 等，见 6.6 节）
 \captionof{figure}{图6-11 LDCP CETPH 格式图}
 \end{center}
 
-\begin{center}\small 表6-3 LDCP CETPH 域段\end{center}
+\begin{center}\small 表6-3 LDCP CETPH 域段\end{center}%
+\addcontentsline{lot}{table}{表6-3 LDCP CETPH 域段}
 
 \begin{center}
 \vspace{2pt}
@@ -303,7 +306,8 @@ UB 可选支持多种拥塞控制算法（LDCP, CAQM, DCQCN 等，见 6.6 节）
 \captionof{figure}{图6-12 CAQM CETPH 格式}
 \end{center}
 
-\begin{center}\small 表6-4 CAQM CETPH\end{center}
+\begin{center}\small 表6-4 CAQM CETPH\end{center}%
+\addcontentsline{lot}{table}{表6-4 CAQM CETPH}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -367,7 +371,8 @@ CNP（Congestion Notification Packet）是单独的拥塞通知包，其 CETPH �
 \captionof{figure}{图6-13 CNP CETPH 格式}
 \end{center}
 
-\begin{center}\small 表6-5 CNP CETPH\end{center}
+\begin{center}\small 表6-5 CNP CETPH\end{center}%
+\addcontentsline{lot}{table}{表6-5 CNP CETPH}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{302pt}|c@{}|}
@@ -411,7 +416,8 @@ Loc & 1 & 表示拥塞发生的位置。UB 可选支持。\newline{}●0：网�
 
 \begin{center}\small 图6-14 SAETPH 格式\end{center}
 
-\begin{center}\small 表6-6 SAETPH\end{center}
+\begin{center}\small 表6-6 SAETPH\end{center}%
+\addcontentsline{lot}{table}{表6-6 SAETPH}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{99pt}|>{\raggedright\arraybackslash}p{292pt}@{}|}
@@ -509,7 +515,8 @@ UB 传输层支持 GoBackN 重传和选择性重传两种重传机制，其规�
 
 UB 传输层使用的重传算法可由用户配置，且上述四种重传算法适用的场景如表 6-7 所示。当路由可能会引起乱序接收时（即通过同一 TP Channel 传输的 TP Packet 在网络中使用多路径传输，如使用逐包负载均衡），为了避免不必要的重传，一般不使用快速重传作为重传触发条件。
 
-\begin{center}\small 表6-7 重传算法推荐使用场景描述\end{center}
+\begin{center}\small 表6-7 重传算法推荐使用场景描述\end{center}%
+\addcontentsline{lot}{table}{表6-7 重传算法推荐使用场景描述}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{137pt}|>{\raggedright\arraybackslash}p{254pt}|c@{}|}
@@ -557,7 +564,8 @@ UB 传输层可选两种超时方式，分别为静态超时和动态超时，UB
 
 设置 N=3，最大重传次数=7，第 1 次超时重传周期设置为 20μs，则 7 次重传的间隔如表 6-8 所示。
 
-\begin{center}\small 表6-8 动态超时重传间隔表\end{center}
+\begin{center}\small 表6-8 动态超时重传间隔表\end{center}%
+\addcontentsline{lot}{table}{表6-8 动态超时重传间隔表}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{301pt}@{}|}
@@ -1225,7 +1233,8 @@ TPG 的使用示意图如图 6-33 所示，图中每对 UBPU 间维护一个 TPG
 
 UB 可以通过建立多 TP Channel 的方式在逐流负载均衡下使用网络多路径。表 6-9 描述了 TP Sender 建立多个 TP Channel 并由 TPG 管理，在使用逐流负载均衡、packet 使用 UDP 包格式时的示例（使用 CNA 包格式时，通过指定不同LBF 字段建立不同 TP Channel，此处不赘述）：UBPU 发送端通过分别指定不同 UDP source port 对一个 UBPU 接收端建立了 TP Channel1、TP Channel2、TP Channel3、TP Channel4 共 4 个 TP Channel，并组成 TPG；其中 TP Channel1和 TP Channel2 使用相同的源物理端口 1，TP Channel3 和 TP Channel4 使用相同的源物理端口 2。
 
-\begin{center}\small 表6-9 TPG 示例\end{center}
+\begin{center}\small 表6-9 TPG 示例\end{center}%
+\addcontentsline{lot}{table}{表6-9 TPG 示例}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -1285,7 +1294,8 @@ UB 传输层提供拥塞控制机制用于控制 TP Sender 的发送窗口或发
 
 TP Sender 需维护 CC（Congestion Control）Context，用于控制拥塞窗口，CC Context 的维护粒度为 TP Channel，即每条 TP Channel 都有单独的 CC Context。CC Context 中与拥塞控制相关的变量见表6-10。其中数据量将传输层包头、传输层 Payload 与 ICRC 统计在内，与拥塞窗口单位一致。
 
-\begin{center}\small 表6-10 CC Context 中与拥塞控制相关的变量\end{center}
+\begin{center}\small 表6-10 CC Context 中与拥塞控制相关的变量\end{center}%
+\addcontentsline{lot}{table}{表6-10 CC Context 中与拥塞控制相关的变量}
 
 \begin{center}
 \setlength{\tabcolsep}{5.6pt}
@@ -1370,7 +1380,8 @@ TP Sender 发送 TP Packet 时，随 TP Packet 携带窗口增加请求。具体
 
 TP Sender 接收到返还的应答包（TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC）时，根据 CETPH 中的 C、I、Hint 信息调整 cw 窗口的大小，窗口调整规则如表 6-11 所示：
 
-\begin{center}\small 表6-11 窗口调整规则\end{center}
+\begin{center}\small 表6-11 窗口调整规则\end{center}%
+\addcontentsline{lot}{table}{表6-11 窗口调整规则}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{340pt}@{}|}

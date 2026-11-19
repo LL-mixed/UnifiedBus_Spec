@@ -7,11 +7,7 @@
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=180pt]{figures/appF/p556_f0.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=174pt]{figures/appF/p556_f1.png}
+\captionof{figure}{图F-1 UB 支持传统服务器集群组网}
 \end{center}
 
 在传统服务器集群组网场景，服务器通过 UB 网卡接入到交换机网络，若需要兼容以太/IP 网络的主流管理方式，可使用基于 UB 链路的网络管理协议进行管理。
@@ -24,25 +20,24 @@ UB 网卡的网络侧端口使用 UB 链路，UB 链路可直接对接 IP 网络
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/appF/p556_f2.png}
+\includegraphics[width=0.95\textwidth]{figures/appF/p556_f1.png}
 \end{center}
 
 DGUID [15:0]
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=90pt]{figures/appF/p556_f3.png}
+\includegraphics[width=90pt]{figures/appF/p556_f2.png}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/appF/p556_f4.png}
+\includegraphics[width=0.95\textwidth]{figures/appF/p556_f3.png}
+\captionof{figure}{图F-2 基于 UB 链路的管理协议包格式}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=126pt]{figures/appF/p557_f0.png}
-\end{center}
+\begin{center}\small 表F-1 管理协议包头域段\end{center}%
+\addcontentsline{lot}{table}{表F-1 管理协议包头域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -60,10 +55,8 @@ SGUID & 128 & Source GUID，源网络设备GUID，用于指示发送数据包的
 
 承载在 UB 链路上的管理协议，链路层包头中应将 LPH.CFG 设置为 5，不同管理协议的数据包采用Protocol 域段区分，支持的管理协议如\textcolor{ubc0}{表 F-2 所示。：}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=86pt]{figures/appF/p557_f1.png}
-\end{center}
+\begin{center}\small 表F-2 管理协议\end{center}%
+\addcontentsline{lot}{table}{表F-2 管理协议}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{269pt}|c@{}|}
@@ -95,12 +88,8 @@ SGUID & 128 & Source GUID，源网络设备GUID，用于指示发送数据包的
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=270pt]{figures/appF/p557_f2.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=122pt]{figures/appF/p557_f3.png}
+\includegraphics[width=270pt]{figures/appF/p557_f0.png}
+\captionof{figure}{图F-3 IP 地址动态管理}
 \end{center}
 
 网络地址动态管理采用 UB DHCPv4/\allowbreak{}DHCPv6 协议实现，涉及 UB DHCP Client、UB DHCP Relay（可选）和 DHCP Server 三个组件。如上图所示，服务器通过 UB 网卡连接到交换机，服务器侧部署 UB DHCP Client，接入交换机上部署 UB DHCP Relay。主机动态申请 IP 地址时，通过 UB DHCP client 发起请求。UB DHCP Relay 协助完成 Client 与 DHCP Server 之间的协商。UB DHCP Relay 与 DHCP Server 之间可以使用 UB 网络或以太网络连接。
@@ -112,6 +101,7 @@ UB DHCP client 与直连的 relay/\allowbreak{}server 之间交互消息采用�
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/appF/p558_f0.png}
+\captionof{figure}{图F-4 UB DHCP 封装格式}
 \end{center}
 
 其中，域段填充信息如下：
@@ -141,18 +131,15 @@ IP 地址通告协议（IP notify）在配置网络设备的 IP 地址时触发�
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=318pt]{figures/appF/p558_f1.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=112pt]{figures/appF/p558_f2.png}
+\captionof{figure}{图F-5 IP 通告示意图}
 \end{center}
 
 IP notify 封装格式如下：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=291pt]{figures/appF/p558_f3.png}
+\includegraphics[width=291pt]{figures/appF/p558_f2.png}
+\captionof{figure}{图F-6 IP notify 封装格式}
 \end{center}
 
 \begin{enumerate}[label=\arabic*.]
@@ -170,6 +157,7 @@ IP notify 的 PDU 格式如下：
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/appF/p559_f0.png}
+\captionof{figure}{图F-7 IP notify 的 PDU 格式}
 \end{center}
 
 \begin{enumerate}[label=\arabic*.]
@@ -185,6 +173,7 @@ IP notify 的 PDU 格式如下：
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=221pt]{figures/appF/p559_f1.png}
+\captionof{figure}{图F-8 ULDP 封装格式}
 \end{center}
 
 \textcolor{ubc0}{其中，域段填充信息如下：}
@@ -205,10 +194,7 @@ ULAP(UB Link Aggregation Protocol)是 UB 链路动态聚合与解聚合的协议
 \includegraphics[width=283pt]{figures/appF/p559_f2.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=119pt]{figures/appF/p560_f0.png}
-\end{center}
+\begin{center}\small 图F-9 ULAP 封装格式\end{center}
 
 其中，域段填充信息如下：
 
@@ -222,12 +208,8 @@ ULAP(UB Link Aggregation Protocol)是 UB 链路动态聚合与解聚合的协议
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=335pt]{figures/appF/p560_f1.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=124pt]{figures/appF/p560_f2.png}
+\includegraphics[width=335pt]{figures/appF/p560_f0.png}
+\captionof{figure}{图F-10 ULAP 工作机制}
 \end{center}
 
 \subsection{网络分区配置协议}
@@ -236,12 +218,8 @@ NPI 作为网络分区的标识，应保证配置过程的可信。服务器软�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=274pt]{figures/appF/p560_f3.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=114pt]{figures/appF/p560_f4.png}
+\includegraphics[width=274pt]{figures/appF/p560_f1.png}
+\captionof{figure}{图F-11 NPI 配置过程}
 \end{center}
 
 如上图所示，管理系统负责分配 UB 网卡的 NPI：
@@ -255,6 +233,7 @@ NPIC 封装格式如下：
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=281pt]{figures/appF/p561_f0.png}
+\captionof{figure}{图F-12 NPIC 封装格式}
 \end{center}
 
 其中，域段填充信息如下：
@@ -270,11 +249,7 @@ NPIC 的 PDU 格式如下：
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/appF/p561_f1.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=122pt]{figures/appF/p561_f2.png}
+\captionof{figure}{图F-13 NPIC 封装格式}
 \end{center}
 
 \begin{enumerate}[label=\arabic*.]
@@ -288,7 +263,8 @@ NPIC 的 PDU 格式如下：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=253pt]{figures/appF/p561_f3.png}
+\includegraphics[width=253pt]{figures/appF/p561_f2.png}
+\captionof{figure}{图F-14 用户自定义的封装格式}
 \end{center}
 
 管理协议预留一段 Protocol 区间给用户自定义使用，域段填充信息如下：

@@ -38,7 +38,8 @@
 \captionof{figure}{图5-2 基于 16-bit CNA 地址格式的网络层包头}
 \end{center}
 
-\begin{center}\small 表5-1 基于 16-bit CNA 地址格式的网络层包头域段\end{center}
+\begin{center}\small 表5-1 基于 16-bit CNA 地址格式的网络层包头域段\end{center}%
+\addcontentsline{lot}{table}{表5-1 基于 16-bit CNA 地址格式的网络层包头域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -75,7 +76,8 @@ Mgmt & 1 & LPH.CFG == 6：UBFM 特权比特\textcolor{ubc0}{，,} UBFM 发出的
 \captionof{figure}{图5-3 基于 24-bit CNA 地址格式的网络层包头}
 \end{center}
 
-\begin{center}\small 表5-2 基于 24-bit CNA 地址格式的网络层包头域段\end{center}
+\begin{center}\small 表5-2 基于 24-bit CNA 地址格式的网络层包头域段\end{center}%
+\addcontentsline{lot}{table}{表5-2 基于 24-bit CNA 地址格式的网络层包头域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -117,7 +119,8 @@ SL & 4 & Service Level\textcolor{ubc0}{, ，}服务优先级\textcolor{ubc0}{，
 
 UB 网络层可兼容 IP 协议，通过在标准 IP 数据包头部之前添加 UB 网络层域段，可以支持网络隔离、端网协同的负载均衡以及多种拥塞标记模式。基于 IP 地址格式的网络层包头如上图所示，各域段定义如下：
 
-\begin{center}\small 表5-3 基于 IP 地址格式的网络层包头域段\end{center}
+\begin{center}\small 表5-3 基于 IP 地址格式的网络层包头域段\end{center}%
+\addcontentsline{lot}{table}{表5-3 基于 IP 地址格式的网络层包头域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -135,7 +138,8 @@ NPI & 25 & Network Partition Identifier，网络分区标识（见5.3.3 节）�
 
 UB 协议栈的通信流量使用 UDP 承载时，目的端口号固定为 4792（IANA Service Name and Transport Protocol Port Number Registry），对 IP 包头和 UDP 包头部分域段的使用说明如下:
 
-\begin{center}\small 表5-4 UB 协议栈使用 IPv4 包头的说明\end{center}
+\begin{center}\small 表5-4 UB 协议栈使用 IPv4 包头的说明\end{center}%
+\addcontentsline{lot}{table}{表5-4 UB 协议栈使用 IPv4 包头的说明}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{333pt}@{}|}
@@ -165,7 +169,8 @@ Protocol & 设置为0x11，代表传输层为UDP \\
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表5-5 UB 协议栈使用 IPv6 包头的说明\end{center}
+\begin{center}\small 表5-5 UB 协议栈使用 IPv6 包头的说明\end{center}%
+\addcontentsline{lot}{table}{表5-5 UB 协议栈使用 IPv6 包头的说明}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{109pt}|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -181,7 +186,8 @@ Next header & 设置为0x11，代表传输层为UDP \\
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表5-6 UB 协议栈使用 UDP 包头的说明\end{center}
+\begin{center}\small 表5-6 UB 协议栈使用 UDP 包头的说明\end{center}%
+\addcontentsline{lot}{table}{表5-6 UB 协议栈使用 UDP 包头的说明}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{128pt}|>{\raggedright\arraybackslash}p{340pt}@{}|}
@@ -234,7 +240,8 @@ UB 网络支持\textcolor{ubc0}{32-bit/}128-bit\textcolor{ubc0}{/32-\allowbreak{
 
 RT 是上层协议基于通信任务特征（保序要求、网络利用率等）生成并下发给网络层使用的多路径路由选路信息，UB Controller 或 UB Switch 都可以根据 RT 信息进行负载均衡选路。包头中 RT 域段定义如下：
 
-\begin{center}\small 表5-7 RT 域段定义\end{center}
+\begin{center}\small 表5-7 RT 域段定义\end{center}%
+\addcontentsline{lot}{table}{表5-7 RT 域段定义}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{274pt}@{}|}
@@ -654,7 +661,8 @@ UB Controller 和 UB Switch 支持的最大数据包长度应大于等于数据�
 
 图\textbf{5-21} 基于 16-bit CNA 地址格式的 ReliableRerouting LastAckMsg 封装格式
 
-\begin{center}\small 表5-8 基于 16-bit CNA 地址格式的 ReliableRerouting LastAckMsg 域段\end{center}
+\begin{center}\small 表5-8 基于 16-bit CNA 地址格式的 ReliableRerouting LastAckMsg 域段\end{center}%
+\addcontentsline{lot}{table}{表5-8 基于 16-bit CNA 地址格式的 ReliableRerouting LastAckMsg 域段}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{76pt}|c|>{\raggedright\arraybackslash}p{321pt}@{}|}
@@ -705,7 +713,8 @@ DstPort & 16 & 表示故障链路对端端口ID。 \\
 
 图\textbf{5-22} 基于 24-bit CNA 地址格式的 ReliableRerouting LastAckMsg 封装格式
 
-\begin{center}\small 表5-9 基于 24-bit CNA 地址格式的 ReliableRerouting LastAckMsg 域段\end{center}
+\begin{center}\small 表5-9 基于 24-bit CNA 地址格式的 ReliableRerouting LastAckMsg 域段\end{center}%
+\addcontentsline{lot}{table}{表5-9 基于 24-bit CNA 地址格式的 ReliableRerouting LastAckMsg 域段}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{76pt}|c|>{\raggedright\arraybackslash}p{321pt}@{}|}

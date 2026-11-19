@@ -8,10 +8,8 @@
 
 UB 包格式根据数据链路层包头中的 CFG 域段值分成几种类型，有些类型根据协议包头域段进一步细分，如下表：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=166pt]{figures/appB/p414_f0.png}
-\end{center}
+\begin{center}\small 表B-1 基于 LPH.CFG 值的包分类\end{center}%
+\addcontentsline{lot}{table}{表B-1 基于 LPH.CFG 值的包分类}
 
 \begin{center}
 \setlength{\tabcolsep}{5.6pt}
@@ -77,11 +75,7 @@ LPH.CFG==0 的包是数据链路层控制块。数据链路层控制块用于链
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=298pt]{figures/appB/p415_f1.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=167pt]{figures/appB/p415_f2.png}
+\captionof{figure}{图B-2 基于 IP 的基本 UB 包格式}
 \end{center}
 
 包括 UPIH 和 EIDH 域段，用于虚拟化场景，其中 TPH.NLP==1：
@@ -89,35 +83,23 @@ LPH.CFG==0 的包是数据链路层控制块。数据链路层控制块用于链
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/appB/p416_f0.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=228pt]{figures/appB/p416_f1.png}
+\captionof{figure}{图B-3 基于 IP 带 UPIH 和 EIDH 的 UB 包格式}
 \end{center}
 
 TPH 之后跟着安全头 CIPH，其中 TPH.NLP==3，CIPH.NLP==2：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/appB/p416_f2.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=187pt]{figures/appB/p416_f3.png}
+\includegraphics[width=0.95\textwidth]{figures/appB/p416_f1.png}
+\captionof{figure}{图B-4 基于 IP 带 CIPH 的 UB 包格式}
 \end{center}
 
 CIPH 后带 UPIH 和 EIDH，其中：TPH.NLP==3，CIPH.NLP==0：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/appB/p416_f4.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=258pt]{figures/appB/p416_f5.png}
+\includegraphics[width=0.95\textwidth]{figures/appB/p416_f2.png}
+\captionof{figure}{图B-5 基于 IP 带 CIPH，UPIH，EIDH 的 UB 包格式}
 \end{center}
 
 \subsubsection{TCP/IP 包格式}
@@ -143,18 +125,15 @@ LPH.CFG==6 的包用于 Non-\allowbreak{}Coherent 内存空间及设备资源空
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/appB/p417_f0.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=211pt]{figures/appB/p417_f1.png}
+\captionof{figure}{图B-6 Non-\allowbreak{}Coherent 内存空间访问包格式}
 \end{center}
 
 带 CIPH，UPIH，EIDH（CTPH.NLP==3，CIPH.NLP==1）:
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/appB/p417_f2.png}
+\includegraphics[width=0.95\textwidth]{figures/appB/p417_f1.png}
+\captionof{figure}{图B-7 Non-\allowbreak{}Coherent 内存空间访问带 CIPH 包格式}
 \end{center}
 
 \subsubsection{配置管理包格式}
@@ -187,19 +166,15 @@ CTPH.NLP==1，带 UPIH 和 EIDH：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/appB/p417_f3.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=278pt]{figures/appB/p417_f4.png}
+\includegraphics[width=0.95\textwidth]{figures/appB/p417_f2.png}
+\captionof{figure}{图B-8 基于 24-bit CNA 地址+CTPH+UPIH+EIDH 包格式}
 \end{center}
 
 CTPH.NLP==3，带 CIPH，通过 CIPH 指示后续包格式：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/appB/p417_f5.png}
+\includegraphics[width=0.95\textwidth]{figures/appB/p417_f3.png}
 \end{center}
 
 图\textbf{B-9} 基于 24-bit CNA 地址+CIPH+CTPH+UPIH+EIDH 包格式
@@ -214,7 +189,8 @@ CTPH.NLP==3，带 CIPH，通过 CIPH 指示后续包格式：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=222pt]{figures/appB/p418_f0.png}
+\includegraphics[width=192pt]{figures/appB/p418_f0.png}
+\captionof{figure}{图B-10 基于 24-bit CNA 地址+TAH 包格式}
 \end{center}
 
 \subsection{LPH.CFG==9 包格式}
@@ -230,48 +206,33 @@ Request with payload 包格式（Write, Write with BE，Atomic）：
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=192pt]{figures/appB/p418_f1.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=219pt]{figures/appB/p418_f2.png}
+\captionof{figure}{图B-11 CFG9 Request with payload 包格式}
 \end{center}
 
 Request without payload 包格式（Read，PrefetchTgt）：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=147pt]{figures/appB/p418_f3.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=234pt]{figures/appB/p418_f4.png}
+\includegraphics[width=147pt]{figures/appB/p418_f2.png}
+\captionof{figure}{图B-12 CFG9 Request without payload 包格式}
 \end{center}
 
 Response with payload 包格式（Read response ，Atomic Response（除 Atomic Store Response之外））：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=199pt]{figures/appB/p418_f5.png}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=227pt]{figures/appB/p418_f6.png}
+\includegraphics[width=199pt]{figures/appB/p418_f3.png}
+\captionof{figure}{图B-13 CFG9 Response with payload 包格式}
 \end{center}
 
 Response without payload 包格式（Write Response，Atomic Store Response）：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=166pt]{figures/appB/p418_f7.png}
+\includegraphics[width=166pt]{figures/appB/p418_f4.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=242pt]{figures/appB/p419_f0.png}
-\end{center}
+\begin{center}\small 图B-14 CFG9 Response without payload 包格式\end{center}
 
 \subsection{传输层包格式}
 
@@ -291,7 +252,8 @@ UPIH 格式和定义如下：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/appB/p419_f1.png}
+\includegraphics[width=0.95\textwidth]{figures/appB/p419_f0.png}
+\captionof{figure}{图B-15 UPIH 32 Bits 格式}
 \end{center}
 
 \begin{center}
@@ -307,10 +269,10 @@ UPIH 格式和定义如下：
 \end{tabular}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=137pt]{figures/appB/p419_f2.png}
-\end{center}
+\begin{center}\small 图B-16 UPIH 16 Bits 格式\end{center}
+
+\begin{center}\small 表B-2 UPIH 域段\end{center}%
+\addcontentsline{lot}{table}{表B-2 UPIH 域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{295pt}@{}|}
@@ -341,7 +303,17 @@ EID 头格式和定义如下：
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/appB/p420_f0.png}
+\captionof{figure}{图B-17 EIDH 128 Bits 格式}
 \end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/appB/p420_f1.png}
+\captionof{figure}{图B-18 EIDH 20 Bits 格式}
+\end{center}
+
+\begin{center}\small 表B-3 EIDH 域段\end{center}%
+\addcontentsline{lot}{table}{表B-3 EIDH 域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{307pt}@{}|}

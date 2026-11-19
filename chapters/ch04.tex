@@ -185,7 +185,8 @@ LPH 用于存放 DLLDP 的描述和控制信息，包括 DLLDP 的长度、是�
 
 LPH 共占用 4 Bytes，其中各个域段的定义见表 4-1。
 
-\begin{center}\small 表4-1 CRC 模式 LPH 域段\end{center}
+\begin{center}\small 表4-1 CRC 模式 LPH 域段\end{center}%
+\addcontentsline{lot}{table}{表4-1 CRC 模式 LPH 域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{265pt}@{}|}
@@ -348,7 +349,8 @@ LBH（Link Block Header）用于存储 DLLDB 的描述和控制信息，包括�
 
 LBH 共 2 Bytes，其中各 bit 含义见表 4-2。
 
-\begin{center}\small 表4-2 CRC 模式 LBH 域段\end{center}
+\begin{center}\small 表4-2 CRC 模式 LBH 域段\end{center}%
+\addcontentsline{lot}{table}{表4-2 CRC 模式 LBH 域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{265pt}@{}|}
@@ -414,7 +416,8 @@ CRC30 模式下，BCRC 域段共 32 bits，其中各 bit 含义见表 4-3。
 
 CRC62 模式下，BCRC 域段共 64 bits，其中各 bit 含义见表 4-4。
 
-\begin{center}\small 表4-3 CRC30 模式 BCRC 域段\end{center}
+\begin{center}\small 表4-3 CRC30 模式 BCRC 域段\end{center}%
+\addcontentsline{lot}{table}{表4-3 CRC30 模式 BCRC 域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{276pt}@{}|}
@@ -470,7 +473,8 @@ CRC62 模式下，BCRC 域段共 64 bits，其中各 bit 含义见表 4-4。
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表4-4 CRC6264 模式 BCRC 域段\end{center}
+\begin{center}\small 表4-4 CRC6264 模式 BCRC 域段\end{center}%
+\addcontentsline{lot}{table}{表4-4 CRC6264 模式 BCRC 域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|c|>{\raggedright\arraybackslash}p{270pt}@{}|}
@@ -577,7 +581,8 @@ Non-CRC 模式下的 LPH、LBH 格式与 CRC 模式一致，LPH 格式见 4.3.2.
 
 \begin{center}\small 图4-14 Non-CRC 模式 DLLDP 最后一个 Flit 格式\end{center}
 
-\begin{center}\small 表4-5 END 域段\end{center}
+\begin{center}\small 表4-5 END 域段\end{center}%
+\addcontentsline{lot}{table}{表4-5 END 域段}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\centering\arraybackslash}p{65pt}|>{\raggedright\arraybackslash}p{275pt}@{}|}
@@ -637,7 +642,8 @@ Non-CRC 模式下的 LPH、LBH 格式与 CRC 模式一致，LPH 格式见 4.3.2.
 
 LCH（Link Control Header）位于 DLLCB 的头部，域段具体含义见表 4-6。
 
-\begin{center}\small 表4-6 DLLCB 的 LCH 域段含义\end{center}
+\begin{center}\small 表4-6 DLLCB 的 LCH 域段含义\end{center}%
+\addcontentsline{lot}{table}{表4-6 DLLCB 的 LCH 域段含义}
 
 \begin{longtable}{|@{}l|c|>{\raggedright\arraybackslash}p{145pt}|>{\raggedright\arraybackslash}p{195pt}@{}|}
 \hline
@@ -729,7 +735,8 @@ LCH（Link Control Header）位于 DLLCB 的头部，域段具体含义见表 4-
 
 数据链路层根据 CTRL 和 SUB\_CTRL 域段的值定义了不同种类的 DLLCB ，其中 NULL Block/\allowbreak{}No\allowbreak{}\_Operation Block/\allowbreak{}Retry\allowbreak{}\_Idle Block/\allowbreak{}Retry\allowbreak{}\_Req Block/\allowbreak{}Retry\allowbreak{}\_Ack Block/\allowbreak{}Crd\allowbreak{}\_Ack Block 为数据面DLLCB，其余 DLLCB 为控制面 DLLCB，见表 4-7。
 
-\begin{center}\small 表4-7 DLLCB 类型\end{center}
+\begin{center}\small 表4-7 DLLCB 类型\end{center}%
+\addcontentsline{lot}{table}{表4-7 DLLCB 类型}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{194pt}|c|c|c@{}|}
@@ -1121,7 +1128,8 @@ UB 物理层支持动态升降 Lane 功能：本端物理层向本端数据链�
 \item CMD 域段内容见表 4-8。
 \end{enumerate}
 
-\begin{center}\small 表4-8 CMD 域段\end{center}
+\begin{center}\small 表4-8 CMD 域段\end{center}%
+\addcontentsline{lot}{table}{表4-8 CMD 域段}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{54pt}|c|c|>{\raggedright\arraybackslash}p{276pt}@{}|}
@@ -1378,7 +1386,8 @@ FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE
 
 Init Block 中 Flit0\textasciitilde{}\textcolor{ubc0}{Flit3Flit4} 携带了初始化参数内容，所有初始化参数内容见表 4-9。
 
-\begin{center}\small 表4-9 Init Block 域段信息\end{center}
+\begin{center}\small 表4-9 Init Block 域段信息\end{center}%
+\addcontentsline{lot}{table}{表4-9 Init Block 域段信息}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{76pt}|>{\raggedright\arraybackslash}p{253pt}@{}|}
@@ -1569,7 +1578,8 @@ Block 通过上述校验后，根据定界结果以及长度信息，识别头�
 
 数据链路层在初始化过程中，通过 Init Block 获取到对端数据链路层支持的能力，协商后两端数据链路层使用相同的工作参数，工作在相同模式。协商规则见表 4-10：
 
-\begin{center}\small 表4-10 数据链路层初始化自协商规则\end{center}
+\begin{center}\small 表4-10 数据链路层初始化自协商规则\end{center}%
+\addcontentsline{lot}{table}{表4-10 数据链路层初始化自协商规则}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{67pt}|>{\raggedright\arraybackslash}p{250pt}|>{\raggedright\arraybackslash}p{139pt}@{}|}

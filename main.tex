@@ -18,7 +18,8 @@
 \usepackage{enumitem}
 \usepackage{amssymb,amsmath}
 \usepackage{textcomp}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\setcounter{tocdepth}{1}
 \usepackage{fancyhdr}
 \usepackage{geometry}
 
@@ -41,6 +42,28 @@
 
 % heading sizes: 22 / 16 / 14 / 12 / 11 pt
 \definecolor{ubred}{HTML}{C00000}
+\definecolor{ublink}{HTML}{00CCFF}
+% contents / list-of typography, as in the source document:
+% chapter entries 12pt cyan with black page numbers, section entries
+% 9.9pt, no number indent; list-of entries flush left
+\makeatletter
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip .35em \@plus\p@
+    {\heiti\fontsize{12}{24}\selectfont\color{ublink}%
+     \@dottedtocline{0}{0pt}{0pt}{#1}{#2}}%
+    \penalty\@highpenalty
+  \fi}
+\renewcommand*\l@section[2]{{\fontsize{9.9}{24}\selectfont\color{ublink}%
+  \@dottedtocline{1}{14.2pt}{0pt}{#1}{#2}}}
+\renewcommand*\l@subsection[2]{{\fontsize{9.9}{24}\selectfont\color{ublink}%
+  \@dottedtocline{2}{28.4pt}{0pt}{#1}{#2}}}
+\renewcommand*\l@figure[2]{{\def\numberline##1{}\fontsize{9.9}{24}\selectfont\color{ublink}%
+  \@dottedtocline{0}{0pt}{0pt}{#1}{#2}}}
+\renewcommand*\l@table[2]{{\def\numberline##1{}\fontsize{9.9}{24}\selectfont\color{ublink}%
+  \@dottedtocline{0}{0pt}{0pt}{#1}{#2}}}
+\makeatother
 \ctexset{
   chapter = {
     format = {\raggedright\color{ubred}\fontsize{22}{27}\selectfont\bfseries},
@@ -119,5 +142,26 @@
 \input{chapters/appG}
 \input{chapters/appH}
 \input{chapters/appI}
+
+% 图目录 / 表目录 (lists of figures / tables), as at the end of the source
+\clearpage
+\begingroup
+\ctexset{chapter = {
+  format = {\centering\bfseries\fontsize{15.9}{19}\selectfont},
+  number = {},
+  aftertitle = {},
+  beforeskip = {0pt},
+  afterskip = {18pt},
+}}
+\makeatletter
+\pdfbookmark[0]{图目录}{lof}
+\chapter*{图目录}\@mkboth{图目录}{图目录}%
+\@starttoc{lof}
+\clearpage
+\pdfbookmark[0]{表目录}{lot}
+\chapter*{表目录}\@mkboth{表目录}{表目录}%
+\@starttoc{lot}
+\makeatother
+\endgroup
 
 \end{document}

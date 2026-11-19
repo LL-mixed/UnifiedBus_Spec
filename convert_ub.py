@@ -254,8 +254,8 @@ RE_CH     = re.compile(r"^(\d+)\s*(\S.*)$")
 RE_NUM    = re.compile(r"^(\d+(?:\.\d+)+)[\s\u00a0]*(\S.*)$")
 RE_APPCH  = re.compile(r"^附录\s*([A-Z])\s*(\S.*)$")
 RE_APPSEC = re.compile(r"^([A-Z])(?:\.\d+)+\s*(\S.*)$")
-RE_FIGCAP = re.compile(r"^图\s*([\d\-\.]+)\s*(.*)$")
-RE_TABCAP = re.compile(r"^表\s*([\d\-\.]+)\s*(.*)$")
+RE_FIGCAP = re.compile(r"^图\s*([A-Za-z]?[\d\-\.]+)\s*(.*)$")
+RE_TABCAP = re.compile(r"^表\s*([A-Za-z]?[\d\-\.]+)\s*(.*)$")
 RE_ENUMM  = re.compile(r"^(\d{1,2})[\.、](?!\d)\s*(.*)$")
 RE_LABELS = re.compile(r"^\d{1,2}(\s+\d{1,2})+$")
 HEADCMD = {1: "\\chapter", 2: "\\section", 3: "\\subsection",
@@ -1105,7 +1105,9 @@ def render_page(page, doc, key, pno, stats):
     res = []
     for (y, p) in out:
         if isinstance(p, tuple) and p[0] == "tabcap":
-            res.append("\\begin{center}\\small %s\\end{center}" % cap_tex(p[1]))
+            cap = cap_tex(p[1])
+            res.append("\\begin{center}\\small %s\\end{center}%%\n"
+                       "\\addcontentsline{lot}{table}{%s}" % (cap, cap))
         elif isinstance(p, str):
             res.append(p)
     return "\n\n".join(res)

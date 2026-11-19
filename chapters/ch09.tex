@@ -96,7 +96,8 @@ TECTE 的数据结构格式如图 9-5 所示。下文中标记为 IMPL\_DEF 的�
 
 TECTE 数据结构格式中的各域段含义见表 9-1。
 
-\begin{center}\small 表9-1 目标实例配置表表项域段描述\end{center}
+\begin{center}\small 表9-1 目标实例配置表表项域段描述\end{center}%
+\addcontentsline{lot}{table}{表9-1 目标实例配置表表项域段描述}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{61pt}|c|>{\raggedright\arraybackslash}p{320pt}@{}|}
@@ -235,7 +236,8 @@ TCTE 的数据结构格式如图 9-7 所示。
 
 TCTE 数据结构中各域段含义见表 9-2。
 
-\begin{center}\small 表9-2 目标上下文表表项域段描述\end{center}
+\begin{center}\small 表9-2 目标上下文表表项域段描述\end{center}%
+\addcontentsline{lot}{table}{表9-2 目标上下文表表项域段描述}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{326pt}@{}|}
@@ -352,7 +354,8 @@ L1 TCT Descriptor 数据结构格式如图 9-9 所示。
 
 L1 TCT Descriptor 数据结构格式中各域段含义见表 9-3。
 
-\begin{center}\small 表9-3 L1 目标上下文表表项域段描述\end{center}
+\begin{center}\small 表9-3 L1 目标上下文表表项域段描述\end{center}%
+\addcontentsline{lot}{table}{表9-3 L1 目标上下文表表项域段描述}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{170pt}|c|c|>{\raggedright\arraybackslash}p{164pt}@{}|}
@@ -457,7 +460,8 @@ MAPT Block Table Entry 数据结构格式如图 9-15 所示。
 
 MAPT Block Table Entry 数据结构格式中各域段含义见表 9-4。
 
-\begin{center}\small 表9-4 内存访问权限表 Block Table 表项域段描述\end{center}
+\begin{center}\small 表9-4 内存访问权限表 Block Table 表项域段描述\end{center}%
+\addcontentsline{lot}{table}{表9-4 内存访问权限表 Block Table 表项域段描述}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{326pt}@{}|}
@@ -509,7 +513,8 @@ UMAPTE 数据结构格式如图 9-19 所示。
 
 UMAPTE 数据结构格式中各域段含义见表 9-5。
 
-\begin{center}\small 表9-5 唯一内存访问权限表表项域段描述\end{center}
+\begin{center}\small 表9-5 唯一内存访问权限表表项域段描述\end{center}%
+\addcontentsline{lot}{table}{表9-5 唯一内存访问权限表表项域段描述}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{326pt}@{}|}
@@ -674,7 +679,8 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 MAPTE 数据结构格式中各域段含义见表 9-6。
 
-\begin{center}\small 表9-6 多级 MAPT 下各级 MAPTE 域段描述\end{center}
+\begin{center}\small 表9-6 多级 MAPT 下各级 MAPTE 域段描述\end{center}%
+\addcontentsline{lot}{table}{表9-6 多级 MAPT 下各级 MAPTE 域段描述}
 
 \begin{center}
 \vspace{2pt}
@@ -785,7 +791,8 @@ UMMU 经过上下文查找获得 TCTE 后，应根据以下规则对 Input.\allo
 \item 若 Input.\allowbreak{}E\allowbreak{}\_Bit 取值为 1'b0 且 TCTE.E\_Bit 取值为 1'b1 ，则此次访问未通过权限校验，需上报\textcolor{ubc0}{E\allowbreak{}\_EBIT\allowbreak{}\_DENY} 事件。
 \end{enumerate}
 
-\begin{center}\small 表9-7 TCTE 排他性校验规则\end{center}
+\begin{center}\small 表9-7 TCTE 排他性校验规则\end{center}%
+\addcontentsline{lot}{table}{表9-7 TCTE 排他性校验规则}
 
 \begin{center}
 \setlength{\tabcolsep}{5.6pt}
@@ -808,7 +815,8 @@ UMMU 经过权限查找获得 MAPTE 后，应根据以下规则对 Input.\allowb
 \item 若 Input.\allowbreak{}E\allowbreak{}\_Bit 取值为 1'b0 且 MAPTE.\allowbreak{}E\allowbreak{}\_Bit 取值为 1'b1 ，则此次访问未通过权限校验，需上报\textcolor{ubc0}{E\allowbreak{}\_EBIT\allowbreak{}\_DENY} 事件。
 \end{enumerate}
 
-\begin{center}\small 表9-8 MAPTE 排他性校验规则\end{center}
+\begin{center}\small 表9-8 MAPTE 排他性校验规则\end{center}%
+\addcontentsline{lot}{table}{表9-8 MAPTE 排他性校验规则}
 
 \begin{center}
 \setlength{\tabcolsep}{5.6pt}
