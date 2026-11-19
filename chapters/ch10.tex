@@ -207,10 +207,10 @@ CFG1\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 1 中断，若支持�
 \item Interrupt Enable：软件配置该寄存器控制 Entity 中断功能是否启用。
 \item Interrupt Number：指示 Entity 支持的中断向量数量。
 \item Interrupt Enable Number：软件将 Entity 启用的中断向量数量配置到该寄存器。
-\item Interrupt Data：软件将中断向量的起始编号配置到该寄存器，Entity 上报中断时 USI 消息应携带对应的中断向量编号，规则如下：(1) 当启用 1 个中断向量时，Entity 上报的中断数据为 X，X 为配置到 Interrupt Data 寄存器的值。(2) 当启用 N 个中断向量时，Entity 上报的中断数据为[X，X+N-1], 取值与中断向量顺序对应， X 为配置到Interrupt Data 寄存器的值
+\item Interrupt Data：软件将中断向量的起始编号配置到该寄存器，Entity 上报中断时 USI 消息应携带对应的中断向量编号，规则如下：(1) 当启用 1 个中断向量时，Entity 上报的中断数据为 X，X 为配置到 Interrupt Data 寄存器的值。(2) 当启用 N 个中断向量时，Entity 上报的中断数据为[X，X+N-1], 取值与中断向量顺序对应，
 \end{enumerate}
 
-
+X 为配置到 Interrupt Data 寄存器的值
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{4}
@@ -411,11 +411,11 @@ Interrupt Data：标识上报的中断向量编号，Entity 发送 USI 消息时
 \item Inline Error (1) 响应包携带错误信息：
 \end{enumerate}
 
-Target 在处理事务请求过程中发生错误时，可将错误信息携带在响应包的Status 域段内返回到Initiator，通知Initiator 其事务请求发生了错误。
+Target 在处理事务请求过程中发生错误时，可将错误信息携带在响应包的 Status 域段内返回到 Initiator，通知 Initiator 其事务请求发生了错误。
 
 (2) 数据包携带 Poison 指示：
 
-使用BTAH 的Poison 域段指示数据包携带的数据是否存在错误，标记Poison 的数据在到达目的端后不能被视为正常数据进行处理。
+使用 BTAH 的 Poison 域段指示数据包携带的数据是否存在错误，标记 Poison 的数据在到达目的端后不能被视为正常数据进行处理。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -434,14 +434,14 @@ Target 在处理事务请求过程中发生错误时，可将错误信息携带�
 \item CFG0：UBFM 具有读写权限，User 仅具有读权限，不具有写权限。(1) 管理消息的 NTH.Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的
 \end{enumerate}
 
-UPI 时，具有读权限，不具有写权限。管理消息的UPI 与Entity 的UPI 不匹配时，则为非法命令。
+UPI 时，具有读权限，不具有写权限。管理消息的 UPI 与 Entity 的 UPI 不匹配时，则为非法命令。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
 \item CFG1：UBFM 具有读写权限，User 具有读写权限。(1) 管理消息的 NTH.Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的
 \end{enumerate}
 
-UPI 时，具有读写权限。管理消息的UPI 与Entity 的UPI 不匹配时，则为非法命令。
+UPI 时，具有读写权限。管理消息的 UPI 与 Entity 的 UPI 不匹配时，则为非法命令。
 
 \subsubsection{访问机制}
 
@@ -451,7 +451,7 @@ UPI 时，具有读写权限。管理消息的UPI 与Entity 的UPI 不匹配时�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=334pt]{figures/ch10/p345_f2.png}
+\includegraphics[width=334pt]{figures/ch10/p345_f0.png}
 \captionof{figure}{图10-16 配置空间访问机制示意图}
 \end{center}
 
@@ -459,7 +459,7 @@ UPI 时，具有读写权限。管理消息的UPI 与Entity 的UPI 不匹配时�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p345_f3.png}
+\includegraphics[width=0.95\textwidth]{figures/ch10/p345_f1.png}
 \captionof{figure}{图10-17 配置空间 Slice 结构示意图}
 \end{center}
 
@@ -480,7 +480,7 @@ Slice Version & 3:0 & Slice 的版本号 & RO & 0x0 & - \\
 \end{tabular}
 \end{center}
 
-访问 Slice 中未定义的地址空间时，即访问偏移地址位于[X,0xFF]或[X,0xFFF\_FFFF]范围内的地址空间，返回全 0 值，其中 X 为 Slice Used Size 寄存器的值。
+访问 Slice 中未定义的地址空间时，即访问偏移地址位于[X,0xFF]或[X,\allowbreak{}0xFFF\allowbreak{}\_FFFF]范围内的地址空间，返回全 0 值，其中 X 为 Slice Used Size 寄存器的值。
 
 \begin{center}\small 表10-6 配置空间 Slice 的地址空间定义\end{center}%
 \addcontentsline{lot}{table}{表10-6 配置空间 Slice 的地址空间定义}
@@ -856,19 +856,7 @@ Scan PDU 的前 2 个字节为命令头，用以识别不同的管理命令。
 \captionof{figure}{图10-24 拓扑查询请求 Scan PDU 格式}
 \end{center}
 
-UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所示：(1) Version：值为 1; (2) CMD: 值为 0; (3) Opcode：长度为 8 bits，操作码，值为 1：拓扑查询请求。(4) Slice\_ID：长度为 8 bits，本次拓扑查询请求所请求的设备信息分片 ID，Slice\_ID 从 0 开始编码。
-
-
-
-(5) MSGQ\_ID：长度为 8 bits，发送该命令请求的消息队列号，由本地 UB Controller 为该域段赋值。
-
-
-
-(6) Length：域段长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。
-
-
-
-(8) GUID：长度为 128 bits，目的节点的 GUID。
+UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所示：(1) Version：值为 1; (2) CMD: 值为 0; (3) Opcode：长度为 8 bits，操作码，值为 1：拓扑查询请求。(4) Slice\_ID：长度为 8 bits，本次拓扑查询请求所请求的设备信息分片 ID，Slice\_ID 从 0 开始编码。(5) MSGQ\_ID：长度为 8 bits，发送该命令请求的消息队列号，由本地 UB Controller 为该域段赋值。(6) Length：域段长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。(8) GUID：长度为 128 bits，目的节点的 GUID。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -904,11 +892,7 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 
 \begin{center}\small 图10-25 拓扑查询响应 Scan PDU 格式\end{center}
 
-目的节点收到拓扑查询请求后收集本节点的设备信息，向 UBFM 返回拓扑查询响应。拓扑查询响应 Scan PDU 格式由上表所示：(1) Version：值为 1; (2) CMD：0; (3) Opcode：长度为 8 bits，操作码，0：拓扑查询响应。(4) Status：长度为 8 bits，完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见 10.4.3.1 节。
-
-
-
-(5) MSGQ\_ID：长度为 8 bits，返回拓扑查询请求携带的 MSGQ\_ID。(6) Length：长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，返回拓扑查询请求携带的 MSN。(8) GUID：长度为 128 bits，本节点的 GUID。(9) Resp\allowbreak{}\_content：拓扑查询响应的具体内容由多个连续 TLV 组成，TLV 结构如下：
+目的节点收到拓扑查询请求后收集本节点的设备信息，向 UBFM 返回拓扑查询响应。拓扑查询响应 Scan PDU 格式由上表所示：(1) Version：值为 1; (2) CMD：0; (3) Opcode：长度为 8 bits，操作码，0：拓扑查询响应。(4) Status：长度为 8 bits，完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见10.4.3.1 节。(5) MSGQ\_ID：长度为 8 bits，返回拓扑查询请求携带的 MSGQ\_ID。(6) Length：长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，返回拓扑查询请求携带的 MSN。(8) GUID：长度为 128 bits，本节点的 GUID。(9) Resp\allowbreak{}\_content：拓扑查询响应的具体内容由多个连续 TLV 组成，TLV 结构如下：
 
 \begin{center}
 \scriptsize
@@ -1142,11 +1126,11 @@ RSVD
 \captionof{figure}{图10-33 查询 CNA 请求 Scan PDU 格式}
 \end{center}
 
-查询 CNA 命令用于 UBFM 查询网络地址配置，查询 CNA 请求 Scan PDU 格式由上表所示：(1) CMD: 2。(2) Opcode：操作码
+查询 CNA 命令用于 UBFM 查询网络地址配置，查询 CNA 请求 Scan PDU 格式由上表所示：(1) CMD: 2。(2) Opcode：操作码- 2：查询 Primary CNA；
 
--2：查询Primary CNA；
+- 3：查询 Port CNA；
 
--3：查询Port CNA；-Others：保留。
+- Others：保留。
 
 (3) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(4) MSGQ\_ID：发送该命令请求的消息队列号。(5) MSN：本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。(6) GUID：目的节点的 GUID。(7) Port\_idx：端口索引，opcode=3 时有效
 
@@ -1364,11 +1348,7 @@ Error Message PDU 格式如上表所示，各域段定义如下：
 \captionof{figure}{图10-36 Link Change Message PDU 格式}
 \end{center}
 
-Link Change Message PDU 格式如上表所示，各域段定义如下：(1) SCNA ：发生 Link 状态变化的端口的网络地址，不存在端口网络地址配置时上报 UBController 或UB Switch 的网络地址，域段长度为24 bits；
-
-
-
-(2) Port\_idx：发生 Link 状态变化的端口索引，域段长度为 16 bits；
+Link Change Message PDU 格式如上表所示，各域段定义如下：(1) SCNA ：发生 Link 状态变化的端口的网络地址，不存在端口网络地址配置时上报 UB Controller 或 UB Switch 的网络地址，域段长度为 24 bits；(2) Port\_idx：发生 Link 状态变化的端口索引，域段长度为 16 bits；
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1377,7 +1357,7 @@ Link Change Message PDU 格式如上表所示，各域段定义如下：(1) SCNA
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p362_f2.png}
+\includegraphics[width=0.95\textwidth]{figures/ch10/p362_f1.png}
 \captionof{figure}{图10-37 Hot-plug Message PDU 格式}
 \end{center}
 
@@ -1452,7 +1432,9 @@ Data：配置读响应返回数据，域段长度为 4 Bytes。
 
 Resource Space Information Exchange 请求消息 PDU 如上表所示，各域段定义如下：(1) Opcode：操作码：
 
-0：获取资源空间信息；-1：配置资源空间信息；-
+- 0：获取资源空间信息；
+
+- 1：配置资源空间信息；
 
 (2) ERS0\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(3) ERS1\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(4) ERS2\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
 
@@ -1489,19 +1471,7 @@ Resource Space Information Exchange 请求消息 PDU 如上表所示，各域段
 
 \begin{center}\small 图10-43 Resource Space Information Exchange 响应消息 PDU 格式\end{center}
 
-Resource Space Information Exchange 响应消息 PDU 如上表所示，各域段定义如下：(1) ERS0\_SS：资源空间 0 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS0，则该域段值为0；
-
-
-
-(2) ERS1\_SS：资源空间 1 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS1，则该域段值为0；
-
-
-
-(3) ERS2\_SS：资源空间 2 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS2，则该域段值为0；
-
-
-
-(4) ERS0\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(5) ERS1\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(6) ERS2\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
+Resource Space Information Exchange 响应消息 PDU 如上表所示，各域段定义如下：(1) ERS0\_SS：资源空间 0 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS0，则该域段值为 0；(2) ERS1\_SS：资源空间 1 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS1，则该域段值为 0；(3) ERS2\_SS：资源空间 2 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS2，则该域段值为 0；(4) ERS0\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(5) ERS1\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(6) ERS2\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1541,13 +1511,7 @@ MUEx’s end UE idx &  & MUEx’s start UE idx \\
 
 \begin{center}\small 图10-44 Entity 信息获取响应消息 PDU 格式\end{center}
 
-Entity 信息获取请求消息不携带 PDU，Entity 信息获取响应消息 PDU 如上表所示，各域段定义如下：(1) Entity nums：Entity 总数，域段长度为 2 Bytes；(2) MUE nums：MUE 数量，域段长度为 2 Bytes；(3) MUE[i]’s start UE idx：第 i 个 MUE 拥有的 UE 起始索引；若该域段值等于 i，表示未绑定 UE 到该MUE 上，域段长度为2 Bytes；
-
-
-
-(4) MUE[i]’s end UE idx：第 i 个 MUE 拥有的 UE 终止索引；若该域段值等于 i，表示未绑定 UE到该MUE 上，域段长度为2 Bytes。
-
-
+Entity 信息获取请求消息不携带 PDU，Entity 信息获取响应消息 PDU 如上表所示，各域段定义如下：(1) Entity nums：Entity 总数，域段长度为 2 Bytes；(2) MUE nums：MUE 数量，域段长度为 2 Bytes；(3) MUE[i]’s start UE idx：第 i 个 MUE 拥有的 UE 起始索引；若该域段值等于 i，表示未绑定UE 到该 MUE 上，域段长度为 2 Bytes；(4) MUE[i]’s end UE idx：第 i 个 MUE 拥有的 UE 终止索引；若该域段值等于 i，表示未绑定 UE到该 MUE 上，域段长度为 2 Bytes。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -1575,19 +1539,15 @@ D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\_num} & \multicolumn{16}{
 
 \begin{center}\small 图10-45 链路邻居查询请求消息 PDU 格式\end{center}
 
-链路邻居查询请求消息 PDU 如上表所示，各域段定义如下：(1) D（Discrete）：指示查询模式，域段长度为 1 bit;
+链路邻居查询请求消息 PDU 如上表所示，各域段定义如下：(1) D（Discrete）：指示查询模式，域段长度为 1 bit; - 0：针对连续端口号的批量查询，Port\_idx0 表示起始端口号，Port\_idx1 表示结束端口号；
 
-- 0：针对连续端口号的批量查询，Port\_idx0 表示起始端口号，Port\_idx1 表示结束端口号；- 1：针对离散端口号的批量查询，Port\_idx0、Port\_idx1、Port\_idx2、…分别对应要查询的端口号。
+- 1：针对离散端口号的批量查询，Port\_idx0、Port\_idx1、Port\_idx2、…分别对应要查询的端口号。
 
-(2) Port\_num：本请求要查询的端口数量，域段长度为 1 Byte，UBFM 应确保响应消息的大小不超过一个管理消息的承载能力。
-
-
-
-(3) Port\_idx：要查询的端口号，域段长度为 2 Bytes。
+(2) Port\_num：本请求要查询的端口数量，域段长度为 1 Byte，UBFM 应确保响应消息的大小不超过一个管理消息的承载能力。(3) Port\_idx：要查询的端口号，域段长度为 2 Bytes。
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p366_f4.png}
+\includegraphics[width=0.95\textwidth]{figures/ch10/p366_f0.png}
 \end{center}
 
 \begin{center}\small 图10-46 链路邻居查询响应消息 PDU 格式\end{center}
@@ -1699,19 +1659,7 @@ D\newline{}V\newline{}S\newline{}R & \multicolumn{15}{l}{UPI} & \multicolumn{16}
 
 Entity 注册请求消息 PDU 如上表所示，各域段定义如下：(1) Entity\_idx：注册给 User 使用的 Entity 索引，域段长度为 16 bits; (2) UPI：注册给 User 使用的 Entity 的 UPI，域段长度为 15 bits; (3) EID：注册给 User 使用的 Entity EID，域段长度为 128 bits; (4) GUID：注册给 User 使用的 Entity 的 GUID，域段长度为 128 bits; (5) CNA：注册给 User 使用的 Entity 的 CNA，域段长度为 24 bits; (6) UEID：User 的 EID，域段长度为 128 bits;
 
-(7) ERS0\_SS：资源空间 0 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在RS0，则该域段值为0；
-
-
-
-(8) ERS0\_SA：资源空间 0 起始地址，域段长度为 64 bits; (9) ERS1\_SS：资源空间 1 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在RS1，则该域段值为0；
-
-
-
-(10) ERS1\_SA：资源空间 1 起始地址，域段长度为 64 bits; (11) ERS2\_SS：资源空间 2 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在RS2，则该域段值为0；
-
-
-
-(12) ERS2\_SA：资源空间 2 起始地址，域段长度为 64 bits;
+(7) ERS0\_SS：资源空间 0 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在 RS0，则该域段值为 0；(8) ERS0\_SA：资源空间 0 起始地址，域段长度为 64 bits; (9) ERS1\_SS：资源空间 1 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在 RS1，则该域段值为 0；(10) ERS1\_SA：资源空间 1 起始地址，域段长度为 64 bits; (11) ERS2\_SS：资源空间 2 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在 RS2，则该域段值为 0；(12) ERS2\_SA：资源空间 2 起始地址，域段长度为 64 bits;
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1720,13 +1668,13 @@ Entity 注册请求消息 PDU 如上表所示，各域段定义如下：(1) Enti
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p369_f3.png}
+\includegraphics[width=0.95\textwidth]{figures/ch10/p369_f0.png}
 \captionof{figure}{图10-50 Entity 注销请求消息 PDU 格式}
 \end{center}
 
 Entity 注销请求消息 PDU 如上表所示，各域段定义如下：(1) EID：已分配的 Entity EID，域段长度为 128 bits；(2) Reason：注销的原因，域段长度为 8 bits；
 
-- 0x00：正常注销- 0x01：设备发生异常错误- 0x02：设备link 异常- 0x03-0xFF：保留
+- 0x00：正常注销- 0x01：设备发生异常错误- 0x02：设备 link 异常- 0x03-0xFF：保留
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -1837,15 +1785,10 @@ Bus Instance 销毁请求消息 PDU 如上表所示，各域段定义如下：GU
 
 链路邻居通告使用的 Param\allowbreak{}\_Exchg Block 包含 Flit0\textasciitilde{}Flit4 共 5 个 Flit，格式如下：
 
-Flit0.\allowbreak{}PARAMETER\allowbreak{}\_EXCHANGE\allowbreak{}\_DATA.\allowbreak{}Byte0-\allowbreak{}Byte3=\{RSVD[15:0],port\_idx[15:0]\}
-
-Flit1.\allowbreak{}PARAMETER\allowbreak{}\_EXCHANGE\allowbreak{}\_DATA.\allowbreak{}Byte0-\allowbreak{}Byte3=\{GUID[31:0]\}
-
-Flit2.\allowbreak{}PARAMETER\allowbreak{}\_EXCHANGE\allowbreak{}\_DATA.\allowbreak{}Byte0-\allowbreak{}Byte3=\{GUID[63:32]\}
-
-Flit3.\allowbreak{}PARAMETER\allowbreak{}\_EXCHANGE\allowbreak{}\_DATA.\allowbreak{}Byte0-\allowbreak{}Byte3=\{GUID[95:64]\}
-
-Flit4.\allowbreak{}PARAMETER\allowbreak{}\_EXCHANGE\allowbreak{}\_DATA.\allowbreak{}Byte0-\allowbreak{}Byte3=\{GUID[127:96]\}
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch10/p372_f0.png}
+\end{center}
 
 \subsection{池化 Entity 管理}
 
@@ -1967,10 +1910,10 @@ Hypervisor 虚拟化软件栈在拉起虚机时，应先为虚机创建独立的
 在 Host OS 为 Entity 分配资源后，Hypervisor 应完成如下功能以实现设备虚拟化：
 
 \begin{enumerate}[label=\arabic*.]
-\item 将 Entity 包装成一个设备给虚机使用，实现数据面直通、管理面接管。(1) Entity 的数据面直通虚机，包括资源空间访问、中断、设备功能数据流，虚机的宿主机无法访问Entity 数据面。
+\item 将 Entity 包装成一个设备给虚机使用，实现数据面直通、管理面接管。(1) Entity 的数据面直通虚机，包括资源空间访问、中断、设备功能数据流，虚机的宿主机无法
 \end{enumerate}
 
-
+访问 Entity 数据面。
 
 (2) Entity 的管理面由 Hypervisor 接管，对 Entity 的管理通过配置空间的访问来完成。
 
@@ -2063,7 +2006,7 @@ UB 定义了一系列的错误检测、处理、记录和上报的机制，支�
 \item C 类：此类错误的特征是设备级或端口级的公共资源发生错误。例如 UB Fabric 的物理拓扑损坏，通常可以上报错误事件，由 UBFM 进行处理。C 类错误可以进一步分为可纠正错误（Correctable Error）和不可纠正错误(Uncorrectable Error)两类：(1) 发生可纠正错误后可以自恢复，业务不会受到影响。(2) 发生不可纠正错误后无法自恢复，需要软件介入处理。不可纠正错误可进一步细分为
 \end{enumerate}
 
-Non-Fatal Uncorrectable Error（NFUE）和Fatal Uncorrectable Error（FUE），其中FUE造成的影响更大。不可纠正错误中的部分错误（具体错误详见附录D）可以通过配置寄存器设置为NFUE 或FUE。
+Non-Fatal Uncorrectable Error（NFUE）和 Fatal Uncorrectable Error（FUE），其中 FUE造成的影响更大。不可纠正错误中的部分错误（具体错误详见附录 D）可以通过配置寄存器设置为 NFUE 或 FUE。
 
 设备应提供自下而上的分层错误检测能力，并将检测到的错误对应到本规范定义的错误类别。
 
@@ -2082,25 +2025,25 @@ Non-Fatal Uncorrectable Error（NFUE）和Fatal Uncorrectable Error（FUE），�
 \textbf{错误编号} & \textbf{错误类型} & \textbf{错误含义} & \textbf{错误类别及行为} \\
 \hline
 \endhead
-A.1 & Unsupported\newline{}Opcode & SQE 中的Opcode 为非法值。 & A 类：通过CQE 上报错误，Status 为\newline{}0x01，Sub-Status=0x0。\newline{}若无法通过CQE 上报错误时，可退化\newline{}为上报B 类JFS Check Error。 \\
+A.1 & Unsupported\newline{}Opcode & SQE 中的Opcode 为非法值。 & A 类：通过CQE 上报错误，Status 为\newline{}0x01，Sub-\allowbreak{}Status=\allowbreak{}0x0。\newline{}若无法通过CQE 上报错误时，可退化\newline{}为上报B 类JFS Check Error。 \\
 \hline
-A.2.1 & Local Length\newline{}Error & SQE 或RQE 的Length 为非法值。 & A 类：通过CQE 上报错误，Status 为\newline{}0x02，Sub-Status=0x1。\newline{}若无法通过CQE 上报错误时，可退化\newline{}为上报B 类JFS Check Error 或JFR\newline{}Check Error。 \\
+A.2.1 & Local Length\newline{}Error & SQE 或RQE 的Length 为非法值。 & A 类：通过CQE 上报错误，Status 为\newline{}0x02，Sub-\allowbreak{}Status=\allowbreak{}0x1。\newline{}若无法通过CQE 上报错误时，可退化\newline{}为上报B 类JFS Check Error 或JFR\newline{}Check Error。 \\
 \hline
-A.2.2 & Local Access\newline{}Error & 本端的内存访问发生权限校验\newline{}错误。 & A 类：通过CQE 上报错误，Status 为\newline{}0x02，Sub-Status=0x2。 \\
+A.2.2 & Local Access\newline{}Error & 本端的内存访问发生权限校验\newline{}错误。 & A 类：通过CQE 上报错误，Status 为\newline{}0x02，Sub-\allowbreak{}Status=\allowbreak{}0x2。 \\
 \hline
-A.2.3 & Remote\newline{}Response\newline{}Length Error & Initiator 收到的Response 存在长\newline{}度错误。 & A 类：通过CQE 上报错误，Status 为\newline{}0x02，Sub-Status=0x3。 \\
+A.2.3 & Remote\newline{}Response\newline{}Length Error & Initiator 收到的Response 存在长\newline{}度错误。 & A 类：通过CQE 上报错误，Status 为\newline{}0x02，Sub-\allowbreak{}Status=\allowbreak{}0x3。 \\
 \hline
-A.2.4 & Local Data\newline{}Poison & 读取本端数据时发生内存Poison\newline{}错误或接收到的Poison 数据需要\newline{}写入本端内存。 & A 类：通过CQE 上报错误，Status 为\newline{}0x02，Sub-Status=0x4。 \\
+A.2.4 & Local Data\newline{}Poison & 读取本端数据时发生内存Poison\newline{}错误或接收到的Poison 数据需要\newline{}写入本端内存。 & A 类：通过CQE 上报错误，Status 为\newline{}0x02，Sub-\allowbreak{}Status=\allowbreak{}0x4。 \\
 \hline
-A.3.1 & Remote\newline{}Unsupported\newline{}Request & Initiator 收到Target 返回远端操\newline{}作请求的检查错误。\newline{}TAACK.\allowbreak{}RSPST=Target\newline{}Error(0x3)，\newline{}RSPINFO=Unsupported\newline{}Request(0x1)。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-Status=0x1。 \\
+A.3.1 & Remote\newline{}Unsupported\newline{}Request & Initiator 收到Target 返回远端操\newline{}作请求的检查错误。\newline{}TAACK.\allowbreak{}RSPST=\allowbreak{}Target\newline{}Error(0x3)，\newline{}RSPINFO=\allowbreak{}Unsupported\newline{}Request(\allowbreak{}0x1)。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-\allowbreak{}Status=\allowbreak{}0x1。 \\
 \hline
-A.3.2 & Remote\newline{}Access Abort & Initiator 收到Target 返回远端操\newline{}作请求的执行错误。\newline{}TAACK.\allowbreak{}RSPST=Target\newline{}Error(0x3)，RSPINFO= Remote\newline{}Abort(0x2)。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-Status=0x2。 \\
+A.3.2 & Remote\newline{}Access Abort & Initiator 收到Target 返回远端操\newline{}作请求的执行错误。\newline{}TAACK.\allowbreak{}RSPST=\allowbreak{}Target\newline{}Error(0x3)，RSPINFO= Remote\newline{}Abort(0x2)。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-\allowbreak{}Status=\allowbreak{}0x2。 \\
 \hline
-A.3.3 & Remote Data\newline{}Poison & Initiator 在读取远端数据时，在\newline{}Target 发生Poison 错误。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-Status=0x4。 \\
+A.3.3 & Remote Data\newline{}Poison & Initiator 在读取远端数据时，在\newline{}Target 发生Poison 错误。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-\allowbreak{}Status=\allowbreak{}0x4。 \\
 \hline
-A.4 & Transaction\newline{}Retry Counter\newline{}Exceeded & 事务层RNR 重传超过门限值。 & A 类：通过CQE 上报错误，Status 为\newline{}0x04，Sub-Status=0x0。 \\
+A.4 & Transaction\newline{}Retry Counter\newline{}Exceeded & 事务层RNR 重传超过门限值。 & A 类：通过CQE 上报错误，Status 为\newline{}0x04，Sub-\allowbreak{}Status=\allowbreak{}0x0。 \\
 \hline
-A.5 & Transaction\newline{}Ack Timeout & 事务应答超时。 & A 类：通过CQE 上报错误，Status 为\newline{}0x05，Sub-Status=0x0。 \\
+A.5 & Transaction\newline{}Ack Timeout & 事务应答超时。 & A 类：通过CQE 上报错误，Status 为\newline{}0x05，Sub-\allowbreak{}Status=\allowbreak{}0x0。 \\
 \hline
 \end{longtable}
 
@@ -2138,7 +2081,7 @@ A.5 & Transaction\newline{}Ack Timeout & 事务应答超时。 & A 类：通过C
 \hline
 \textbf{错误编号} & \textbf{错误类型} & \textbf{错误含义} & \textbf{错误类别及行为} \\
 \hline
-B.1.1 & JFS Check Error & JFS 校验错误。 & B 类：上报Jetty 级错误异步事\newline{}件，Event\_Type=0x1，\newline{}Sub\_Type=0x1。 \\
+B.1.1 & JFS Check Error & JFS 校验错误。 & B 类：上报Jetty 级错误异步事\newline{}件，Event\allowbreak{}\_Type=\allowbreak{}0x1，\newline{}Sub\allowbreak{}\_Type=\allowbreak{}0x1。 \\
 \hline
 \end{tabular}
 \end{center}
@@ -2150,17 +2093,17 @@ B.1.1 & JFS Check Error & JFS 校验错误。 & B 类：上报Jetty 级错误异
 \hline
 B.1.2 & RSVD & Reserved & - \\
 \hline
-B.1.3 & JFC Check Error & 1.JFC 校验错误。\newline{}2.JFC 发生Overflow。 & B 类：上报Jetty 级错误异步事\newline{}件，Event\_Type=0x1，\newline{}Sub\_Type=0x3。 \\
+B.1.3 & JFC Check Error & 1.JFC 校验错误。\newline{}2.JFC 发生Overflow。 & B 类：上报Jetty 级错误异步事\newline{}件，Event\allowbreak{}\_Type=\allowbreak{}0x1，\newline{}Sub\allowbreak{}\_Type=\allowbreak{}0x3。 \\
 \hline
 B.1.4 & RSVD & Reserved & - \\
 \hline
-B.2.1 & Transport Retry\newline{}Counter Exceeded\newline{}Error & 传输层重传超次。 & B 类：上报TP Channel 级错误\newline{}异步事件，Event\_Type=0x2，\newline{}Sub\_Type=0x1。 \\
+B.2.1 & Transport Retry\newline{}Counter Exceeded\newline{}Error & 传输层重传超次。 & B 类：上报TP Channel 级错误\newline{}异步事件，Event\allowbreak{}\_Type=\allowbreak{}0x2，\newline{}Sub\allowbreak{}\_Type=\allowbreak{}0x1。 \\
 \hline
-B.2.2 & Transport\newline{}Unexpected Opcode & TP Receiver 接收的数据包PSN\newline{}正确，但TPOpcode 不符合预期。\newline{}直接丢弃。 & B 类：上报TP Channel 级错误\newline{}异步事件，Event\_Type=0x2，\newline{}Sub\_Type=0x2。 \\
+B.2.2 & Transport\newline{}Unexpected Opcode & TP Receiver 接收的数据包PSN\newline{}正确，但TPOpcode 不符合预期。\newline{}直接丢弃。 & B 类：上报TP Channel 级错误\newline{}异步事件，Event\allowbreak{}\_Type=\allowbreak{}0x2，\newline{}Sub\allowbreak{}\_Type=\allowbreak{}0x2。 \\
 \hline
-B.2.3 & Transport PSN and\newline{}Transaction MSN\newline{}Mismatch & PSN 与MSN 不匹配。 & B 类：上报TP Channel 级错误\newline{}异步事件，Event\_Type=0x2，\newline{}Sub\_Type=0x3。 \\
+B.2.3 & Transport PSN and\newline{}Transaction MSN\newline{}Mismatch & PSN 与MSN 不匹配。 & B 类：上报TP Channel 级错误\newline{}异步事件，Event\allowbreak{}\_Type=\allowbreak{}0x2，\newline{}Sub\allowbreak{}\_Type=\allowbreak{}0x3。 \\
 \hline
-B.3 & Entity Level Error & 发生只能对应到Entity 的错误。 & B 类：上报Entity 级错误异步事\newline{}件，Event\_Type=0x3，\newline{}Sub\_Type=0x0。 \\
+B.3 & Entity Level Error & 发生只能对应到Entity 的错误。 & B 类：上报Entity 级错误异步事\newline{}件，Event\allowbreak{}\_Type=\allowbreak{}0x3，\newline{}Sub\allowbreak{}\_Type=\allowbreak{}0x0。 \\
 \hline
 \end{tabular}
 \end{center}

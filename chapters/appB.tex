@@ -49,12 +49,13 @@ UB 包格式根据数据链路层包头中的 CFG 域段值分成几种类型，
 
 各部分包头的颜色如下，除特殊说明外，适用于本节所有包格式：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/appB/p415_f0.png}
-\end{center}
+数据链路层包头（LPH）：定义详见 4.3.2.2.2 数据链路层 LPH 格式。
 
-和 B.4 节,CIPH 详见 11.5.2.3 安全扩展包头。事务层包头（TAH）：包括基础事务层包头 BTAH 以及各种扩展事务层包头，在各种场景以及语义下包括的扩展事务包头不一样，详见 7.2 事务层包头。
+网络层包头（NTH）：根据组网规模或通信对象可选 IP 包头，24-bit CNA 包头，16-bit CNA包头，详见 5.2 网络层包头。
+
+传输层包头（TPH）：根据传输层模式可选 RTPH，UTPH，CTPH，详见 6.2.1 节。
+
+UPIH（分为 32 bits 和 16 bits），EIDH（分为 256 bits 和 40 bits），定义详见 B.3和 B.4 节,CIPH 详见 11.5.2.3 安全扩展包头。事务层包头（TAH）：包括基础事务层包头 BTAH 以及各种扩展事务层包头，在各种场景以及语义下包括的扩展事务包头不一样，详见 7.2 事务层包头。
 
 注 1：在各种包格式中，对于 Pad，Reserved（或者 Rsvd）域段，在发送端用全 0 填充；接收侧忽略该域段值。
 
@@ -74,7 +75,7 @@ LPH.CFG==0 的包是数据链路层控制块。数据链路层控制块用于链
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=298pt]{figures/appB/p415_f1.png}
+\includegraphics[width=298pt]{figures/appB/p415_f0.png}
 \captionof{figure}{图B-2 基于 IP 的基本 UB 包格式}
 \end{center}
 

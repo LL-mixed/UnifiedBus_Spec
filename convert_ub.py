@@ -36,7 +36,7 @@ def is_cjk(ch):
     return bool(CJK.match(ch))
 
 _RUN_RE = re.compile(
-    r"[A-Za-z0-9]+(?:(?:\\_|[.\/*-])[A-Za-z0-9]+)*")
+    r"[A-Za-z0-9]+(?:(?:\\_|[.\/*\-,()\[\]=<>])[A-Za-z0-9]+)*")
 
 def _allowbreak_long(s):
     # s is already TeX-escaped. Long identifier-like runs (visible length
@@ -48,7 +48,7 @@ def _allowbreak_long(s):
         if len(g) - g.count("\\_") < 11:
             return g
         g = g.replace("\\_", "\\allowbreak{}\\_")
-        for sep in (".", "/", "-", "*"):
+        for sep in (".", "/", "-", "*", ",", "(", ")", "[", "]", "=", "<", ">"):
             g = g.replace(sep, sep + "\\allowbreak{}")
         return g
     return _RUN_RE.sub(fix, s)
@@ -293,6 +293,49 @@ def is_mathy(L):
             return True
     return False
 
+def _math_glyphs(t):
+    return sum(1 for c in t if 0xE000 <= ord(c) <= 0xF8FF)
+
+_LONG_TOKEN = re.compile(r"[A-Za-z0-9_\.\[\]{}<>=,()\-]{25,}")
+
+def is_prose(L):
+    """Body prose line: some Chinese text, not dominated by formula glyphs.
+
+    Lines carrying inline formulas have PUA glyphs or U+FFFD in the text
+    layer; they cannot be reproduced as plain text, so they stay figures.
+    """
+    t = L["text"]
+    if not t.strip():
+        return False
+    cjk = sum(1 for c in t if is_cjk(c))
+    if cjk == 0:
+        return False
+    bad = _math_glyphs(t) + 20 * t.count("\ufffd")
+    if bad > 2 or bad > 0.06 * len(t):
+        return False
+    # formula/identifier lines stay figures: very long ASCII runs make
+    # unbreakable overfull lines once turned into text
+    if _LONG_TOKEN.search(t):
+        return False
+    # formula-heavy lines stay figures: stray math glyphs and repeated
+    # operators make the extracted word order meaningless and unbreakable
+    if any(c in t for c in "\u22ef\u2219\u2211\u220f\u221a\u2264\u2265\u2260\u2192\u2190\u2297\u00b7"):
+        return False
+    if t.count("=") + t.count("^") >= 3 or t.count("+") >= 5:
+        return False
+    if cjk < 4 and is_mathy(L):
+        return False
+    return True
+
+def _in_drawing_box(L, draws):
+    for (y0, y1, x0, x1, a) in draws:
+        if a < 400:
+            continue
+        if y0 - 3 <= L["y0"] and L["y1"] <= y1 + 3 \
+                and x0 - 3 <= L["x0"] and L["x1"] <= x1 + 3:
+            return True
+    return False
+
 def line_runs(L):
     runs = []
     prev = None
@@ -431,8 +474,18 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
                 continue
         bx = (50 <= L["x0"] <= 62) or (74 <= L["x0"] <= 82) or \
              (96 <= L["x0"] <= 104) or (135 <= L["x0"] <= 146)
-        if bx and not is_mathy(L) and not RE_LABELS.match(t) \
-                and not _is_labelrow(L, lines, draws):
+        if bx and not RE_LABELS.match(t) and not _is_labelrow(L, lines, draws) \
+                and not _in_drawing_box(L, draws):
+            if is_prose(L):
+                nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
+                continue
+            # short plain ASCII lines are still body text; long unbreakable
+            # identifier/formula runs become figures (they cannot be typeset
+            # as flowing text without overfull lines)
+            if not is_mathy(L) and not _LONG_TOKEN.search(t):
+                nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
+                continue
+        if L["x0"] < 170 and is_prose(L) and not _in_drawing_box(L, draws):
             nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
             continue
         nodes.append(Elem(L["y0"], L["x0"], "mat", L=L, y1=L["y1"]))
@@ -1064,6 +1117,10 @@ def render_page(page, doc, key, pno, stats):
                         any(152 <= Q["x0"] <= 164 for Q in cur_para)
                         or 130 <= cur_para[-1]["x0"] <= 146):
                     cont = True
+                elif payload.x < 170 and cur_para:
+                    last = cur_para[-1]["text"].rstrip()
+                    if last and last[-1] not in "\u3002\uff1b\uff1a\uff01\uff1f":
+                        cont = True
             if cont:
                 cur_para.append(payload.L)
                 cur_para_y1 = payload.y1

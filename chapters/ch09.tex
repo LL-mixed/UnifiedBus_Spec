@@ -112,7 +112,7 @@ MEM\_ATTR & 4 & Memory Attribute，内存属性覆盖值。\newline{}如果MEM\a
 \hline
 MEM\_ATTR\_S\newline{}EL & 1 & Memory Attribute Select，指示Memory attribute 选择机制。\newline{}1'b0：使用当前处理的内存访问请求提供的内存属性；\newline{}1'b1：使用TECTE.\allowbreak{}MEM\allowbreak{}\_ATTR 提供的属性。 \\
 \hline
-SECURE\_SEL & 2 & Secure Select，指示Secure 属性的选择机制。\newline{}2'b00\textasciitilde{}2'b01：使用当前处理的内存访问请求提供的Non-secure\newline{}attribute。\newline{}2'b10\textasciitilde{}2'b11：使用本域段配置的值来选择Secure 属性，\newline{}SECURE\_SEL[0]含义如下：\newline{}●1'b0：Secure；\newline{}●1'b1：Non-secure。 \\
+SECURE\_SEL & 2 & Secure Select，指示Secure 属性的选择机制。\newline{}2'b00\textasciitilde{}2'b01：使用当前处理的内存访问请求提供的Non-secure\newline{}attribute。\newline{}2'b10\textasciitilde{}2'b11：使用本域段配置的值来选择Secure 属性，\newline{}SECURE\allowbreak{}\_SEL[\allowbreak{}0]含义如下：\newline{}●1'b0：Secure；\newline{}●1'b1：Non-secure。 \\
 \hline
 \end{tabular}
 \end{center}
@@ -144,7 +144,7 @@ TCT\_NUM & 5 & TCT Number，表示TCT\_PTR 所指向的TCTE 数量，具体为\n
 \hline
 TCT\_PTR & 46 & TCT Pointer，Stage 1 对应的TCT 信息所在位置指针，该域段为地\newline{}址指针的TCT\_PTR[51:6]。默认地址64 Bytes 对齐。\newline{}如果Stage 1 未启用，则该域段被忽略。\newline{}如果启用Stage 2，若该域段表示Intermediate Physical Address\newline{}（IPA），则该域段范围不能超过Intermediate Physical Address Size\newline{}（IPAS），若该域段表示Physical Address（PA），则其范围不能\newline{}超过Physical Address Size（PAS）。\textcolor{ubc0}{若超出取值范围，则上报}\newline{}\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOKENID 事件。} \\
 \hline
-TCT\_FMT & 2 & TCT Format，UMMU 上下文查找启用时，所用的TCT 的组织形式。\newline{}2'b00：线性TCT，使用TokenID[TECTE.\allowbreak{}TCT\allowbreak{}\_NUM-\allowbreak{}1:0]进行索引；\newline{}2'b01：两级TCT，其中L2 TCT 所包含表项数量为64；\newline{}2'b10\textasciitilde{}2'b11：保留。\newline{}当支持并启用多个TokenID 时，支持的范围为2-220 个TokenID。\newline{}若Stage 1 未启用，则该域段被忽略\textcolor{ubc0}{，如果当前处理的内存访问请}\newline{}\textcolor{ubc0}{求携带TokenID，则该事务将被终止，并上报E\allowbreak{}\_BAD\allowbreak{}\_TOKENID 事}\newline{}\textcolor{ubc0}{件}。 \\
+TCT\_FMT & 2 & TCT Format，UMMU 上下文查找启用时，所用的TCT 的组织形式。\newline{}2'b00：线性TCT，使用TokenID[\allowbreak{}TECTE.\allowbreak{}TCT\allowbreak{}\_NUM-\allowbreak{}1:0]进行索引；\newline{}2'b01：两级TCT，其中L2 TCT 所包含表项数量为64；\newline{}2'b10\textasciitilde{}2'b11：保留。\newline{}当支持并启用多个TokenID 时，支持的范围为2-220 个TokenID。\newline{}若Stage 1 未启用，则该域段被忽略\textcolor{ubc0}{，如果当前处理的内存访问请}\newline{}\textcolor{ubc0}{求携带TokenID，则该事务将被终止，并上报E\allowbreak{}\_BAD\allowbreak{}\_TOKENID 事}\newline{}\textcolor{ubc0}{件}。 \\
 \hline
 TCT\allowbreak{}\_STALL\allowbreak{}\_E\newline{}N & 1 & TCT Stall Enable，表示当芯片支持Stall 能力时，是否启用事件上\newline{}报。\newline{}1'b0：不启用事件上报；\newline{}1'b1：启用事件上报。 \\
 \hline
@@ -192,9 +192,9 @@ S\_S2\_SL & 2 & Secure Stage 2 Starting Level，表示安全态Stage 2 地址转
 \hline
 S\_S2\_TG & 2 & Secure Stage 2 Translation Granule，表示安全态Stage 2 地址转\newline{}换表的转换粒度。\newline{}注1：具体取值对应的转换粒度协议不做定义，由系统架构定义。\newline{}注2：当Stage 2 未启用时，该域段保留。 \\
 \hline
-NS\_S2\_MATT & 48 & Non-Secure Stage 2 MATT，表示非安全态Stage 2 地址转换表入口\newline{}地址，本域段为NS\_S2\_MATT[51:4]。默认地址16 Bytes 对齐。\newline{}当Stage 2 未启用时，该域段保留。 \\
+NS\_S2\_MATT & 48 & Non-Secure Stage 2 MATT，表示非安全态Stage 2 地址转换表入口\newline{}地址，本域段为NS\allowbreak{}\_S2\allowbreak{}\_MATT[\allowbreak{}51:4]。默认地址16 Bytes 对齐。\newline{}当Stage 2 未启用时，该域段保留。 \\
 \hline
-S\_S2\_MATT & 48 & Secure Stage 2 MATT，表示安全态Stage 2 地址转换表入口地址，\newline{}本域段为S\_S2\_MATT[51:4]。默认地址16 Bytes 对齐。\newline{}当Stage 2 未启用时，该域段保留。 \\
+S\_S2\_MATT & 48 & Secure Stage 2 MATT，表示安全态Stage 2 地址转换表入口地址，\newline{}本域段为S\allowbreak{}\_S2\allowbreak{}\_MATT[\allowbreak{}51:4]。默认地址16 Bytes 对齐。\newline{}当Stage 2 未启用时，该域段保留。 \\
 \hline
 MTMC\_PTR & 40 & Memory Traffic Monitoring Context Pointer，本域段为MTMC\_PTR\newline{}[51:12]。默认地址4KB 对齐。 \\
 \hline
@@ -334,7 +334,7 @@ MATTR1 & 32 & Memory Attribute 1\newline{}Memory 属性1，指示查得页表的
 使用两级 TCT 的 UMMU 上下文查找流程如图 9-8 所示：
 
 \begin{enumerate}[label=\arabic*.]
-\item 首先使用 TokenID[TCT\_NUM-1:6] 作为索引对 L1 TCT 进行查找，从命中的表项（即 L1 TCT Descriptor）中获得 L2 TCT 的基地址；
+\item 首先使用 TokenID[\allowbreak{}TCT\allowbreak{}\_NUM-\allowbreak{}1:6] 作为索引对 L1 TCT 进行查找，从命中的表项（即 L1 TCT Descriptor）中获得 L2 TCT 的基地址；
 \item 再使用 TokenID[5:0]作为索引对 L2 TCT 进行查找，从命中的表项（即 L2 TCTE）中获得上下文信息。
 \end{enumerate}
 
@@ -537,7 +537,7 @@ Permission & 6 & 指示当前UMAPTE 指示的地址范围支持的访问类型�
 \hline
 Base & 48 & 表示该UMAPTE 对应地址范围的起始地址。 \\
 \hline
-TOKEN\_CHK & 1 & Token Check，指示是否需要做访问凭据校验：\newline{}1'b0：不需要做访问凭据校验；\newline{}1'b1：需要做访问凭据校验。\newline{}\textcolor{ubc0}{若TOKEN\_CHK=1’b1 且访问凭据校验失败，则本次内存访问将被终止，}\newline{}\textcolor{ubc0}{并上报E\allowbreak{}\_P\allowbreak{}\_PERMISSION 事件。} \\
+TOKEN\_CHK & 1 & Token Check，指示是否需要做访问凭据校验：\newline{}1'b0：不需要做访问凭据校验；\newline{}1'b1：需要做访问凭据校验。\newline{}\textcolor{ubc0}{若TOKEN\allowbreak{}\_CHK=\allowbreak{}1’b1 且访问凭据校验失败，则本次内存访问将被终止，}\newline{}\textcolor{ubc0}{并上报E\allowbreak{}\_P\allowbreak{}\_PERMISSION 事件。} \\
 \hline
 Limit & 48 & 表示该UMAPTE 对应地址范围的地址上限。\textcolor{ubc0}{若本次访存请求的UBA 不}\newline{}\textcolor{ubc0}{在[Base,Limit]区间内时，则本次内存访问将被终止，并上报}\newline{}\textcolor{ubc0}{E\allowbreak{}\_P\allowbreak{}\_PERMISSION 事件。} \\
 \hline
@@ -557,57 +557,39 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 以 4KB 粒度为例，权限查找流程如图 9-20 所示，具体如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item 从 TCTE 中获得 L0 MAPT 基地址（见 TCTE.\allowbreak{}MAPT\allowbreak{}\_BBA），以 UBA[47:39]为索引，获得对应的 L0 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L0 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进行校验。
+\item 从 TCTE 中获得 L0 MAPT 基地址（见 TCTE.\allowbreak{}MAPT\allowbreak{}\_BBA），以 UBA[47:39]为索引，获得对应的 L0 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L0 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进
 \end{enumerate}
 
+行校验。
 
-
-(2) 若 UBA 未落入 L0 MAPTE 的 UBA 范围，且当前 L0 MAPTE 包含 L1 MAPT 基地址相关信息（由L0 MAPTE.T 决定），则UMMU 将对L1 MAPT 进行查找。
-
-
-
-(3) 若 UBA 未落入 L0 MAPTE 的 UBA 范围，且当前 L0 MAPTE 不包含 L1 MAPT 基地址相关
-
-信息（由L0 MAPTE.T 决定），则此次内存访问未通过权限校验，UMMU 将终止当前的内存访问。
+(2) 若 UBA 未落入 L0 MAPTE 的 UBA 范围，且当前 L0 MAPTE 包含 L1 MAPT 基地址相关信息（由 L0 MAPTE.T 决定），则 UMMU 将对 L1 MAPT 进行查找。(3) 若 UBA 未落入 L0 MAPTE 的 UBA 范围，且当前 L0 MAPTE 不包含 L1 MAPT 基地址相关信息（由 L0 MAPTE.T 决定），则此次内存访问未通过权限校验，UMMU 将终止当前的内存访问。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item 根据 L0 MAPTE 提供的信息获得 L1 MAPT 基地址，以 UBA[38:30]为索引，获得对应的 L1 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L1 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进行校验。
+\item 根据 L0 MAPTE 提供的信息获得 L1 MAPT 基地址，以 UBA[38:30]为索引，获得对应的 L1 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L1 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进
 \end{enumerate}
 
+行校验。
 
-
-(2) 若 UBA 未落入 L1 MAPTE 的 UBA 范围，且当前 L1 MAPTE 包含 L2 MAPT 基地址相关信息（由L1 MAPTE.T 决定），则UMMU 将对L2 MAPT 进行查找。
-
-
-
-(3) 若 UBA 未落入 L1 MAPTE 的 UBA 范围，且当前 L1 MAPTE 不包含 L2 MAPT 基地址相关
-
-信息（由L1 MAPTE.T 决定），则此次内存访问未通过权限校验，UMMU 将终止当前的内存访问。
+(2) 若 UBA 未落入 L1 MAPTE 的 UBA 范围，且当前 L1 MAPTE 包含 L2 MAPT 基地址相关信息（由 L1 MAPTE.T 决定），则 UMMU 将对 L2 MAPT 进行查找。(3) 若 UBA 未落入 L1 MAPTE 的 UBA 范围，且当前 L1 MAPTE 不包含 L2 MAPT 基地址相关信息（由 L1 MAPTE.T 决定），则此次内存访问未通过权限校验，UMMU 将终止当前的内存访问。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
-\item 根据 L1 MAPTE 提供的信息获得 L2 MAPT 基地址，以 UBA[29:21]为索引，获得对应的 L2 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L2 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进行校验。
+\item 根据 L1 MAPTE 提供的信息获得 L2 MAPT 基地址，以 UBA[29:21]为索引，获得对应的 L2 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L2 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进
 \end{enumerate}
 
+行校验。
 
-
-(2) 若 UBA 未落入 L2 MAPTE 的 UBA 范围，且当前 L2 MAPTE 包含 L3 MAPT 基地址相关信息（由L2 MAPTE.T 决定），则UMMU 将对L3 MAPT 进行查找。
-
-
-
-(3) 若 UBA 未落入 L2 MAPTE 的 UBA 范围，且当前 L2 MAPTE 不包含 L3 MAPT 基地址相关
-
-信息（由L2 MAPTE.T 决定），则此次内存访问未通过权限校验，UMMU 将终止当前的内存访问。
+(2) 若 UBA 未落入 L2 MAPTE 的 UBA 范围，且当前 L2 MAPTE 包含 L3 MAPT 基地址相关信息（由 L2 MAPTE.T 决定），则 UMMU 将对 L3 MAPT 进行查找。(3) 若 UBA 未落入 L2 MAPTE 的 UBA 范围，且当前 L2 MAPTE 不包含 L3 MAPT 基地址相关信息（由 L2 MAPTE.T 决定），则此次内存访问未通过权限校验，UMMU 将终止当前的内存访问。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
-\item 根据 L2 MAPTE 提供的信息获得 L3 MAPT 基地址，以 UBA[20:12]为索引，获得对应的 L3 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L3 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进行校验。
+\item 根据 L2 MAPTE 提供的信息获得 L3 MAPT 基地址，以 UBA[20:12]为索引，获得对应的 L3 MAPTE，执行以下步骤：(1) 若 UBA 落入当前 L3 MAPTE 的 UBA 范围，则 UMMU 将获取表项中其它权限信息，继续进
 \end{enumerate}
 
+行校验。
 
-
-(2) 若 UBA 未落入 L3 MAPTE 的 UBA 范围，则此次内存访问未通过权限校验，UMMU 将终止
+(2) 若 UBA 未落入 L3 MAPTE 的 UBA 范围，则此次内存访问未通过权限校验，UMMU 将终止当前的内存访问。
 
 \begin{center}
 \vspace{2pt}
@@ -691,7 +673,7 @@ Next\allowbreak{}\_Level\allowbreak{}\_Index & 16 & 表示下一级MAPT 所在MA
 \hline
 \textbf{域段名称} & \textbf{位宽（\textbf{Bits}）} & \textbf{描述} \\
 \hline
-TOKEN\_CHK & 1 & Token Check，指示是否需要做访问凭据校验：\newline{}1'b0：不需要做访问凭据校验；\newline{}1'b1：需要做访问凭据校验。\newline{}\textcolor{ubc0}{若TOKEN\_CHK=1’b1 且访问凭据校验失败，则本次内存访问将被}\newline{}\textcolor{ubc0}{终止，并上报E\allowbreak{}\_P\allowbreak{}\_PERMISSION 事件。} \\
+TOKEN\_CHK & 1 & Token Check，指示是否需要做访问凭据校验：\newline{}1'b0：不需要做访问凭据校验；\newline{}1'b1：需要做访问凭据校验。\newline{}\textcolor{ubc0}{若TOKEN\allowbreak{}\_CHK=\allowbreak{}1’b1 且访问凭据校验失败，则本次内存访问将被}\newline{}\textcolor{ubc0}{终止，并上报E\allowbreak{}\_P\allowbreak{}\_PERMISSION 事件。} \\
 \hline
 Base & 48 & Range table 权限地址范围的Base 地址信息（4KB 粒度）：\newline{}Level 0 查表时，base[38:0]有效；\newline{}Level 1 查表时，base[29:0]有效；\newline{}Level 2 查表时，base[20:0]有效；\newline{}Level 3 查表时，base[11:0]有效；\newline{}Range table 权限地址范围的Base 地址信息（2MB 粒度）：\newline{}Level 0 查表时，base[38:0]有效；\newline{}Level 1 查表时，base[29:0]有效；\newline{}Level 2 查表时，base[20:0]有效；\newline{}无Level 3。 \\
 \hline
@@ -730,23 +712,39 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 注：在一般场景下，当 MAPTE 中的 TokenValue 发生修改时，需要由软件对 UMMU 下发无效化命令，避免过期 Permission Lookaside Buffer（PLB）表项影响权限校验流程的正确性。Positive PLB 特性要求 UMMU 在基于 PLB 表项进行 TokenValue校验不通过时，追加权限查找流程以保证正确性。这一特性允许 MAPTE 中的 TokenValue 发生修改时，软件无需下发无效化命令。相关流程的伪代码如下所示：
 
-\textcolor{ubc1}{\textbf{if}} (PLB 命中 )\{得到 TokenValue;
+\textcolor{ubc1}{\textbf{if}} (PLB 命中 )\{得到 TokenValue; \textcolor{ubc1}{\textbf{if}} (TokenValue 匹配 )通过 TokenValue 校验 ;
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=166pt]{figures/ch09/p326_f0.png}
+\includegraphics[width=30pt]{figures/ch09/p326_f0.png}
+\end{center}
+
+无效对应 PLB;通过权限查找获取 MAPTE; \textcolor{ubc1}{\textbf{if}} (TokenValue 匹配 )通过 TokenValue 校验 ;
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=27pt]{figures/ch09/p326_f1.png}
+\end{center}
+
+权限校验未通过 ;
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=13pt]{figures/ch09/p326_f2.png}
 \end{center}
 
 \}
 
 \textcolor{ubc1}{\textbf{else}}\{
 
-通过权限查找获取 MAPTE;
+通过权限查找获取 MAPTE; \textcolor{ubc1}{\textbf{if}} (TokenValue 匹配)通过 TokenValue 校验 ;
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=132pt]{figures/ch09/p326_f1.png}
+\includegraphics[width=28pt]{figures/ch09/p326_f3.png}
 \end{center}
+
+权限校验未通过 ;
 
 \}
 
@@ -853,10 +851,7 @@ L0 Page Table 中可能包含的表项类型有：
 \includegraphics[width=359pt]{figures/ch09/p328_f1.png}
 \end{center}
 
-\begin{center}\small 图9-28 L0 Page Table 查找结果为L0 PTRE 时，UB Decoder 转换流程\end{center}
-\addcontentsline{lof}{figure}{图9-28 L0 Page Table 查找结果为L0 PTRE 时，UB Decoder 转换流程}
-
-L0 PTE 和 L0 PTRE 均包含 L1 Page Table 的基地址。对于以下场景，UB Decoder 需要继续查找 L1 Page Table。
+图\textbf{9-28} L0 Page Table 查找结果为 L0 PTRE 时，UB Decoder 转换流程L0 PTE 和 L0 PTRE 均包含 L1 Page Table 的基地址。对于以下场景，UB Decoder 需要继续查找 L1 Page Table。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item L0 Page Table 查找结果为L0 PTE 时，需要使用PA[31:20]查找L1 Page Table。
@@ -867,4 +862,4 @@ L0 PTE 和 L0 PTRE 均包含 L1 Page Table 的基地址。对于以下场景，U
 
 以 PA 为索引所命中的 L0 PTRE 或 L1 PTE 中，均包含了发起内存访问所需的信息，其中 UBA 需要结合 UBA\_BASE 域段和 PA 计算得出。其计算规则如下：
 
-UBA=UBA\_BASE:12’b0+29’b0:PA[34:0]
+UBA=\allowbreak{}UBA\allowbreak{}\_BASE:12’b0+29’b0:PA[34:0]

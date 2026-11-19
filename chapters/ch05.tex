@@ -68,11 +68,18 @@ Mgmt & 1 & LPH.CFG == 6：UBFM 特权比特\textcolor{ubc0}{，,} UBFM 发出的
 \includegraphics[width=0.95\textwidth]{figures/ch05/p157_f0.png}
 \end{center}
 
-\subsection{基于 24-bit CNA 地址格式的包头}
+域段名位宽\textbf{(bit)}描述
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch05/p157_f1.png}
+\end{center}
+
+\subsection{基于 24-bit CNA 地址格式的包头}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p157_f2.png}
 \captionof{figure}{图5-3 基于 24-bit CNA 地址格式的网络层包头}
 \end{center}
 
@@ -104,16 +111,36 @@ SL & 4 & Service Level\textcolor{ubc0}{, ，}服务优先级\textcolor{ubc0}{，
 \includegraphics[width=0.95\textwidth]{figures/ch05/p158_f0.png}
 \end{center}
 
-\subsection{基于 IP 地址格式的包头}
+域段名位宽\textbf{(bit)}描述
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch05/p158_f1.png}
 \end{center}
 
+Next Layer Protocol，指示 NTH 包头后续的数据包格式3'b000：为 CTPH；
+
+3'b010：为 RTPH；
+
+\textcolor{ubc0}{3'b100：为 TAH；}
+
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch05/p158_f2.png}
+\includegraphics[width=222pt]{figures/ch05/p158_f2.png}
+\end{center}
+
+Others\textcolor{ubc0}{：:} Reserved\textcolor{ubc0}{。}
+
+\subsection{基于 IP 地址格式的包头}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p158_f3.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p158_f4.png}
 \captionof{figure}{图5-4 基于 IP 地址格式的网络层包头}
 \end{center}
 
@@ -218,8 +245,8 @@ Checksum & 设置为0 \\
 UB 网络支持\textcolor{ubc0}{32-bit/}128-bit\textcolor{ubc0}{/32-\allowbreak{}bit/\allowbreak{}24-\allowbreak{}bit/\allowbreak{}16-\allowbreak{}bit} 网络地址，如上图所示，共享一个端口的多个 Entity可按需使用同一个网络地址，UB 链路上传输的数据包可以携带完整的网络地址格式，也支持携带简短网络地址（CNA）格式，例如：
 
 \begin{enumerate}[label=\arabic*.]
-\item 可使用完整的 32-\allowbreak{}bit/\allowbreak{}128-\allowbreak{}bit 网络地址作为 IP 地址在 Domain 内或跨 Domain 通信，例如LPH.CFG=3/4 类型数据包（见 B.2 节）。
-\item 可使用 16-bit 或 24-bit 简短网络地址在 Domain 内通信，例如 LPH.CFG=6/7/9 类型数据包（见B.2 节）。
+\item 可使用完整的 32-\allowbreak{}bit/\allowbreak{}128-\allowbreak{}bit 网络地址作为 IP 地址在 Domain 内或跨 Domain 通信，例如LPH.\allowbreak{}CFG=\allowbreak{}3/\allowbreak{}4 类型数据包（见 B.2 节）。
+\item 可使用 16-bit 或 24-bit 简短网络地址在 Domain 内通信，例如 LPH.\allowbreak{}CFG=\allowbreak{}6/\allowbreak{}7/\allowbreak{}9 类型数据包（见B.2 节）。
 \end{enumerate}
 
 网络地址支持分配给 UB Controller 及其端口使用，也支持分配给 UB Switch 使用，表示其在互连拓扑中的位置。分配给 UB Controller 使用的简短网络地址称为 Primary CNA，分配给 UB Controller 端口使用的简短网络地址称为 Port CNA。
@@ -302,7 +329,7 @@ NPI 域段长度为 25 bits，高 1-bit Permission 是权限位，24-bit ID 代�
 \begin{enumerate}[label=\arabic*.]
 \item 不同 ID 标识的分区间通信隔离。
 \item 相同 ID 标识的分区需要进一步通过权限位进行是否可互通的判断，权限位为 0 代表 high 权限，为 1 代表 low 权限。具有 high-high 权限以及 high-low 权限的 UB Controller 之间可以互相通信，具有 low-low 权限的 UB Controller 之间无法互相通信。
-\item ID 值为 0 表示无效值，UB Controller 在没有被配置有效 NPI 前，禁止发送 LPH.CFG=3/4 的 IP数据包。
+\item ID 值为 0 表示无效值，UB Controller 在没有被配置有效 NPI 前，禁止发送 LPH.\allowbreak{}CFG=\allowbreak{}3/\allowbreak{}4 的 IP数据包。
 \item ID 值为 1 表示默认分区。
 \end{enumerate}
 
@@ -318,20 +345,18 @@ UB Controller 应支持 NPI 的可信配置和防仿冒。发送端发送数据�
 
 \begin{enumerate}[label=\arabic*.]
 \item 严格模式（Mode-S）：UB Controller 不信任软件栈的网络接口设备。(1) 基于一个 Entity 创建的多个网络接口设备（包括子接口设备）都属于且仅属于一个 NPI。(2) 发送数据包时，NPI A 被封装在包头中，UB Controller 只允许发送携带 NPI A 的数据包。(3) 接收数据包时，UB Controller 进行 NPI 的检查，检查不通过则丢包。
-\item 宽松模式（Mode-L）：UB Controller 信任软件栈的网络接口设备。(1) 基于一个 Entity 创建的多个网络接口设备可以属于不同的 NPI，每个网络接口设备属于且仅属于一个NPI。
+\item 宽松模式（Mode-L）：UB Controller 信任软件栈的网络接口设备。(1) 基于一个 Entity 创建的多个网络接口设备可以属于不同的 NPI，每个网络接口设备属于且仅
 \end{enumerate}
 
+属于一个 NPI。
 
-
-(2) 发送数据包时，对应网络接口设备的 NPI 被封装在包头中。(3) 接收数据包时由对应的网络接口设备进行 NPI 检查，检查不通过则丢包。UB Controller 可辅助进行NPI 过滤，丢弃NPI 非法的数据包，拦截拒绝服务攻击。
-
-
+(2) 发送数据包时，对应网络接口设备的 NPI 被封装在包头中。(3) 接收数据包时由对应的网络接口设备进行 NPI 检查，检查不通过则丢包。UB Controller 可辅助进行 NPI 过滤，丢弃 NPI 非法的数据包，拦截拒绝服务攻击。
 
 \subsubsection{UB Switch 的网络隔离}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=445pt]{figures/ch05/p163_f3.png}
+\includegraphics[width=445pt]{figures/ch05/p163_f1.png}
 \captionof{figure}{图5-10 UB Switch 的网络隔离}
 \end{center}
 
@@ -377,13 +402,9 @@ UB Controller 和 UB Switch 可支持包括 Confined Active Queue Management（C
 \item 0：未启用。
 \end{itemize}
 
-− Hint：发送端 UB Controller 请求增加的带宽，单位可由厂商自定义，UB Controller 和 UB Switch应保持一致。
+− Hint：发送端 UB Controller 请求增加的带宽，单位可由厂商自定义，UB Controller 和 UB Switch应保持一致。− I：请求确认，UB Switch 的可用带宽若满足请求增加的带宽要求则 I 位置 1，否则置 0。− C：拥塞标记位，若数据包到达时存在拥塞，则 C 位置 1。− Loc：表示拥塞发生的位置，用于辅助发送端 UB Controller 的发送控制，1：接收端边缘 UB Switch；
 
-
-
-− I：请求确认，UB Switch 的可用带宽若满足请求增加的带宽要求则 I 位置 1，否则置 0。− C：拥塞标记位，若数据包到达时存在拥塞，则 C 位置 1。− Loc：表示拥塞发生的位置，用于辅助发送端 UB Controller 的发送控制，1：接收端边缘 UB Switch； 0：中间UB Switch。
-
-
+0：中间 UB Switch。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -422,7 +443,7 @@ Timestamp：发送端 UB Controller 填写的时间戳，UB Switch 可不感知�
 \item 拥塞检测和标记UB Switch 应支持根据出端口的拥塞状态对发送的数据包打上 FECN 标记。(1) 若 FECN 为不可标记，则不可对数据包进行 FECN 标记，无论是否存在拥塞。(2) 若 FECN 为可标记，当本节点的拥塞程度高于数据包携带的标记时，则对数据包进行 FECN
 \end{enumerate}
 
-和Loc 重新标记，反之则不更改标记，将网络路径上最拥塞位置的拥塞状态传递到目的端。
+和 Loc 重新标记，反之则不更改标记，将网络路径上最拥塞位置的拥塞状态传递到目的端。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -460,8 +481,8 @@ CAQM 是一种主动队列管理方案，支持拥塞标记和发送带宽增量
 UB Controller 或 UB Switch 在发送数据包时生成 ICRC 并添加到数据包中，在接收到数据包后进行ICRC 校验，若校验不通过则丢弃数据包。32-bit ICRC 域段位于数据包的尾部，提供端到端保护，覆盖数据包中不可被改变的域段：
 
 \begin{enumerate}[label=\arabic*.]
-\item LPH.CFG=3/4 的数据包，覆盖范围从 IP 头开始；
-\item LPH.CFG=6/7 的数据包，覆盖范围从 NTH 开始；
+\item LPH.\allowbreak{}CFG=\allowbreak{}3/\allowbreak{}4 的数据包，覆盖范围从 IP 头开始；
+\item LPH.\allowbreak{}CFG=\allowbreak{}6/\allowbreak{}7 的数据包，覆盖范围从 NTH 开始；
 \end{enumerate}
 
 ICRC 计算原则如下：
@@ -490,11 +511,21 @@ UB Controller 和 UB Switch 支持的最大数据包长度应大于等于数据�
 
 \subsubsection{可靠重路由机制概述}
 
-\textcolor{ubc0}{当 UBPU 端口检测到断链（LinkUp==1’b0），且 UBPU 启用可靠重路由功能时，触发 UBPU 通过备用}\textcolor{ubc0}{路径进行重路由。故障链路的接收端通过备用路径发送 ReliableRerouting\allowbreak{}\_LastAckMsg （ Reliable} \textcolor{ubc0}{Rerouting Last Acknowledgement Message}
+\textcolor{ubc0}{当 UBPU 端口检测到断链（LinkUp==1’b0），且 UBPU 启用可靠重路由功能时，触发 UBPU 通过备用}
 
-UBPU UBPU）到对端；对端根据
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p168_f1.png}
+\end{center}
 
-\textcolor{ubc0}{ReliableRerouting\allowbreak{}\_LastAckMsg 中携带的信息确定重路由数据在 Retry Buffer 中的起始位置，并在读取}\textcolor{ubc0}{Retry Buffer 中的数据后进行重路由。}
+\textcolor{ubc0}{Rerouting Last Acknowledgement Message}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p168_f2.png}
+\end{center}
+
+\textcolor{ubc0}{Retry Buffer 中的数据后进行重路由。}
 
 \subsubsection{可靠重路由 Retry Buffer 管理}
 
@@ -521,31 +552,69 @@ UBPU UBPU）到对端；对端根据
 \textcolor{ubc0}{如图 5-17 所示，当 UBPU 0 Port0 与 UBPU 2 Port0 之间的链路发生故障，UBPU 0 向 UBPU 2 数据}\textcolor{ubc0}{发送方向的可靠重路由流程如下：}
 
 \begin{enumerate}[label=\arabic*.]
-\item UBPU 2 Port0 检测到端口 RX 方向断链，将状态上报至上层处理单元，上层处理单元根据上报\textcolor{ubc0}{状态的端口 ID，查内部表项获取故障链路对端 UBPU CNA（即 UBPU 0 CNA），并读取断链端}\textcolor{ubc0}{口的 RcvPtr\allowbreak{}\_Packet ，生成 ReliableRerouting \_LastAckMsg 。 ReliableRerouting\allowbreak{}\_LastAckMsg}\textcolor{ubc0}{详细格式见 5.3.9.5 节；}
+\item UBPU 2 Port0 检测到端口 RX 方向断链，将状态上报至上层处理单元，上层处理单元根据上报\textcolor{ubc0}{状态的端口 ID，查内部表项获取故障链路对端 UBPU CNA（即 UBPU 0 CNA），并读取断链端}
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p170_f1.png}
+\end{center}
+
+\textcolor{ubc0}{详细格式见 5.3.9.5 节；}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{1}
 \item UBPU 2 的上层处理单元将 ReliableRerouting\allowbreak{}\_LastAckMsg 发出，通过备用路径从 UBPU 2 Port1\textcolor{ubc0}{发送给 UBPU 0 Port1；}
 \end{enumerate}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
-\item UBPU 0 Port1 收到 ReliableRerouting\allowbreak{}\_LastAckMsg，根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的\textcolor{ubc0}{LPH.CFG 和 NTH.NLP 域段识别为 ReliableRerouting\allowbreak{}\_LastAckMsg，并转发给上层处理单元。}\textcolor{ubc0}{UBPU 0 的上层处理单元根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的端口 ID 和 RcvPtr\allowbreak{}\_Packet 获}\textcolor{ubc0}{取 Retry Buffer 中待可靠重路由的 DLLDP 起始位置，并指示 Port 0 TX 将 Retry Buffer 中待可靠}\textcolor{ubc0}{重路由的 DLLDP 通过 UBPU 0 Port1 发出；}
+\item UBPU 0 Port1 收到 ReliableRerouting\allowbreak{}\_LastAckMsg，根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p171_f0.png}
+\end{center}
+
+\textcolor{ubc0}{取 Retry Buffer 中待可靠重路由的 DLLDP 起始位置，并指示 Port 0 TX 将 Retry Buffer 中待可靠}\textcolor{ubc0}{重路由的 DLLDP 通过 UBPU 0 Port1 发出；}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{3}
 \item UBPU 2 接收到可靠重路由的 DLLDP，并根据可靠重路由的 DLLDP 中的 DCNA 转发给 UBPU 1；
 \item UBPU 1 收到可靠重路由的 DLLDP，且 UBPU 0 的 Port0 Retry Buffer 中积压的数据完成传输后，\textcolor{ubc0}{UBPU 0 向 UBPU 2 数据发送方向的可靠重路由流程结束。}
 \end{enumerate}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=227pt]{figures/ch05/p171_f0.png}
+\includegraphics[width=227pt]{figures/ch05/p171_f1.png}
 \end{center}
 
-\textcolor{ubc0}{图}\textcolor{ubc0}{\textbf{5-17}}\textcolor{ubc0}{ 有直连备用路径时 UBPU 0 向 UBPU 2 数据发送方向的可靠重路由}
-
-\textcolor{ubc0}{如图 5-18 所示，当 UBPU 0 Port0 与 UBPU 2 Port0 之间的链路发生故障，UBPU 2 向 UBPU 0 数据}\textcolor{ubc0}{发送方向的可靠重路由流程如下：}
+\textcolor{ubc0}{图}\textcolor{ubc0}{\textbf{5-17}}\textcolor{ubc0}{ 有直连备用路径时 UBPU 0 向 UBPU 2 数据发送方向的可靠重路由}\textcolor{ubc0}{如图 5-18 所示，当 UBPU 0 Port0 与 UBPU 2 Port0 之间的链路发生故障，UBPU 2 向 UBPU 0 数据}\textcolor{ubc0}{发送方向的可靠重路由流程如下：}
 
 \begin{enumerate}[label=\arabic*.]
-\item UBPU 0 Port0 检测到端口 RX 方向断链，将状态上报至上层处理单元，上层处理单元根据上报\textcolor{ubc0}{状态的端口 ID，查内部表项获取故障链路对端 UBPU CNA（即 UBPU 2 CNA），读取断链端口}\textcolor{ubc0}{的 RcvPtr\allowbreak{}\_Packet ，生成 ReliableRerouting\allowbreak{}\_LastAckMsg。ReliableRerouting\allowbreak{}\_LastAckMsg 详}\textcolor{ubc0}{细格式见 5.3.9.5 节；}
-\item UBPU 0 的上层处理单元将 ReliableRerouting\allowbreak{}\_LastAckMsg 发出，通过备用路径从 UBPU 0 Port1\textcolor{ubc0}{发送给 UBPU 2 Port1；}
-\item UBPU 2 Port1 收到 ReliableRerouting\allowbreak{}\_LastAckMsg，根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的\textcolor{ubc0}{LPH.CFG 和 NTH.NLP 域段识别为 ReliableRerouting\allowbreak{}\_LastAckMsg，并转发给上层处理单元。}\textcolor{ubc0}{UBPU 2 上层处理单元根据信息包 ReliableRerouting \_LastAckMsg 中的端口 ID 和}\textcolor{ubc0}{RcvPtr\allowbreak{}\_Packet 获取 Retry Buffer 中待可靠重路由的 DLLDP 起始位置，并指示 Port 0 TX 将 Retry} \textcolor{ubc0}{Buffer 中待可靠重路由的 DLLDP 通过 UBPU 2 Port1 发出；}
+\item UBPU 0 Port0 检测到端口 RX 方向断链，将状态上报至上层处理单元，上层处理单元根据上报\textcolor{ubc0}{状态的端口 ID，查内部表项获取故障链路对端 UBPU CNA（即 UBPU 2 CNA），读取断链端口}
 \end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p171_f2.png}
+\end{center}
+
+\textcolor{ubc0}{细格式见 5.3.9.5 节；}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{1}
+\item UBPU 0 的上层处理单元将 ReliableRerouting\allowbreak{}\_LastAckMsg 发出，通过备用路径从 UBPU 0 Port1\textcolor{ubc0}{发送给 UBPU 2 Port1；}
+\item UBPU 2 Port1 收到 ReliableRerouting\allowbreak{}\_LastAckMsg，根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p171_f3.png}
+\end{center}
+
+\textcolor{ubc0}{UBPU 2 上层处理单元根据信息包 ReliableRerouting \_LastAckMsg 中的端口 ID 和}\textcolor{ubc0}{RcvPtr\allowbreak{}\_Packet 获取 Retry Buffer 中待可靠重路由的 DLLDP 起始位置，并指示 Port 0 TX 将 Retry} \textcolor{ubc0}{Buffer 中待可靠重路由的 DLLDP 通过 UBPU 2 Port1 发出；}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
@@ -557,23 +626,45 @@ UBPU UBPU）到对端；对端根据
 \includegraphics[width=241pt]{figures/ch05/p172_f0.png}
 \end{center}
 
-\begin{center}\small 图5-18 有直连备用路径时UBPU 2 向UBPU 0 数据发送方向的可靠重路由\end{center}
-\addcontentsline{lof}{figure}{图5-18 有直连备用路径时UBPU 2 向UBPU 0 数据发送方向的可靠重路由}
+\textcolor{ubc0}{图}\textcolor{ubc0}{\textbf{5-18}}\textcolor{ubc0}{ 有直连备用路径时 UBPU 2 向 UBPU 0 数据发送方向的可靠重路由}
 
 \paragraph{无直连备用路径}
 
-\textcolor{ubc0}{如图 5-19 和图 5-20 所示，当链路两端的 UBPU 间互联可达的链路数量仅有 1 条时，且同时与第三}\textcolor{ubc0}{个 UBPU 都有互联可达的链路，可通过第三个 UBPU 完成 ReliableRerouting\allowbreak{}\_LastAckMsg 和可靠重路由}\textcolor{ubc0}{DLLDP 数据转发，实现无直连备用路径时的可靠重路由。}
+\textcolor{ubc0}{如图 5-19 和图 5-20 所示，当链路两端的 UBPU 间互联可达的链路数量仅有 1 条时，且同时与第三}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p172_f1.png}
+\end{center}
+
+\textcolor{ubc0}{DLLDP 数据转发，实现无直连备用路径时的可靠重路由。}
 
 \textcolor{ubc0}{UBPU 初始上电后，由 UBFM 配置 UBPU 0 的 Port1 为 Port0 的备份端口，UBPU 2 的 Port2 为 Port0}\textcolor{ubc0}{的备份端口。UBPU 0 通过 UBPU 2 向 UBPU 1 发送数据，UBPU 0 通过 UBPU 2 接收来自 UBPU 1 的数}\textcolor{ubc0}{据，UBPU 2 通过内部表项保存该路由信息。}
 
 \textcolor{ubc0}{如图 5-19 所示，当 UBPU 0 Port0 与 UBPU 2 Port0 之间的链路发生故障，UBPU 0 向 UBPU 2 数据}\textcolor{ubc0}{发送方向的可靠重路由流程如下：}
 
 \begin{enumerate}[label=\arabic*.]
-\item UBPU 2 Port0 检测到端口 RX 方向断链，将状态上报至上层处理单元，上层处理单元根据上报\textcolor{ubc0}{状态的端口 ID，查内部表项故障链路对端 UBPU CNA（即 UBPU 0 CNA），读取断链端口的}\textcolor{ubc0}{RcvPtr\allowbreak{}\_Packet，生成 ReliableRerouting\allowbreak{}\_LastAckMsg。ReliableRerouting\allowbreak{}\_LastAckMsg 其详细}\textcolor{ubc0}{格式见 5.3.9.5 节；}
+\item UBPU 2 Port0 检测到端口 RX 方向断链，将状态上报至上层处理单元，上层处理单元根据上报\textcolor{ubc0}{状态的端口 ID，查内部表项故障链路对端 UBPU CNA（即 UBPU 0 CNA），读取断链端口的}
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p172_f2.png}
+\end{center}
+
+\textcolor{ubc0}{格式见 5.3.9.5 节；}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{1}
 \item UBPU 2 的上层处理单元将 ReliableRerouting\allowbreak{}\_LastAckMsg 断链信息包发出，通过 UBPU 2 Port2\textcolor{ubc0}{向 UBPU 3 Port2 发出；}
 \item UBPU 3 收到 ReliableReroutingDLR\allowbreak{}\_LastAckMsg 后根据 ReliableRerouting\allowbreak{}\_LastAckMsg 的\textcolor{ubc0}{DCNA 转发给 UBPU 0；}
-\item UBPU 0 Port1 收到 ReliableRerouting\allowbreak{}\_LastAckMsg，根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的\textcolor{ubc0}{LPH.CFG 和 NTH.NLP 域段识别为 ReliableRerouting\allowbreak{}\_LastAckMsg，并转发给上层处理单元。}\textcolor{ubc0}{UBPU 0 上层处理单元根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的端口 ID，RcvPtr\allowbreak{}\_Packet 获取}
+\item UBPU 0 Port1 收到 ReliableRerouting\allowbreak{}\_LastAckMsg，根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的
 \end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p172_f3.png}
+\end{center}
 
 \textcolor{ubc0}{Retry Buffer 中待可靠重路由的 DLLDP 起始位置，并指示 Port0 TX 将 Retry Buffer 中待可靠重}\textcolor{ubc0}{路由的 DLLDP 通过 UBPU 0 Port1 发出；}
 
@@ -588,15 +679,35 @@ UBPU UBPU）到对端；对端根据
 \includegraphics[width=260pt]{figures/ch05/p173_f0.png}
 \end{center}
 
-\textcolor{ubc0}{图}\textcolor{ubc0}{\textbf{5-19}}\textcolor{ubc0}{ 无直连备用路径时 UBPU 0 向 UBPU 2 数据发送方向的可靠重路由}
-
-\textcolor{ubc0}{如图 5-20 所示，当 UBPU 0 Port0 与 UBPU 2 Port0 之间的链路发生故障，UBPU 2 向 UBPU 0 数据}\textcolor{ubc0}{发送方向的可靠重路由流程如下：}
+\textcolor{ubc0}{图}\textcolor{ubc0}{\textbf{5-19}}\textcolor{ubc0}{ 无直连备用路径时 UBPU 0 向 UBPU 2 数据发送方向的可靠重路由}\textcolor{ubc0}{如图 5-20 所示，当 UBPU 0 Port0 与 UBPU 2 Port0 之间的链路发生故障，UBPU 2 向 UBPU 0 数据}\textcolor{ubc0}{发送方向的可靠重路由流程如下：}
 
 \begin{enumerate}[label=\arabic*.]
-\item UBPU 0 Port0 检测到端口 RX 方向断链，将状态上报至上层处理单元，上层处理单元根据上报\textcolor{ubc0}{状态的端口 ID，查内部表项获取故障链路对端 UBPU CNA（即 UBPU 2 CNA），读取断链端口}\textcolor{ubc0}{的 RcvPtr\allowbreak{}\_Packet，生成 ReliableRerouting\allowbreak{}\_LastAckMsg。ReliableRerouting\allowbreak{}\_LastAckMsg 详细}\textcolor{ubc0}{格式见 5.3.9.5 节；}
+\item UBPU 0 Port0 检测到端口 RX 方向断链，将状态上报至上层处理单元，上层处理单元根据上报\textcolor{ubc0}{状态的端口 ID，查内部表项获取故障链路对端 UBPU CNA（即 UBPU 2 CNA），读取断链端口}
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p173_f1.png}
+\end{center}
+
+\textcolor{ubc0}{格式见 5.3.9.5 节；}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{1}
 \item UBPU 0 的上层处理单元将 ReliableRerouting\allowbreak{}\_LastAckMsg 发出，通过 UBPU 0 Port1 向 UBPU \textcolor{ubc0}{3 Port0 发出；}
 \item UBPU 3 收到 ReliableRerouting\allowbreak{}\_LastAckMsg 后根据 DCNA 路由转发给 UBPU 2；
-\item UBPU 2 Port2 收到 ReliableRerouting\allowbreak{}\_LastAckMsg，根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的\textcolor{ubc0}{LPH.CFG 和 NTH.NLP 域段识别为 ReliableRerouting\allowbreak{}\_LastAckMsg，并转发给上层处理单元。}\textcolor{ubc0}{UBPU 2 上层处理单元根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的端口 ID，RcvPtr\allowbreak{}\_Packet 获取}\textcolor{ubc0}{Retry Buffer 中待可靠重路由的 DLLDP 起始位置，并指示 Port0 TX 将 Retry Buffer 中待可靠重}\textcolor{ubc0}{路由的 DLLDP 通过 UBPU 2 Port2 发出；}
+\item UBPU 2 Port2 收到 ReliableRerouting\allowbreak{}\_LastAckMsg，根据 ReliableRerouting\allowbreak{}\_LastAckMsg 中的
+\end{enumerate}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p173_f2.png}
+\end{center}
+
+\textcolor{ubc0}{Retry Buffer 中待可靠重路由的 DLLDP 起始位置，并指示 Port0 TX 将 Retry Buffer 中待可靠重}\textcolor{ubc0}{路由的 DLLDP 通过 UBPU 2 Port2 发出；}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{4}
 \item UBPU 3 根据可靠重路由的 DLLDP 中的 DCNA 转发给 UBPU 0；
 \item UBPU 0 收到重传的 DLLDP，且 UBPU 2 的 Port0 Retry Buffer 中积压的数据完成传输后，UBPU \textcolor{ubc0}{2 向 UBPU 0 数据发送方向的可靠重路由流程结束。}
 \end{enumerate}
@@ -612,11 +723,21 @@ UBPU UBPU）到对端；对端根据
 
 \paragraph{ReliableRerouting\allowbreak{}\_LastAckMsg 发送和接收要求}
 
-可靠重路由触发后，故障链路接收端应向对端连续发送 3 次 ReliableRerouting\allowbreak{}\_LastAckMsg，宜在500ms 内完成。对端只要收到 1 个 CRC 正确的 ReliableRerouting\allowbreak{}\_LastAckMsg 即可将 RETRY\_BUFF中待可靠重路由的 DLLDP 通过备份端口发送。若发送侧超过 1s 仍未收到 ReliableRerouting\allowbreak{}\_LastAckMsg，对端应上报 ReliableRerouting\allowbreak{}\_TO（Reliable Rerouting Time Out）故障。
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p174_f1.png}
+\end{center}
+
+对端应上报 ReliableRerouting\allowbreak{}\_TO（Reliable Rerouting Time Out）故障。
 
 \paragraph{基于 16-bit CNA 地址格式的 ReliableRerouting\allowbreak{}\_LastAckMsg}
 
-当故障链路接收端的对端 UBPU 采用 16-bit CNA 地址格式时，ReliableRerouting\allowbreak{}\_LastAckMsg 格式如图 5-21 所示。
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p174_f2.png}
+\end{center}
+
+如图 5-21 所示。
 
 \begin{center}
 \scriptsize
@@ -679,16 +800,21 @@ DstPort & 16 & 表示故障链路对端端口ID。 \\
 
 \paragraph{基于 24-bit CNA 地址格式的 ReliableRerouting\allowbreak{}\_LastAckMsg}
 
-当故障链路接收端的对端 UBPU 采用 24-bit CNA 地址格式时，ReliableRerouting\allowbreak{}\_LastAckMsg 封装格式如图 5-22 所示。
-
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch05/p175_f0.png}
 \end{center}
 
+格式如图 5-22 所示。
+
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=74pt]{figures/ch05/p175_f1.png}
+\includegraphics[width=0.95\textwidth]{figures/ch05/p175_f1.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=74pt]{figures/ch05/p175_f2.png}
 \end{center}
 
 图\textbf{5-22} 基于 24-bit CNA 地址格式的 ReliableRerouting LastAckMsg 封装格式

@@ -1156,11 +1156,7 @@ Correctable Error Producer Pointer：PI；
 
 Correctable Error Consumer Pointer：CI；
 
-Correctable Error Queue Depth：Depth
-
-Error Message Num = (PI > CI) ? (PI-CI) ：(PI+Depth-CI).
-
-此寄存器为 Correctable Error Consumer Pointer 指向的 Error Message 对应的信息。
+Correctable Error Queue Depth：Depth Error Message Num = (PI > CI) ? (PI-CI) ：(PI+Depth-CI).此寄存器为 Correctable Error Consumer Pointer 指向的 Error Message 对应的信息。
 
 当队列满时，上报 Correctable Error Overflow 状态指示。
 
@@ -1221,9 +1217,7 @@ Non-Fatal Uncorrectable Error Producer Pointer：PI；
 
 Non-Fatal Uncorrectable Error Consumer Pointer：CI；
 
-Non-Fatal Uncorrectable Error Queue Depth：Depth
-
-Error Message Num = (PI>CI) ? (PI-CI)\textcolor{ubc0}{ : ：}(PI+Depth-CI).
+Non-Fatal Uncorrectable Error Queue Depth：Depth Error Message Num = (PI>CI) ? (PI-CI)\textcolor{ubc0}{ : ：}(PI+Depth-CI).
 
 此寄存器为 Non-Fatal Uncorrectable Error Consumer Pointer 指向的 Error Message 对应的信息。
 
@@ -1288,11 +1282,7 @@ Fatal Uncorrectable Error Producer Pointer：PI；
 
 Fatal Uncorrectable Error Consumer Pointer：CI；
 
-Fatal Uncorrectable Error Queue Depth：Depth
-
-Error Message Num = (PI>CI) ? (PI-CI)\textcolor{ubc0}{ : ：}(PI+Depth-CI).
-
-此寄存器为 Fatal Uncorrectable Error Consumer Pointer 指向的 Error Message 对应的信息。
+Fatal Uncorrectable Error Queue Depth：Depth Error Message Num = (PI>CI) ? (PI-CI)\textcolor{ubc0}{ : ：}(PI+Depth-CI).此寄存器为 Fatal Uncorrectable Error Consumer Pointer 指向的 Error Message 对应的信息。
 
 当队列发生满时，上报 Fatal Uncorrectable Error Overflow。
 
@@ -1822,7 +1812,7 @@ cmdq\allowbreak{}\_err\allowbreak{}\_resp & 16 & CQ 错误flag & RW\_DE0\_EO & 0
 \hline
 RSVD & 15:11 & Reserved & RO\_DE0\_EO & 0x11 & - \\
 \hline
-cmdq\allowbreak{}\_wr\allowbreak{}\_idx & 10:0 & CQ 写索引\newline{}Command queue write index\newline{}wr\_idx[10:QS+1] is\newline{}reserved;(if QS < 10)\newline{}wr\_idx[QS] is write index\newline{}wrap flag;\newline{}wr\_idx[QS-1:0] is write index;\newline{}说明：“QS”是指\newline{}DECODER\allowbreak{}\_CMDQ\allowbreak{}\_CFG.\allowbreak{}cm\newline{}dq\allowbreak{}\_size\allowbreak{}\_use\textcolor{ubc0}{，,}注意要求\newline{}“cmdq\allowbreak{}\_size\allowbreak{}\_use”大于0\textcolor{ubc0}{.} & RW\_DE0\_EO & 0x11 & 11’b0 \\
+cmdq\allowbreak{}\_wr\allowbreak{}\_idx & 10:0 & CQ 写索引\newline{}Command queue write index\newline{}wr\_idx[10:QS+1] is\newline{}reserved;(if QS < 10)\newline{}wr\_idx[QS] is write index\newline{}wrap flag;\newline{}wr\allowbreak{}\_idx[\allowbreak{}QS-\allowbreak{}1:0] is write index;\newline{}说明：“QS”是指\newline{}DECODER\allowbreak{}\_CMDQ\allowbreak{}\_CFG.\allowbreak{}cm\newline{}dq\allowbreak{}\_size\allowbreak{}\_use\textcolor{ubc0}{，,}注意要求\newline{}“cmdq\allowbreak{}\_size\allowbreak{}\_use”大于0\textcolor{ubc0}{.} & RW\_DE0\_EO & 0x11 & 11’b0 \\
 \hline
 \end{tabular}
 \end{center}
@@ -1853,7 +1843,7 @@ cmdq\_err & 16 & CMDQ 错误指示\newline{}1：存在错误\newline{}注：当\
 \hline
 RSVD & 15:11 & Reserved & RO\_DE0\_EO & 0x12 & - \\
 \hline
-cmdq\_rd\_i\newline{}dx & 10:0 & CMDQ 读索引\newline{}rd\_idx[10:QS+1] is reserved;(if QS\newline{}< 10)\newline{}rd\_idx[QS] is read index wrap flag;\newline{}rd\_idx[QS-1:0] is read index;\newline{}说明：“QS”是指\newline{}DECODER\allowbreak{}\_CMDQ\allowbreak{}\_CFG.\allowbreak{}cmdq\allowbreak{}\_si\newline{}ze\_use\textcolor{ubc0}{，,}注意要求\newline{}“cmdq\allowbreak{}\_size\allowbreak{}\_use”大于0\textcolor{ubc0}{.}\newline{}注：当\newline{}DECODER\allowbreak{}\_CMDQ\allowbreak{}\_CFG.\allowbreak{}cmdq\allowbreak{}\_en 值为\newline{}0 时\textcolor{ubc0}{，,}该域段属性为RW\textcolor{ubc0}{，,}否则为RO & RW\_DE0\_EO & 0x12 & 11’b0 \\
+cmdq\_rd\_i\newline{}dx & 10:0 & CMDQ 读索引\newline{}rd\_idx[10:QS+1] is reserved;(if QS\newline{}< 10)\newline{}rd\_idx[QS] is read index wrap flag;\newline{}rd\allowbreak{}\_idx[\allowbreak{}QS-\allowbreak{}1:0] is read index;\newline{}说明：“QS”是指\newline{}DECODER\allowbreak{}\_CMDQ\allowbreak{}\_CFG.\allowbreak{}cmdq\allowbreak{}\_si\newline{}ze\_use\textcolor{ubc0}{，,}注意要求\newline{}“cmdq\allowbreak{}\_size\allowbreak{}\_use”大于0\textcolor{ubc0}{.}\newline{}注：当\newline{}DECODER\allowbreak{}\_CMDQ\allowbreak{}\_CFG.\allowbreak{}cmdq\allowbreak{}\_en 值为\newline{}0 时\textcolor{ubc0}{，,}该域段属性为RW\textcolor{ubc0}{，,}否则为RO & RW\_DE0\_EO & 0x12 & 11’b0 \\
 \hline
 \end{tabular}
 \end{center}
@@ -1912,7 +1902,7 @@ eventq\_\newline{}ovfl\_err & 31 & 指示Event queue 产生了Overflow\newline{}
 \hline
 RSVD & 30:11 & Reserved & RO\_DE0\_EO & 0x21 & - \\
 \hline
-eventq\_\newline{}wr\_idx & 10:0 & Event queue write index\newline{}wr\_idx[10:QS+1] is reserved;(if QS\newline{}< 10)\newline{}wr\_idx[QS] is write index wrap flag;\newline{}wr\_idx[QS-1:0] is write index;\newline{}说明：“QS”是指\newline{}DECODER\allowbreak{}\_EVENTQ\allowbreak{}\_CFG.\allowbreak{}eventq\newline{}\_size\_use\textcolor{ubc0}{，,}注意要求\newline{}“eventq\allowbreak{}\_size\allowbreak{}\_use”大于0\textcolor{ubc0}{.}\newline{}注:当\newline{}DECODER\allowbreak{}\_EVENTQ\allowbreak{}\_CFG.\allowbreak{}eventq\allowbreak{}\_en 为\newline{}0 时\textcolor{ubc0}{，,}该域段属性为RW\textcolor{ubc0}{，,}否则为RO & RW\_DE0\_EO & 0x21 & 11’b0 \\
+eventq\_\newline{}wr\_idx & 10:0 & Event queue write index\newline{}wr\_idx[10:QS+1] is reserved;(if QS\newline{}< 10)\newline{}wr\_idx[QS] is write index wrap flag;\newline{}wr\allowbreak{}\_idx[\allowbreak{}QS-\allowbreak{}1:0] is write index;\newline{}说明：“QS”是指\newline{}DECODER\allowbreak{}\_EVENTQ\allowbreak{}\_CFG.\allowbreak{}eventq\newline{}\_size\_use\textcolor{ubc0}{，,}注意要求\newline{}“eventq\allowbreak{}\_size\allowbreak{}\_use”大于0\textcolor{ubc0}{.}\newline{}注:当\newline{}DECODER\allowbreak{}\_EVENTQ\allowbreak{}\_CFG.\allowbreak{}eventq\allowbreak{}\_en 为\newline{}0 时\textcolor{ubc0}{，,}该域段属性为RW\textcolor{ubc0}{，,}否则为RO & RW\_DE0\_EO & 0x21 & 11’b0 \\
 \hline
 \end{tabular}
 \end{center}
@@ -1931,7 +1921,7 @@ eventq\allowbreak{}\_ovfl\allowbreak{}\_err\_\newline{}resp & 31 & Event queue O
 \hline
 RSVD & 30:11 & Reserved & - & 0x22 & - \\
 \hline
-eventq\allowbreak{}\_rd\allowbreak{}\_idx & 10:0 & Event queue write index\newline{}rd\_idx[10:QS+1] is\newline{}reserved;(if QS < 10)\newline{}rd\_idx[QS] is write index\newline{}wrap flag;\newline{}rd\_idx[QS-1:0] is write\newline{}index;\newline{}说明：“QS”是指\newline{}DECODER\allowbreak{}\_EVENTQ\allowbreak{}\_CF\newline{}G.\allowbreak{}eventq\allowbreak{}\_size\allowbreak{}\_use\textcolor{ubc0}{，,}注意\newline{}要求“eventq\allowbreak{}\_size\allowbreak{}\_use”大\newline{}于0\textcolor{ubc0}{.}\newline{}\textbf{Note:}When\newline{}DECODER\allowbreak{}\_EVENTQ\allowbreak{}\_CF\newline{}G.event\_en==0,access to\newline{}this field is RW;\newline{}otherwise access to this\newline{}field is RO & RW\_DE0\_EO & 0x22 & 11’b0 \\
+eventq\allowbreak{}\_rd\allowbreak{}\_idx & 10:0 & Event queue write index\newline{}rd\_idx[10:QS+1] is\newline{}reserved;(if QS < 10)\newline{}rd\_idx[QS] is write index\newline{}wrap flag;\newline{}rd\allowbreak{}\_idx[\allowbreak{}QS-\allowbreak{}1:0] is write\newline{}index;\newline{}说明：“QS”是指\newline{}DECODER\allowbreak{}\_EVENTQ\allowbreak{}\_CF\newline{}G.\allowbreak{}eventq\allowbreak{}\_size\allowbreak{}\_use\textcolor{ubc0}{，,}注意\newline{}要求“eventq\allowbreak{}\_size\allowbreak{}\_use”大\newline{}于0\textcolor{ubc0}{.}\newline{}\textbf{Note:}When\newline{}DECODER\allowbreak{}\_EVENTQ\allowbreak{}\_CF\newline{}G.event\_en==0,access to\newline{}this field is RW;\newline{}otherwise access to this\newline{}field is RO & RW\_DE0\_EO & 0x22 & 11’b0 \\
 \hline
 \end{tabular}
 \end{center}
@@ -2141,16 +2131,23 @@ Slice Header 中各域段值基于下表填写：
 \includegraphics[width=0.95\textwidth]{figures/appD/p468_f0.png}
 \end{center}
 
-31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 Addres
+整体结构如下：
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/appD/p468_f1.png}
 \end{center}
 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 Addres
+
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=346pt]{figures/appD/p468_f2.png}
+\includegraphics[width=0.95\textwidth]{figures/appD/p468_f2.png}
+\end{center}
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=346pt]{figures/appD/p468_f3.png}
 \captionof{figure}{图D-7 UB\_EXT\_RS 整体结构}
 \end{center}
 
@@ -2412,15 +2409,15 @@ FEATURE\_ID & 15:0 & UB 协议版本匹配ID & RO\_DE0\_EO & 0x1 & NA \\
 \endhead
 Reserved & 31:16 & NA & RO\_DE0\_EO & 0x2 & NA \\
 \hline
-CTRL\allowbreak{}\_ACK\allowbreak{}\_GRA\newline{}IN\allowbreak{}\_SIZE\allowbreak{}\_pro & 15:8 & Crd\_Ack Block返还ACK支\newline{}持的粒度：每bit 对应一个\newline{}Flit 数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0x2 & NA \\
+CTRL\allowbreak{}\_ACK\allowbreak{}\_GRA\newline{}IN\allowbreak{}\_SIZE\allowbreak{}\_pro & 15:8 & Crd\_Ack Block返还ACK支\newline{}持的粒度：每bit 对应一个\newline{}Flit 数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0x2 & NA \\
 \hline
-DATA\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\allowbreak{}\_SIZE\allowbreak{}\_pro & 7:0 & 业务包头返还ACK 支持的\newline{}粒度：每bit 对应一个Flit\newline{}数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0x2 & NA \\
+DATA\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\allowbreak{}\_SIZE\allowbreak{}\_pro & 7:0 & 业务包头返还ACK 支持的\newline{}粒度：每bit 对应一个Flit\newline{}数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0x2 & NA \\
 \hline
-CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_0 & 31:0 & Crd\_Ack Block 支持\newline{}VL0\textasciitilde{}VL3的credit返还粒度\newline{}（单位：\textcolor{ubc0}{CELLCell}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL3,VL2,\newline{}VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CELLCell}\newline{}数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0x3 & NA \\
+CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_0 & 31:0 & Crd\_Ack Block 支持\newline{}VL0\textasciitilde{}VL3的credit返还粒度\newline{}（单位：\textcolor{ubc0}{CELLCell}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL3,VL2,\newline{}VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CELLCell}\newline{}数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0x3 & NA \\
 \hline
-CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_1 & 31:0 & Crd\_Ack Block 支持\newline{}VL4\textasciitilde{}VL7的credit返还粒度\newline{}（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL7,VL6,\newline{}VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0x4 & NA \\
+CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_1 & 31:0 & Crd\_Ack Block 支持\newline{}VL4\textasciitilde{}VL7的credit返还粒度\newline{}（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL7,VL6,\newline{}VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0x4 & NA \\
 \hline
-CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_2 & 31:0 & Crd\_Ack Block 支持\newline{}VL8\textasciitilde{}VL11 的credit 返还粒\newline{}度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL11,VL10, VL9,VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0x5 & NA \\
+CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_2 & 31:0 & Crd\_Ack Block 支持\newline{}VL8\textasciitilde{}VL11 的credit 返还粒\newline{}度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL11,VL10, VL9,VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0x5 & NA \\
 \hline
 CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_3 & 31:0 & Crd\_Ack Block 支持\newline{}VL12\textasciitilde{}VL15 的credit 返还\newline{}粒度（单位：\textcolor{ubc0}{CellCELL}） & RO\_DE0\_EO & 0x6 & NA \\
 \hline
@@ -2436,13 +2433,13 @@ CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
 \endhead
- &  & 每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL15,VL14, VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
+ &  & 每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL15,VL14, VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} &  &  &  \\
 \hline
-DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_0 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL0\textasciitilde{}VL3 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL3,VL2,VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0x7 & NA \\
+DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_0 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL0\textasciitilde{}VL3 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL3,\allowbreak{}VL2,\allowbreak{}VL1,\allowbreak{}VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0x7 & NA \\
 \hline
-DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_1 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL4\textasciitilde{}VL7 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL7,VL6,VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0x8 & NA \\
+DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_1 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL4\textasciitilde{}VL7 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL7,\allowbreak{}VL6,\allowbreak{}VL5,\allowbreak{}VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0x8 & NA \\
 \hline
-DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_2 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL8\textasciitilde{}VL11 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL11,VL10,VL9,VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0x9 & NA \\
+DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_2 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL8\textasciitilde{}VL11 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL11,\allowbreak{}VL10,\allowbreak{}VL9,\allowbreak{}VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0x9 & NA \\
 \hline
 DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\newline{}\_3 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL12\textasciitilde{}VL15 的\newline{}credit 返还粒度（单位： & RO\_DE0\_EO & 0xa & NA \\
 \hline
@@ -2458,11 +2455,11 @@ DATA\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
 \endhead
- &  & \textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL15,VL14,VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
+ &  & \textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL15,\allowbreak{}VL14,\allowbreak{}VL13,\allowbreak{}VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} &  &  &  \\
 \hline
 PACKET\allowbreak{}\_MIN\allowbreak{}\_IN\newline{}TERVAL & 31:24 & 最小包间隙，单位为Flit\textcolor{ubc0}{。} & RO\_DE0\_EO & 0xb & NA \\
 \hline
-FLOW\allowbreak{}\_CTRL\allowbreak{}\_SI\newline{}ZE\_pro & 23:16 & 支持信用流控最小单元\newline{}C\textcolor{ubc0}{ellELL} 对应的\textcolor{ubc0}{FLITFlit} 数\newline{}量：每bit 对应一个\textcolor{ubc0}{FlitFLIT}\newline{}数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xb & NA \\
+FLOW\allowbreak{}\_CTRL\allowbreak{}\_SI\newline{}ZE\_pro & 23:16 & 支持信用流控最小单元\newline{}C\textcolor{ubc0}{ellELL} 对应的\textcolor{ubc0}{FLITFlit} 数\newline{}量：每bit 对应一个\textcolor{ubc0}{FlitFLIT}\newline{}数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0xb & NA \\
 \hline
 VL\allowbreak{}\_ENABLE\allowbreak{}\_pro & 15:0 & 是否支持虚通道 & RO\_DE0\_EO & 0xb & NA \\
 \hline
@@ -2653,15 +2650,15 @@ RXBUF\_VL\_ & 16 & 本端RXBUF 是否支持VL 共享 & RW\_DE0\_EO & 0x40 & 0x1 
 \endhead
 SHARE\_cfg &  & 1’b1：支持；1’b0：不支持 &  &  &  \\
 \hline
-CTRL\_ACK\_\newline{}GRAIN\_SIZE\newline{}\_cfg & 15:8 & Crd\_Ack Block返还ACK支持\newline{}的粒度：每bit 对应一个Flit\newline{}数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x40 & 0x01 \\
+CTRL\_ACK\_\newline{}GRAIN\_SIZE\newline{}\_cfg & 15:8 & Crd\_Ack Block返还ACK支持\newline{}的粒度：每bit 对应一个Flit\newline{}数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RW\_DE0\_EO & 0x40 & 0x01 \\
 \hline
-DATA\_ACK\_\newline{}GRAIN\_SIZE\newline{}\_cfg & 7:0 & 业务包头返还ACK 支持的粒\newline{}度：每bit 对应一个Flit 数量，\newline{}分别为\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x40 & 0x20 \\
+DATA\_ACK\_\newline{}GRAIN\_SIZE\newline{}\_cfg & 7:0 & 业务包头返还ACK 支持的粒\newline{}度：每bit 对应一个Flit 数量，\newline{}分别为\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RW\_DE0\_EO & 0x40 & 0x20 \\
 \hline
-CTRL\_CREDI\newline{}T\_GRAIN\_SI\newline{}ZE\_cfg\_0 & 31:0 & Crd\_Ack Block 支持VL0\textasciitilde{}VL3\newline{}的credit 返还粒度（单位：\newline{}\textcolor{ubc0}{CELLCell}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL3,VL2,\newline{}VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x41 & 0x0101\newline{}0101 \\
+CTRL\_CREDI\newline{}T\_GRAIN\_SI\newline{}ZE\_cfg\_0 & 31:0 & Crd\_Ack Block 支持VL0\textasciitilde{}VL3\newline{}的credit 返还粒度（单位：\newline{}\textcolor{ubc0}{CELLCell}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL3,VL2,\newline{}VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RW\_DE0\_EO & 0x41 & 0x0101\newline{}0101 \\
 \hline
-CTRL\_CREDI\newline{}T\_GRAIN\_SI\newline{}ZE\_cfg\_1 & 31:0 & Crd\_Ack Block 支持VL4\textasciitilde{}VL7\newline{}的credit 返还粒度（单位：\newline{}\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL7,VL6,\newline{}VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x42 & 0x0101\newline{}0101 \\
+CTRL\_CREDI\newline{}T\_GRAIN\_SI\newline{}ZE\_cfg\_1 & 31:0 & Crd\_Ack Block 支持VL4\textasciitilde{}VL7\newline{}的credit 返还粒度（单位：\newline{}\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL7,VL6,\newline{}VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RW\_DE0\_EO & 0x42 & 0x0101\newline{}0101 \\
 \hline
-CTRL\_CREDI\newline{}T\_GRAIN\_SI\newline{}ZE\_cfg\_2 & 31:0 & Crd\_Ack Block 支持\newline{}VL8\textasciitilde{}VL11 的credit 返还粒度\newline{}（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL11,VL10,\newline{}VL9,VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x43 & 0x0101\newline{}0101 \\
+CTRL\_CREDI\newline{}T\_GRAIN\_SI\newline{}ZE\_cfg\_2 & 31:0 & Crd\_Ack Block 支持\newline{}VL8\textasciitilde{}VL11 的credit 返还粒度\newline{}（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL11,VL10,\newline{}VL9,VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RW\_DE0\_EO & 0x43 & 0x0101\newline{}0101 \\
 \hline
 CTRL\_CREDI\newline{}T\_GRAIN\_SI\newline{}ZE\_cfg\_3 & 31:0 & Crd\_Ack Block 支持\newline{}VL12\textasciitilde{}VL15 的credit 返还粒\newline{}度（单位：\textcolor{ubc0}{CellCELL}） & RW\_DE0\_EO & 0x44 & 0x0101\newline{}0101 \\
 \hline
@@ -2677,13 +2674,13 @@ CTRL\_CREDI\newline{}T\_GRAIN\_SI\newline{}ZE\_cfg\_3 & 31:0 & Crd\_Ack Block �
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
 \endhead
- &  & 每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL15,VL14,\newline{}VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
+ &  & 每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL15,VL14,\newline{}VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} &  &  &  \\
 \hline
-DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_0 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header 中\newline{}支持VL0\textasciitilde{}VL3 的credit 返还\newline{}粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL3,VL2,\newline{}VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x45 & 0x0404\newline{}0404 \\
+DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_0 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header 中\newline{}支持VL0\textasciitilde{}VL3 的credit 返还\newline{}粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL3,VL2,\newline{}VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RW\_DE0\_EO & 0x45 & 0x0404\newline{}0404 \\
 \hline
-DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_1 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header 中\newline{}支持VL4\textasciitilde{}VL7 的credit 返还\newline{}粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL7,VL6,\newline{}VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x46 & 0x0404\newline{}0404 \\
+DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_1 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header 中\newline{}支持VL4\textasciitilde{}VL7 的credit 返还\newline{}粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL7,VL6,\newline{}VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RW\_DE0\_EO & 0x46 & 0x0404\newline{}0404 \\
 \hline
-DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_2 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header 中\newline{}支持VL8\textasciitilde{}VL11 的credit 返还\newline{}粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL11,VL10,\newline{}VL9,VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x47 & 0x0404\newline{}0404 \\
+DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_2 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header 中\newline{}支持VL8\textasciitilde{}VL11 的credit 返还\newline{}粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL11,VL10,\newline{}VL9,VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RW\_DE0\_EO & 0x47 & 0x0404\newline{}0404 \\
 \hline
 DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_3 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header 中\newline{}支持VL12\textasciitilde{}VL15 的credit 返 & RW\_DE0\_EO & 0x48 & 0x0404\newline{}0404 \\
 \hline
@@ -2699,11 +2696,11 @@ DATA\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\_cfg\_3 
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
 \endhead
- &  & 还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL15,VL14,\newline{}VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
+ &  & 还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL15,VL14,\newline{}VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} &  &  &  \\
 \hline
 PACKET\_MI\newline{}N\_INTERVAL & 31:24 & 支持最小包间隔，单\newline{}位:\textcolor{ubc0}{FLITFlit} & RW\_DE0\_EO & 0x49 & 0x1 \\
 \hline
-FLOW\_CTRL\newline{}\_SIZE\_cfg & 23:16 & 支持信用流控最小单元\newline{}\textcolor{ubc0}{CellCELL} 对应的\textcolor{ubc0}{FLITFlit} 数\newline{}量：每bit 对应一个\textcolor{ubc0}{FLITFlit}\newline{}数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RW\_DE0\_EO & 0x49 & 0x08 \\
+FLOW\_CTRL\newline{}\_SIZE\_cfg & 23:16 & 支持信用流控最小单元\newline{}\textcolor{ubc0}{CellCELL} 对应的\textcolor{ubc0}{FLITFlit} 数\newline{}量：每bit 对应一个\textcolor{ubc0}{FLITFlit}\newline{}数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RW\_DE0\_EO & 0x49 & 0x08 \\
 \hline
 VL\_ENABLE\newline{}\_cfg & 15:0 & 是否支持虚通道 & RW\_DE0\_EO & 0x49 & 0x00FF \\
 \hline
@@ -3237,7 +3234,7 @@ RXBUF\allowbreak{}\_VL\allowbreak{}\_SH\newline{}ARE\allowbreak{}\_pro\allowbrea
 \hline
 Reserved & 31:16 & Reserved & RO\_DE0\_EO & 0xa1 & NA \\
 \hline
-CTRL\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\allowbreak{}\_SIZE\allowbreak{}\_pro\_\newline{}sta & 15:8 & Crd\_Ack Block 返还ACK 支\newline{}持的粒度：每bit 对应一个\newline{}Flit 数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xa1 & NA \\
+CTRL\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\allowbreak{}\_SIZE\allowbreak{}\_pro\_\newline{}sta & 15:8 & Crd\_Ack Block 返还ACK 支\newline{}持的粒度：每bit 对应一个\newline{}Flit 数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0xa1 & NA \\
 \hline
 DATA\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\allowbreak{}\_SIZE\allowbreak{}\_pro\_ & 7:0 & 业务包头返还ACK 支持的\newline{}粒度：每bit 对应一个Flit & RO\_DE0\_EO & 0xa1 & NA \\
 \hline
@@ -3254,15 +3251,15 @@ DATA\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\allowbreak{}\_SIZE\allowbre
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
 \endhead
-sta &  & 数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
+sta &  & 数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} &  &  &  \\
 \hline
-CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_0\_sta & 31:0 & Crd\_Ack Block 支持\newline{}VL0\textasciitilde{}VL3 的credit 返还粒度\newline{}（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL3,VL2,\newline{}VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xa2 & NA \\
+CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_0\_sta & 31:0 & Crd\_Ack Block 支持\newline{}VL0\textasciitilde{}VL3 的credit 返还粒度\newline{}（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL3,VL2,\newline{}VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0xa2 & NA \\
 \hline
-CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_1\_sta & 31:0 & Crd\_Ack Block 支持\newline{}VL4\textasciitilde{}VL7 的credit 返还粒度\newline{}（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL7,VL6,\newline{}VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xa3 & NA \\
+CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_1\_sta & 31:0 & Crd\_Ack Block 支持\newline{}VL4\textasciitilde{}VL7 的credit 返还粒度\newline{}（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\{VL7,VL6,\newline{}VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0xa3 & NA \\
 \hline
-CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_2\_sta & 31:0 & Crd\_Ack Block 支持\newline{}VL8\textasciitilde{}VL11 的credit 返还粒\newline{}度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL11,VL10, VL9,VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xa4 & NA \\
+CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_2\_sta & 31:0 & Crd\_Ack Block 支持\newline{}VL8\textasciitilde{}VL11 的credit 返还粒\newline{}度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL11,VL10, VL9,VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0xa4 & NA \\
 \hline
-CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_3\_sta & 31:0 & Crd\_Ack Block 支持\newline{}VL12\textasciitilde{}VL15的credit返还粒\newline{}度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL15,VL14, VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xa5 & NA \\
+CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_3\_sta & 31:0 & Crd\_Ack Block 支持\newline{}VL12\textasciitilde{}VL15的credit返还粒\newline{}度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL15,VL14, VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0xa5 & NA \\
 \hline
 DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_ & 31:0 & 业务包Link Packet & RO\_DE0\_EO & 0xa6 & NA \\
 \hline
@@ -3278,13 +3275,13 @@ DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_ & 31:0 & 业务包Link Packet
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
 \hline
 \endhead
-pro\_0\_sta &  & Header/\allowbreak{}Link Block Header\newline{}中支持VL0\textasciitilde{}VL3 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL3,VL2,VL1,VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} &  &  &  \\
+pro\_0\_sta &  & Header/\allowbreak{}Link Block Header\newline{}中支持VL0\textasciitilde{}VL3 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL3,\allowbreak{}VL2,\allowbreak{}VL1,\allowbreak{}VL0\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} &  &  &  \\
 \hline
-DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_1\_sta & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL4\textasciitilde{}VL7 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL7,VL6,VL5,VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xa7 & NA \\
+DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_1\_sta & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL4\textasciitilde{}VL7 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL7,\allowbreak{}VL6,\allowbreak{}VL5,\allowbreak{}VL4\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0xa7 & NA \\
 \hline
-DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_2\_sta & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL8\textasciitilde{}VL11 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL11,VL10,VL9,VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xa8 & NA \\
+DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_2\_sta & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL8\textasciitilde{}VL11 的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL11,\allowbreak{}VL10,\allowbreak{}VL9,\allowbreak{}VL8\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0xa8 & NA \\
 \hline
-DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_3\_sta & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL12\textasciitilde{}VL15的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL15,VL14,VL13,VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xa9 & NA \\
+DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE\_\newline{}pro\_3\_sta & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header\newline{}中支持VL12\textasciitilde{}VL15的credit\newline{}返还粒度（单位：\textcolor{ubc0}{CellCELL}）\newline{}每个byte 对应一个VL 的\newline{}credit 返还粒度\newline{}\{VL15,\allowbreak{}VL14,\allowbreak{}VL13,\allowbreak{}VL12\}\newline{}每bit 对应一个\textcolor{ubc0}{CellCELL} 数\newline{}量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0xa9 & NA \\
 \hline
 PACKET\_MIN\_\newline{}INTERVAL\allowbreak{}\_sta & 31:24 & 支持最小包间隔，单 & RO\_DE0\_EO & 0xaa & NA \\
 \hline
@@ -3297,7 +3294,7 @@ PACKET\_MIN\_\newline{}INTERVAL\allowbreak{}\_sta & 31:24 & 支持最小包间�
 \hline
  &  & 位:\textcolor{ubc0}{FLITFlit} &  &  &  \\
 \hline
-FLOW\_CTRL\_\newline{}SIZE\allowbreak{}\_pro\allowbreak{}\_sta & 23:16 & 支持信用流控最小单元\newline{}C\textcolor{ubc0}{ellELL} 对应的\textcolor{ubc0}{FlitFLIT} 数\newline{}量：每bit 对应一个\textcolor{ubc0}{FlitFLIT}\newline{}数量，分别为\newline{}\{128,64,32,16,8,4,2,1\} & RO\_DE0\_EO & 0xaa & NA \\
+FLOW\_CTRL\_\newline{}SIZE\allowbreak{}\_pro\allowbreak{}\_sta & 23:16 & 支持信用流控最小单元\newline{}C\textcolor{ubc0}{ellELL} 对应的\textcolor{ubc0}{FlitFLIT} 数\newline{}量：每bit 对应一个\textcolor{ubc0}{FlitFLIT}\newline{}数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\} & RO\_DE0\_EO & 0xaa & NA \\
 \hline
 VL\_ENABLE\_\newline{}pro\_sta & 15:0 & 是否支持虚通道 & RO\_DE0\_EO & 0xaa & NA \\
 \hline
@@ -4010,21 +4007,15 @@ Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lane7 & 31:28 & 远�
 
 \subsubsection{Control 3}
 
-Start Offset Address:0x3
-
-Reserved
+Start Offset Address:0x3 Reserved
 
 \subsubsection{Control 4}
 
-Start Offset Address:0x4
-
-Reserved
+Start Offset Address:0x4 Reserved
 
 \subsubsection{Control 5}
 
-Start Offset Address:0x5
-
-Reserved
+Start Offset Address:0x5 Reserved
 
 \subsubsection{State 1}
 
@@ -4110,15 +4101,11 @@ Current\allowbreak{}\_Local\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_
 
 \subsubsection{State 3}
 
-Start Offset Address:0x8
-
-Reserved
+Start Offset Address:0x8 Reserved
 
 \subsubsection{State 4}
 
-Start Offset Address:0x9
-
-Reserved
+Start Offset Address:0x9 Reserved
 
 \subsection{PORT\allowbreak{}\_CAP5\allowbreak{}\_DATA\allowbreak{}\_RATE2}
 
@@ -4211,21 +4198,15 @@ Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lane7 & 31:28 & 远�
 
 \subsubsection{Control 3}
 
-Start Offset Address:0x3
-
-Reserved
+Start Offset Address:0x3 Reserved
 
 \subsubsection{Control 4}
 
-Start Offset Address:0x4
-
-Reserved
+Start Offset Address:0x4 Reserved
 
 \subsubsection{Control 5}
 
-Start Offset Address:0x5
-
-Reserved
+Start Offset Address:0x5 Reserved
 
 \subsubsection{State 1}
 
@@ -4311,9 +4292,7 @@ Current\allowbreak{}\_Local\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_
 
 \subsubsection{State 3}
 
-Start Offset Address:0x8
-
-Reserved
+Start Offset Address:0x8 Reserved
 
 \subsubsection{State 4}
 
@@ -4423,21 +4402,15 @@ Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lane7 & 31:28 & 远�
 
 \subsubsection{Control 3}
 
-Start Offset Address:0x3
-
-Reserved
+Start Offset Address:0x3 Reserved
 
 \subsubsection{Control 4}
 
-Start Offset Address:0x4
-
-Reserved
+Start Offset Address:0x4 Reserved
 
 \subsubsection{Control 5}
 
-Start Offset Address:0x5
-
-Reserved
+Start Offset Address:0x5 Reserved
 
 \subsubsection{State 1}
 
@@ -4523,15 +4496,11 @@ Current\allowbreak{}\_Local\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_
 
 \subsubsection{State 3}
 
-Start Offset Address:0x8
-
-Reserved
+Start Offset Address:0x8 Reserved
 
 \subsubsection{State 4}
 
-Start Offset Address:0x9
-
-Reserved
+Start Offset Address:0x9 Reserved
 
 \subsection{PORT\allowbreak{}\_CAP7\allowbreak{}\_DATA\allowbreak{}\_RATE4}
 
@@ -4616,21 +4585,15 @@ Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lane7 & 31:28 & 远�
 
 \subsubsection{Control 3}
 
-Start Offset Address:0x3
-
-Reserved
+Start Offset Address:0x3 Reserved
 
 \subsubsection{Control 4}
 
-Start Offset Address:0x4
-
-Reserved
+Start Offset Address:0x4 Reserved
 
 \subsubsection{Control 5}
 
-Start Offset Address:0x5
-
-Reserved
+Start Offset Address:0x5 Reserved
 
 \subsubsection{State 1}
 
@@ -4714,15 +4677,11 @@ Current\allowbreak{}\_Local\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_
 
 \subsubsection{State 3}
 
-Start Offset Address:0x8
-
-Reserved
+Start Offset Address:0x8 Reserved
 
 \subsubsection{State 4}
 
-Start Offset Address:0x9
-
-Reserved
+Start Offset Address:0x9 Reserved
 
 \subsection{PORT\allowbreak{}\_CAP8\allowbreak{}\_DATA\allowbreak{}\_RATE5}
 
@@ -4815,21 +4774,15 @@ Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lane7 & 31:28 & 远�
 
 \subsubsection{Control 3}
 
-Start Offset Address:0x3
-
-Reserved
+Start Offset Address:0x3 Reserved
 
 \subsubsection{Control 4}
 
-Start Offset Address:0x4
-
-Reserved
+Start Offset Address:0x4 Reserved
 
 \subsubsection{Control 5}
 
-Start Offset Address:0x5
-
-Reserved
+Start Offset Address:0x5 Reserved
 
 \subsubsection{State 1}
 
@@ -4913,15 +4866,11 @@ Current\allowbreak{}\_Local\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_
 
 \subsubsection{State 3}
 
-Start Offset Address:0x8
-
-Reserved
+Start Offset Address:0x8 Reserved
 
 \subsubsection{State 4}
 
-Start Offset Address:0x9
-
-Reserved
+Start Offset Address:0x9 Reserved
 
 \subsection{PORT\allowbreak{}\_CAP9\allowbreak{}\_DATA\allowbreak{}\_RATE6}
 
@@ -5006,21 +4955,15 @@ Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lane7 & 31:28 & 远�
 
 \subsubsection{Control 3}
 
-Start Offset Address:0x3
-
-Reserved
+Start Offset Address:0x3 Reserved
 
 \subsubsection{Control 4}
 
-Start Offset Address:0x4
-
-Reserved
+Start Offset Address:0x4 Reserved
 
 \subsubsection{Control 5}
 
-Start Offset Address:0x5
-
-Reserved
+Start Offset Address:0x5 Reserved
 
 \subsubsection{State 1}
 
@@ -5104,15 +5047,11 @@ Current\allowbreak{}\_Local\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_
 
 \subsubsection{State 3}
 
-Start Offset Address:0x8
-
-Reserved
+Start Offset Address:0x8 Reserved
 
 \subsubsection{State 4}
 
-Start Offset Address:0x9
-
-Reserved
+Start Offset Address:0x9 Reserved
 
 \subsection{PORT\allowbreak{}\_CAP10\allowbreak{}\_DATA\allowbreak{}\_RATE7}
 
@@ -5205,21 +5144,15 @@ Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lane7 & 31:28 & 远�
 
 \subsubsection{Control 3}
 
-Start Offset Address:0x3
-
-Reserved
+Start Offset Address:0x3 Reserved
 
 \subsubsection{Control 4}
 
-Start Offset Address:0x4
-
-Reserved
+Start Offset Address:0x4 Reserved
 
 \subsubsection{Control 5}
 
-Start Offset Address:0x5
-
-Reserved
+Start Offset Address:0x5 Reserved
 
 \subsubsection{State 1}
 
@@ -5305,15 +5238,11 @@ Current\allowbreak{}\_Local\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_
 
 \subsubsection{State 3}
 
-Start Offset Address:0x8
-
-Reserved
+Start Offset Address:0x8 Reserved
 
 \subsubsection{State 4}
 
-Start Offset Address:0x9
-
-Reserved
+Start Offset Address:0x9 Reserved
 
 \subsection{PORT\allowbreak{}\_CAP11\allowbreak{}\_DATA\allowbreak{}\_RATE8}
 
@@ -5406,21 +5335,15 @@ Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lane7 & 31:28 & 远�
 
 \subsubsection{Control 3}
 
-Start Offset Address:0x3
-
-Reserved
+Start Offset Address:0x3 Reserved
 
 \subsubsection{Control 4}
 
-Start Offset Address:0x4
-
-Reserved
+Start Offset Address:0x4 Reserved
 
 \subsubsection{Control 5}
 
-Start Offset Address:0x5
-
-Reserved
+Start Offset Address:0x5 Reserved
 
 \subsubsection{State 1}
 
@@ -5506,15 +5429,11 @@ Current\allowbreak{}\_Local\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_
 
 \subsubsection{State 3}
 
-Start Offset Address:0x8
-
-Reserved
+Start Offset Address:0x8 Reserved
 
 \subsubsection{State 4}
 
-Start Offset Address:0x9
-
-Reserved
+Start Offset Address:0x9 Reserved
 
 \subsection{PORT\allowbreak{}\_CAP12\allowbreak{}\_DATA\allowbreak{}\_RATE9RSVD}
 
@@ -5605,21 +5524,15 @@ Reserved
 
 \subsubsection{Control 3}
 
-\textcolor{ubc0}{Start Offset Address:0x3}
-
-\textcolor{ubc0}{Reserved}
+\textcolor{ubc0}{Start Offset Address:0x3} \textcolor{ubc0}{Reserved}
 
 \subsubsection{Control 4}
 
-\textcolor{ubc0}{Start Offset Address:0x4}
-
-\textcolor{ubc0}{Reserved}
+\textcolor{ubc0}{Start Offset Address:0x4} \textcolor{ubc0}{Reserved}
 
 \subsubsection{Control 5}
 
-\textcolor{ubc0}{Start Offset Address:0x5}
-
-\textcolor{ubc0}{Reserved}
+\textcolor{ubc0}{Start Offset Address:0x5} \textcolor{ubc0}{Reserved}
 
 \subsubsection{State 1}
 
@@ -5713,15 +5626,11 @@ Reserved
 
 \subsubsection{State 3}
 
-\textcolor{ubc0}{Start Offset Address:0x8}
-
-\textcolor{ubc0}{Reserved}
+\textcolor{ubc0}{Start Offset Address:0x8} \textcolor{ubc0}{Reserved}
 
 \subsubsection{State 4}
 
-\textcolor{ubc0}{Start Offset Address:0x9}
-
-\textcolor{ubc0}{Reserved}
+\textcolor{ubc0}{Start Offset Address:0x9} \textcolor{ubc0}{Reserved}
 
 \subsection{PORT\allowbreak{}\_CAP13\allowbreak{}\_RSVD}
 
@@ -6429,21 +6338,15 @@ Correctable\newline{}Error Severity & 63:0 & 控制Correctable Status\newline{}�
 
 \subsubsection{Control 3}
 
-\textcolor{ubc0}{Start Offset Address:0x3}
-
-\textcolor{ubc0}{Reserved}
+\textcolor{ubc0}{Start Offset Address:0x3} \textcolor{ubc0}{Reserved}
 
 \subsubsection{Control 4}
 
-\textcolor{ubc0}{Start Offset Address:0x4}
-
-\textcolor{ubc0}{Reserved}
+\textcolor{ubc0}{Start Offset Address:0x4} \textcolor{ubc0}{Reserved}
 
 \subsubsection{Control 5}
 
-\textcolor{ubc0}{Start Offset Address:0x5}
-
-\textcolor{ubc0}{Reserved}
+\textcolor{ubc0}{Start Offset Address:0x5} \textcolor{ubc0}{Reserved}
 
 \subsubsection{State 1}
 
@@ -6537,15 +6440,11 @@ Correctable\newline{}Error Severity & 63:0 & 控制Correctable Status\newline{}�
 
 \subsubsection{State 3}
 
-\textcolor{ubc0}{Start Offset Address:0x8}
-
-\textcolor{ubc0}{Reserved}
+\textcolor{ubc0}{Start Offset Address:0x8} \textcolor{ubc0}{Reserved}
 
 \subsubsection{State 4}
 
-\textcolor{ubc0}{Start Offset Address:0x9}
-
-\textcolor{ubc0}{Reserved}
+\textcolor{ubc0}{Start Offset Address:0x9} \textcolor{ubc0}{Reserved}
 
 \subsection{PORT\allowbreak{}\_CAP240\allowbreak{}\_VD}
 

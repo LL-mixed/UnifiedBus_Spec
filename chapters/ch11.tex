@@ -21,9 +21,7 @@ UB 的安全目标在于保护通过 UB 协议栈互访的数据资产安全，�
 
 假设工作在有安全保障措施的机房中的 UBPU 不会遭受物理攻击，包括但不限于硬件插拔、故障注入等。
 
-假设\textcolor{ubc0}{部署}UBFM\textcolor{ubc0}{ 的服务器能够通过安全启动或可信启动机制校验完整性和来源真实性，并且有完整的}\textcolor{ubc0}{认证鉴权和日志审计等安全功能，确保 UBFM 部署在经验证的可信环境中。是可信的，}
-
-负责设备安装部署、运维管理的人员都是经过身份鉴别与权限校验的，实施的管理操作也是可靠的，不会滥用权限恶意配置错误参数\textcolor{ubc0}{（例如，NPI、UPI）}等。
+假设\textcolor{ubc0}{部署}UBFM\textcolor{ubc0}{ 的服务器能够通过安全启动或可信启动机制校验完整性和来源真实性，并且有完整的}\textcolor{ubc0}{认证鉴权和日志审计等安全功能，确保 UBFM 部署在经验证的可信环境中。是可信的，}负责设备安装部署、运维管理的人员都是经过身份鉴别与权限校验的，实施的管理操作也是可靠的，不会滥用权限恶意配置错误参数\textcolor{ubc0}{（例如，NPI、UPI）}等。
 
 \textcolor{ubc0}{注：该条安全假设不适用于 11.6 章节所述的可信执行环境扩展机制。}
 
@@ -119,9 +117,7 @@ UBFM 直接认证 UBPU 身份，即 UBFM 向 UBPU 发送身份认证挑战请求
 
 \textcolor{ubc0}{注：图 11-1 中步骤 2、6、7 和 8 可参考 DSP0274 SPDM 规范。}
 
-\textcolor{ubc0}{设备接入认证}
-
-考虑到部分 UBPU 可能不具备度量启动能力，UB 允许由管理员确定 UBPU 的身份和配套固件完整性后，在 UBFM 中注册设备信息，允许其加入 UB Domain。由 UBFM 为 UBPU 颁发经过 UBFM 数字签名的设备认证凭据。当 UBPU 退出 UB Domain 或认证凭据失效时，UBFM 注销其认证凭据。
+\textcolor{ubc0}{设备接入认证}考虑到部分 UBPU 可能不具备度量启动能力，UB 允许由管理员确定 UBPU 的身份和配套固件完整性后，在 UBFM 中注册设备信息，允许其加入 UB Domain。由 UBFM 为 UBPU 颁发经过 UBFM 数字签名的设备认证凭据。当 UBPU 退出 UB Domain 或认证凭据失效时，UBFM 注销其认证凭据。
 
 \subsection{互联认证}
 
@@ -173,21 +169,11 @@ UB 提供了事务层的访问控制功能，访问控制功能的应用场景�
 \item User 访问 Home 内存时，在数据包中携带 TokenID 和 TokenValue，Home 查表比对内存地址和 TokenValue 等，校验成功后允许访问。
 \end{enumerate}
 
-注 1：TokenValue 随机数可以通过读取 UBPU 上的真随机数发生器获得；也可以由伪随机数发生器产生伪随机数。用
+注 1：TokenValue 随机数可以通过读取 UBPU 上的真随机数发生器获得；也可以由伪随机数发生器产生伪随机数。用户可根据业务场景的安全威胁分析，判断是否采用密码技术保护 TokenValue 的机密性和完整性。
 
-户可根据业务场景的安全威胁分析，判断是否采用密码技术保护 TokenValue 的机密性和完整性。
+注 2：在一定的时间窗内，Home 发生虚拟机重启或应用进程重启等情况，可能导致过时的数据包访问目的资源引发数据错误，应采取相应措施，避免此类情况发生，例如，在 Home 重启后，Home 立即更新 TokenValue。
 
-注 2：在一定的时间窗内，Home 发生虚拟机重启或应用进程重启等情况，可能导致过时的数据包访问目的资源引发数据错
-
-误，应采取相应措施，避免此类情况发生，例如，在 Home 重启后，Home 立即更新 TokenValue。
-
-注 3：Home 可能为多个访问相同内存段并具有相同操作权限的 User，返回相同的 TokenID 和 TokenValue，也允许多
-
-个 User 之间共享 TokenID、TokenV\textcolor{ubc0}{a}l\textcolor{ubc0}{a}ue 和内存段等信息，共享方式包括但不限于一个 User 申请获得内存段的访问
-
-权限后，将内存段和 TokenID 广播给其他 User，其他 User 如需获得访问权限，则进一步向已获得访问权限的 User
-
-申请获得 TokenValue 信息（可加密传输）。
+注 3：Home 可能为多个访问相同内存段并具有相同操作权限的 User，返回相同的 TokenID 和 TokenValue，也允许多个 User 之间共享 TokenID、TokenV\textcolor{ubc0}{a}l\textcolor{ubc0}{a}ue 和内存段等信息，共享方式包括但不限于一个 User 申请获得内存段的访问权限后，将内存段和 TokenID 广播给其他 User，其他 User 如需获得访问权限，则进一步向已获得访问权限的 User申请获得 TokenValue 信息（可加密传输）。
 
 \textcolor{ubc0}{内存访问场景内存事务中}，UMMU 在基于 TokenValue 访问权限管控的基础上，提供 E\_Bit，User 能否访问 Home 内存段还需受 E\_Bit 校验约束，E\_Bit 校验规则见 9.4.4.3.3 节。
 
@@ -227,18 +213,12 @@ UB 访问控制功能存在两种粒度的访问权限无效化机制：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 权限组粒度无效化：权限组粒度无效化，是由 Home 发起，Home 侧 UMMU 相关软硬件具体执行，无效化 Home 侧UMMU 中的 TokenID 和对应的 TokenValue。此时，持有该 TokenID 和 TokenValue 的权限组内所有 User 访问权限均被无效化。
-\item 用户粒度无效化：用户粒度无效化是指无效化权限组内具体 User 的访问权限，同时保证最小化影响权限持续有效的 User，是由 User 发起。步骤如下：(1) 多个 User 均申请获得 Home 的内存访问凭据（可以是分别向 Home 申请，也可以是多个 User 之间共享获得），包括TokenID 和相应的TokenValue。
+\item 用户粒度无效化：用户粒度无效化是指无效化权限组内具体 User 的访问权限，同时保证最小化影响权限持续有效的 User，是由 User 发起。步骤如下：(1) 多个 User 均申请获得 Home 的内存访问凭据（可以是分别向 Home 申请，也可以是多个
 \end{itemize}
 
+User 之间共享获得），包括 TokenID 和相应的 TokenValue。
 
-
-(2) Home 更新 TokenValue，向权限持续有效的 User 分发更新后的 Tokenvalue，权限失效的 User 将不会收到更新后的TokenValue。
-
-
-
-(3) Home 仅接受基于更新后的 TokenValue 申请内存访问，从而实现无效化未收到更新后的 TokenValue 的User 的内存访问权限。
-
-
+(2) Home 更新 TokenValue，向权限持续有效的 User 分发更新后的 Tokenvalue，权限失效的User 将不会收到更新后的 TokenValue。(3) Home 仅接受基于更新后的 TokenValue 申请内存访问，从而实现无效化未收到更新后的TokenValue 的 User 的内存访问权限。
 
 注：\textcolor{ubc0}{消息事务的 Jetty 访问场景，}权限无效化流程与上述过程类似。
 
@@ -390,9 +370,7 @@ TEE 是基于\textcolor{ubc0}{UBPU 中的}硬件资源隔离形成的一个安�
 \item 可信扩展组件：可信扩展组件应是UB Controller 和UMMU 中支持TEE 和EE\_bits 安全扩展的部分，实现 UTEI 和 HTEI 的安全通信，根据 UBFM 下发的安全配置策略，对 UBPU 向外发送和接收的数据包进行安全管控，即使是 UBPU 内的 UTM 或者 HTM，都无法关闭或者绕过其安全检查。
 \end{itemize}
 
-\textcolor{ubc0}{\textbf{UBFM}}\textcolor{ubc0}{：UB Domain 的管理角色，负责设备互联和资源管理，参与 UB Domain 所有 Entity 的安全状}\textcolor{ubc0}{态配置}
-
-\textcolor{ubc0}{\textbf{OS}}\textcolor{ubc0}{：UBPU 中的通用操作系统，为 TEE 之外的 Entity 实例分配系统资源并加载、调度执行。}
+\textcolor{ubc0}{\textbf{UBFM}}\textcolor{ubc0}{：UB Domain 的管理角色，负责设备互联和资源管理，参与 UB Domain 所有 Entity 的安全状}\textcolor{ubc0}{态配置}\textcolor{ubc0}{\textbf{OS}}\textcolor{ubc0}{：UBPU 中的通用操作系统，为 TEE 之外的 Entity 实例分配系统资源并加载、调度执行。}
 
 \textcolor{ubc0}{\textbf{Normal EI}}\textcolor{ubc0}{：UBPU 中 TEE 之外的 Entity 实例。}
 
@@ -496,8 +474,10 @@ User 和 Home 度量验证的对象至少包括：UBPU 固件（包含设备驱�
 
 4.\textbf{TEE} 可信扩展通信过程中，由可信扩展组件根据安全策略，对数据包进行访问控制过滤，依赖 UMMU 和 UB Decoder 对 EE\_bits 的硬件扩展。基于 EE\_bits 进行访问控制判断时，应遵循 UMMU 对内存的访问管理过程，见内存管理 9.4 节。
 
-\begin{center}\small TEE 扩展过程\end{center}
-\addcontentsline{lot}{table}{TEE 扩展过程}
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=73pt]{figures/ch11/p402_f2.png}
+\end{center}
 
 \subsubsection{增强模式}
 
@@ -534,17 +514,17 @@ User 和 Home 度量验证的对象至少包括：UBPU 固件（包含设备驱�
 \item Home 接收数据包时，根据数据包中的EE\_bits 选择UMMU 页表，UMMU 支持对TEE UB 地址空间的寻址。
 \end{itemize}
 
-\textcolor{ubc0}{\textbf{配置流程参考}}
-
-\textcolor{ubc0}{图 11-8 给出了云计算场景下 TEE 扩展的一种参考配置流程，用户通过 UBFM 配置 TEE 扩展流程主}\textcolor{ubc0}{要分为五步：}
+\textcolor{ubc0}{\textbf{配置流程参考}}\textcolor{ubc0}{图 11-8 给出了云计算场景下 TEE 扩展的一种参考配置流程，用户通过 UBFM 配置 TEE 扩展流程主}\textcolor{ubc0}{要分为五步：}
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch11/p404_f0.png}
 \end{center}
 
-\begin{center}\small TEE 扩展配置流程参考\end{center}
-\addcontentsline{lot}{table}{TEE 扩展配置流程参考}
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=113pt]{figures/ch11/p404_f1.png}
+\end{center}
 
 \textcolor{ubc0}{资源配置：创建 User 侧或 Home 侧所需资源，配置 User 与 Home 之间的互联信道。}
 

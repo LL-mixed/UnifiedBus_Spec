@@ -59,16 +59,16 @@ Jetty 是 URMA 基本通信单元，位于事务层之上，开发者可通过 J
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item Type 1：标准Jetty Jetty 既可以用于发送事务请求，也可以用于接收事务响应，由唯一的 Jetty ID 标识。使用标准Jetty 时，需要将 Jetty 绑定 SQ 以及 RQ，用于完成事务操作。
 \item Type 2：单边Jetty单边 Jetty 是标准 Jetty 的一种简化版，用于仅需要单向访问的场景中，与标准 Jetty 相比，可以只绑定到 SQ 或 RQ 中，以减少资源的占用。单边 Jetty 包括 JFS （Jetty For Sending）、JFR（Jetty For Receiving）。在使用单边 Jetty 访问时，Initiator 仅发送事务，Target 仅接收事务或处理事务请求。JFS 仅绑定 SQ，JFR 仅绑定 RQ。注：当 Initiator 使用 JFS 访问 Target 内存段时，无需 Target 创建 JFR。
-\item Type 3：Jetty Group Jetty Group 是一种特殊的 Jetty 类型，仅存在于 Target。Jetty Group 中包含多个 Jetty，并分配唯一的 Jetty Group ID。Jetty Group 中包含的 Jetty 可选择使用标准 Jetty 或者 JFR，Jetty Group需要绑定多个 RQ，即 RQ Group。Initiator 发送事务请求时，不需要指定单独的 Jetty，仅需要指定 Jetty Group 即可。Target 收到事务请求后，会根据策略将事务请求分发至不同的 Jetty。Jetty Group 的分发处理不需要 CPU 参与。使用 Jetty Group 有如下两个优点：(1) 从 Jetty 收到的事务请求分发到不同的线程去处理时，可以免 CPU 参与请求分发，避免独立CPU 完成线程分发时的资源浪费；
+\item Type 3：Jetty Group Jetty Group 是一种特殊的 Jetty 类型，仅存在于 Target。Jetty Group 中包含多个 Jetty，并分配唯一的 Jetty Group ID。Jetty Group 中包含的 Jetty 可选择使用标准 Jetty 或者 JFR，Jetty Group需要绑定多个 RQ，即 RQ Group。Initiator 发送事务请求时，不需要指定单独的 Jetty，仅需要指定 Jetty Group 即可。Target 收到事务请求后，会根据策略将事务请求分发至不同的 Jetty。Jetty Group 的分发处理不需要 CPU 参与。使用 Jetty Group 有如下两个优点：(1) 从 Jetty 收到的事务请求分发到不同的线程去处理时，可以免 CPU 参与请求分发，避免独
 \end{itemize}
 
-
+立 CPU 完成线程分发时的资源浪费；
 
 (2) 分发时选择和线程 NUMA 亲和的 Jetty 处理，避免跨 NUMA 访问。当 Target 多个 Jetty 满足要求时，Target 支持根据多种策略选择 Target Jetty（具体使用的策略在创建 Jetty Group 时指定），即选择 Target Jetty 或 JFR，包括：(1) Initiator 指定 Hint 并携带在包头中，Target 根据 Hint 域段进行哈希；(2) 按照 Round Robin 方式选择 Jetty；(3) 按照 RQ 深度动态做负载均衡，选择空闲 RQ 对应的 Jetty 处理。Jetty Group 模型如下所示。
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=297pt]{figures/ch08/p282_f1.png}
+\includegraphics[width=297pt]{figures/ch08/p282_f0.png}
 \captionof{figure}{图8-1 Jetty Group 模型}
 \end{center}
 
@@ -94,13 +94,7 @@ JFAE 用于接收异步事件上报，用户可通过 JFAE 获取各种异常事
 \captionof{figure}{图8-2 Jetty 多对多通信模型}
 \end{center}
 
-当 Initiator 发起异步访问时，过程可参考如下。(1) Initiator 获取 Target 的 Jetty 信息并申请使用，包含 Jetty 类型以及 Jetty ID。Jetty 信息交互流程见8.2.5 节。
-
-
-
-(2) Initiator 事务请求发送支持任意 Target，事务请求中应指定 Target Jetty 信息；(3) Target 支持接收来自任意 Initiator 的事务，事务响应中应携带 Initiator Jetty 信息，方便 Initiator 处理。
-
-
+当 Initiator 发起异步访问时，过程可参考如下。(1) Initiator 获取 Target 的 Jetty 信息并申请使用，包含 Jetty 类型以及 Jetty ID。Jetty 信息交互流程见 8.2.5 节。(2) Initiator 事务请求发送支持任意 Target，事务请求中应指定 Target Jetty 信息；(3) Target 支持接收来自任意 Initiator 的事务，事务响应中应携带 Initiator Jetty 信息，方便Initiator 处理。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 类型2：一对一通信模型Initiator 的 Jetty 与 Target Jetty 有一对一绑定关系，Initiator Jetty 仅能和绑定的 Target Jetty 通信，Target Jetty 也仅能接收绑定的 Initiator Jetty 的事务请求。仅标准 Jetty 可以使用一对一通信模型，模型如下：

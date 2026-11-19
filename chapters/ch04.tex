@@ -55,7 +55,11 @@
 
 (1) 处于 DLL\allowbreak{}\_Disabled 状态时：
 
-向网络层报告DLL\allowbreak{}\_Status\allowbreak{}\_Down 状态；−丢弃来自本端网络层下发的Packet 和本端物理层接收的DLLCB/\allowbreak{}DLLDP；−不生成DLLCB。−
+− 向网络层报告 DLL\allowbreak{}\_Status\allowbreak{}\_Down 状态；
+
+− 丢弃来自本端网络层下发的 Packet 和本端物理层接收的 DLLCB/\allowbreak{}DLLDP；
+
+− 不生成 DLLCB。
 
 (2) 跳转到 DLL\allowbreak{}\_Param\allowbreak{}\_Init 的条件为：物理层报告信号 LinkUp==1’b1。
 
@@ -64,33 +68,35 @@
 \item DLL\allowbreak{}\_Param\allowbreak{}\_Init：(1) 处于 DLL\allowbreak{}\_Param\allowbreak{}\_Init 状态时：
 \end{enumerate}
 
-向网络层报告DLL\allowbreak{}\_Status\allowbreak{}\_Down 状态；−丢弃来自本端网络层下发的Packet 和本端物理层接收的DLLDP；−首先发送重传请求序列，直到接收到对端的重传应答序列后，再收发Init Block 进行数据−链路层初始化自协商。重传序列相关内容见4.8.3 节4.7.3 节，Init Block 相关内容见4.3.3.9节，自协商相关内容见4.4 节。
+− 向网络层报告 DLL\allowbreak{}\_Status\allowbreak{}\_Down 状态；
 
-(2) 跳转到 DLL\allowbreak{}\_Credit\allowbreak{}\_Init 状态的条件为：数据链路层完成初始化自协商并且物理层持续宣告信号LinkUp==1’b1。
+− 丢弃来自本端网络层下发的 Packet 和本端物理层接收的 DLLDP；
 
+− 首先发送重传请求序列，直到接收到对端的重传应答序列后，再收发 Init Block 进行数据链路层初始化自协商。重传序列相关内容见\textcolor{ubc0}{4.8.3 节 4.7.3 节}，Init Block 相关内容见 4.3.3.9节，自协商相关内容见 4.4 节。
 
-
-(3) 跳转到 DLL\allowbreak{}\_Disabled 状态的条件为：物理层报告信号 LinkUp==1’b0。
+(2) 跳转到 DLL\allowbreak{}\_Credit\allowbreak{}\_Init 状态的条件为：数据链路层完成初始化自协商并且物理层持续宣告信号 LinkUp==1’b1。(3) 跳转到 DLL\allowbreak{}\_Disabled 状态的条件为：物理层报告信号 LinkUp==1’b0。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
 \item DLL\allowbreak{}\_Credit\allowbreak{}\_Init：(1) 处于 DLL\allowbreak{}\_Credit\allowbreak{}\_Init 状态时：
 \end{enumerate}
 
-向网络层报告DLL\allowbreak{}\_Status\allowbreak{}\_Down 状态；−丢弃来自本端网络层下发的Packet 和本端物理层接收的DLLDP；−收发Crd\_Ack Block 进行数据链路层信用证初始化，信用证初始化相关内容见4.6.1 节。−
+− 向网络层报告 DLL\allowbreak{}\_Status\allowbreak{}\_Down 状态；
 
-(2) 跳转到 DLL\_Normal 状态的条件为：数据链路层完成信用证初始化并且物理层持续宣告信号 LinkUp==1’b1。
+− 丢弃来自本端网络层下发的 Packet 和本端物理层接收的 DLLDP；
 
+− 收发 Crd\_Ack Block 进行数据链路层信用证初始化，信用证初始化相关内容见 4.6.1 节。
 
-
-(3) 跳转到 DLL\allowbreak{}\_Disabled 状态的条件为：物理层报告信号 LinkUp==1’b0。
+(2) 跳转到 DLL\_Normal 状态的条件为：数据链路层完成信用证初始化并且物理层持续宣告信号LinkUp==1’b1。(3) 跳转到 DLL\allowbreak{}\_Disabled 状态的条件为：物理层报告信号 LinkUp==1’b0。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
 \item DLL\_Normal：(1) 处于 DLL\_Normal 状态时：
 \end{enumerate}
 
-向网络层报告DLL\allowbreak{}\_Status\allowbreak{}\_Up 状态；−发送和接收DLLCB 和DLLDP。−
+− 向网络层报告 DLL\allowbreak{}\_Status\allowbreak{}\_Up 状态；
+
+− 发送和接收 DLLCB 和 DLLDP。
 
 (2) 跳转到 DLL\allowbreak{}\_Disabled 状态的条件为：物理层报告信号 LinkUp==1’b0。
 
@@ -114,9 +120,7 @@
 \captionof{figure}{图4-3 DLLDP、DLLDB 和 Flit 关系图}
 \end{center}
 
-示例：CRC 模式 Padding 填充 Flit
-
-如图 4-4，DLLDB 由 3 个 Flits 组成，只需使用 Padding 填充满最后一个 Flit 即可，CRC 模式相关内容见 4.3.2.2 节。
+示例：CRC 模式 Padding 填充 Flit如图 4-4，DLLDB 由 3 个 Flits 组成，只需使用 Padding 填充满最后一个 Flit 即可，CRC 模式相关内容见 4.3.2.2 节。
 
 \begin{center}
 \vspace{2pt}
@@ -151,7 +155,7 @@ LPH 用于存放 DLLDP 的描述和控制信息，包括 DLLDP 的长度、是�
 \hline
 \multicolumn{32}{l}{Link Packet Header} \\
 \hline
-\multicolumn{32}{l}{Payload[127:96]} \\
+\multicolumn{32}{l}{Payload[\allowbreak{}127:96]} \\
 \hline
 \multicolumn{32}{l}{Payload[95:64]} \\
 \hline
@@ -246,7 +250,7 @@ LPH 共占用 4 Bytes，其中各个域段的定义见表 4-1。
 \hline
  & 5 &  &  \\
 \hline
- & 4 & PLENGTH[4:0] & 指示尾DLLDB 中Payload 终止于哪个Flit，同时用于计\newline{}算该Flit中Payload的大小，CRC30、CRC62和Non-CRC\newline{}模式下含义不同。\newline{}CRC30 模式下：\newline{}1.当PLENGTH[4:0]为0\textasciitilde{}15 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload\newline{}大小为PLENGTH[4:0]+1 Bytes；\newline{}2.当PLENGTH[4:0]为16\textasciitilde{}19 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]+1 Bytes；\newline{}3.当PLENGTH[4:0]为24\textasciitilde{}27 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]-11 Bytes；\newline{}4.PLENGTH[4:0]为其它，保留。\newline{}CRC62 模式下：\newline{}1.当PLENGTH[4:0]为0\textasciitilde{}11 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload \\
+ & 4 & PLENGTH[4:0] & 指示尾DLLDB 中Payload 终止于哪个Flit，同时用于计\newline{}算该Flit中Payload的大小，CRC30、CRC62和Non-CRC\newline{}模式下含义不同。\newline{}CRC30 模式下：\newline{}1.当PLENGTH[4:0]为0\textasciitilde{}15 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload\newline{}大小为PLENGTH[4:0]+1 Bytes；\newline{}2.当PLENGTH[4:0]为16\textasciitilde{}19 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]+1 Bytes；\newline{}3.当PLENGTH[4:0]为24\textasciitilde{}27 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]-11 Bytes；\newline{}4.\allowbreak{}PLENGTH[\allowbreak{}4:0]为其它，保留。\newline{}CRC62 模式下：\newline{}1.当PLENGTH[4:0]为0\textasciitilde{}11 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload \\
 \hline
  & 3 &  &  \\
 \hline
@@ -265,7 +269,7 @@ LPH 共占用 4 Bytes，其中各个域段的定义见表 4-1。
 \hline
 字节编号 & \textbf{bit} 编号 & 域段名 & 含义 \\
 \hline
- &  &  & 大小为PLENGTH[4:0]+1 Bytes；\newline{}2.当PLENGTH[4:0]为16\textasciitilde{}19 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]+1 Bytes；\newline{}3.当PLENGTH[4:0]为20\textasciitilde{}27 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]-11 Bytes；\newline{}4.PLENGTH[4:0]为其它，保留。\newline{}Non-CRC 模式下：\newline{}1.当PLENGTH[4:0]为0\textasciitilde{}15 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload\newline{}大小为PLENGTH[4:0]+1 Bytes；\newline{}2.当PLENGTH[4:0]为17/19 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]+1 Bytes；\newline{}3.当PLENGTH[4:0]为27 时，指示Payload 在DLLDP\newline{}内倒数第二个Flit 位置终结，该Flit 的Payload 大小\newline{}为PLENGTH[4:0]-11 Bytes；\newline{}4.当PLENGTH[4:0]为28\textasciitilde{}30 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload\newline{}大小为PLENGTH[4:0]-11 Bytes；\newline{}5.PLENGTH[4:0]为其它，保留。 \\
+ &  &  & 大小为PLENGTH[4:0]+1 Bytes；\newline{}2.当PLENGTH[4:0]为16\textasciitilde{}19 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]+1 Bytes；\newline{}3.当PLENGTH[4:0]为20\textasciitilde{}27 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]-11 Bytes；\newline{}4.\allowbreak{}PLENGTH[\allowbreak{}4:0]为其它，保留。\newline{}Non-CRC 模式下：\newline{}1.当PLENGTH[4:0]为0\textasciitilde{}15 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload\newline{}大小为PLENGTH[4:0]+1 Bytes；\newline{}2.当PLENGTH[4:0]为17/19 时，指示Payload 在\newline{}DLLDP 内倒数第二个Flit 位置终结，该Flit 的\newline{}Payload 大小为PLENGTH[4:0]+1 Bytes；\newline{}3.当PLENGTH[4:0]为27 时，指示Payload 在DLLDP\newline{}内倒数第二个Flit 位置终结，该Flit 的Payload 大小\newline{}为PLENGTH[4:0]-11 Bytes；\newline{}4.当PLENGTH[4:0]为28\textasciitilde{}30 时，指示Payload 在\newline{}DLLDP 内最后一个Flit 位置终结，该Flit 的Payload\newline{}大小为PLENGTH[4:0]-11 Bytes；\newline{}5.\allowbreak{}PLENGTH[\allowbreak{}4:0]为其它，保留。 \\
 \hline
 \end{tabular}
 \end{center}
@@ -276,9 +280,7 @@ LPH 共占用 4 Bytes，其中各个域段的定义见表 4-1。
 
 注 3：发送端封装 Packet 过程中，识别出最后一个拥有 Payload 的 Flit，然后根据该 Flit 剩余 Payload 的字节数量，计算出 PLENGTH[4:0]的值，填入 LPH 中。接收端解析 Packet 过程中，通过 PLENGTH[4:0]计算得到 Payload 的长度，丢弃Padding。
 
-示例：PLENGTH[4:0]换算示例
-
-发送端在封装 Packet 时需要计算 PLENGTH[4:0]并填入域段。
+示例：PLENGTH[4:0]换算示例发送端在封装 Packet 时需要计算 PLENGTH[4:0]并填入域段。
 
 如图 4-7 所示，该 DLLDB 为 DLLDP 中最后一个 DLLDB。Payload 在倒数第二个 Flit 中终结（排除上述 PLENGTH[4:0]含义中规则 1 的情况），终结位置 Flit 的 Payload 为 16 Bytes，检查 PLENGTH 范围确定为规则 3 的情况，使用公式 Payload = PLENGTH[4:0] - 11，得 PLENGTH[4:0]=27，因此将 PLENGTH[4:0]域段的值设置为 27。
 
@@ -317,7 +319,7 @@ LBH（Link Block Header）用于存储 DLLDB 的描述和控制信息，包括�
 \hline
 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
-\multicolumn{16}{l}{Link Block Header} & \multicolumn{16}{l}{Payload[143:128]} \\
+\multicolumn{16}{l}{Link Block Header} & \multicolumn{16}{l}{Payload[\allowbreak{}143:128]} \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -887,6 +889,8 @@ Retry\_Req Block 用于发出重传请求，长度为 1Flit。
 
 b01' CFG CTRL SUB\_CTRL Reserved
 
+CLENGTH 6’b100000
+
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch04/p118_f1.png}
@@ -960,9 +964,11 @@ Crd\_Ack Block 长度为 2 Flits，格式如下图 4-22 和图 4-23。
 
 b01'
 
+CLENGTH 6’b100000 CFG CTRL SUB\_CTRL SD Reserved T
+
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p119_f1.png}
+\includegraphics[width=333pt]{figures/ch04/p119_f1.png}
 \captionof{figure}{图4-22 CRC 模式 Crd\_Ack Block Flit0 格式}
 \end{center}
 
@@ -981,10 +987,17 @@ b01'
 \item SD：SEND\_DONE，初始化信用证发送完成标志，1’b1 表示初始化信用证发送完成；1’b0 表示初始化信用证发送未完成。只有在 Type==1’b1 时此域段有效，Type 域段定义见下文 T 域段的描述；
 \item T：Type，信用证类型。1’b1 表示携带的是初始化信用证；1’b0 表示返还的是非初始化信用证。初始化阶段，可能需要发送多个 Crd\_Ack Block，当 SEND\_DONE==1’b1 且 Type==1’b1 时，指示发送的是最后一个 Crd\_Ack Block；
 \item ACK\_NUM ：位宽 16 bits ，指示 Retry Buffer 空间释放数量。 ACK\_NUM 对应粒度由CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，释放空间大小为 ACK\allowbreak{}\_NUM*\allowbreak{}CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 个 Flits，CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 大小在初始化中协商，参数初始化协商相关内容见 4.4 节；
-\item 信用证数量分别为CRD\_NUM：共 96 bits\{Crd\allowbreak{}\_num\allowbreak{}\_VL15,，每 6 bits 表示一个 Crd\allowbreak{}\_num\allowbreak{}\_VL14,VL 携带或返还的信用证数量， ⋯⋯, Crd\allowbreak{}\_num\allowbreak{}\_VL0\}16 个。信用证粒度由VL 携带或返还的
+\item 信用证数量分别为CRD\_NUM：共 96 bits\{Crd\allowbreak{}\_num\allowbreak{}\_VL15,，每 6 bits 表示一个 Crd\allowbreak{}\_num\allowbreak{}\_VL14,\allowbreak{}VL 携带或返还的信用证数量， ⋯⋯, Crd\allowbreak{}\_num\allowbreak{}\_VL0\}16 个。信用证粒度由VL 携带或返还的
 \end{enumerate}
 
-CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，每个 VL 携带或返还信用证数量为 Crd\_num\_VL(N)* CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE(N)个 Cells，CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 大小在初始化中协商，N 表示对应的 VL 编号，Cell 为信用流控的基本单元，参数初始化协商相关内容见 4.4 节，信用证初始化相关内容见 4.6.1.1 节。
+CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，每个 VL 携带或返还信用证数量为 Crd\allowbreak{}\_num\allowbreak{}\_VL(\allowbreak{}N)*
+
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p120_f0.png}
+\end{center}
+
+N 表示对应的 VL 编号，Cell 为信用流控的基本单元，参数初始化协商相关内容见 4.4 节，信用证初始化相关内容见 4.6.1.1 节。
 
 \subsubsection{Param\allowbreak{}\_Exchg Block}
 
@@ -1003,7 +1016,7 @@ CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，每个
 \hline
 \multicolumn{32}{l}{Reserved} \\
 \hline
-\multicolumn{32}{l}{PARAM\allowbreak{}\_EXCHG\allowbreak{}\_DATA[31:0]} \\
+\multicolumn{32}{l}{PARAM\allowbreak{}\_EXCHG\allowbreak{}\_DATA[\allowbreak{}31:0]} \\
 \hline
 \multicolumn{32}{l}{Reserved} \\
 \hline
@@ -1028,7 +1041,7 @@ CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，每个
 \hline
 \multicolumn{32}{l}{Reserved} \\
 \hline
-\multicolumn{32}{l}{PARAM\allowbreak{}\_EXCHG\allowbreak{}\_DATA[31:0]} \\
+\multicolumn{32}{l}{PARAM\allowbreak{}\_EXCHG\allowbreak{}\_DATA[\allowbreak{}31:0]} \\
 \hline
 \multicolumn{32}{l}{Reserved} \\
 \hline
@@ -1053,7 +1066,7 @@ CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 指定，每个
 \hline
 \multicolumn{32}{l}{Reserved} \\
 \hline
-\multicolumn{32}{l}{PARAM\allowbreak{}\_EXCHG\allowbreak{}\_DATA[31:0]} \\
+\multicolumn{32}{l}{PARAM\allowbreak{}\_EXCHG\allowbreak{}\_DATA[\allowbreak{}31:0]} \\
 \hline
 \multicolumn{32}{l}{Reserved} \\
 \hline
@@ -1243,9 +1256,7 @@ UB 支持数据链路层封装模式切换功能，可以在 CRC30、CR\textcolo
 \item TYPE：4’b0000 表示当前 Block\allowbreak{}\_Mode\allowbreak{}\_Chg Block 为 Block\allowbreak{}\_Mode\allowbreak{}\_Chg\allowbreak{}\_REQ 类型；4’b0001表示当前 Block\allowbreak{}\_Mode\allowbreak{}\_Chg Block 为 Block\allowbreak{}\_Mode\allowbreak{}\_Chg\allowbreak{}\_ACK 类型。
 \end{enumerate}
 
-示例：封装模式切换示例
-
-通过 Block\allowbreak{}\_Mode\allowbreak{}\_Chg Block 切换 CRC30 与 Non-CRC 封装模式的流程，如图 4-29 所示，具体步骤如下：
+示例：封装模式切换示例通过 Block\allowbreak{}\_Mode\allowbreak{}\_Chg Block 切换 CRC30 与 Non-CRC 封装模式的流程，如图 4-29 所示，具体步骤如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item 封装模式切换有两种来源：一是本端软件需要切换封装模式，通知物理层切换，然后物理层发起封装模式切换；二是物理层根据 BER，主动发起封装模式切换。两种来源均由物理层 Primary Port 发起封装模式切换，触发数据链路层配合完成，物理层 Primary Port 相关定义见 3.4.2.1 节；
@@ -1293,12 +1304,14 @@ Init Block 的长度 N 可变，N 可以为\textcolor{ubc0}{56}\textasciitilde{}
 
 1'b0 CFG CTRL SUB\_CTRL Reserved
 
+CLENGTH 6’b100000
+
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch04/p126_f1.png}
 \end{center}
 
-FEATURE\_ID[7:0] Reserved R DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_ CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_
+FEATURE\allowbreak{}\_ID[\allowbreak{}7:0] Reserved R DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_ CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_
 
 \begin{center}
 \vspace{2pt}
@@ -1386,11 +1399,11 @@ Init Block 中 Flit0\textasciitilde{}\textcolor{ubc0}{Flit3Flit4} 携带了初�
 \hline
  & 80 & RXBUF\allowbreak{}\_VL\allowbreak{}\_SHARE & Receive Buffer是否支持VL共享，1’b1：支持；1’b0：不支\newline{}持。 \\
 \hline
- & 79:72 & DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_\newline{}SIZE & DLLDP支持通过LPH/LBH的ACK域段释放Retry Buffer空\newline{}间，释放的粒度通过DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE协商确定\newline{}（单位：Flit）。每bit对应一个Flit数量，分别为\newline{}\{128,64,32,16,8,4,2,1\}。 \\
+ & 79:72 & DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_\newline{}SIZE & DLLDP支持通过LPH/LBH的ACK域段释放Retry Buffer空\newline{}间，释放的粒度通过DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE协商确定\newline{}（单位：Flit）。每bit对应一个Flit数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 \\
 \hline
- & 71:64 & CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_\newline{}SIZE & Crd\_Ack Block支持通过ACK\_NUM域段释放Retry Buffer\newline{}空间，释放粒度通过CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE协商确定\newline{}（单位：Flit）。每bit对应一个Flit数量，分别为\newline{}\{128,64,32,16,8,4,2,1\}。 \\
+ & 71:64 & CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_\newline{}SIZE & Crd\_Ack Block支持通过ACK\_NUM域段释放Retry Buffer\newline{}空间，释放粒度通过CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE协商确定\newline{}（单位：Flit）。每bit对应一个Flit数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 \\
 \hline
- & 63:56 & FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE & 支持信用流控最小单元Cell对应的Flit数量：每bit对应一个\newline{}Flit数量，分别为\{128,64,32,16,8,4,2,1\}。 \\
+ & 63:56 & FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE & 支持信用流控最小单元Cell对应的Flit数量：每bit对应一个\newline{}Flit数量，分别为\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 \\
 \hline
  & 55:40 & VL\_ENABLE & 支持启用的最多16个虚拟通道，bit0\textasciitilde{}bit15分别对应\newline{}VL0\textasciitilde{}VL15，必须启用VL0。1’b1：表示支持启用此VL；1’b0：\newline{}表示不支持启用此VL。 \\
 \hline
@@ -1417,15 +1430,15 @@ Init Block 中 Flit0\textasciitilde{}\textcolor{ubc0}{Flit3Flit4} 携带了初�
 \hline
 1 & 159:128 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- & 127:16 & CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[111:0] & Crd\_Ack Block支持通过CRD\_NUM域段返还各个VL返还\newline{}信用证，其中VL0\textasciitilde{}VL13的信用证返还粒度通过\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[111:0]协商确定（单位\newline{}Cell）。每个Byte对应一个VL的信用证返还粒度\newline{}\{CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL13,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL12,⋯⋯,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL0 \}。Byte内每bit对应一\newline{}个Cell数量，分别为\{128,64,32,16,8,4,2,1\}。 \\
+ & 127:16 & CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[111:0] & Crd\_Ack Block支持通过CRD\_NUM域段返还各个VL返还\newline{}信用证，其中VL0\textasciitilde{}VL13的信用证返还粒度通过\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[\allowbreak{}111:0]协商确定（单位\newline{}Cell）。每个Byte对应一个VL的信用证返还粒度\newline{}\{CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL13,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL12,⋯⋯,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL0 \}。Byte内每bit对应一\newline{}个Cell数量，分别为\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 \\
 \hline
  & 15:0 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
 2 & 159:128 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
- & 127:32 & DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[95:0] & DLLDP支持通过LPH/LBH的CRD域段返还某个VL的信用\newline{}证，其中VL0\textasciitilde{}VL11的信用证返还粒度通过\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[95:0]协商确定（单位\newline{}Cell）。每个Byte对应一个VL的信用证返还粒度\newline{}\{DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL11,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL10,⋯⋯,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL0 \}。Byte内每bit对应一\newline{}个Cell数量，分别为\{128,64,32,16,8,4,2,1\}。 \\
+ & 127:32 & DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[95:0] & DLLDP支持通过LPH/LBH的CRD域段返还某个VL的信用\newline{}证，其中VL0\textasciitilde{}VL11的信用证返还粒度通过\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[\allowbreak{}95:0]协商确定（单位\newline{}Cell）。每个Byte对应一个VL的信用证返还粒度\newline{}\{DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL11,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL10,⋯⋯,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL0 \}。Byte内每bit对应一\newline{}个Cell数量，分别为\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 \\
 \hline
- & 31:16 & CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[127:112] & Crd\_Ack Block支持通过CRD\_NUM域段返还各个VL的信\newline{}用证，其中VL14\textasciitilde{}VL15的信用证返还粒度通过\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[127:112]协商确定（单位\newline{}Cell）。每个Byte对应一个VL的信用证返还粒度\newline{}\{CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL15,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL14 \}。Byte内每bit对应\newline{}一个Cell数量，分别为\{128,64,32,16,8,4,2,1\}。 \\
+ & 31:16 & CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[127:112] & Crd\_Ack Block支持通过CRD\_NUM域段返还各个VL的信\newline{}用证，其中VL14\textasciitilde{}VL15的信用证返还粒度通过\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[\allowbreak{}127:112]协商确定（单位\newline{}Cell）。每个Byte对应一个VL的信用证返还粒度\newline{}\{CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL15,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL14 \}。Byte内每bit对应\newline{}一个Cell数量，分别为\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 \\
 \hline
  & 15:0 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
@@ -1433,7 +1446,7 @@ Init Block 中 Flit0\textasciitilde{}\textcolor{ubc0}{Flit3Flit4} 携带了初�
 \hline
  & 55:48 & PACKET\allowbreak{}\_MIN\allowbreak{}\_INTER\newline{}VAL & 接收端支持接收到的连续两个DLLDP间的最小间隔，该域\newline{}段的值即为最小间隔值，指当前DLLDP的首Flit到下一个\newline{}DLLDP首Flit之间的间隔（不包含下一个DLLDP的首Flit）。\newline{}单位：Flit。（该域段不需要进行协商，直接设置为接收到\newline{}的数值即可） \\
 \hline
- & 47:16 & DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[127:96] & DLLDP支持通过LPH/LBH的CRD域段返还某个VL的信用\newline{}证，其中VL12\textasciitilde{}VL15的信用证返还粒度通过\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[127:96]协商确定（单位\newline{}Cell）。每个byte对应一个VL的信用证返还粒度 \\
+ & 47:16 & DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAI\newline{}N\_SIZE[127:96] & DLLDP支持通过LPH/LBH的CRD域段返还某个VL的信用\newline{}证，其中VL12\textasciitilde{}VL15的信用证返还粒度通过\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE[\allowbreak{}127:96]协商确定（单位\newline{}Cell）。每个byte对应一个VL的信用证返还粒度 \\
 \hline
 \end{longtable}
 
@@ -1444,7 +1457,7 @@ Init Block 中 Flit0\textasciitilde{}\textcolor{ubc0}{Flit3Flit4} 携带了初�
 \hline
 \textbf{Flit}号 & \textbf{bit}编号 & 域段名 & 含义 \\
 \hline
- &  &  & \{DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL15,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL14,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL13,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL12\}。Byte内每bit对应\newline{}一个Cell数量，分别为\{128,64,32,16,8,4,2,1\}。 \\
+ &  &  & \{DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL15,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL14,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL13,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL12\}。Byte内每bit对应\newline{}一个Cell数量，分别为\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 \\
 \hline
  & 15:0 & Reserved & 保留字段，发送端默认填0，接收端忽略。 \\
 \hline
@@ -1508,10 +1521,10 @@ CRC 模式的 DLLCB/\allowbreak{}DLLDP 定界流程见图 4-3\textcolor{ubc0}{67
 需要注意：
 
 \begin{enumerate}[label=\arabic*.]
-\item 为保证定界成功，对发送端有以下要求：(1) DLLDP 内的 DLLDB 之间不能插入其它 DLLDP 的 DLLDB；(2) DLLCB 仅能在 DLLDB 间插入（Retry Block 除外，Retry Block 可在 DLLDB 内插入，重传优先级最高）。
+\item 为保证定界成功，对发送端有以下要求：(1) DLLDP 内的 DLLDB 之间不能插入其它 DLLDP 的 DLLDB；(2) DLLCB 仅能在 DLLDB 间插入（Retry Block 除外，Retry Block 可在 DLLDB 内插入，重传
 \end{enumerate}
 
-
+优先级最高）。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1565,19 +1578,19 @@ Block 通过上述校验后，根据定界结果以及长度信息，识别头�
 \hline
 \textbf{域段名称} & \textbf{含义} & \textbf{协商规则（示例见下文）} \\
 \hline
-DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE & DLLDP头部LPH/LBH域段中VL0\textasciitilde{}VL15的信\newline{}用证返还粒度（单位：Cell）；\newline{}每个Byte对应一个VL的信用证返还粒度\newline{}\{DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL15,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL14,⋯⋯,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL0 \}；\newline{}每bit对应一个Cell数量，分别为\newline{}\{128,64,32,16,8,4,2,1\}。 & 两端支持的信用证返还粒\newline{}度取交集，交集中最小数值\newline{}作为协商后的结果。 \\
+DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE & DLLDP头部LPH/LBH域段中VL0\textasciitilde{}VL15的信\newline{}用证返还粒度（单位：Cell）；\newline{}每个Byte对应一个VL的信用证返还粒度\newline{}\{DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL15,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL14,⋯⋯,\newline{}DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL0 \}；\newline{}每bit对应一个Cell数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 & 两端支持的信用证返还粒\newline{}度取交集，交集中最小数值\newline{}作为协商后的结果。 \\
 \hline
-CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE & Crd\_Ack Block支持VL0\textasciitilde{}VL15的信用证返还\newline{}粒度（单位：Cell）；\newline{}每个Byte对应一个VL的信用证返还粒度\newline{}\{CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL15,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL14,⋯⋯,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL0 \}；\newline{}每bit对应一个Cell数量，分别为\newline{}\{128,64,32,16,8,4,2,1\}。 & 两端支持的信用证返还粒\newline{}度取交集后，交集中最小数\newline{}值作为协商后的结果。 \\
+CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\_SIZE & Crd\_Ack Block支持VL0\textasciitilde{}VL15的信用证返还\newline{}粒度（单位：Cell）；\newline{}每个Byte对应一个VL的信用证返还粒度\newline{}\{CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL15,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL14,⋯⋯,\newline{}CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE\allowbreak{}\_VL0 \}；\newline{}每bit对应一个Cell数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 & 两端支持的信用证返还粒\newline{}度取交集后，交集中最小数\newline{}值作为协商后的结果。 \\
 \hline
 FEATURE\_ID & 数据链路层协议版本号，本规范支持的值为1。 & 协商后取较低版本的协议\newline{}版本号，作为两端共同的工\newline{}作模式。 \\
 \hline
 RXBUF\allowbreak{}\_VL\allowbreak{}\_SH\newline{}ARE & Receive Buffer是否支持VL共享，1’b1：支持；\newline{}1’b0：不支持。 & 当对端Receive Buffer不支\newline{}持VL共享时，本端发送方\newline{}使用信用证独占模式做信\newline{}用流控；当对端Receive\newline{}Buffer支持VL共享时，本端\newline{}发送方使用信用证独占或\newline{}共享模式均可。 \\
 \hline
-DATA\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\_SIZE & LPH/LBH中支持的ACK返还粒度（单位：Flit）；\newline{}每bit对应一个Flit数量，分别为\newline{}\{128,64,32,16,8,4,2,1\}。 & 两端支持的ACK返还粒度\newline{}取交集后，交集中最小数值\newline{}作为协商后的结果。 \\
+DATA\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\_SIZE & LPH/LBH中支持的ACK返还粒度（单位：Flit）；\newline{}每bit对应一个Flit数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 & 两端支持的ACK返还粒度\newline{}取交集后，交集中最小数值\newline{}作为协商后的结果。 \\
 \hline
-CTRL\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\_SIZE & Crd\_Ack Block支持ACK返还粒度（单位：Flit）；\newline{}每bit对应一个Flit数量，分别为\newline{}\{128,64,32,16,8,4,2,1\}。 & 两端支持的ACK返还粒度\newline{}取交集后，交集中最小数值\newline{}作为协商后的结果。 \\
+CTRL\allowbreak{}\_ACK\allowbreak{}\_GR\newline{}AIN\_SIZE & Crd\_Ack Block支持ACK返还粒度（单位：Flit）；\newline{}每bit对应一个Flit数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 & 两端支持的ACK返还粒度\newline{}取交集后，交集中最小数值\newline{}作为协商后的结果。 \\
 \hline
-FLOW\allowbreak{}\_CTRL\allowbreak{}\_S\newline{}IZE & 支持信用流控最小单元Cell对应的Flit数量；每\newline{}bit对应一个Flit数量，分别为\newline{}\{128,64,32,16,8,4,2,1\}。 & 两端支持的Cell粒度取交\newline{}集后，交集中最小数值作为\newline{}协商后的结果。 \\
+FLOW\allowbreak{}\_CTRL\allowbreak{}\_S\newline{}IZE & 支持信用流控最小单元Cell对应的Flit数量；每\newline{}bit对应一个Flit数量，分别为\newline{}\{128,\allowbreak{}64,\allowbreak{}32,\allowbreak{}16,\allowbreak{}8,\allowbreak{}4,\allowbreak{}2,\allowbreak{}1\}。 & 两端支持的Cell粒度取交\newline{}集后，交集中最小数值作为\newline{}协商后的结果。 \\
 \hline
 \end{tabular}
 \end{center}
@@ -1602,30 +1615,28 @@ VL\_ENABLE & 支持启用的最多16个虚拟通道，bit0\textasciitilde{}bit15
 \item Crd\_Ack Block 必须具备 ACK 返还粒度 1 Flit 能力；
 \item DLLDP 必须具备 ACK 返还粒度 32 Flits 能力；
 \item 必须具备信用流控最小单元 Cell 按 8 Flits 处理的能力；
-\item 必须具备通过 VL0 进行 DLLDP 传输的能力，即 VL\_ENABLE[0]=1’b1。
+\item 必须具备通过 VL0 进行 DLLDP 传输的能力，即 VL\allowbreak{}\_ENABLE[\allowbreak{}0]=1’b1。
 \end{enumerate}
 
-示例：协商示例
-
-以协商 FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE 为例：在配置 FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE 粒度时，8 Flits 默认支持，软件无需配置，软件只需配置希望支持的值。
+示例：协商示例以协商 FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE 为例：在配置 FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE 粒度时，8 Flits 默认支持，软件无需配置，软件只需配置希望支持的值。
 
 假设 DL0 配置为\{32,16\}，DL1 配置为\{64,32,16\}，则协商后 FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE 的取值为 16。假设 DL0 配置为\{32\}，DL1 配置为\{16\}，则协商失败，采用默认的工作模式，FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE 的取值为 8。
 
 数据链路层各个域段初始化协商不成功时默认工作模式为：
 
 \begin{enumerate}[label=\arabic*.]
-\item DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE=0x04040404040404040404040404040404（在 16 个 VL 中，DLLDP 的每个 VL信用证返还粒度均为 4 Cells）；
-\item CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE=0x01010101010101010101010101010101（在 16 个 VL 中，Crd\_Ack Block 每个 VL 的信用证返还粒度均为 1 Cell）；
-\item FEATURE\_ID=0x0001（本规范该值为 1）；
-\item RXBUF\allowbreak{}\_VL\allowbreak{}\_SHARE=0x0（Receive Buffer 不支持共享信用证）；
-\item DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE=0x20（DLLDP 的 ACK 返还粒度为 32 Flits）；
-\item CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE=0x01（Crd\_Ack Block 的 ACK 返还粒度为 1Flit）；
+\item DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE=\allowbreak{}0x04040404040404040404040404040404（在 16 个 VL 中，DLLDP 的每个 VL信用证返还粒度均为 4 Cells）；
+\item CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE=\allowbreak{}0x01010101010101010101010101010101（在 16 个 VL 中，Crd\_Ack Block 每个 VL 的信用证返还粒度均为 1 Cell）；
+\item FEATURE\allowbreak{}\_ID=\allowbreak{}0x0001（本规范该值为 1）；
+\item RXBUF\allowbreak{}\_VL\allowbreak{}\_SHARE=\allowbreak{}0x0（Receive Buffer 不支持共享信用证）；
+\item DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE=\allowbreak{}0x20（DLLDP 的 ACK 返还粒度为 32 Flits）；
+\item CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\allowbreak{}\_SIZE=\allowbreak{}0x01（Crd\_Ack Block 的 ACK 返还粒度为 1Flit）；
 \end{enumerate}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{6}
-\item FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE=0x08（1 个信用证大小为 8 Flits，即 1 Cell=8 Flits）；
-\item VL\_ENABLE=0x1（VL0 启用，其它 VL 都禁用）。
+\item FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE=\allowbreak{}0x08（1 个信用证大小为 8 Flits，即 1 Cell=8 Flits）；
+\item VL\allowbreak{}\_ENABLE=\allowbreak{}0x1（VL0 启用，其它 VL 都禁用）。
 \end{enumerate}
 
 \section{虚拟通道机制}
@@ -1656,9 +1667,7 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 在初始化信用证之前，两端通过 Init Block 完成了初始化操作，此时已协商好需要启用的 VL、Cell 粒度大小和信用证独占模式。本端根据 Receive Buffer 大小和 Cell 粒度计算支持的信用证数量，根据管理面配置的策略为启用的每个 VL 分配独占的信用证，即各个 VL 使用各自的信用证，互不干扰。随后链路两端互相将本端初始化的信用证通过 Crd\_Ack Block 发送给对端完成初始化操作。
 
-示例：独占信用证工作流程
-
-假设本端 Receive Buffer 空间为 1MB，自协商结果如下：
+示例：独占信用证工作流程假设本端 Receive Buffer 空间为 1MB，自协商结果如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item 初始化自协商后启用了 VL0\textasciitilde{}VL8 共 9 个 VL；
@@ -1668,7 +1677,10 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 基于上述自协商结果，初始化信用证总数应为 1MB/(8*20B)=6553 Cells（计算结果向下取整，保证 Receive Buffer
 
-不会溢出），用户根据实际需要将6553 Cells 信用证分配给9 个VL 使用，记每个VL 的信用初值为INIT\_CRD0\textasciitilde{}INIT\_CRD8，原则上要求INIT\_CRD0+INIT\_CRD1+⋯⋯+INIT\_CRD8 的总数不超过6553 Cells，具体的分配策略可根据实际场景需要设计。
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p138_f0.png}
+\end{center}
 
 设计。
 
@@ -1684,9 +1696,7 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 对比各个 VL 独占部分信用证的模式，VL 间共享信用证的信用流控方案会提高 Receive Buffer 的资源利用率，发送端可以根据各个 VL 的流量状态等信息动态调整各个 VL 信用证数量以提高传输性能。
 
-示例：共享信用证工作流程
-
-假设本端 Receive Buffer 空间为 1MB，自协商和管理面配置结果如下：
+示例：共享信用证工作流程假设本端 Receive Buffer 空间为 1MB，自协商和管理面配置结果如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item 初始化自协商后启用 VL0、VL1 两个 VL；
@@ -1728,15 +1738,15 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 \item DL0 收到释放的信用证后，将其加到对应 VL 的信用证计数器中。
 \end{enumerate}
 
-注 1：信用证的基本单元为 Cell=n*Flit，n 的取值由 Init Block 中的 FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE 域段协商确定，n 的取值范围为\{1,2,4,8,16,32,64,128\}；
+注 1：信用证的基本单元为 Cell=\allowbreak{}n*\allowbreak{}Flit，n 的取值由 Init Block 中的 FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE 域段协商确定，n 的取值范围为\{1,\allowbreak{}2,\allowbreak{}4,\allowbreak{}8,\allowbreak{}16,\allowbreak{}32,\allowbreak{}64,\allowbreak{}128\}；
 
 注 2：信用流控支持的最大信用证数量为 65535 Cells，该数量指可分配给所有已启用 VL 的总信用证量，实际使用的信用证数量根据硬件能力和协商结果确定；
 
 注 3：DLLDP 消耗的信用证数量计算方法：DLLDP 内的 Flit 数量除以 1Cell 表示的 Flit 数量并向上取整。为避免信用证数量异常，消耗和返还的信用证计算方式需保持一致。
 
-注 4：通过 LPH/LBH 中的 CRD 和 CRD\_VL 域段返还信用证到发送端对应的 VL 时，CRD 的返还粒度为 m*Cell，m的取值由 Init Block 中的 DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 域段协商确定，m 的取值可以为\{1,2,4,8,16,32,64,128\}；
+注 4：通过 LPH/LBH 中的 CRD 和 CRD\_VL 域段返还信用证到发送端对应的 VL 时，CRD 的返还粒度为 m*Cell，m的取值由 Init Block 中的 DATA\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 域段协商确定，m 的取值可以为\{1,\allowbreak{}2,\allowbreak{}4,\allowbreak{}8,\allowbreak{}16,\allowbreak{}32,\allowbreak{}64,\allowbreak{}128\}；
 
-注 5：通过 Crd\_Ack Block 的 CRD\_NUM[95:0]域段返还信用证到发送端对应的 VL 时，其中 CRD 的返还粒度为 k*Cell，k 的取值由 Init Block 中的 CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 域段协商确定，k 的取值可以为\{1,2,4,8,16,32,64,128\}。
+注 5：通过 Crd\_Ack Block 的 CRD\_NUM[95:0]域段返还信用证到发送端对应的 VL 时，其中 CRD 的返还粒度为 k*Cell，k 的取值由 Init Block 中的 CTRL\allowbreak{}\_CREDIT\allowbreak{}\_GRAIN\allowbreak{}\_SIZE 域段协商确定，k 的取值可以为\{1,\allowbreak{}2,\allowbreak{}4,\allowbreak{}8,\allowbreak{}16,\allowbreak{}32,\allowbreak{}64,\allowbreak{}128\}。
 
 发送端通过信用流控机制实时监测接收端 Receive Buffer 的剩余可用空间，在原理上保证接收端Receive Buffer 不会溢出，接收端无需考虑链路延时等因素提前反压发送端。
 
@@ -1800,7 +1810,7 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 \item 在上一个 DLLDP 发送结束后，根据 PACKET\allowbreak{}\_INTERVAL 计算是否需要在下一个 DLLDP 发送后\textcolor{ubc0}{插入 NOB；}
 \item PACKET\allowbreak{}\_INTERVAL 表示上一个 DLLDP 的 SOP 与下一个 DLLDP 的 SOP 之间的间隔，单位为\textcolor{ubc0}{Flit；}
 \item 当 PACKET\allowbreak{}\_INTERVAL>=PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL 时，无需插入 NOB；
-\item 当 PACKET\allowbreak{}\_INTERVAL<PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL 时，需要插入 NOB ，插入 NOB 数量为\textcolor{ubc0}{NOB\_NUM = PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL - PACKET\allowbreak{}\_INTERVAL。}
+\item 当 PACKET\allowbreak{}\_INTERVAL<\allowbreak{}PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL 时，需要插入 NOB ，插入 NOB 数量为\textcolor{ubc0}{NOB\_NUM = PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL - PACKET\allowbreak{}\_INTERVAL。}
 \end{enumerate}
 
 \subsubsection{动态包率控制规则}
@@ -1808,21 +1818,24 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 \textcolor{ubc0}{本端发送端数据链路层获取到对端接收端给定的动态包率控制参数值后，按如下规则插入 NOB：}
 
 \begin{enumerate}[label=\arabic*.]
-\item 计算待发送 DLLDP 满足最小包间隔要求的发送长度（PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）：\textcolor{ubc0}{(1) 当 DLLDP 长度大于等于 PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL，则 PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM 等于 DLLDP 的长}度（即LPH.\allowbreak{}PLENGTH[13:5]域段的值加1）；
+\item 计算待发送 DLLDP 满足最小包间隔要求的发送长度（PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）：\textcolor{ubc0}{(1) 当 DLLDP 长度大于等于 PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL，则 PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM 等于 DLLDP 的长}
 \end{enumerate}
 
-
+\textcolor{ubc0}{度（即 LPH.\allowbreak{}PLENGTH[\allowbreak{}13:5]域段的值加 1）；}
 
 \textcolor{ubc0}{(2) 否则 PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM 等于 PACKET\allowbreak{}\_MIN\allowbreak{}\_INTERVAL；}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item 计算待发送 DLLDP 满足平均数据单元长度要求时所占用的数据单元总长度
+\item 计算待发送 DLLDP 满足平均数据单元长度要求时所占用的数据单元总长度\textcolor{ubc0}{（）。 PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH = AVERAGE\allowbreak{}\_DU\allowbreak{}\_LENGTH ×}
 \end{enumerate}
 
-PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH=AVERAGE\allowbreak{}\_DU\allowbreak{}\_LENGTH×（）。
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=100pt]{figures/ch04/p142_f0.png}
+\end{center}
 
-\textcolor{ubc0}{[Floor(LPH.\allowbreak{}PLENGTH[13:5] / DEVICE\allowbreak{}\_DU\allowbreak{}\_LENGTH) + 1]；}
+\textcolor{ubc0}{[Floor(\allowbreak{}LPH.\allowbreak{}PLENGTH[\allowbreak{}13:5] / DEVICE\allowbreak{}\_DU\allowbreak{}\_LENGTH) + 1]；}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -1831,38 +1844,38 @@ PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH PKT\allowbreak{}\_DU\allowbreak{}\_LEN
 \item 根据 CNT\_1 和 CNT\_2 的值，每发送一个 DLLDP 进行如下计算：\textcolor{ubc0}{(1) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE}
 \end{enumerate}
 
-并且（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 都满足时：AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH>PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH ，NOB\_NUM=如果−AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH – （LPH.\allowbreak{}PLENGTH[13:5] + 1）；
+\textcolor{ubc0}{并且（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 都满足}\textcolor{ubc0}{时：}
 
-否则NOB\_NUM = PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH – （LPH.\allowbreak{}PLENGTH[13:5] + 1）；−
+\textcolor{ubc0}{− 如果 AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH > PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH ， NOB\_NUM =} \textcolor{ubc0}{AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH – （LPH.\allowbreak{}PLENGTH[\allowbreak{}13:5] + 1）；}
 
-\textcolor{ubc0}{(2) 当（ CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM ） ≤}
+\textcolor{ubc0}{− 否则 NOB\_NUM = PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH – （LPH.\allowbreak{}PLENGTH[\allowbreak{}13:5] + 1）；}
+
+\textcolor{ubc0}{(2) 当（ CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM ） ≤} \textcolor{ubc0}{PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 并且（ CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM ） >} \textcolor{ubc0}{PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 时，NOB\_NUM = PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH–（LPH.\allowbreak{}PLENGTH[\allowbreak{}13:5] + 1）；}\textcolor{ubc0}{(3) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p143_f1.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p143_f0.png}
 \end{center}
 
-\textcolor{ubc0}{(3) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE}
+\textcolor{ubc0}{NOB\_NUM = AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH – （LPH.\allowbreak{}PLENGTH[\allowbreak{}13:5] + 1）；}
 
-并且（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）≤PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 时，NOB\_NUM = AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH – （LPH.\allowbreak{}PLENGTH[13:5] + 1）；
-
-\textcolor{ubc0}{(4) 否则 NOB\_NUM = PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM – （LPH.\allowbreak{}PLENGTH[13:5] + 1）。}
+\textcolor{ubc0}{(4) 否则 NOB\_NUM = PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM – （LPH.\allowbreak{}PLENGTH[\allowbreak{}13:5] + 1）。}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{5}
-\item 更新计数器 CNT\_1，计数规则如下：\textcolor{ubc0}{(1) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE}时，CNT\_1 保持不变；
+\item 更新计数器 CNT\_1，计数规则如下：\textcolor{ubc0}{(1) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE}
 \end{enumerate}
 
-
+\textcolor{ubc0}{时， CNT\_1 保持不变；}
 
 \textcolor{ubc0}{(2) 当（CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH）< PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM 时， CNT\_1 置 0；}\textcolor{ubc0}{(3) 否则，CNT\_1 = CNT\_1 + AVERAGE\allowbreak{}\_PACKET\allowbreak{}\_LENGTH – PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM。}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{6}
-\item 更新计数器 CNT\_2，计数规则如下：\textcolor{ubc0}{(1) 当（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 时，CNT\_2}保持不变；
+\item 更新计数器 CNT\_2，计数规则如下：\textcolor{ubc0}{(1) 当（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH - PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM）> PACKET\allowbreak{}\_BURST\allowbreak{}\_SIZE 时，CNT\_2}
 \end{enumerate}
 
-
+\textcolor{ubc0}{保持不变；}
 
 \textcolor{ubc0}{(2) 当（CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH）< PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM 时，CNT\_2 置 0；}\textcolor{ubc0}{(3) 否则，CNT\_2 = CNT\_2 + PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH – PKT\allowbreak{}\_FLIT\allowbreak{}\_NUM。}
 
@@ -1880,13 +1893,17 @@ PKT\allowbreak{}\_DU\allowbreak{}\_LENGTH PKT\allowbreak{}\_DU\allowbreak{}\_LEN
 
 在 CRC30 模式下，发送端计算 DLLDB 的 CRC，CRC 计算的结果携带在 BCRC 域段中。接收端计算接收到的 DLLDB 的 CRC，并与 Block 中携带的 BCRC.CRC30 域段进行对比校验。该模式下，BCRC由 2 bits 信息位（bit[31]：Reserved，bit[30]： ERROR\_FLAG，用于标错）+ 30 bits 的 CRC30 构成，CRC 多
 
-由2 bits 信息位（bit[31]：Reserved，bit[30]：ERROR\_FLAG，用于标错）+ 30 bits 的CRC30 构成，CRC 多30 + x 28 + x 26 + x 24 + x 23 + x 21 + x 19 + x 16 + x 14 + x 11 + x 9 + x 7 + x 6 + x 4 + x 2 + 1。项式为：x
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p144_f0.png}
+\end{center}
 
-项式为：x
+项式为：x在 CRC62 模式下，CRC 是由 CRC30 和 CRC32 组合而成，CRC30 和 CRC32 单独计算，计算方式与校验方式与 CRC30 模式一致。该模式下，BCRC 由 2 bits 信息位（bit[63]：Reserved，bit[62]：ERROR\_FLAG，用于标错）+ 30 bits 的 CRC30+ 32bits 的 CRC32 构成，CRC30 多项式与 CRC30 模式下多项式一致，CRC32
 
-在 CRC62 模式下，CRC 是由 CRC30 和 CRC32 组合而成，CRC30 和 CRC32 单独计算，计算方式与校验方式与 CRC30 模式一致。该模式下，BCRC 由 2 bits 信息位（bit[63]：Reserved，bit[62]：ERROR\_FLAG，用于标错）+ 30 bits 的 CRC30+ 32bits 的 CRC32 构成，CRC30 多项式与 CRC30 模式下多项式一致，CRC32
-
-用于标错）+ 30 bits 的CRC30+ 32bits 的CRC32 构成，CRC30 多项式与CRC30 模式下多项式一致，CRC32 32 + x 29+ x 28 + x 25+ x 23 + x 22 + x 10 + x 9 + x 7 +x 4 + x 3+ 1。该模式下，CRC30 和CRC32 均校验通多项式为：x
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p144_f1.png}
+\end{center}
 
 过，才能证明数据完整无误。
 
@@ -1936,7 +1953,7 @@ Retry Buffer 为发送端缓存，用于存储已发送但未被确认应答的 
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item WrPtr：表示最新发送的 Flit 备份到 Retry Buffer 的位置。本端每发送一个需要备份的 Flit，就将该 Flit 写入 Retry Buffer 的 WrPtr 地址处，若 WrPtr + 1 == RETRY\allowbreak{}\_BUF\allowbreak{}\_DEPTH+1，则 WrPtr归零，否则 WrPtr=WrPtr+1，然后继续备份后续发出的 Flit；
+\item WrPtr：表示最新发送的 Flit 备份到 Retry Buffer 的位置。本端每发送一个需要备份的 Flit，就将该 Flit 写入 Retry Buffer 的 WrPtr 地址处，若 WrPtr + 1 == RETRY\allowbreak{}\_BUF\allowbreak{}\_DEPTH+1，则 WrPtr归零，否则 WrPtr=\allowbreak{}WrPtr+1，然后继续备份后续发出的 Flit；
 \item TailPtr：表示 Retry Buffer 中所有待返回 ACK 的 Flit 的起始位置。本端接收到 ACK 后，根据 ACK类型和对应的粒度计算出本端需要释放的 Buffer 空间大小，记为 ReleaseSize ，若 TailPtr + ReleaseSize >= RETRY\allowbreak{}\_BUF\allowbreak{}\_DEPTH+1 ，则 TailPtr = TailPtr + ReleaseSize - RETRY\allowbreak{}\_BUF\allowbreak{}\_DEPTH-\allowbreak{}1，否则 TailPtr = TailPtr + ReleaseSize；
 \item RdPtr：表示下一个待重传的 Flit 在 RetryBuffer 的位置。当收到重传请求时，RdPtr 被置为重传请求中携带的 RcvPtr，之后每读取发出一个 Flit，若 RdPtr + 1 == RETRY\allowbreak{}\_BUF\allowbreak{}\_DEPTH+1，则RdPtr = 0，否则 RdPtr = RdPtr + 1，直至 RdPtr == WrPtr。RdPtr == WrPtr 的位置无数据，该位置不需要重传；
 \item RcvPtr：表示 Block 接收端等待接收的 Flit 在对端 Retry Buffer 中的位置。当重传请求状态机（RETRY\allowbreak{}\_REQ\allowbreak{}\_SM，见\textcolor{ubc0}{4.\allowbreak{}8.\allowbreak{}3.\allowbreak{}34.\allowbreak{}7.\allowbreak{}3.\allowbreak{}3} 节）在 NORMAL 状态下，若使用 CRC 模式，每正确接收到 Flit 数量为 ReceivedSize 的 DLLDB\textcolor{ubc0}{ 或 DLLCB（Null Block、Retry Block 除外）}，RcvPtr增加 ReceivedSize ；若使用 Non-CRC 模式，每正确接收到一个 Flit ， RcvPtr 增加 1 ，此时ReceivedSize == 1。若 RcvPtr + ReceivedSize >= RETRY\allowbreak{}\_BUF\allowbreak{}\_DEPTH+1，则 RcvPtr = RcvPtr + ReceivedSize - RETRY\allowbreak{}\_BUF\allowbreak{}\_DEPTH-\allowbreak{}1，否则 RcvPtr = RcvPtr + ReceivedSize；当发生 CRC校验错误或 FEC 解码失败时，Block 接收端通过携带 RcvPtr 的 Retry\_Req Block 通知对端从RcvPtr 处开始，按照 GoBackN 机制进行重传。
@@ -1985,42 +2002,30 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 \item NORMAL：正常状态，此状态下正常收发 Block。当出现 FEC 解码失败或 CRC 校验失败或物理层 Retrain 时（物理层会为数据链路层提供物理层 Retrain 标志位，数据链路层根据该标志位进入 RETRAIN 状态，相关内容见 3.4.3 节），触发状态迁移。(1) 在此状态设置计数器 NUM\_RETRY 的值为 0，用于记录同一重传事件内物理层 Retrain 之前
 \end{enumerate}
 
-发起重传请求的次数，物理层Retrain 后清0，重新计数；设置计数器NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT的值为0，用于记录物理层Retrain 次数。
+发起重传请求的次数，物理层 Retrain 后清 0，重新计数；设置计数器 NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT的值为 0，用于记录物理层 Retrain 次数。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
 \item REQ：发送重传请求序列状态，此状态下判断是否满足进入 RETRAIN 的条件，如不满足则向对端发送重传请求序列。规定如下：(1) 为保证对端正确识别出重传请求，必须连续发送 1 个 Retry\_Idle Block 和 32 个 Retry\_Req Block，
 \end{enumerate}
 
-即发送一个重传请求序列Retry\allowbreak{}\_Req\allowbreak{}\_Set（包括连续的1 个Retry\_Idle Block 和32 个Retry\_Ack Block），否则可能导致DLLDP 与重传请求识别混乱；
+即发送一个重传请求序列 Retry\allowbreak{}\_Req\allowbreak{}\_Set\textcolor{ubc0}{（包括连续的 1 个 Retry\_Idle Block 和 32 个 Retry\_Ack} \textcolor{ubc0}{Block）}，否则可能导致 DLLDP 与重传请求识别混乱；
 
-(2) 此状态下数据链路层只支持接收 Retry\_Idle Block、Retry\_Req Block 和 Retry\_Ack Block 三种DLLCB，其它类型的DLLCB/\allowbreak{}DLLDP 均会丢弃；
-
-
-
-(3) 每次进入 REQ 状态， NUM\_RETRY 的值加 1 ，当 NUM\_RETRY 值大于等于
-
-NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD 或物理层Retrain 时，触发状态迁移至RETRAIN ，NUM\_RETRY 值清0。
+(2) 此状态下数据链路层只支持接收 Retry\_Idle Block、Retry\_Req Block 和 Retry\_Ack Block 三种 DLLCB，其它类型的 DLLCB/\allowbreak{}DLLDP 均会丢弃；(3) 每次进入 REQ 状态， NUM\_RETRY 的值加 1 ，当 NUM\_RETRY 值大于等于NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD 或物理层 Retrain 时，触发状态迁移至 RETRAIN ，NUM\_RETRY 值清 0。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
 \item WAIT：等待重传应答状态，此状态下等待接收对端发送的重传应答序列。规定如下：
 \end{enumerate}
 
-(1) 此状态下数据链路层只支持接收 Retry\_Idle Block、Retry\_Req Block 和 Retry\_Ack Block 三种DLLCB，其它类型的DLLCB/\allowbreak{}DLLDP 均会丢弃；
-
-
-
-(2) 此状态下设置超时计数器，计数器的值超过阈值后触发状态迁移至 REQ。超时计数器阈值对应的时间建议设置为大于2 倍链路时延，推荐时间范围为1μs 到10s。
-
-
+(1) 此状态下数据链路层只支持接收 Retry\_Idle Block、Retry\_Req Block 和 Retry\_Ack Block 三种 DLLCB，其它类型的 DLLCB/\allowbreak{}DLLDP 均会丢弃；(2) 此状态下设置超时计数器，计数器的值超过阈值后触发状态迁移至 REQ。超时计数器阈值对应的时间建议设置为大于 2 倍链路时延，推荐时间范围为 1μs 到 10s。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
 \item RETRAIN：此状态下判断是否满足进入 ERROR 状态的条件，如不满足则向物理层发送 Retrain命令，并等待物理层 Retrain 成功。若物理层长时间不响应 Retrain 命令，物理层将上报LinkUp==1’b0，数据链路层恢复到 DLL\allowbreak{}\_Disabled 状态。(1) 每次进入 RETRAIN 状态，NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT 计数器值加 1，当 NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT 值大
 \end{enumerate}
 
-NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT\allowbreak{}\_THRESHOLD 时，触发状态迁移至ERROR ，于等于NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT 值清0；
+于等于 NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT\allowbreak{}\_THRESHOLD 时，触发状态迁移至 ERROR ，NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT 值清 0；
 
 (2) 此状态下数据链路层不支持 Block 收发。
 
@@ -2029,9 +2034,7 @@ NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT\allowbreak{}\_THRESHOLD 时，触发�
 \item ERROR：此状态下数据链路层不支持 Block 收发，需上报错误，等待 UBFM（UB Fabric Manager）复位。复位后，重传请求状态机重新进入 NORMAL 状态。
 \end{enumerate}
 
-示例：阈值设置示例
-
-NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD 建议阈值为 15，NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT\allowbreak{}\_THRESHOLD 建议阈值为 4，可根据实际场景灵活定义。
+示例：阈值设置示例NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD 建议阈值为 15，NUM\allowbreak{}\_PHY\allowbreak{}\_REINIT\allowbreak{}\_THRESHOLD 建议阈值为 4，可根据实际场景灵活定义。
 
 每个状态转移规则如下：
 
@@ -2039,10 +2042,10 @@ NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD 建议阈值为 15，NUM\allowbr
 \item 进入 NORMAL 状态条件：(1) 链路复位；(2) 在 WAIT 状态下，收到了对端发送的重传应答序列。
 \item 进入 REQ 状态条件：(1) 在 NORMAL 状态下，检测到 Flit 对应的物理层 FEC 解码失败或 Block 的 CRC 校验失败；(2) 在 WAIT 状态下，等待重传应答序列超时；(3) 在 RETRAIN 状态下，物理层 Retrain 成功。
 \item 进入 WAIT 状态条件：在 REQ 状态下，发送重传请求序列完成。
-\item 进入 RETRAIN 状态条件：(1) 在 NORMAL 状态下，物理层 Retrain；(2) 在 REQ 状态下，重传次数计数器 NUM\_RETRY >= NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD，或物理层Retrain；
+\item 进入 RETRAIN 状态条件：(1) 在 NORMAL 状态下，物理层 Retrain；(2) 在 REQ 状态下，重传次数计数器 NUM\_RETRY >= NUM\allowbreak{}\_RETRY\allowbreak{}\_THRESHOLD，或物理
 \end{enumerate}
 
-
+层 Retrain；
 
 (3) 在 WAIT 状态下，物理层 Retrain。
 
