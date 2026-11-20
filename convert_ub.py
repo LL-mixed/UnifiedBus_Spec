@@ -426,6 +426,19 @@ def get_draws(page):
             ds.append((r.y0, r.y1, r.x0, r.x1, a))
     return ds
 
+_TABHDR_RE = re.compile(r"^位宽\s*（.*）\s*描述$")
+
+def _is_tabhdr_text(t):
+    """Cell text of a vector-drawn table header row (域段名称 | 位宽 | 描述).
+    Cross-page tables whose body is on the next page are not detected by
+    find_tables; their header row would be cropped as an image strip and
+    duplicated as a text line, so both are dropped (the real table always
+    repeats its own header)."""
+    t = t.strip()
+    if t == "域段名称" or _TABHDR_RE.match(t):
+        return True
+    return t.startswith("域段名称") and "位宽" in t and "描述" in t and len(t) < 30
+
 def _is_labelrow(L, lines, draws):
     if not (96 <= L["x0"] <= 104 or 135 <= L["x0"] <= 146):
         return False
@@ -513,7 +526,7 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
         bx = (50 <= L["x0"] <= 62) or (74 <= L["x0"] <= 82) or \
              (96 <= L["x0"] <= 104) or (135 <= L["x0"] <= 146)
         if bx and not RE_LABELS.match(t) and not _is_labelrow(L, lines, draws) \
-                and not _in_drawing_box(L, draws):
+                and not _in_drawing_box(L, draws) and not _is_tabhdr_text(t):
             if is_prose(L):
                 nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
                 continue
@@ -523,10 +536,12 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
             if not is_mathy(L) and not _LONG_TOKEN.search(t):
                 nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
                 continue
-        if L["x0"] < 170 and is_prose(L) and not _in_drawing_box(L, draws):
+        if L["x0"] < 170 and is_prose(L) and not _in_drawing_box(L, draws) \
+                and not _is_tabhdr_text(t):
             nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
             continue
-        nodes.append(Elem(L["y0"], L["x0"], "mat", L=L, y1=L["y1"]))
+        nodes.append(Elem(L["y0"], L["x0"], "mat", L=L, y1=L["y1"],
+                          hdr=_is_tabhdr_text(t)))
     for t in tabs:
         nodes.append(Elem(t.bbox[1], t.bbox[0], "table", t=t, y1=t.bbox[3]))
     for im in imgs:
@@ -1073,6 +1088,10 @@ def render_page(page, doc, key, pno, stats):
         for ci, cl in enumerate(clusters):
             imgs_in = [e for e in cl if e.kind == "img"]
             mats_in = [e for e in cl if e.kind == "mat"]
+            if imgs_in:
+                pass
+            elif mats_in and all(getattr(e, "hdr", False) for e in mats_in):
+                continue  # table-header fragment; the real table repeats it
             want_cap = (cap_el is not None and ci == last)
             minx = min((e.L["x0"] if e.kind == "mat" else e.im["r"].x0) for e in cl)
             maxx = max((e.L["x1"] if e.kind == "mat" else e.im["r"].x1) for e in cl)
