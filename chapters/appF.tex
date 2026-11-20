@@ -53,7 +53,7 @@ SGUID & 128 & Source GUID，源网络设备GUID，用于指示发送数据包的
 \end{tabular}
 \end{center}
 
-承载在 UB 链路上的管理协议，链路层包头中应将 LPH.CFG 设置为 5，不同管理协议的数据包采用Protocol 域段区分，支持的管理协议如\textcolor{ubc0}{表 F-2 所示。：}
+承载在 UB 链路上的管理协议，链路层包头中应将 LPH.\allowbreak{}CFG 设置为 5，不同管理协议的数据包采用Protocol 域段区分，支持的管理协议如\textcolor{ubc0}{表 F-2 所示。：}
 
 \begin{center}\small 表F-2 管理协议\end{center}%
 \addcontentsline{lot}{table}{表F-2 管理协议}
@@ -107,7 +107,7 @@ UB DHCP client 与直连的 relay/\allowbreak{}server 之间交互消息采用�
 其中，域段填充信息如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item LPH.CFG = 5；
+\item LPH.\allowbreak{}CFG = 5；
 \item Protocol = 0x0100 标识 DHCPv4; Protocol = 0x0101 标识 DHCPv6；
 \item DGUID：目的网络设备 GUID 或知名 GUID，长度为 128 bits，使用知名 GUID 时其低 16 bits\textcolor{ubc0}{为 0x0100（DHCPv4）或 0x0101（DHCPv6）；}
 \item SGUID：为发出 DHCP 的网络设备 GUID，长度为 128 bits。；
@@ -143,7 +143,7 @@ IP notify 封装格式如下：
 \end{center}
 
 \begin{enumerate}[label=\arabic*.]
-\item LPH.CFG = 5；
+\item LPH.\allowbreak{}CFG = 5；
 \end{enumerate}
 
 \begin{enumerate}[label=\arabic*.]
@@ -179,7 +179,7 @@ IP notify 的 PDU 格式如下：
 \textcolor{ubc0}{其中，域段填充信息如下：}
 
 \begin{enumerate}[label=\arabic*.]
-\item LPH.CFG = 5；
+\item LPH.\allowbreak{}CFG = 5；
 \item Protocol = 0x0103 标识 ULDP；
 \item DGUID 长度为 128 bits，知名 GUID，其低 16 bits 为 0x0103；
 \item LLDPDU 中 Chassis ID TLV 的 TLV Value 域段填写 SGUID。
@@ -187,24 +187,21 @@ IP notify 的 PDU 格式如下：
 
 \subsection{UB 链路聚合协议}
 
-ULAP(UB Link Aggregation Protocol)是 UB 链路动态聚合与解聚合的协议，使得网络设备能够根据自身配置自动形成聚合链路并使用聚合链路收发数据。ULAP 基于 LACP 协议（IEEE 802.1AX），将 LACP PDU 基于 UB 链路承载，封装格式如下：
+ULAP(\allowbreak{}UB Link Aggregation Protocol)是 UB 链路动态聚合与解聚合的协议，使得网络设备能够根据自身配置自动形成聚合链路并使用聚合链路收发数据。ULAP 基于 LACP 协议（IEEE 802.\allowbreak{}1AX），将 LACP PDU 基于 UB 链路承载，封装格式如下：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=283pt]{figures/appF/p559_f2.png}
-\end{center}
+\begin{center}LPH Protocol <SGUID, DGUID> SGUID LACP PDU\end{center}
 
 \begin{center}\small 图F-9 ULAP 封装格式\end{center}
 
 其中，域段填充信息如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item LPH.CFG = 5；
+\item LPH.\allowbreak{}CFG = 5；
 \item Protocol = 0x0104 标识 ULAP；。
 \item DGUID 长度为 128 bits，知名 GUID，其低 16 bits 为 0x0104。
 \end{enumerate}
 
-当服务器与交换机 1 和 2 协商成功后，服务器将 bond（mode = 4）的多个网口配置成相同的 IP（即bond\_IP），并通过 IP notify 消息将其通告给交换机 1 和 2，交换机 1 和 2 生成对应的 bond 路由，再将路由发布到交换机 3。当 bond 链路发生故障时，再以相同的方式刷新交换机的 bond 路由。
+当服务器与交换机 1 和 2 协商成功后，服务器将 bond（mode = 4）的多个网口配置成相同的 IP（即bond\allowbreak{}\_IP），并通过 IP notify 消息将其通告给交换机 1 和 2，交换机 1 和 2 生成对应的 bond 路由，再将路由发布到交换机 3。当 bond 链路发生故障时，再以相同的方式刷新交换机的 bond 路由。
 
 \begin{center}
 \vspace{2pt}
@@ -214,7 +211,7 @@ ULAP(UB Link Aggregation Protocol)是 UB 链路动态聚合与解聚合的协议
 
 \subsection{网络分区配置协议}
 
-NPI 作为网络分区的标识，应保证配置过程的可信。服务器软件无法保证配置可信时，可以从网络侧配置 UB 网卡的 NPI。NPIC(NPI Configuration Protocol)支持带内配置 NPI，通过直连交换机实现配置下发。
+NPI 作为网络分区的标识，应保证配置过程的可信。服务器软件无法保证配置可信时，可以从网络侧配置 UB 网卡的 NPI。NPIC(\allowbreak{}NPI Configuration Protocol)支持带内配置 NPI，通过直连交换机实现配置下发。
 
 \begin{center}
 \vspace{2pt}
@@ -239,7 +236,7 @@ NPIC 封装格式如下：
 其中，域段填充信息如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item LPH.CFG = 5；
+\item LPH.\allowbreak{}CFG = 5；
 \item Protocol = 0x0106 标识 NPIC；。
 \item DGUID 长度为 128 bits，知名 GUID，其低 16 bits 为 0x0106。
 \end{enumerate}
@@ -270,7 +267,7 @@ NPIC 的 PDU 格式如下：
 管理协议预留一段 Protocol 区间给用户自定义使用，域段填充信息如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item LPH.CFG = 5；
+\item LPH.\allowbreak{}CFG = 5；
 \end{enumerate}
 
 \begin{enumerate}[label=\arabic*.]

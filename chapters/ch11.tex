@@ -135,7 +135,7 @@ UPI\textcolor{ubc0}{ 应}由 UBFM 管理并配置，不接受其它组件修改�
 
 \subsection{网络分区隔离}
 
-UB 协议栈\textcolor{ubc0}{应}通过 NPI 实现网络分区隔离，协议在网络层定义 NPI，NPI 在 UB Domain 内\textcolor{ubc0}{应}具有唯一性。NPI 支持可信配置，可用于物理机用户隔离、网络平面隔离和交换机控制面访问隔离等多种场景。NPI的域段定义和校验机制见 5.3.3.1 节。
+UB 协议栈\textcolor{ubc0}{应}通过 NPI 实现网络分区隔离，协议在网络层定义 NPI，NPI 在 UB Domain 内\textcolor{ubc0}{应}具有唯一性。NPI 支持可信配置，可用于物理机用户隔离、网络平面隔离和交换机控制面访问隔离等多种场景。NPI的域段定义和校验机制见 5.\allowbreak{}3.\allowbreak{}3.\allowbreak{}1 节。
 
 \section{访问控制}
 
@@ -175,7 +175,7 @@ UB 提供了事务层的访问控制功能，访问控制功能的应用场景�
 
 注 3：Home 可能为多个访问相同内存段并具有相同操作权限的 User，返回相同的 TokenID 和 TokenValue，也允许多个 User 之间共享 TokenID、TokenV\textcolor{ubc0}{a}l\textcolor{ubc0}{a}ue 和内存段等信息，共享方式包括但不限于一个 User 申请获得内存段的访问权限后，将内存段和 TokenID 广播给其他 User，其他 User 如需获得访问权限，则进一步向已获得访问权限的 User申请获得 TokenValue 信息（可加密传输）。
 
-\textcolor{ubc0}{内存访问场景内存事务中}，UMMU 在基于 TokenValue 访问权限管控的基础上，提供 E\_Bit，User 能否访问 Home 内存段还需受 E\_Bit 校验约束，E\_Bit 校验规则见 9.4.4.3.3 节。
+\textcolor{ubc0}{内存访问场景内存事务中}，UMMU 在基于 TokenValue 访问权限管控的基础上，提供 E\_Bit，User 能否访问 Home 内存段还需受 E\_Bit 校验约束，E\_Bit 校验规则见 9.\allowbreak{}4.\allowbreak{}4.\allowbreak{}3.\allowbreak{}3 节。
 
 UB Domain 边界，需对基于 IP 地址的数据包进行过滤，可配置仅允许 E\_Bit 为 0 且携带 Token\textcolor{ubc0}{Value}的数据包进入。
 
@@ -292,7 +292,7 @@ CIP 功能核心目的在于保护数据面事务层包，还需要控制面建�
 
 \subsubsection{参数取值规则}
 
-密码算法选择选用 AES-GCM 或 SM4-GCM 时，算法实现应分别符合 NIST SP 800-38D 或 GM/T 0002-2012。有三个共性关键参数输入，取值建议如下：
+密码算法选择选用 AES-\allowbreak{}GCM 或 SM4-\allowbreak{}GCM 时，算法实现应分别符合 NIST SP 800-\allowbreak{}38D 或 GM/T 0002-\allowbreak{}2012。有三个共性关键参数输入，取值建议如下：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item AAD：附加认证数据（Additional Authenticated Data），是指那些需要确保完整性和真实性，但不需要加密的数据。建议选取 CIP 包头、UPI 和事务层包头的部分或全部内容。
@@ -305,9 +305,9 @@ CIP 功能核心目的在于保护数据面事务层包，还需要控制面建�
 为了支持 CIP 功能，UB 协议栈需在数据包中增加 CIP 安全扩展头，主要包括以下域段：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item CIP ID：本地Entity 内不同CIP 策略的索引值。接收方基于128 bits/20 bits DEID 索引CIP 策略信息，进一步，利用 CIP ID 索引获得 CIP 包所指示的 CIP ID 所对应的策略信息，包括是否加密、所使用的算法、计算校验所涵盖的域段信息、密钥信息以及 IV 信息等。注：考虑大规模集群中，CIP 通信流数量很多时候，接收方还可以基于 SEID 或 SEID 和 DEID 建立多层索引，索引 CIP 上下文，包括是否加密、使用的密码算法等，扩展支持更多的 CIP 通信流并存。
+\item CIP ID：本地Entity 内不同CIP 策略的索引值。接收方基于128 bits/\allowbreak{}20 bits DEID 索引CIP 策略信息，进一步，利用 CIP ID 索引获得 CIP 包所指示的 CIP ID 所对应的策略信息，包括是否加密、所使用的算法、计算校验所涵盖的域段信息、密钥信息以及 IV 信息等。注：考虑大规模集群中，CIP 通信流数量很多时候，接收方还可以基于 SEID 或 SEID 和 DEID 建立多层索引，索引 CIP 上下文，包括是否加密、使用的密码算法等，扩展支持更多的 CIP 通信流并存。
 \item SN：序列号，当支持CIP 功能时，发送方要为每个数据包生成一个SN 序列号，填充到SN 域段中。
-\item NLP：4 bits，指示下一个包头。(1) 当 CIPH.NLP==4’b0000 时: 带 32 bits UPI、128 bits SEID 和 128 bits DEID，带 TAH。(2) 当 CIPH.NLP==4’b0001 时: 带 16 bits UPI、20 bits SEID 和 20 bits DEID，带 TAH。(3) 当 CIPH.NLP==4’b0010 时: 不带 UPI、SEID 和 DEID，带 TAH。(4) 其它：RSVD。
+\item NLP：4 bits，指示下一个包头。(1) 当 CIPH.\allowbreak{}NLP==4’b0000 时: 带 32 bits UPI、128 bits SEID 和 128 bits DEID，带 TAH。(2) 当 CIPH.\allowbreak{}NLP==4’b0001 时: 带 16 bits UPI、20 bits SEID 和 20 bits DEID，带 TAH。(3) 当 CIPH.\allowbreak{}NLP==4’b0010 时: 不带 UPI、SEID 和 DEID，带 TAH。(4) 其它：RSVD。
 \item RSVD：保留域段。
 \end{itemize}
 
@@ -367,7 +367,7 @@ TEE 是基于\textcolor{ubc0}{UBPU 中的}硬件资源隔离形成的一个安�
 \item HTEI：Home 侧受TEE 保护的Entity 实例，可以是Home 侧运行在TEE 中使用该Entity 的可信虚拟机、可信进程或者整个 TEE 等。HTEI 作为 TEE 可信扩展请求的响应方，接收和响应 UTEI发送的可信扩展数据包和远端 User 内的 UTEI 建立可信连接，实现设备间的资源访问，但不可以访问同一个 User 内其它未建立可信连接的 UTEI 资源。
 \item UTM：User 侧实现TEE 可信扩展所必须的TCB，负责UTEI 的信任管理和安全策略的正确实施，包括密钥管理、证书管理、可信度量和 UTEI 安全隔离策略等，同时对外向 UBFM 等提供安全服务接口，例如，获取 UTEI 的度量报告，动态授权（grant）或撤销（revoke）计算资源等。
 \item HTM：Home 侧实现TEE 可信扩展所必须的TCB，负责HTEI 的信任管理和安全策略的正确实施，包括密钥管理、证书管理、可信度量和 HTEI 安全隔离策略等，同时对外向 UBFM 等提供可信接口，例如，HTEI 安全状态的管理，获取 HTEI 的度量报告，动态授权或撤销计算资源等。
-\item 可信扩展组件：可信扩展组件应是UB Controller 和UMMU 中支持TEE 和EE\_bits 安全扩展的部分，实现 UTEI 和 HTEI 的安全通信，根据 UBFM 下发的安全配置策略，对 UBPU 向外发送和接收的数据包进行安全管控，即使是 UBPU 内的 UTM 或者 HTM，都无法关闭或者绕过其安全检查。
+\item 可信扩展组件：可信扩展组件应是UB Controller 和UMMU 中支持TEE 和EE\allowbreak{}\_bits 安全扩展的部分，实现 UTEI 和 HTEI 的安全通信，根据 UBFM 下发的安全配置策略，对 UBPU 向外发送和接收的数据包进行安全管控，即使是 UBPU 内的 UTM 或者 HTM，都无法关闭或者绕过其安全检查。
 \end{itemize}
 
 \textcolor{ubc0}{\textbf{UBFM}}\textcolor{ubc0}{：UB Domain 的管理角色，负责设备互联和资源管理，参与 UB Domain 所有 Entity 的安全状}\textcolor{ubc0}{态配置}\textcolor{ubc0}{\textbf{OS}}\textcolor{ubc0}{：UBPU 中的通用操作系统，为 TEE 之外的 Entity 实例分配系统资源并加载、调度执行。}
@@ -470,32 +470,29 @@ User 和 Home 度量验证的对象至少包括：UBPU 固件（包含设备驱�
 \captionof{figure}{图11-5 TEE 扩展过程}
 \end{center}
 
-验证方通过 UTM 或 HTM 对 UTEI 或 HTEI 进行可信验证，验证通过后，UTEI 与 HTEI 才可通信。通信过程中，UTEI 或 HTEI 发送的数据包将携带 EE\_bits。
+验证方通过 UTM 或 HTM 对 UTEI 或 HTEI 进行可信验证，验证通过后，UTEI 与 HTEI 才可通信。通信过程中，UTEI 或 HTEI 发送的数据包将携带 EE\allowbreak{}\_bits。
 
-4.\textbf{TEE} 可信扩展通信过程中，由可信扩展组件根据安全策略，对数据包进行访问控制过滤，依赖 UMMU 和 UB Decoder 对 EE\_bits 的硬件扩展。基于 EE\_bits 进行访问控制判断时，应遵循 UMMU 对内存的访问管理过程，见内存管理 9.4 节。
+4.\textbf{TEE} 可信扩展通信过程中，由可信扩展组件根据安全策略，对数据包进行访问控制过滤，依赖 UMMU 和 UB Decoder 对 EE\allowbreak{}\_bits 的硬件扩展。基于 EE\allowbreak{}\_bits 进行访问控制判断时，应遵循 UMMU 对内存的访问管理过程，见内存管理 9.4 节。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=73pt]{figures/ch11/p402_f2.png}
-\end{center}
+\begin{center}\small TEE 扩展过程\end{center}
 
 \subsubsection{增强模式}
 
 增强模式下，需要考虑物理攻击的安全威胁，可信执行环境之间安全通信具体步骤包括：
 
-1.\textbf{Entity} 实例建立与基础模式一致，见 11.6.3.1 节 1。
+1.\textbf{Entity} 实例建立与基础模式一致，见 11.\allowbreak{}6.\allowbreak{}3.\allowbreak{}1 节 1。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item 安全状态切换与基础模式一致，见 11.6.3.1 节 2。
-\item 设备可信验证与基础模式一致，见 11.6.3.1 节 3。
+\item 安全状态切换与基础模式一致，见 11.\allowbreak{}6.\allowbreak{}3.\allowbreak{}1 节 2。
+\item 设备可信验证与基础模式一致，见 11.\allowbreak{}6.\allowbreak{}3.\allowbreak{}1 节 3。
 \end{enumerate}
 
-4.\textbf{TEE} 可信扩展在基础模式\textcolor{ubc0}{（见 11.6.3.1 节 4）}的基础之上\textcolor{ubc0}{（见 11.6.3.1 节 4），见 11.5.2.1 节}，\textcolor{ubc0}{由 UBFM 对}\textcolor{ubc0}{UBPU 进行密钥分发和配置，}启用 CIP 功能\textcolor{ubc0}{（见 11.5.2.1 节）}，保护 UTEI 和 HTEI 通信数据的机密性和完整性。
+4.\textbf{TEE} 可信扩展在基础模式\textcolor{ubc0}{（见 11.\allowbreak{}6.\allowbreak{}3.\allowbreak{}1 节 4）}的基础之上\textcolor{ubc0}{（见 11.\allowbreak{}6.\allowbreak{}3.\allowbreak{}1 节 4），见 11.\allowbreak{}5.\allowbreak{}2.\allowbreak{}1 节}，\textcolor{ubc0}{由 UBFM 对}\textcolor{ubc0}{UBPU 进行密钥分发和配置，}启用 CIP 功能\textcolor{ubc0}{（见 11.\allowbreak{}5.\allowbreak{}2.\allowbreak{}1 节）}，保护 UTEI 和 HTEI 通信数据的机密性和完整性。
 
 \subsection{内存地址隔离}
 
-可信扩展组件在数据包中增加 EE\_bits 域段（域段定义见 7.2.1 节），并基于 EE\_bits 对 UB 地址空间进行安全隔离，根据实际系统设计的不同，EE\_bits 最大允许 2 比特，即可划分 4 个地址空间，其中一个属于非 TEE UB 地址空间，一个属于 TEE 地址空间，其它两个地址空间预留，可供用户扩展使用。
+可信扩展组件在数据包中增加 EE\allowbreak{}\_bits 域段（域段定义见 7.2.1 节），并基于 EE\allowbreak{}\_bits 对 UB 地址空间进行安全隔离，根据实际系统设计的不同，EE\allowbreak{}\_bits 最大允许 2 比特，即可划分 4 个地址空间，其中一个属于非 TEE UB 地址空间，一个属于 TEE 地址空间，其它两个地址空间预留，可供用户扩展使用。
 
 为了实现不同安全状态 Entity 的内存地址空间隔离，需要将 UB 地址空间划分成两部分：非 TEE UB地址空间和 TEE UB 地址空间，如\textcolor{ubc0}{图 11-6 图 11-7}。
 
@@ -505,13 +502,13 @@ User 和 Home 度量验证的对象至少包括：UBPU 固件（包含设备驱�
 \captionof{figure}{图11-6 UB 地址空间隔离}
 \end{center}
 
-需要注意的是，非 TEE 和 TEE UB 地址空间是带上不同 EE\_bits 的 UB 地址空间，任意一个 UB 地址，任意时刻只能属于非 TEE UB 地址空间或者 TEE UB 地址空间，不能同时属于两者。
+需要注意的是，非 TEE 和 TEE UB 地址空间是带上不同 EE\allowbreak{}\_bits 的 UB 地址空间，任意一个 UB 地址，任意时刻只能属于非 TEE UB 地址空间或者 TEE UB 地址空间，不能同时属于两者。
 
 实现 UB 地址空间安全隔离主要包括以下两方面的协议扩展：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item User 发送数据包时，在User 发起内存访问的数据包中增加EE\_bits，用于标识User 侧发送数据包的进程所在执行环境的安全状态。
-\item Home 接收数据包时，根据数据包中的EE\_bits 选择UMMU 页表，UMMU 支持对TEE UB 地址空间的寻址。
+\item User 发送数据包时，在User 发起内存访问的数据包中增加EE\allowbreak{}\_bits，用于标识User 侧发送数据包的进程所在执行环境的安全状态。
+\item Home 接收数据包时，根据数据包中的EE\allowbreak{}\_bits 选择UMMU 页表，UMMU 支持对TEE UB 地址空间的寻址。
 \end{itemize}
 
 \textcolor{ubc0}{\textbf{配置流程参考}}\textcolor{ubc0}{图 11-8 给出了云计算场景下 TEE 扩展的一种参考配置流程，用户通过 UBFM 配置 TEE 扩展流程主}\textcolor{ubc0}{要分为五步：}
@@ -521,14 +518,11 @@ User 和 Home 度量验证的对象至少包括：UBPU 固件（包含设备驱�
 \includegraphics[width=0.95\textwidth]{figures/ch11/p404_f0.png}
 \end{center}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=113pt]{figures/ch11/p404_f1.png}
-\end{center}
+\begin{center}\small TEE 扩展配置流程参考\end{center}
 
 \textcolor{ubc0}{资源配置：创建 User 侧或 Home 侧所需资源，配置 User 与 Home 之间的互联信道。}
 
-\textcolor{ubc0}{创建 UTEI、HTEI：配置 UTEI、HTEI 安全状态，配置 User 侧与 Home 侧 UMMU、UB Decoder 寄}\textcolor{ubc0}{存器页表等。若用户启用增强模式，见 11.5.2.1 节为 UTEI 和 HTEI 配置通信密钥。}
+\textcolor{ubc0}{创建 UTEI、HTEI：配置 UTEI、HTEI 安全状态，配置 User 侧与 Home 侧 UMMU、UB Decoder 寄}\textcolor{ubc0}{存器页表等。若用户启用增强模式，见 11.\allowbreak{}5.\allowbreak{}2.\allowbreak{}1 节为 UTEI 和 HTEI 配置通信密钥。}
 
 \textcolor{ubc0}{用户对 TEE 环境发起度量挑战。}
 

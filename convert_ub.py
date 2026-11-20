@@ -36,19 +36,21 @@ def is_cjk(ch):
     return bool(CJK.match(ch))
 
 _RUN_RE = re.compile(
-    r"[A-Za-z0-9]+(?:(?:\\_|[.\/*\-,()\[\]=<>])[A-Za-z0-9]+)*")
+    r"[A-Za-z0-9]+(?:(?:\\_|[.\/*\-,()+\[\]=<>])[A-Za-z0-9]+)*")
 
 def _allowbreak_long(s):
     # s is already TeX-escaped. Long identifier-like runs (visible length
-    # >= 11) are otherwise unbreakable and overfull the line; give TeX
-    # break points: after ".", "/", "-", "*" and before "\_" (macro
-    # brace-terminated because backslash+letters is one control sequence).
+    # >= 7) are otherwise unbreakable and overfull the line; give TeX
+    # break points: after ".", "/", "-", "*", "+", "," and before "\_"
+    # (macro brace-terminated because backslash+letters is one control
+    # sequence). Zero penalty: only adds break options, never forces.
     def fix(m):
         g = m.group(0)
-        if len(g) - g.count("\\_") < 11:
+        if len(g) - g.count("\\_") < 7:
             return g
         g = g.replace("\\_", "\\allowbreak{}\\_")
-        for sep in (".", "/", "-", "*", ",", "(", ")", "[", "]", "=", "<", ">"):
+        for sep in (".", "/", "-", "*", "+", ",", "(", ")", "[", "]", "=",
+                    "<", ">"):
             g = g.replace(sep, sep + "\\allowbreak{}")
         return g
     return _RUN_RE.sub(fix, s)
@@ -58,6 +60,20 @@ def esc(t):
     for a, b in [("&", r"\&"), ("%", r"\%"), ("$", r"\$"), ("#", r"\#"),
                  ("_", r"\_"), ("{", r"\{"), ("}", r"\}"),
                  ("~", r"\textasciitilde{}"), ("^", r"\textasciicircum{}")]:
+        t = t.replace(a, b)
+    # Unicode math glyphs / bullets that lmroman lacks -> LaTeX equivalents
+    # (822 invisible U+25CF bullets in table cells, formula dots, greek)
+    for a, b in [("\u25cf", r"\textbullet{}"), ("\u2022", r"\textbullet{}"),
+                 ("\u25aa", r"\textbullet{}"),
+                 ("\u2219", r"\ensuremath{\cdot}"), ("\u00b7", r"\ensuremath{\cdot}"),
+                 ("\u22ef", r"\ensuremath{\cdots}"), ("\u2026", r"\ldots{}"),
+                 ("\u2264", r"\ensuremath{\leq}"), ("\u2265", r"\ensuremath{\geq}"),
+                 ("\u2260", r"\ensuremath{\neq}"),
+                 ("\u03b1", r"\ensuremath{\alpha}"), ("\u03b2", r"\ensuremath{\beta}"),
+                 ("\u03b3", r"\ensuremath{\gamma}"), ("\u03b4", r"\ensuremath{\delta}"),
+                 ("\u03bc", r"\ensuremath{\mu}"), ("\u03bb", r"\ensuremath{\lambda}"),
+                 ("\u03c0", r"\ensuremath{\pi}"), ("\u03c3", r"\ensuremath{\sigma}"),
+                 ("\u2192", r"\ensuremath{\rightarrow}"), ("\u2190", r"\ensuremath{\leftarrow}")]:
         t = t.replace(a, b)
     return _allowbreak_long(t)
 
@@ -299,12 +315,15 @@ def _math_glyphs(t):
 _LONG_TOKEN = re.compile(r"[A-Za-z0-9_\.\[\]{}<>=,()\-]{25,}")
 
 def is_prose(L):
-    """Body prose line: some Chinese text, not dominated by formula glyphs.
+    """Body prose line: some Chinese text whose text layer is clean.
 
-    Lines carrying inline formulas have PUA glyphs or U+FFFD in the text
-    layer; they cannot be reproduced as plain text, so they stay figures.
+    Typeset formulas carry PUA glyphs / U+FFFD in the text layer even
+    after pua_map, so the bad-glyph guard keeps them out (they stay
+    figures).  Inline math written with plain characters (r_255*x^254,
+    S_j=r(alpha^j), ==, ->, <=) is kept: _allowbreak_long inserts
+    breakpoints and _math_glyphs maps the few Unicode math glyphs.
     """
-    t = L["text"]
+    t = pua_map(L["text"])
     if not t.strip():
         return False
     cjk = sum(1 for c in t if is_cjk(c))
@@ -313,16 +332,7 @@ def is_prose(L):
     bad = _math_glyphs(t) + 20 * t.count("\ufffd")
     if bad > 2 or bad > 0.06 * len(t):
         return False
-    # long identifiers inside prose are fine: _allowbreak_long inserts
-    # breakpoints at _ . - , ( ) [ ] = < > (only ASCII-only lines, handled
-    # by the caller, keep the long-run guard)
-    # formula-heavy lines stay figures: stray math glyphs and repeated
-    # operators make the extracted word order meaningless and unbreakable
-    if any(c in t for c in "\u22ef\u2219\u2211\u220f\u221a\u2264\u2265\u2260\u2192\u2190\u2297\u00b7"):
-        return False
-    if t.count("=") + t.count("^") >= 3 or t.count("+") >= 5:
-        return False
-    if cjk < 4 and is_mathy(L):
+    if cjk < 3 and is_mathy(L):
         return False
     return True
 
@@ -338,17 +348,24 @@ def _in_drawing_box(L, draws):
 _CODE_KW = re.compile(r"^(if|else|for|while|switch|case|return|break|continue)\b")
 
 def _code_line(L, prev=None):
-    """Line of a pseudocode block: short, indented, braces/semicolons/keyword."""
+    """Line of a pseudocode block: short, indented, braces/semicolons/keyword.
+
+    Also accepts plain assignments like ``Lane<0,i> = CA<(N-1)-i/2>`` and
+    keyword lines with a leading dash bullet (``- if LaneNum=1:``); line
+    pitch up to 21pt covers the 20pt-lead pseudocode blocks.
+    """
     t = L["text"].strip()
     if not t or len(t) > 60:
         return False
-    if not (74 <= L["x0"] <= 165):
+    if not (74 <= L["x0"] <= 215):
         return False
-    if not re.search(r"[{};]", t) and not _CODE_KW.match(t):
+    t2 = re.sub(r"^[\u2212\-\u00b7*\u2022\u25cf]\s+", "", t)
+    if not re.search(r"[{};]", t2) and not _CODE_KW.match(t2) \
+            and not re.match(r"[A-Za-z][A-Za-z0-9_]*(<[^<>]{0,40}>)?\s*=[^=]", t2):
         return False
     if prev is not None:
         dy = L["y0"] - prev["y0"]
-        if not (10 <= dy <= 19):
+        if not (10 <= dy <= 21):
             return False
     return True
 
@@ -461,6 +478,37 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
     nodes = []
     # pseudocode blocks: keep the whole listing as one figure instead of
     # emitting its brace/semicolon lines as tiny image slivers
+    # Rows whose left fragment is body prose: page_visual_lines keeps
+    # differently-styled spans of one printed row as separate lines, so
+    # the remaining fragments of a prose row (English terms, trailing
+    # clauses starting right of x=170) belong to the same sentence and
+    # must become text as well instead of tiny figure crops.
+    para_row = set()
+    rows, rr = [], []
+    for L in lines:
+        if rr and L["y0"] - rr[-1]["y0"] <= 3:
+            rr.append(L)
+        else:
+            if rr:
+                rows.append(rr)
+            rr = [L]
+    if rr:
+        rows.append(rr)
+    for ri, row in enumerate(rows):
+        if any(Q["x0"] < 170 and is_prose(Q) for Q in row):
+            para_row.update(id(Q) for Q in row)
+            continue
+        # an ASCII-only row directly under a dangling prose line is the
+        # wrapped continuation of that sentence (protocol chains etc.)
+        if len(row) == 1 and ri and rows[ri - 1][0]["y0"] > 55 \
+                and 0 < row[0]["y0"] - rows[ri - 1][0]["y0"] < 40 \
+                and any(is_prose(Q) for Q in rows[ri - 1]):
+            ptxt = pua_map([Q for Q in rows[ri - 1] if is_prose(Q)][-1]["text"]).rstrip()
+            tt = pua_map(row[0]["text"]).strip()
+            if ptxt and ptxt[-1] not in "\u3002\uff1b\uff1a\uff01\uff1f" and tt \
+                    and sum(1 for c in tt if is_cjk(c)) == 0 and "=" not in tt \
+                    and len(tt) <= 90:
+                para_row.add(id(row[0]))
     code_skips = set()
     i = 0
     while i < len(lines):
@@ -471,7 +519,10 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
         while j < len(lines) and _code_line(lines[j], lines[j - 1]):
             j += 1
         run = lines[i:j]
-        if len(run) >= 3 and sum(1 for R in run if re.search(r"[{};]", R["text"])) >= 2:
+        n_code = sum(1 for R in run
+                     if re.search(r"[{};]", R["text"]) or _CODE_KW.match(R["text"].strip())
+                     or re.match(r"[A-Za-z][A-Za-z0-9_]*(<[^<>]{0,40}>)?\s*=[^=]", R["text"].strip()))
+        if len(run) >= 2 and n_code >= 2:
             x0 = min(R["x0"] for R in run); x1 = max(R["x1"] for R in run)
             y0 = min(R["y0"] for R in run); y1 = max(R["y1"] for R in run)
             if y1 - y0 < 420:
@@ -512,6 +563,12 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
                                   rest=m.group(2).strip(), enum=True,
                                   num=m.group(1), y1=L["y1"]))
                 continue
+        _ncjk = sum(1 for c in t if is_cjk(c))
+        if 150 <= L["x0"] <= 300 and len(t) <= 24 and 4 <= _ncjk <= 8 \
+                and not re.search(r"[。；：，]", t) and not _is_tabhdr_text(t) \
+                and not RE_FIGCAP.match(t) and not RE_TABCAP.match(t):
+            nodes.append(Elem(L["y0"], L["x0"], "minicap", title=t, y1=L["y1"], L=L))
+            continue
         if L["x0"] >= 150:
             m = RE_FIGCAP.match(t)
             if m:
@@ -540,6 +597,40 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
                 and not _is_tabhdr_text(t):
             nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
             continue
+        if id(L) in para_row and not _in_drawing_box(L, draws) \
+                and not _is_tabhdr_text(t) and not _math_glyphs(pua_map(t)):
+            nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
+            continue
+        # an isolated clean ASCII display line (formula, protocol chain,
+        # annotation) is text, not a figure: no table/drawing/caption or
+        # other non-prose content within its neighbourhood
+        tt = pua_map(t).strip()
+        if tt and sum(1 for c in tt if is_cjk(c)) == 0 and not _math_glyphs(tt) \
+                and "=" not in tt and 12 <= len(tt) <= 90 \
+                and (" " in tt or "->" in tt) and not _in_drawing_box(L, draws):
+            ylo, yhi = L["y0"] - 8, L["y0"] + 42
+            ok = not any(d[4] >= 400 and d[0] <= yhi and d[1] >= ylo
+                         for d in draws)
+            if ok:
+                for Q in lines:
+                    if Q is L or not (ylo <= Q["y0"] <= yhi):
+                        continue
+                    qc = (Q["x0"] + Q["x1"]) / 2
+                    if any(tr.x0 - 2 <= qc <= tr.x1 + 2
+                           and tr.y0 - 2 <= Q["y0"] <= tr.y1 + 2
+                           for tr in tabrects):
+                        continue
+                    if classify_heading(Q, is_app):
+                        continue
+                    qt = pua_map(Q["text"])
+                    if RE_FIGCAP.match(qt) or RE_TABCAP.match(qt) \
+                            or not is_prose(Q):
+                        ok = False
+                        break
+            if ok:
+                nodes.append(Elem(L["y0"], L["x0"], "disp", text=tt,
+                                  y1=L["y1"], L=L))
+                continue
         nodes.append(Elem(L["y0"], L["x0"], "mat", L=L, y1=L["y1"],
                           hdr=_is_tabhdr_text(t)))
     for t in tabs:
@@ -865,14 +956,44 @@ def render_table(t, chars, cap):
         return "\n".join(out)
 
 # --------------------------------------------------------------- figures
-def save_region(page, key, pno, n, rect, stats):
+def save_region(page, key, pno, n, rect, stats, redact=()):
     os.makedirs(os.path.join(FIGDIR, key), exist_ok=True)
     pix = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=rect)
+    eff_w = None
+    if redact:
+        # lines already emitted as text but lying inside the crop band
+        # would render twice: white them out of the image
+        import numpy as np
+        if pix.alpha or pix.colorspace is None \
+                or pix.colorspace.name not in ("DeviceRGB", "rgb"):
+            pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+        w, h = pix.width, pix.height
+        arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(
+            h, w, pix.n).copy()
+        for Q in redact:
+            x0 = max(0, int((Q["x0"] - rect.x0) * 2) - 4)
+            x1 = min(w, int((Q["x1"] - rect.x0) * 2) + 4)
+            y0 = max(0, int((Q["y0"] - rect.y0) * 2) - 2)
+            y1 = min(h, int((Q["y1"] - rect.y0) * 2) + 2)
+            arr[y0:y1, x0:x1, :3] = 255
+        # trim borders left blank by the white-out so the figure hugs
+        # its remaining ink; report the effective printed width
+        ink = arr[..., :3].mean(axis=2) < 250
+        rows = np.nonzero(ink.any(axis=1))[0]
+        cols = np.nonzero(ink.any(axis=0))[0]
+        if len(rows) and len(cols):
+            m = 4
+            r0, r1 = max(0, rows[0] - m), min(h, rows[-1] + 1 + m)
+            c0, c1 = max(0, cols[0] - m), min(w, cols[-1] + 1 + m)
+            arr = arr[r0:r1, c0:c1]
+            eff_w = (c1 - c0) / 2.0
+        pix = pymupdf.Pixmap(pymupdf.csRGB, arr.shape[1], arr.shape[0],
+                             arr.tobytes(), False)
     fn = "p%03d_f%d.png" % (pno + 1, n)
     with open(os.path.join(FIGDIR, key, fn), "wb") as f:
         f.write(pix.tobytes("png"))
     stats["fig_crop"] += 1
-    return os.path.join("figures", key, fn)
+    return os.path.join("figures", key, fn), eff_w
 
 def flatten_white(doc, xref):
     """Load image xref and composite its /SMask transparency over white.
@@ -1044,6 +1165,15 @@ def render_page(page, doc, key, pno, stats):
     cur_para = None
     cur_para_y1 = None
     region_top = 55.0
+    # body-text lines that must not survive inside crop images (they are
+    # already emitted as text and would otherwise render twice)
+    para_lines = [e.L for e in nodes
+                  if e.kind in ("para", "liststart") and e.L]
+
+    def redact_lines(rect):
+        return [Q for Q in para_lines
+                if Q["x0"] < rect.x1 - 2 and Q["x1"] > rect.x0 + 2
+                and Q["y0"] < rect.y1 - 2 and Q["y1"] > rect.y0 + 2]
 
     def flush_items():
         nonlocal cur_items
@@ -1126,24 +1256,28 @@ def render_page(page, doc, key, pno, stats):
             if rect.height < 8:
                 continue
             figcounter[0] += 1
-            path = save_region(page, key, pno, figcounter[0] - 1, rect, stats)
+            path, eff_w = save_region(page, key, pno, figcounter[0] - 1,
+                                      rect, stats, redact=redact_lines(rect))
             cap = cap_tex(cap_el) if want_cap else None
             if want_cap:
                 cap_el = None
             out.append((miny, fig_wrap(["\\includegraphics[%s]{%s}" %
-                                        (wspec_for(rect.width), path)], cap)))
+                                        (wspec_for(eff_w or rect.width), path)],
+                                       cap)))
         for (dy0, dy1, dx0, dx1) in draw_clusters:
             rect = pymupdf.Rect(max(50, dx0 - 3), max(55, dy0 - 3),
                                 min(545, dx1 + 3), min(788, dy1 + 3))
             if rect.height < 25:
                 continue
             figcounter[0] += 1
-            path = save_region(page, key, pno, figcounter[0] - 1, rect, stats)
+            path, eff_w = save_region(page, key, pno, figcounter[0] - 1,
+                                      rect, stats, redact=redact_lines(rect))
             cap = cap_tex(cap_el) if cap_el is not None else None
             if cap_el is not None:
                 cap_el = None
             out.append((dy0, fig_wrap(["\\includegraphics[%s]{%s}" %
-                                       (wspec_for(rect.width), path)], cap)))
+                                       (wspec_for(eff_w or rect.width), path)],
+                                      cap)))
         if cap_el is not None:
             out.append((bottom_y - 14, "\\begin{center}\\small %s\\end{center}" % cap_tex(cap_el)))
 
@@ -1163,7 +1297,11 @@ def render_page(page, doc, key, pno, stats):
         if kind == "para":
             flush_items()
             cont = False
-            if cur_para and cur_para_y1 is not None and 0 <= payload.y - cur_para_y1 <= 27:
+            if cur_para and cur_para_y1 is not None and \
+                    abs(payload.y - cur_para[-1]["y0"]) < 3:
+                # fragment of the same printed row: always continuation
+                cont = True
+            elif cur_para and cur_para_y1 is not None and 0 <= payload.y - cur_para_y1 <= 27:
                 if payload.x <= 62:
                     cont = True
                 elif 96 <= payload.x <= 104 and (
@@ -1186,6 +1324,24 @@ def render_page(page, doc, key, pno, stats):
             flush_region(payload.y, None)
             cur_para = [payload.L]
             cur_para_y1 = payload.y1
+            continue
+        if kind == "minicap":
+            flush_items()
+            flush_para()
+            flush_region(payload.y, None)
+            out.append((payload.y, "\\begin{center}\\small %s\\end{center}"
+                        % esc(payload.title)))
+            continue
+        if kind == "disp":
+            flush_items()
+            flush_para()
+            flush_region(payload.y, None)
+            cx0 = (payload.L["x0"] + payload.L["x1"]) / 2
+            if abs(cx0 - 297.5) < 60 and len(payload.text) <= 60:
+                out.append((payload.y, "\\begin{center}%s\\end{center}"
+                            % esc(payload.text)))
+            else:
+                out.append((payload.y, esc(payload.text)))
             continue
         if kind == "code":
             flush_items()

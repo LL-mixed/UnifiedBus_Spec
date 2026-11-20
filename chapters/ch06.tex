@@ -24,7 +24,7 @@ UB 传输层为事务层提供共享传输通道（Transport Channel，TP Channe
 \item RTP 提供端到端传输服务，以及基于 TP Channel 的负载均衡和拥塞控制机制，一般用于对可靠性要求较高的场景。RTP 可通过 TP Channel 被多个 Initiator 和 Target 对共享，提高可扩展性。
 \item UB 协议要求 CTP 联合其下层协议栈，为事务层提供可靠传输服务。CTP 提供粗粒度拥塞管理机制：提供基于 Entity 的多路径负载均衡，以及基于目的 Entity 和 VL（Virtual Lane）粒度的拥塞控制机制。CTP 一般用于链路质量较高或者 UBPU 直连的场景。
 \item UTP 提供不可靠的传输服务，一般用于对丢包不敏感的业务如带内建立连接等业务。
-\item TP Bypass 无传输层特性，无传输层协议栈开销，一般配合 Load/Store 同步访问内存事务使用。
+\item TP Bypass 无传输层特性，无传输层协议栈开销，一般配合 Load/\allowbreak{}Store 同步访问内存事务使用。
 \end{enumerate}
 
 \begin{center}\small 表6-1 不同传输模式下支持的特性\end{center}%
@@ -48,7 +48,7 @@ TP Bypass & 不涉及 & 不涉及 & 不涉及 & 不涉及 \\
 
 \section{传输层 packet 格式}
 
-传输层 packet 包括传输层数据包 TP Packet 和传输层应答包。TP Packet 由 TP Sender 生成，携带了事务请求或响应；传输层应答包由 TP Receiver 生成，用于对 TP Packet 的应答（仅限 RTP）及拥塞通知（仅限 RTP/CTP）。传输层应答包的 CFG 及 NTH 类型，和其对应的 TP Packet 一致。
+传输层 packet 包括传输层数据包 TP Packet 和传输层应答包。TP Packet 由 TP Sender 生成，携带了事务请求或响应；传输层应答包由 TP Receiver 生成，用于对 TP Packet 的应答（仅限 RTP）及拥塞通知（仅限 RTP/\allowbreak{}CTP）。传输层应答包的 CFG 及 NTH 类型，和其对应的 TP Packet 一致。
 
 RTP 使用 RTPH （Reliable Transport Header）包头，UTP 使用 UTPH （Unreliable Transport Header）包头，CTP 使用 CTPH（Compact Transport Header）包头，TP Bypass 没有传输层包头。网络层包头的NLP 域段指示传输层使用的包头类型或指示使用 TP Bypass 模式。RTPH/\allowbreak{}UTPH/\allowbreak{}CTPH 是传输层的基本头。
 
@@ -86,15 +86,15 @@ RTP 使用 RTPH （Reliable Transport Header）包头，UTP 使用 UTPH （Unrel
 \captionof{figure}{图6-5 TPSACK 格式}
 \end{center}
 
-(d) 带拥塞控制的选择性重传传输层应答包（TPSACK-CC）:
+(d) 带拥塞控制的选择性重传传输层应答包（TPSACK-\allowbreak{}CC）:
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=342pt]{figures/ch06/p179_f3.png}
-\captionof{figure}{图6-6 TPSACK-CC 格式}
+\captionof{figure}{图6-6 TPSACK-\allowbreak{}CC 格式}
 \end{center}
 
-(e) 单独的拥塞通知包（CNP），不具备对 TP Packet 的应答能力，仅携带拥塞信息，在 RTP/CTP下使用：
+(e) 单独的拥塞通知包（CNP），不具备对 TP Packet 的应答能力，仅携带拥塞信息，在 RTP/\allowbreak{}CTP下使用：
 
 \begin{center}
 \vspace{2pt}
@@ -115,9 +115,9 @@ RTPH 格式如下：
 \hline
  & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
-0 & \multicolumn{8}{l}{TPOpcode} & \multicolumn{2}{l}{TPVer } & \multicolumn{2}{l}{ Padding} & \multicolumn{4}{l}{NLP} & \multicolumn{16}{l}{SrcTPN[23:8]} \\
+0 & \multicolumn{8}{l}{TPOpcode} & \multicolumn{2}{l}{TPVer } & \multicolumn{2}{l}{ Padding} & \multicolumn{4}{l}{NLP} & \multicolumn{16}{l}{SrcTPN[\allowbreak{}23:8]} \\
 \hline
-4 & \multicolumn{8}{l}{SrcTPN[7:0]} & \multicolumn{24}{l}{DstTPN} \\
+4 & \multicolumn{8}{l}{SrcTPN[\allowbreak{}7:0]} & \multicolumn{24}{l}{DstTPN} \\
 \hline
 8 & A & F & \multicolumn{6}{l}{Reserved} & \multicolumn{24}{l}{PSN} \\
 \hline
@@ -193,7 +193,7 @@ CTPH 格式如下：
 \hline
 \textbf{域段名} & \textbf{位宽\textbf{(bit)}} & \textbf{\textbf{RTPH}} & \textbf{\textbf{UTPH}} & \textbf{\textbf{CTPH}} \\
 \hline
-TPOpcode & 8(RTPH)，\newline{}8(UTPH)，\newline{}2(CTPH) & Transport Opcode[7:0]，用于指示\newline{}packet 类型以及当前TP Packet 是\newline{}否为事务操作的最后一个TP\newline{}Packet。\newline{}TPOpcode[6:0]：\newline{}●0x0：UTP 下使用；\newline{}●0x1：Reliable TP Packet，RTP\newline{}下使用，下一层包头由TPH 中\newline{}的NLP 域段指定；\newline{}●0x2：TPACK/\allowbreak{}TPNAK，传输层\newline{}应答包，无下一层包头；\newline{}●0x3：TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC，\newline{}带有拥塞信息的传输层应答包，\newline{}下一层包头为CETPH；\newline{}●0x4：Reserved；\newline{}●0x5：TPSACK，带有选择性确\newline{}认信息的传输层应答包，下一层\newline{}包头为SAETPH；\newline{}●0x6：TPSACK-CC，带有拥塞\newline{}信息和选择性确认信息的传输\newline{}层应答包，下一层包头为\newline{}CETPH，CETPH 后还跟有\newline{}SAETPH；\newline{}●0x7：Reserved；\newline{}●0x8：CNP，拥塞通知包，下一\newline{}层包头为CETPH。\newline{}●Others：Reserved。\newline{}TPOpcode[7]用于表示当前TP\newline{}Packet 是否为事务操作的最后一\newline{}个TP Packet（记为last 标记），\newline{}与TPMSN（见下文TPMSN 域段\newline{}解释）一起使用，可用于判断事务\newline{}操作的结束，仅在TPOpcode[6:0]\newline{}为0x0 或0x1 时有效：\newline{}●0x0：非当前事务操作的最后一\newline{}个TP Packet；\newline{}●0x1：当前事务操作的最后一个\newline{}TP Packet。 & TPOpcode[0:0]：\newline{}●0x0：\newline{}Unreliable TP\newline{}Packet，UTP\newline{}下使用，下一层\newline{}包头由TPH 中\newline{}的NLP 域段指\newline{}定；\newline{}●其它域段在\newline{}RTP 下使用。 & Transport\newline{}Opcode[1:0]，用于\newline{}指示是否为CNP。\newline{}TPOpcode[1:0]：\newline{}●0x0：\newline{}CTP 数据包；\newline{}●0x1：CNP；\newline{}●Others：\newline{}Reserved。\newline{}CTP 数据包下一层\newline{}包格式由CTPH 中\newline{}的NLP 域段指定。 \\
+TPOpcode & 8(RTPH)，\newline{}8(UTPH)，\newline{}2(CTPH) & Transport Opcode[\allowbreak{}7:0]，用于指示\newline{}packet 类型以及当前TP Packet 是\newline{}否为事务操作的最后一个TP\newline{}Packet。\newline{}TPOpcode[\allowbreak{}6:0]：\newline{}\textbullet{}0x0：UTP 下使用；\newline{}\textbullet{}0x1：Reliable TP Packet，RTP\newline{}下使用，下一层包头由TPH 中\newline{}的NLP 域段指定；\newline{}\textbullet{}0x2：TPACK/\allowbreak{}TPNAK，传输层\newline{}应答包，无下一层包头；\newline{}\textbullet{}0x3：TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC，\newline{}带有拥塞信息的传输层应答包，\newline{}下一层包头为CETPH；\newline{}\textbullet{}0x4：Reserved；\newline{}\textbullet{}0x5：TPSACK，带有选择性确\newline{}认信息的传输层应答包，下一层\newline{}包头为SAETPH；\newline{}\textbullet{}0x6：TPSACK-\allowbreak{}CC，带有拥塞\newline{}信息和选择性确认信息的传输\newline{}层应答包，下一层包头为\newline{}CETPH，CETPH 后还跟有\newline{}SAETPH；\newline{}\textbullet{}0x7：Reserved；\newline{}\textbullet{}0x8：CNP，拥塞通知包，下一\newline{}层包头为CETPH。\newline{}\textbullet{}Others：Reserved。\newline{}TPOpcode[\allowbreak{}7]用于表示当前TP\newline{}Packet 是否为事务操作的最后一\newline{}个TP Packet（记为last 标记），\newline{}与TPMSN（见下文TPMSN 域段\newline{}解释）一起使用，可用于判断事务\newline{}操作的结束，仅在TPOpcode[\allowbreak{}6:0]\newline{}为0x0 或0x1 时有效：\newline{}\textbullet{}0x0：非当前事务操作的最后一\newline{}个TP Packet；\newline{}\textbullet{}0x1：当前事务操作的最后一个\newline{}TP Packet。 & TPOpcode[\allowbreak{}0:0]：\newline{}\textbullet{}0x0：\newline{}Unreliable TP\newline{}Packet，UTP\newline{}下使用，下一层\newline{}包头由TPH 中\newline{}的NLP 域段指\newline{}定；\newline{}\textbullet{}其它域段在\newline{}RTP 下使用。 & Transport\newline{}Opcode[\allowbreak{}1:0]，用于\newline{}指示是否为CNP。\newline{}TPOpcode[\allowbreak{}1:0]：\newline{}\textbullet{}0x0：\newline{}CTP 数据包；\newline{}\textbullet{}0x1：CNP；\newline{}\textbullet{}Others：\newline{}Reserved。\newline{}CTP 数据包下一层\newline{}包格式由CTPH 中\newline{}的NLP 域段指定。 \\
 \hline
 \end{tabular}
 \end{center}
@@ -203,7 +203,7 @@ TPOpcode & 8(RTPH)，\newline{}8(UTPH)，\newline{}2(CTPH) & Transport Opcode[7:
 \hline
 \textbf{域段名} & \textbf{位宽\textbf{(bit)}} & \textbf{\textbf{RTPH}} & \textbf{\textbf{UTPH}} & \textbf{\textbf{CTPH}} \\
 \hline
-NLP & 4 & TPOpcode[6:0]==0x0 或0x1 时，\newline{}NLP（Next Layer Protocol）用于指\newline{}示下一层包头类型：\newline{}●0x0：ATAH/BTAH （见7.2\newline{}节）；\newline{}●0x1：32bits UPIH + 256bits\newline{}EIDH（见附录B）；\newline{}●0x2：Reserved；\newline{}●0x3：CIPH （见11.5 节）；\newline{}●Others: Reserved。 & 见RTPH & 用于指示下一层包\newline{}头类型:\newline{}●0x0：\newline{}ATAH/BTAH；\newline{}●0x1：32bits\newline{}UPIH + 256bits\newline{}EIDH+TAH；\newline{}●0x2：16bits\newline{}UPIH + 40bits\newline{}EIDH+TAH；\newline{}●0x3：CIPH；\newline{}●Others:\newline{}Reserved。 \\
+NLP & 4 & TPOpcode[\allowbreak{}6:0]==0x0 或0x1 时，\newline{}NLP（Next Layer Protocol）用于指\newline{}示下一层包头类型：\newline{}\textbullet{}0x0：ATAH/\allowbreak{}BTAH （见7.2\newline{}节）；\newline{}\textbullet{}0x1：32bits UPIH + 256bits\newline{}EIDH（见附录B）；\newline{}\textbullet{}0x2：Reserved；\newline{}\textbullet{}0x3：CIPH （见11.5 节）；\newline{}\textbullet{}Others: Reserved。 & 见RTPH & 用于指示下一层包\newline{}头类型:\newline{}\textbullet{}0x0：\newline{}ATAH/\allowbreak{}BTAH；\newline{}\textbullet{}0x1：32bits\newline{}UPIH + 256bits\newline{}EIDH+\allowbreak{}TAH；\newline{}\textbullet{}0x2：16bits\newline{}UPIH + 40bits\newline{}EIDH+\allowbreak{}TAH；\newline{}\textbullet{}0x3：CIPH；\newline{}\textbullet{}Others:\newline{}Reserved。 \\
 \hline
 Padding & 2 & 从NTH 第一个字节开始到Payload\newline{}最后一个字节（Payload 可为0）的\newline{}长度需要保持4 字节对齐，该域段\newline{}表示附加到传输层packet 末尾的0\newline{}填充字节数。 & 见RTPH & 见RTPH \\
 \hline
@@ -215,7 +215,7 @@ DstTPN & 24 & 目的TPEP 编号。 & 无此域段 & 无此域段 \\
 \hline
 A & 1 & Ack required，表示当前TP Packet\newline{}是否要求传输层TP Receiver 返回\newline{}单独应答。为1 时表示当前请求需\newline{}要返回单独应答；为0 时不需要返\newline{}回单独应答。 & 无此域段 & 无此域段 \\
 \hline
-F & 1 & 1 表示当前TP Packet 为Fake 包，\newline{}0 表示当前TP Packet 为普通包。\newline{}TP Sender 在收到携带事务层资源\newline{}不足的传输层应答时发送Fake 包\newline{}用于TP 连接保活（见8.2.7.3 节）。 & 无此域段 & 无此域段 \\
+F & 1 & 1 表示当前TP Packet 为Fake 包，\newline{}0 表示当前TP Packet 为普通包。\newline{}TP Sender 在收到携带事务层资源\newline{}不足的传输层应答时发送Fake 包\newline{}用于TP 连接保活（见8.\allowbreak{}2.\allowbreak{}7.\allowbreak{}3 节）。 & 无此域段 & 无此域段 \\
 \hline
 PSN & 24 & Packet Sequence Number，应符合\newline{}6.4.1 节相关要求。 & 无此域段 & 无此域段 \\
 \hline
@@ -237,7 +237,7 @@ TPMSN & 24 & TP Message Sequence Number。\newline{}其在Request 中表示发�
 \hline
 \textbf{域段名} & \textbf{位宽\textbf{(bit)}} & \textbf{\textbf{RTPH}} & \textbf{\textbf{UTPH}} & \textbf{\textbf{CTPH}} \\
 \hline
-RSPST & 3 & Response Status。\newline{}●对于TPACK/\allowbreak{}TPNAK，表示事\newline{}务层完成状态：\newline{}−3’b000：Successful，表示\newline{}TPACK。\newline{}−3’b001：携带事务层\newline{}RNR(\allowbreak{}Receiver Not Ready)，\newline{}此时RSPINFO 表示\newline{}RNR\_Timer；当接收端资源\newline{}不足时，返回RNR。\newline{}−3’b010：携带事务层Page\newline{}Fault，此时RSPINFO 表示\newline{}RNR\_Timer，当出现Page\newline{}Fault 时使用。\newline{}−3’b011：携带事务层Target\newline{}Error。\newline{}−3’b100：Reserved。\newline{}−3’b101：表示TPACK，携带\newline{}事务层应答信息，具体信息由\newline{}RSPINFO 指定。TP Sender\newline{}接收到此应答时，TPACK 透\newline{}传事务层作为对事务操作的\newline{}应答。\newline{}−Others：Reserved。\newline{}●对于TPSACK，RSPST 和\newline{}RSPINFO 域段固定为0。 & 无此域段 & 无此域段 \\
+RSPST & 3 & Response Status。\newline{}\textbullet{}对于TPACK/\allowbreak{}TPNAK，表示事\newline{}务层完成状态：\newline{}−3’b000：Successful，表示\newline{}TPACK。\newline{}−3’b001：携带事务层\newline{}RNR(\allowbreak{}Receiver Not Ready)，\newline{}此时RSPINFO 表示\newline{}RNR\allowbreak{}\_Timer；当接收端资源\newline{}不足时，返回RNR。\newline{}−3’b010：携带事务层Page\newline{}Fault，此时RSPINFO 表示\newline{}RNR\allowbreak{}\_Timer，当出现Page\newline{}Fault 时使用。\newline{}−3’b011：携带事务层Target\newline{}Error。\newline{}−3’b100：Reserved。\newline{}−3’b101：表示TPACK，携带\newline{}事务层应答信息，具体信息由\newline{}RSPINFO 指定。TP Sender\newline{}接收到此应答时，TPACK 透\newline{}传事务层作为对事务操作的\newline{}应答。\newline{}−Others：Reserved。\newline{}\textbullet{}对于TPSACK，RSPST 和\newline{}RSPINFO 域段固定为0。 & 无此域段 & 无此域段 \\
 \hline
 \end{tabular}
 \end{center}
@@ -247,14 +247,14 @@ RSPST & 3 & Response Status。\newline{}●对于TPACK/\allowbreak{}TPNAK，表�
 \hline
 \textbf{域段名} & \textbf{位宽\textbf{(bit)}} & \textbf{\textbf{RTPH}} & \textbf{\textbf{UTPH}} & \textbf{\textbf{CTPH}} \\
 \hline
-RSPINFO & 5 & 此域段对应答包有效，对其它\newline{}packet 为Reserved。特别地，\newline{}TPSACK 此域段固定为0。\newline{}●RSPST=3’b001 和3’b010 时：\newline{}该域段表示RNR\_Timer 编码。\newline{}RNR\allowbreak{}\_Timeout = 2μs *\newline{}2\textasciicircum{}RNR\_Timer，RNR\_Timer 有\newline{}效编码范围为[0，19]，其它编码\newline{}Reserved。\newline{}●RSPST=3’b011 时：携带错误\newline{}应答，错误类型为：\newline{}−5’b00000 表示PSN Error；\newline{}TP Receiver不支持乱序接收\newline{}时才会有该错误类型。\newline{}−5’b00001 携带事务层\newline{}Unsupported Request。\newline{}−5’b00010 携带事务层\newline{}Remote Abort。\newline{}−Others：Reserved。\newline{}●RSPST=3’b100：Reserved。\newline{}●RSPST=3’b101：携带事务层\newline{}应答，携带的应答类型如下：\newline{}−5’b00000 表示异常TAACK，\newline{}类型为TA 重传可恢复。\newline{}−5’b00001 表示异常TAACK，\newline{}类型不可恢复错误。\newline{}−5’b00010 表示正确应答\newline{}TAACK。\newline{}−Others：Reserved。\newline{}●Others：Reserved。 & 无此域段 & 无此域段 \\
+RSPINFO & 5 & 此域段对应答包有效，对其它\newline{}packet 为Reserved。特别地，\newline{}TPSACK 此域段固定为0。\newline{}\textbullet{}RSPST=\allowbreak{}3’b001 和3’b010 时：\newline{}该域段表示RNR\allowbreak{}\_Timer 编码。\newline{}RNR\allowbreak{}\_Timeout = 2\ensuremath{\mu}s *\newline{}2\textasciicircum{}RNR\allowbreak{}\_Timer，RNR\allowbreak{}\_Timer 有\newline{}效编码范围为[0，19]，其它编码\newline{}Reserved。\newline{}\textbullet{}RSPST=\allowbreak{}3’b011 时：携带错误\newline{}应答，错误类型为：\newline{}−5’b00000 表示PSN Error；\newline{}TP Receiver不支持乱序接收\newline{}时才会有该错误类型。\newline{}−5’b00001 携带事务层\newline{}Unsupported Request。\newline{}−5’b00010 携带事务层\newline{}Remote Abort。\newline{}−Others：Reserved。\newline{}\textbullet{}RSPST=\allowbreak{}3’b100：Reserved。\newline{}\textbullet{}RSPST=\allowbreak{}3’b101：携带事务层\newline{}应答，携带的应答类型如下：\newline{}−5’b00000 表示异常TAACK，\newline{}类型为TA 重传可恢复。\newline{}−5’b00001 表示异常TAACK，\newline{}类型不可恢复错误。\newline{}−5’b00010 表示正确应答\newline{}TAACK。\newline{}−Others：Reserved。\newline{}\textbullet{}Others：Reserved。 & 无此域段 & 无此域段 \\
 \hline
 \end{tabular}
 \end{center}
 
 \subsection{Congestion Extended Transport Header（CETPH）}
 
-TP Receiver 发送至 TP Sender 的拥塞控制扩展传输头（CETPH），用于实现拥塞控制。由 TPACK-CC、TPNAK-CC、TPSACK-CC 携带，或由 CNP 单独携带。
+TP Receiver 发送至 TP Sender 的拥塞控制扩展传输头（CETPH），用于实现拥塞控制。由 TPACK-\allowbreak{}CC、TPNAK-\allowbreak{}CC、TPSACK-\allowbreak{}CC 携带，或由 CNP 单独携带。
 
 UB 可选支持多种拥塞控制算法（LDCP, CAQM, DCQCN 等，见 6.6 节），拥塞控制算法类型在建立TP Channel 时进行协商（具体实现方式不在本规范定义）。
 
@@ -321,9 +321,9 @@ UB 可选支持多种拥塞控制算法（LDCP, CAQM, DCQCN 等，见 6.6 节）
 \hline
 \textbf{域段名} & \textbf{位宽\textbf{(bit)}} & \textbf{描述} \\
 \hline
-Ack\_Seq & 32 & 同LDCP CETPH 描述。 \\
+Ack\allowbreak{}\_Seq & 32 & 同LDCP CETPH 描述。 \\
 \hline
-Loc & 1 & 表示拥塞发生的位置，该域段由收到的TP Packet 中网络层包头的Loc 域段\newline{}复制而来。\newline{}●0：网络中间节点拥塞。\newline{}●1：最后一跳UB Switch 出口拥塞。 \\
+Loc & 1 & 表示拥塞发生的位置，该域段由收到的TP Packet 中网络层包头的Loc 域段\newline{}复制而来。\newline{}\textbullet{}0：网络中间节点拥塞。\newline{}\textbullet{}1：最后一跳UB Switch 出口拥塞。 \\
 \hline
 I & 1 & I（Increase）：该域段由收到的TP Packet 中网络层包头的Increase 域段复\newline{}制而来。如果网络允许增加发送量，该位为1，否则为0。 \\
 \hline
@@ -342,7 +342,7 @@ Hint & 16 & 该域段由收到的TP Packet 中网络层包头的Hint 域段复�
 \end{tabular}
 \end{center}
 
-CNP（Congestion Notification Packet）是单独的拥塞通知包，其 CETPH 包头中的 ECN 字段由 TP Packet 网络层包头中携带的 FECN 字段值决定（见网络层 5.3.5.2 节）。CETPH 中的 ECN 字段不会被UB Switch 修改。
+CNP（Congestion Notification Packet）是单独的拥塞通知包，其 CETPH 包头中的 ECN 字段由 TP Packet 网络层包头中携带的 FECN 字段值决定（见网络层 5.\allowbreak{}3.\allowbreak{}5.\allowbreak{}2 节）。CETPH 中的 ECN 字段不会被UB Switch 修改。
 
 \begin{center}
 \vspace{2pt}
@@ -386,16 +386,16 @@ CNP（Congestion Notification Packet）是单独的拥塞通知包，其 CETPH �
 \hline
 \textbf{域段名} & \textbf{位宽\textbf{(bit)}} & \textbf{\textbf{RTP}} & \textbf{\textbf{CTP}} \\
 \hline
-ECN & 2 & 拥塞程度指示。在启用DCQCN 拥塞控制算法时使用。UB 可选支\newline{}持对拥塞程度的区分，但对拥塞状态的标记必选支持。\newline{}●0x0：无拥塞；\newline{}●0x1：表示轻度拥塞；\newline{}●0x2：reserved；\newline{}●0x3：表示重度拥塞。 & 同RTP \\
+ECN & 2 & 拥塞程度指示。在启用DCQCN 拥塞控制算法时使用。UB 可选支\newline{}持对拥塞程度的区分，但对拥塞状态的标记必选支持。\newline{}\textbullet{}0x0：无拥塞；\newline{}\textbullet{}0x1：表示轻度拥塞；\newline{}\textbullet{}0x2：reserved；\newline{}\textbullet{}0x3：表示重度拥塞。 & 同RTP \\
 \hline
-Loc & 1 & 表示拥塞发生的位置。UB 可选支持。\newline{}●0：网络中间节点拥塞；\newline{}●1：最后一跳switch 出口拥塞。 & 同RTP \\
+Loc & 1 & 表示拥塞发生的位置。UB 可选支持。\newline{}\textbullet{}0：网络中间节点拥塞；\newline{}\textbullet{}1：最后一跳switch 出口拥塞。 & 同RTP \\
 \hline
 \end{tabular}
 \end{center}
 
 \subsection{Selective Acknowledge Extended Transport Header（SAETPH）}
 
-用于携带 TP Receiver 接收 TP Packet 的 BitMap 等信息，用在 TPSACK，TPSACK-CC 传输层应答包中。
+用于携带 TP Receiver 接收 TP Packet 的 BitMap 等信息，用在 TPSACK，TPSACK-\allowbreak{}CC 传输层应答包中。
 
 \begin{center}
 \vspace{2pt}
@@ -411,11 +411,11 @@ Loc & 1 & 表示拥塞发生的位置。UB 可选支持。\newline{}●0：网�
 \hline
 0 & \multicolumn{5}{l}{Reserved} & \multicolumn{3}{p{49pt}}{BitMap\newline{}Size} & \multicolumn{24}{l}{MaxRcvPSN} \\
 \hline
-4 & \multicolumn{32}{l}{BitMap[0]} \\
+4 & \multicolumn{32}{l}{BitMap[\allowbreak{}0]} \\
 \hline
-8 & \multicolumn{32}{l}{BitMap[1]} \\
+8 & \multicolumn{32}{l}{BitMap[\allowbreak{}1]} \\
 \hline
-12\textasciitilde{}32 & \multicolumn{32}{l}{……} \\
+12\textasciitilde{}32 & \multicolumn{32}{l}{\ldots{}\ldots{}} \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -431,11 +431,11 @@ Loc & 1 & 表示拥塞发生的位置。UB 可选支持。\newline{}●0：网�
 \hline
 \textbf{域段名} & \textbf{位宽\textbf{(bit)}} & \textbf{描述} \\
 \hline
-BitMapSize & 3 & TPSACK 或TPSACK-CC 包携带的BitMap 的bit 个数。\newline{}●0x0: 64bits；\newline{}●0x1: 128bits；\newline{}●0x2: 256bits；\newline{}●0x3: 512bits；\newline{}●0x4: 1024bits；\newline{}Others: Reserved。 \\
+BitMapSize & 3 & TPSACK 或TPSACK-\allowbreak{}CC 包携带的BitMap 的bit 个数。\newline{}\textbullet{}0x0: 64bits；\newline{}\textbullet{}0x1: 128bits；\newline{}\textbullet{}0x2: 256bits；\newline{}\textbullet{}0x3: 512bits；\newline{}\textbullet{}0x4: 1024bits；\newline{}Others: Reserved。 \\
 \hline
 MaxRcvPSN & 24 & TP Receiver 接收到的最大PSN。 \\
 \hline
-BitMap & N（等于BitMapSize\newline{}表示的bit 数量） & 一个bit 对应一个PSN。RTPH.PSN 是BitMap[0]表示的PSN。\newline{}●bit 为1，表示收到了该PSN 对应的TP Packet。\newline{}●bit 为0，表示未收到该PSN 对应的TP Packet。 \\
+BitMap & N（等于BitMapSize\newline{}表示的bit 数量） & 一个bit 对应一个PSN。RTPH.\allowbreak{}PSN 是BitMap[\allowbreak{}0]表示的PSN。\newline{}\textbullet{}bit 为1，表示收到了该PSN 对应的TP Packet。\newline{}\textbullet{}bit 为0，表示未收到该PSN 对应的TP Packet。 \\
 \hline
 \end{tabular}
 \end{center}
@@ -488,17 +488,17 @@ UB 可靠传输服务使用 PSN（Packet Sequence Number）机制检测 TP Packe
 
 TP Sender 负责对非重传 TP Packet 进行 PSN 的顺序编号，TP Sender 发出的 TP Packet 携带的 PSN标识了其序列号；TP Receiver 发出的 TPACK 和 TPSACK 应答包携带的 PSN 标识了被正序接收 TP Packet的最大序列号，TPNAK 应答包携带的 PSN 标识了 TP Receiver 期望接收的 PSN（Expected PSN，EPSN），其中 TP Packet 特指 UB 传输层根据事务层下发的操作拆分成的数据包。建立 TP Channel 时，TP Sender和 TP Receiver 双方协商 PSN 初始值，PSN 初始值在 0\textasciitilde{}(2\textasciicircum{}24-1)之间随机。每个 TP Channel 独立维护PSN。
 
-TP Sender 维护 PSN，初始值设置为协商后的 PSN 值，TP Sender 在发送的 TP Packet 的 RTPH.PSN域段中携带 TP Sender 所维护的 PSN，每顺序发出一个 TP Packet 后，其本地维护的 PSN 值增加 1。TP Packet 以外的其它 packet（即传输层应答包，如 TPACK 等）不占用 PSN，不会导致 PSN 的增加。TP Receiver维护期望收到的 EPSN，EPSN 为 TP Receiver 期望收到的下一个 TP Packet 的 PSN，即期望收到的正序 PSN ，其初始值为双方协商的 PSN 初始值。 TP Receiver 接收 TP Packet 时，根据 TP Packet的 PSN 和所维护的 EPSN 判断此 TP Packet 为正序包还是非正序包。 TP Receiver 检查 TP Packet携带的 PSN 与其维护的 EPSN 是否相等；若相等，说明此 TP Packet 为正序包，TP Receiver 接收该TP Packet，EPSN 增加 1；若不相等，则说明此 TP Packet 非正序包，EPSN 不变。TP Receiver 收到非正序包时，需要判断 TP Packet 落在重复区间、乱序区间、还是无效区间。重复区间表示 TP Receiver 先前已经接收到的 TP Packet 所在的区间，TP Receiver 丢弃该 TP Packet。当 TP Receiver使能乱序接收时，需设置乱序区间，乱序区间范围起始值为 EPSN+1，区间大小为所设置的最大允许的乱序程度；落在乱序区间内的 TP Packet 被正常接收。EPSN、重复包区间和乱序区间之外的 PSN区间为无效区间，TP Receiver 丢弃该 TP Packet。
+TP Sender 维护 PSN，初始值设置为协商后的 PSN 值，TP Sender 在发送的 TP Packet 的 RTPH.\allowbreak{}PSN域段中携带 TP Sender 所维护的 PSN，每顺序发出一个 TP Packet 后，其本地维护的 PSN 值增加 1。TP Packet 以外的其它 packet（即传输层应答包，如 TPACK 等）不占用 PSN，不会导致 PSN 的增加。TP Receiver维护期望收到的 EPSN，EPSN 为 TP Receiver 期望收到的下一个 TP Packet 的 PSN，即期望收到的正序 PSN ，其初始值为双方协商的 PSN 初始值。 TP Receiver 接收 TP Packet 时，根据 TP Packet的 PSN 和所维护的 EPSN 判断此 TP Packet 为正序包还是非正序包。 TP Receiver 检查 TP Packet携带的 PSN 与其维护的 EPSN 是否相等；若相等，说明此 TP Packet 为正序包，TP Receiver 接收该TP Packet，EPSN 增加 1；若不相等，则说明此 TP Packet 非正序包，EPSN 不变。TP Receiver 收到非正序包时，需要判断 TP Packet 落在重复区间、乱序区间、还是无效区间。重复区间表示 TP Receiver 先前已经接收到的 TP Packet 所在的区间，TP Receiver 丢弃该 TP Packet。当 TP Receiver使能乱序接收时，需设置乱序区间，乱序区间范围起始值为 EPSN+1，区间大小为所设置的最大允许的乱序程度；落在乱序区间内的 TP Packet 被正常接收。EPSN、重复包区间和乱序区间之外的 PSN区间为无效区间，TP Receiver 丢弃该 TP Packet。
 
 PSN 位宽 24bits，其表示范围为 0\textasciitilde{}2\textasciicircum{}24-1。当 PSN 超过 24bits 表示范围时，高位溢出。TP Sender被允许发出的 TP Packet 的最大 PSN 减去等待应答的最小 PSN 应不超过 2\textasciicircum{}23-1。以下举例说明：
 
 \begin{enumerate}[label=\arabic*.]
-\item 等待应答的最小 PSN=0，允许发送的最大 PSN=2\textasciicircum{}23-1（8,388,607）；
-\item 等待应答的最小 PSN=2\textasciicircum{}23（8,388,608），允许发送的最大 PSN=2\textasciicircum{}24-1（16,777,215）；
-\item 等待应答的最小 PSN=5*2\textasciicircum{}21（10,485,760），允许发送的最大 PSN=9*2\textasciicircum{}21-1（18,874,367），9*2\textasciicircum{}21-1 超过 24bits 的表示范围，高位溢出，即允许发送的最大 PSN=2\textasciicircum{}21-1（2,097,151）。
+\item 等待应答的最小 PSN=0，允许发送的最大 PSN=2\textasciicircum{}23-1（8,\allowbreak{}388,\allowbreak{}607）；
+\item 等待应答的最小 PSN=2\textasciicircum{}23（8,\allowbreak{}388,\allowbreak{}608），允许发送的最大 PSN=2\textasciicircum{}24-1（16,\allowbreak{}777,\allowbreak{}215）；
+\item 等待应答的最小 PSN=\allowbreak{}5*\allowbreak{}2\textasciicircum{}21（10,\allowbreak{}485,\allowbreak{}760），允许发送的最大 PSN=\allowbreak{}9*\allowbreak{}2\textasciicircum{}21-1（18,\allowbreak{}874,\allowbreak{}367），9*2\textasciicircum{}21-1 超过 24bits 的表示范围，高位溢出，即允许发送的最大 PSN=2\textasciicircum{}21-1（2,\allowbreak{}097,\allowbreak{}151）。
 \end{enumerate}
 
-PSN 区间图如图 6-16 所示。 [EPSN-2\textasciicircum{}23,EPSN-1] 为最大重复包区间。乱序区间大小可被配置为[128,\allowbreak{}256,\allowbreak{}512,\allowbreak{}1024,\allowbreak{}2048]中的值。
+PSN 区间图如图 6-16 所示。 [EPSN-2\textasciicircum{}23,\allowbreak{}EPSN-\allowbreak{}1] 为最大重复包区间。乱序区间大小可被配置为[128,\allowbreak{}256,\allowbreak{}512,\allowbreak{}1024,\allowbreak{}2048]中的值。
 
 \begin{center}
 \vspace{2pt}
@@ -557,11 +557,11 @@ UB 使用快速重传作为重传触发条件时，在 TP Sender 收到错误应
 
 UB 传输层可选两种超时方式，分别为静态超时和动态超时，UB 传输层采用超时重传时，至少支持静态超时或动态超时的一种，同时推荐基于 TP Channel 粒度分别设计超时时间，其中静态超时时间配置后固定不变，动态超时的超时时间在连续超时重传时，随重传次数动态变化。
 
-示例：静态超时时间配置示例静态超时时间在建立 TP Channel 时可配置，配置的时间阈值可在[512μs,\allowbreak{}16ms,\allowbreak{}128ms,\allowbreak{}4s]中选择。
+示例：静态超时时间配置示例静态超时时间在建立 TP Channel 时可配置，配置的时间阈值可在[512\ensuremath{\mu}s,\allowbreak{}16ms,\allowbreak{}128ms,\allowbreak{}4s]中选择。
 
-动态超时时间采用指数退避的原则，下一次重传间隔是上一次重传间隔的 2\textasciicircum{}N 倍。动态超时重传的超时间隔计算公式：RTO = Base\_time * 2\textasciicircum{}(N*Times)。Base\_time 表示首次超时时间间隔，Base\_time 取值范围为 4\textasciitilde{}2097152，单位μs；一般建议 Base\_time 设置为和 RTT（Round-Trip Time）正相关，UB 支持通过测量得到 RTT；N 为用户可配置的超时间隔系数；Times 表示当前已超时重传次数，Times 初始值为 0，每超时重传一次 Times 加一，最大允许重传次数可设置，连续超时重传次数超过设置的最大重传次数时，判定为路径不可达，UB 支持上报携带重传超过次数的错误类型 CQE 到事务层。
+动态超时时间采用指数退避的原则，下一次重传间隔是上一次重传间隔的 2\textasciicircum{}N 倍。动态超时重传的超时间隔计算公式：RTO = Base\allowbreak{}\_time * 2\textasciicircum{}(N*\allowbreak{}Times)。Base\allowbreak{}\_time 表示首次超时时间间隔，Base\allowbreak{}\_time 取值范围为 4\textasciitilde{}2097152，单位\ensuremath{\mu}s；一般建议 Base\allowbreak{}\_time 设置为和 RTT（Round-\allowbreak{}Trip Time）正相关，UB 支持通过测量得到 RTT；N 为用户可配置的超时间隔系数；Times 表示当前已超时重传次数，Times 初始值为 0，每超时重传一次 Times 加一，最大允许重传次数可设置，连续超时重传次数超过设置的最大重传次数时，判定为路径不可达，UB 支持上报携带重传超过次数的错误类型 CQE 到事务层。
 
-示例：动态超时时间配置示例设置 N=3，最大重传次数=7，第 1 次超时重传周期设置为 20μs，则 7 次重传的间隔如表 6-8 所示。
+示例：动态超时时间配置示例设置 N=3，最大重传次数=7，第 1 次超时重传周期设置为 20\ensuremath{\mu}s，则 7 次重传的间隔如表 6-8 所示。
 
 \begin{center}\small 表6-8 动态超时重传间隔表\end{center}%
 \addcontentsline{lot}{table}{表6-8 动态超时重传间隔表}
@@ -569,7 +569,7 @@ UB 传输层可选两种超时方式，分别为静态超时和动态超时，UB
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{301pt}@{}|}
 \hline
-\textbf{重传次数} & \textbf{超时间隔（μ\textbf{s}）} \\
+\textbf{重传次数} & \textbf{超时间隔（\ensuremath{\mu}\textbf{s}）} \\
 \hline
 1 & 20 \\
 \hline
@@ -583,7 +583,7 @@ UB 传输层可选两种超时方式，分别为静态超时和动态超时，UB
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{301pt}@{}|}
 \hline
-\textbf{重传次数} & \textbf{超时间隔（μ\textbf{s}）} \\
+\textbf{重传次数} & \textbf{超时间隔（\ensuremath{\mu}\textbf{s}）} \\
 \hline
 4 & 10240 \\
 \hline
@@ -610,27 +610,27 @@ GoBackN 重传可以配合快速重传和超时重传使用。UB 传输层在启
 
 GoBackN 算法实现简单、重传的数据量较大，一般用于丢包率非常低的场景。在逐包负载均衡场景下，一般不配合快速重传使用，以避免不必要的重传。
 
-GoBackN 重传下，传输层应答类型由 RTPH 中的 TPOpcode 和 RSPST 域段联合指定：对于不携带拥塞控制扩展包头且非事务层 ROL 模式的应答包，TPACK 由 TPOpcode=\allowbreak{}0x2，RSPST=3'b000 域段表征，TPNAK 类型由 TPOpcode=\allowbreak{}0x2、RSPST=3'b011 表征。对于携带拥塞控制扩展包头或事务层 ROL模式下的应答包域段设置参照 6.2.1 节相关要求。
+GoBackN 重传下，传输层应答类型由 RTPH 中的 TPOpcode 和 RSPST 域段联合指定：对于不携带拥塞控制扩展包头且非事务层 ROL 模式的应答包，TPACK 由 TPOpcode=\allowbreak{}0x2，RSPST=\allowbreak{}3'b000 域段表征，TPNAK 类型由 TPOpcode=\allowbreak{}0x2、RSPST=\allowbreak{}3'b011 表征。对于携带拥塞控制扩展包头或事务层 ROL模式下的应答包域段设置参照 6.2.1 节相关要求。
 
 \paragraph{GoBackN 重传-配合快速重传}
 
 一般来说，在 TP Packet 不会因为路由产生乱序的场景下（如启用逐流负载均衡场景），GoBackN重传可以配合快速重传使用。
 
-TP Receiver 收到 TP Packet 时根据其携带的 PSN 与本地维护的 EPSN 判断 TP Packet 所在的区间（见 6.4.1 节），更新本地接收状态如 EPSN，并回复应答包将接收信息带回 TP Sender。(i) 如果 TP Packet是正序包，TP Receiver 正常接收，TP Receiver 将 EPSN 的值增加 1，并回复 TPACK，其中 RTPH.PSN值为 TP Receiver 维护的 EPSN-1。(ii) 如果 TP Receiver 接收到的 TP Packet 落在重复区间，丢弃 TP Packet，本地维护的 EPSN 值不变；回复 TPACK，其携带的 PSN 值为 EPSN-1。 (iii) 如果 TP Receiver接收到的 TP Packet 落在乱序区间，则 TP Receiver 丢弃乱序包；本地维护的 EPSN 值不变；回复错误应答 TPNAK，其携带的 PSN 值为 EPSN。特别地，如果连续收到乱序包，不重复回 TPNAK。(iv) 如果 TP Packet 落在无效区间，直接丢弃该 TP Packet，本地维护的 EPSN 值不变；不回复应答。
+TP Receiver 收到 TP Packet 时根据其携带的 PSN 与本地维护的 EPSN 判断 TP Packet 所在的区间（见 6.4.1 节），更新本地接收状态如 EPSN，并回复应答包将接收信息带回 TP Sender。(i) 如果 TP Packet是正序包，TP Receiver 正常接收，TP Receiver 将 EPSN 的值增加 1，并回复 TPACK，其中 RTPH.\allowbreak{}PSN值为 TP Receiver 维护的 EPSN-1。(ii) 如果 TP Receiver 接收到的 TP Packet 落在重复区间，丢弃 TP Packet，本地维护的 EPSN 值不变；回复 TPACK，其携带的 PSN 值为 EPSN-1。 (iii) 如果 TP Receiver接收到的 TP Packet 落在乱序区间，则 TP Receiver 丢弃乱序包；本地维护的 EPSN 值不变；回复错误应答 TPNAK，其携带的 PSN 值为 EPSN。特别地，如果连续收到乱序包，不重复回 TPNAK。(iv) 如果 TP Packet 落在无效区间，直接丢弃该 TP Packet，本地维护的 EPSN 值不变；不回复应答。
 
 TP Sender 在收到的错误应答 TPNAK 时，立即重传 TPNAK 所确认接收到的 TP Packet 的后续所有TP Packet。
 
 本章节中结合典型场景描述 GoBackN 重传-配合快速重传算法，在 TP Packet 丢失和应答包丢失场景下的流程。其中 TP Packet 丢失，分为首次丢失、非首次丢失和尾丢失三种典型场景；应答包丢失分为TPACK 丢失、TPACK 尾丢失和 TPNAK 丢失三种典型场景。\textbf{TP Packet} 丢失重传流程
 
 \begin{enumerate}[label=\arabic*.]
-\item 首次 TP Packet 丢失GoBackN 重传-配合快速重传，在 TP Packet 首次丢失场景下的重传流程如图 6-18 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m)到达 TP Receiver。TP Receiver 根据收到的 TP Packet 的 PSN 判断该
+\item 首次 TP Packet 丢失GoBackN 重传-配合快速重传，在 TP Packet 首次丢失场景下的重传流程如图 6-18 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m)到达 TP Receiver。TP Receiver 根据收到的 TP Packet 的 PSN 判断该
 \end{enumerate}
 
 TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet(\allowbreak{}PSN=\allowbreak{}m)携带的 PSN 相同，TP Receiver 判断 TP Packet(\allowbreak{}PSN=\allowbreak{}m)为正序包，正确接收 TP Packet(\allowbreak{}PSN=\allowbreak{}m)并回复 TPACK(\allowbreak{}PSN=\allowbreak{}m)后更新 EPSN 为 m+1。
 
-(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)到达 TP Receiver，因为此时 TP Receiver 维护的 EPSN 为 m+1，TP Receiver 判断 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)为乱序包，丢弃 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)，并且回复 TPNAK(\allowbreak{}PSN=\allowbreak{}m+1)，其中 PSN=m+1 标识 TP Receiver 期待接收到的 PSN。(5) TP Packet(\allowbreak{}PSN=\allowbreak{}m+3)到达 TP Receiver，因为此时 TP Receiver 维护的 EPSN 为 m+1，TP Receiver 判断 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3)为乱序包，丢弃 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3)。因为已经回复过 TPNAK(\allowbreak{}PSN=\allowbreak{}m+1)，不重复回复应答包。(6) TP Sender 收到 TPNAK(\allowbreak{}PSN=\allowbreak{}m+1)后开始重传 PSN=m+1 之后的所有 TP Packet，即从PSN=m+1 至 PSN=m+3 的 TP Packet。
+(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中被丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)到达 TP Receiver，因为此时 TP Receiver 维护的 EPSN 为 m+1，TP Receiver 判断 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)为乱序包，丢弃 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)，并且回复 TPNAK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)，其中 PSN=\allowbreak{}m+\allowbreak{}1 标识 TP Receiver 期待接收到的 PSN。(5) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)到达 TP Receiver，因为此时 TP Receiver 维护的 EPSN 为 m+1，TP Receiver 判断 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)为乱序包，丢弃 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)。因为已经回复过 TPNAK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)，不重复回复应答包。(6) TP Sender 收到 TPNAK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)后开始重传 PSN=\allowbreak{}m+\allowbreak{}1 之后的所有 TP Packet，即从PSN=\allowbreak{}m+\allowbreak{}1 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet。
 
-(7) TP Receiver 正确接收到 PSN=m+1 至 PSN=m+3 的 TP Packet 后分别回复 PSN=m+1 至PSN=m+3 的 TPACK 并被 TP Sender 正确接收。此外，为了减少 TPACK 回复的开销，TP Receiver 可以支持聚合 TPACK，即成功接收多个 TP Packet 后回复 TPACK。
+(7) TP Receiver 正确接收到 PSN=\allowbreak{}m+\allowbreak{}1 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet 后分别回复 PSN=\allowbreak{}m+\allowbreak{}1 至PSN=\allowbreak{}m+\allowbreak{}3 的 TPACK 并被 TP Sender 正确接收。此外，为了减少 TPACK 回复的开销，TP Receiver 可以支持聚合 TPACK，即成功接收多个 TP Packet 后回复 TPACK。
 
 \begin{center}
 \vspace{2pt}
@@ -640,12 +640,12 @@ TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item 非首次 TP Packet 丢失GoBackN 重传-配合快速重传，在 TP Packet 非首次丢失场景下的重传流程如图 6-19 所示。(1) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)首次丢失后发起重传的逻辑和首次丢失重传(1)-(6)流程相同，此处不
+\item 非首次 TP Packet 丢失GoBackN 重传-配合快速重传，在 TP Packet 非首次丢失场景下的重传流程如图 6-19 所示。(1) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)首次丢失后发起重传的逻辑和首次丢失重传(1)-(6)流程相同，此处不
 \end{enumerate}
 
 赘述。
 
-(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被再次丢失。(3) TP Receiver 收到重传的 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2) 和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3) 。因为此时 TP Receiver 维护的 EPSN 为 m+1 ， TP Receiver 判断 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2) 和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3) 为乱序包，丢弃 packet ；而因为 TP Receiver 已经回复过TPNAK(\allowbreak{}PSN=\allowbreak{}m+1)，TP Receiver 不重复回复应答包。(4) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 PSN=m+1 至 PSN=m+3的 TP Packet。(5) TP Receiver 正确接收到 PSN=m+1 至 PSN=m+3 的 TP Packet 后回复 PSN=m+1 至PSN=m+3 的 TPACK 并被 TP Sender 正确接收。
+(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中被再次丢失。(3) TP Receiver 收到重传的 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2) 和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3) 。因为此时 TP Receiver 维护的 EPSN 为 m+1 ， TP Receiver 判断 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2) 和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3) 为乱序包，丢弃 packet ；而因为 TP Receiver 已经回复过TPNAK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)，TP Receiver 不重复回复应答包。(4) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 PSN=\allowbreak{}m+\allowbreak{}1 至 PSN=\allowbreak{}m+\allowbreak{}3的 TP Packet。(5) TP Receiver 正确接收到 PSN=\allowbreak{}m+\allowbreak{}1 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet 后回复 PSN=\allowbreak{}m+\allowbreak{}1 至PSN=\allowbreak{}m+\allowbreak{}3 的 TPACK 并被 TP Sender 正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -655,12 +655,12 @@ TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
-\item 尾 TP Packet 丢失GoBackN 重传-配合快速重传，在 TP Packet 尾丢失场景下的重传流程如图 6-20 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)被 TP Receiver 正确接收，TP Receiver 回复
+\item 尾 TP Packet 丢失GoBackN 重传-配合快速重传，在 TP Packet 尾丢失场景下的重传流程如图 6-20 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)被 TP Receiver 正确接收，TP Receiver 回复
 \end{enumerate}
 
-应答包 TPACK(\allowbreak{}PSN=\allowbreak{}m)和 TPACK(\allowbreak{}PSN=\allowbreak{}m+1)并被 TP Sender 正确接收。
+应答包 TPACK(\allowbreak{}PSN=\allowbreak{}m)和 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)并被 TP Sender 正确接收。
 
-(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3)在传输过程中被丢失。(4) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 PSN=m+2 和 PSN=m+3的 TP Packet。(5) TP Receiver 正确接收到 PSN=m+2 和 PSN=m+3 的 TP Packet 后分别回复 PSN=m+2 和PSN=m+3 的 TPACK 并被 TP Sender 正确接收。
+(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)在传输过程中被丢失。(4) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 PSN=\allowbreak{}m+\allowbreak{}2 和 PSN=\allowbreak{}m+\allowbreak{}3的 TP Packet。(5) TP Receiver 正确接收到 PSN=\allowbreak{}m+\allowbreak{}2 和 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet 后分别回复 PSN=\allowbreak{}m+\allowbreak{}2 和PSN=\allowbreak{}m+\allowbreak{}3 的 TPACK 并被 TP Sender 正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -671,12 +671,12 @@ TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet
 \textbf{TPACK/\allowbreak{}TPNAK} 丢失重传流程
 
 \begin{enumerate}[label=\arabic*.]
-\item TPACK 丢失，但后续 TPACK 未丢失GoBackN 重传-配合快速重传，在 TPACK 丢失场景下的重传流程如图 6-21 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+2 的 TP Packet 并被 TP Receiver 正确接收。(2) TP Receiver 回复 PSN=m 至 PSN=m+2 的 TPACK，TPACK(\allowbreak{}PSN=\allowbreak{}m)和 TPACK(\allowbreak{}PSN=\allowbreak{}m+2)
+\item TPACK 丢失，但后续 TPACK 未丢失GoBackN 重传-配合快速重传，在 TPACK 丢失场景下的重传流程如图 6-21 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}2 的 TP Packet 并被 TP Receiver 正确接收。(2) TP Receiver 回复 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}2 的 TPACK，TPACK(\allowbreak{}PSN=\allowbreak{}m)和 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)
 \end{enumerate}
 
-被 TP Sender 正确接收，TPACK(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被丢失。
+被 TP Sender 正确接收，TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中被丢失。
 
-(3) TP Sender 收到 TPACK(\allowbreak{}PSN=\allowbreak{}m+2)，因为 TPACK(\allowbreak{}PSN=\allowbreak{}m+2)可以累计确认 PSN<=m+2的 TP Packet 被正确接收，所以 TP Sender 会更新发送状态为 PSN<=m+2 的 TP Packet均被正确接收。
+(3) TP Sender 收到 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)，因为 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)可以累计确认 PSN<=m+2的 TP Packet 被正确接收，所以 TP Sender 会更新发送状态为 PSN<=m+2 的 TP Packet均被正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -686,12 +686,12 @@ TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item 尾 TPACK 丢失GoBackN 重传-配合快速重传，在 TPACK 尾丢失场景下的重传流程如图 6-22 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+2 的 TP Packet 并被 TP Receiver 正确接收。(2) TP Receiver 回复 PSN=m 至 PSN=m+2 的 TPACK，TPACK(\allowbreak{}PSN=\allowbreak{}m)和 TPACK(\allowbreak{}PSN=\allowbreak{}m+1)
+\item 尾 TPACK 丢失GoBackN 重传-配合快速重传，在 TPACK 尾丢失场景下的重传流程如图 6-22 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}2 的 TP Packet 并被 TP Receiver 正确接收。(2) TP Receiver 回复 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}2 的 TPACK，TPACK(\allowbreak{}PSN=\allowbreak{}m)和 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)
 \end{enumerate}
 
-被 TP Sender 正确接收，TPACK(\allowbreak{}PSN=\allowbreak{}m+2)在传输过程中被丢失。
+被 TP Sender 正确接收，TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)在传输过程中被丢失。
 
-(3) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)到达 TP Receiver，TP Receiver 检测到该 TP Packet 落在重复包区间，丢弃该 TP Packet 并回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+2)。(5) TPACK(\allowbreak{}PSN=\allowbreak{}m+2)被 TP Sender 正确接收。
+(3) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)到达 TP Receiver，TP Receiver 检测到该 TP Packet 落在重复包区间，丢弃该 TP Packet 并回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)。(5) TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)被 TP Sender 正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -701,12 +701,12 @@ TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
-\item TPNAK 丢失GoBackN 重传-配合快速重传，在 TPNAK 丢失场景下的重传流程如图 6-23 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+2 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m)被 TP Receiver 正确接收，TP Receiver 回复 TPACK(\allowbreak{}PSN=\allowbreak{}m)。(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1) 在传输过程中被丢失，乱序包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2) 到达 TP
+\item TPNAK 丢失GoBackN 重传-配合快速重传，在 TPNAK 丢失场景下的重传流程如图 6-23 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}2 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m)被 TP Receiver 正确接收，TP Receiver 回复 TPACK(\allowbreak{}PSN=\allowbreak{}m)。(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1) 在传输过程中被丢失，乱序包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2) 到达 TP
 \end{enumerate}
 
-Receiver 后被丢弃，TP Receiver 回复 TPNAK(\allowbreak{}PSN=\allowbreak{}m+1)。
+Receiver 后被丢弃，TP Receiver 回复 TPNAK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)。
 
-(4) TPNAK(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被丢失。(5) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)。(6) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)被 TP Receiver 正确接收后，TP Receiver回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+1)和 TPACK(\allowbreak{}PSN=\allowbreak{}m+2)并被 TP Sender 正确接收。
+(4) TPNAK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中被丢失。(5) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)。(6) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)被 TP Receiver 正确接收后，TP Receiver回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)和 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)并被 TP Sender 正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -720,19 +720,19 @@ Receiver 后被丢弃，TP Receiver 回复 TPNAK(\allowbreak{}PSN=\allowbreak{}m
 
 TP Receiver 收到 TP Packet 时根据其携带的 PSN 与本地维护的 EPSN 判断 TP Packet 所在的区间（见 6.4.1 节），更新本地接收状态如 EPSN/\allowbreak{}BitMap，并回复应答包将接收信息带回 TP Sender。(i) 如果TP Packet 是正序包，TP Receiver 正常接收，并更新本地用于乱序接收的 BitMap；本地维护的 EPSN 为
 
-TP Receiver 接收到的最大正序 TP Packet PSN 加 1；TP Receiver 回复 TPACK，其中 RTPH.PSN 域段携带的 PSN 值为 EPSN-1。(ii) 如果 TP Receiver 接收到的 TP Packet 落在重复区间，则丢弃 TP Packet，EPSN 值不变；回复 TPACK，其携带的 PSN 值为 EPSN-1。(iii) 如果 TP Receiver 接收到的 TP Packet落在乱序区间，若本地用于乱序接收的 BitMap 指示数据包未被接收过，则 TP Receiver 接收此乱序包，并更新 BitMap；若 BitMap 指示已接收过此数据包，则丢弃此数据包；EPSN 值不变；不回复应答。(iv) 如果 TP Packet 落在无效区间，直接丢弃该 TP Packet，EPSN 值不变；不回复应答。
+TP Receiver 接收到的最大正序 TP Packet PSN 加 1；TP Receiver 回复 TPACK，其中 RTPH.\allowbreak{}PSN 域段携带的 PSN 值为 EPSN-1。(ii) 如果 TP Receiver 接收到的 TP Packet 落在重复区间，则丢弃 TP Packet，EPSN 值不变；回复 TPACK，其携带的 PSN 值为 EPSN-1。(iii) 如果 TP Receiver 接收到的 TP Packet落在乱序区间，若本地用于乱序接收的 BitMap 指示数据包未被接收过，则 TP Receiver 接收此乱序包，并更新 BitMap；若 BitMap 指示已接收过此数据包，则丢弃此数据包；EPSN 值不变；不回复应答。(iv) 如果 TP Packet 落在无效区间，直接丢弃该 TP Packet，EPSN 值不变；不回复应答。
 
-TP Sender 需要根据收到的 TPACK 更新发送状态，维护收到的 TPACK 中携带的最大 PSN（记为MaxPSN）；并且在 TP Packet 发出后启动超时重传的定时器，在超时发生时，重传所有 PSN>=MaxPSN+1的 TP Packet。
+TP Sender 需要根据收到的 TPACK 更新发送状态，维护收到的 TPACK 中携带的最大 PSN（记为MaxPSN）；并且在 TP Packet 发出后启动超时重传的定时器，在超时发生时，重传所有 PSN>=MaxPSN+\allowbreak{}1的 TP Packet。
 
 本章节中结合典型场景描述 GoBackN 重传-无快速重传，在 TP Receiver 接收到属于乱序区间的 TP Packet 和应答包丢失场景下的流程。其中 TP Receiver 接收到属于乱序区间的 TP Packet 的场景，分为首次检测到 TP Packet 乱序（丢包未实际发生、或丢包实际发生）、TP Packet 非首次丢失、和尾丢失三种典型场景；应答包丢失分为 TPACK 丢失和 TPACK 尾丢失两种典型场景。\textbf{TP Receiver} 接收到乱序区间\textbf{TP Packet}
 
 \begin{enumerate}[label=\arabic*.]
-\item 首次检测到 TP Packet 乱序（丢包未实际发生）GoBackN 重传-无快速重传，在首次检测到 TP Packet 乱序（丢包未实际发生），即 TP Receiver接收到属于乱序区间的 TP Packet 场景下的重传流程如图 6-24 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m) 被 TP Receiver 正确接收， TP Receiver 回复 TPACK(\allowbreak{}PSN=\allowbreak{}m) ， TP
+\item 首次检测到 TP Packet 乱序（丢包未实际发生）GoBackN 重传-无快速重传，在首次检测到 TP Packet 乱序（丢包未实际发生），即 TP Receiver接收到属于乱序区间的 TP Packet 场景下的重传流程如图 6-24 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m) 被 TP Receiver 正确接收， TP Receiver 回复 TPACK(\allowbreak{}PSN=\allowbreak{}m) ， TP
 \end{enumerate}
 
 Receiver 更新 EPSN 为 m+1。
 
-(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+2) 和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3) 到达 TP Receiver ，此时 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1) 还未收到。因为 TP Receiver 使能乱序接收能力，乱序包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3)被 TP Receiver 正确接收。注意因为此时重传触发的条件是超时，TP Receiver 无需回复 TPNAK。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中因为网络拥塞等原因晚于 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3)到达 TP Receiver，TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)携带的 PSN 和 TP Receiver维护的 EPSN 相同，即此时 TP Receiver 收到顺序包，回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+3)。(5) TP Sender 收到 TPACK(\allowbreak{}PSN=\allowbreak{}m+3)，因为 TPACK(\allowbreak{}PSN=\allowbreak{}m+3)可以累计确认 PSN<=m+3的 TP Packet 被正确接收，所以 TP Sender 会更新发送状态为 PSN<=m+3 的 TP Packet均被正确接收，TP Sender 取消超时重传计时。
+(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2) 和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3) 到达 TP Receiver ，此时 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1) 还未收到。因为 TP Receiver 使能乱序接收能力，乱序包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)被 TP Receiver 正确接收。注意因为此时重传触发的条件是超时，TP Receiver 无需回复 TPNAK。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中因为网络拥塞等原因晚于 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)到达 TP Receiver，TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)携带的 PSN 和 TP Receiver维护的 EPSN 相同，即此时 TP Receiver 收到顺序包，回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)。(5) TP Sender 收到 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)，因为 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)可以累计确认 PSN<=m+3的 TP Packet 被正确接收，所以 TP Sender 会更新发送状态为 PSN<=m+3 的 TP Packet均被正确接收，TP Sender 取消超时重传计时。
 
 \begin{center}
 \vspace{2pt}
@@ -743,17 +743,12 @@ Receiver 更新 EPSN 为 m+1。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item 首次检测到 TP Packet 乱序（丢包实际发生）GoBackN 重传-无快速重传，在首次检测到 TP Packet 乱序（丢包实际发生）场景下的重传流程如图 6-25 所示。需要指出的是，这种情况在链路质量较高、丢包率非常低的场景下出现的可能性较低。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m)被 TP Receiver 正确接收，TP Receiver 回复 TPACK(\allowbreak{}PSN=\allowbreak{}m)。(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3)到达 TP Receiver，因为 TP Receiver 使能
+\item 首次检测到 TP Packet 乱序（丢包实际发生）GoBackN 重传-无快速重传，在首次检测到 TP Packet 乱序（丢包实际发生）场景下的重传流程如图 6-25 所示。需要指出的是，这种情况在链路质量较高、丢包率非常低的场景下出现的可能性较低。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m)被 TP Receiver 正确接收，TP Receiver 回复 TPACK(\allowbreak{}PSN=\allowbreak{}m)。(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中被丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)到达 TP Receiver，因为 TP Receiver 使能
 \end{enumerate}
 
-乱序接收能力，乱序包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3)被 TP Receiver 正确接收。
+乱序接收能力，乱序包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)被 TP Receiver 正确接收。
 
-(5) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 PSN=m+1 至 PSN=m+3的 TP Packet。(6) TP Receiver 正确接收 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)并回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+3)；TP Receiver 检测
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p202_f1.png}
-\end{center}
+(5) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，开始重传 PSN=\allowbreak{}m+\allowbreak{}1 至 PSN=\allowbreak{}m+\allowbreak{}3的 TP Packet。(6) TP Receiver 正确接收 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)并回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)；TP Receiver 检测TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)为重复包，丢弃并分别回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)。
 
 \begin{center}
 \vspace{2pt}
@@ -774,32 +769,23 @@ Receiver 更新 EPSN 为 m+1。
 
 在 UB 传输层启用选择性重传时，TP Sender 根据 TPSACK 携带的 TP Packet 接收情况，只重传 TP Receiver 未收到的 TP Packet，不重传已经被 TP Receiver 正确接收的 TP Packet。选择性重传机制相比GoBackN 重传，重传的数据量小，但实现相对复杂，且需要 TP Receiver 支持乱序接收，即 TP Receiver
 
-可以正确接收一定乱序范围内的乱序包（见 6.5.1.4.1 节）。选择性重传一般用于链路质量较低、丢包率相对较高的场景。
+可以正确接收一定乱序范围内的乱序包（见 6.\allowbreak{}5.\allowbreak{}1.\allowbreak{}4.\allowbreak{}1 节）。选择性重传一般用于链路质量较低、丢包率相对较高的场景。
 
-启用选择性重传时，TP Receiver 本地维护 BitMap，记录接收到的 TP Packet 的 PSN。TP Receiver收到 TP Packet 时需根据 TP Packet 携带的 PSN 判断其所在的区间（见 6.4.1 节）并回复应答包 TPACK或 TPSACK，其中 TPACK 为正确应答，TPSACK 为选择性应答。TP Receiver 回复的应答包中会携带 PSN信息，其标识了被 TP Receiver 正确并按序接收的 TP Packet 的最大序列号；TPSACK 中还额外携带了标识TP Packet
+启用选择性重传时，TP Receiver 本地维护 BitMap，记录接收到的 TP Packet 的 PSN。TP Receiver收到 TP Packet 时需根据 TP Packet 携带的 PSN 判断其所在的区间（见 6.4.1 节）并回复应答包 TPACK或 TPSACK，其中 TPACK 为正确应答，TPSACK 为选择性应答。TP Receiver 回复的应答包中会携带 PSN信息，其标识了被 TP Receiver 正确并按序接收的 TP Packet 的最大序列号；TPSACK 中还额外携带了标识TP Packet详细接收情况的，表征序列号在 [RTPH.\allowbreak{}PSN, SAETPH.\allowbreak{}BitMap RTPH.\allowbreak{}PSN+\allowbreak{}SAETPH.\allowbreak{}BitMapSize-\allowbreak{}1]范围内的 TP Packet 接收情况。TP Sender 通过 TP Receiver 的应答包确认 TP Packet 的发送状态，并根据 TPSACK 返回的 BitMap 域段重传未被确认接收的 TP Packet。
 
-详细接收情况的，表征序列号在 [RTPH.PSN,
+TP Receiver 收到 TP Packet 时需根据其携带的 PSN 判断其所在的区间，并发送 TPACK/\allowbreak{}TPSACK应答包，是否发送 TPSACK 取决于 TP Receiver 维护的 BitMap 范围内是否存在乱序包。(i) 如果 TP Packet是正序包，则 TP Receiver 正常接收，EPSN 更新为接收到的最大正序包的 PSN+1；若此时 TP Receiver的 BitMap 中没有乱序包，回复 TPACK，其中 RTPH.\allowbreak{}PSN 域段携带的 PSN 值为 EPSN-1；若此时 TP Receiver 的 BitMap 中存在乱序包，回复 TPSACK，其中 RTPH.\allowbreak{}PSN 域段携带的 PSN 值与 BitMap[\allowbreak{}0]所表征的 PSN 相同，TP Sender 根据 BitMap 中第一个 0 值的前一个 PSN 确定被顺序接收的最大 PSN。(ii)如果 TP Receiver 接收到的 TP Packet 落在重复区间，丢弃 TP Packet，EPSN 值不变；类似地，依据接收端 TP Receiver 的 BitMap 中是否存在乱序包，回复 TPACK/\allowbreak{}TPSACK。(iii) 如果 TP Receiver 接收到的TP Packet 落在乱序区间，EPSN 值不变；回复 TPSACK。(iv) 如果 TP Packet 落在无效区间，直接丢弃TP Packet，EPSN 值不变；不回复应答。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=85pt]{figures/ch06/p204_f0.png}
-\end{center}
-
-RTPH.PSN+SAETPH.\allowbreak{}BitMapSize-\allowbreak{}1]范围内的 TP Packet 接收情况。TP Sender 通过 TP Receiver 的应答包确认 TP Packet 的发送状态，并根据 TPSACK 返回的 BitMap 域段重传未被确认接收的 TP Packet。
-
-TP Receiver 收到 TP Packet 时需根据其携带的 PSN 判断其所在的区间，并发送 TPACK/\allowbreak{}TPSACK应答包，是否发送 TPSACK 取决于 TP Receiver 维护的 BitMap 范围内是否存在乱序包。(i) 如果 TP Packet是正序包，则 TP Receiver 正常接收，EPSN 更新为接收到的最大正序包的 PSN+1；若此时 TP Receiver的 BitMap 中没有乱序包，回复 TPACK，其中 RTPH.PSN 域段携带的 PSN 值为 EPSN-1；若此时 TP Receiver 的 BitMap 中存在乱序包，回复 TPSACK，其中 RTPH.PSN 域段携带的 PSN 值与 BitMap[0]所表征的 PSN 相同，TP Sender 根据 BitMap 中第一个 0 值的前一个 PSN 确定被顺序接收的最大 PSN。(ii)如果 TP Receiver 接收到的 TP Packet 落在重复区间，丢弃 TP Packet，EPSN 值不变；类似地，依据接收端 TP Receiver 的 BitMap 中是否存在乱序包，回复 TPACK/\allowbreak{}TPSACK。(iii) 如果 TP Receiver 接收到的TP Packet 落在乱序区间，EPSN 值不变；回复 TPSACK。(iv) 如果 TP Packet 落在无效区间，直接丢弃TP Packet，EPSN 值不变；不回复应答。
-
-TP Sender 接收到 TPSACK 时，若 MaxRcvPSN（TP Receiver 收到的最大 PSN）< BitMap 所能表达的最大 PSN，即 RTPH.PSN + BitMapSize（其中 BitMapSize 表征标识的 bit 数），则重传 PSN 区间[RTPH.PSN+1，MaxRcvPSN]中 TP Receiver 未收到的 TP Packet；否则重传 PSN 区间[RTPH.PSN+1，RTPH.PSN+BitMapSize]中 TP Receiver 未收到的 TP Packet。上述设计考虑 MaxRcvPSN 可能大于等于TPSACK 包 BitMap 所能代表的最大 PSN 的情况。例如，TP Receiver 收到乱序包，但申请不到 BitMap，TP Receiver 丢弃此乱序包，但 MaxRcvPSN 仍更新为此 PSN。MaxRcvPSN 单调递增。
+TP Sender 接收到 TPSACK 时，若 MaxRcvPSN（TP Receiver 收到的最大 PSN）< BitMap 所能表达的最大 PSN，即 RTPH.\allowbreak{}PSN + BitMapSize（其中 BitMapSize 表征标识的 bit 数），则重传 PSN 区间[RTPH.\allowbreak{}PSN+\allowbreak{}1，MaxRcvPSN]中 TP Receiver 未收到的 TP Packet；否则重传 PSN 区间[RTPH.\allowbreak{}PSN+\allowbreak{}1，RTPH.\allowbreak{}PSN+\allowbreak{}BitMapSize]中 TP Receiver 未收到的 TP Packet。上述设计考虑 MaxRcvPSN 可能大于等于TPSACK 包 BitMap 所能代表的最大 PSN 的情况。例如，TP Receiver 收到乱序包，但申请不到 BitMap，TP Receiver 丢弃此乱序包，但 MaxRcvPSN 仍更新为此 PSN。MaxRcvPSN 单调递增。
 
 选择性重传可以配合快速重传和超时重传使用，两者的重传触发条件不同：在启用快速重传时，TP Sender 在收到 TPSACK 时更新 TP Packet 被接收的状态并立即开始重传；在不启用快速重传时，TP Sender 在收到 TPSACK 时仅做 TP Packet 接收状态的更新，等待超时后触发重传。
 
-TP Receiver 发送的应答包类型由 RTPH 的 TPOpcode 和 RSPST 域段联合指定：对于不携带拥塞控制扩展包头且非事务层 ROL 模式的应答包， TPACK 由 TPOpcode=\allowbreak{}0x2 ， RSPST=3'b000 域段表征，TPSACK 类型由 TPOpcode=\allowbreak{}0x5 表征。对于 TPSACK 类型，需携带 SAETPH 包头，用于携带指示 TP Receiver 接收 TP Packet 情况的 BitMap 域段和标识 TP Receiver 收到的最大 PSN 的 MaxRcvPSN 域段，SAETPH 包头应符合 6.2.3 节相关要求。
+TP Receiver 发送的应答包类型由 RTPH 的 TPOpcode 和 RSPST 域段联合指定：对于不携带拥塞控制扩展包头且非事务层 ROL 模式的应答包， TPACK 由 TPOpcode=\allowbreak{}0x2 ， RSPST=\allowbreak{}3'b000 域段表征，TPSACK 类型由 TPOpcode=\allowbreak{}0x5 表征。对于 TPSACK 类型，需携带 SAETPH 包头，用于携带指示 TP Receiver 接收 TP Packet 情况的 BitMap 域段和标识 TP Receiver 收到的最大 PSN 的 MaxRcvPSN 域段，SAETPH 包头应符合 6.2.3 节相关要求。
 
 \paragraph{选择性重传-配合快速重传}
 
 一般来说，在 TP Packet 不会因为路由产生乱序的场景下（如启用逐流负载均衡场景），选择性重传可以配合快速重传使用。
 
-本章节中结合典型场景描述选择性重传-配合快速重传算法，在 TP Packet 丢失或应答包丢失场景下的流程。其中 TP Packet 丢失，分为首次丢失、非首次丢失、和尾丢失三种典型场景；应答包丢失区分TPACK 丢失或 TPACK 尾丢失两种典型场景。其中非首次丢失又分为不使用 MarkPSN 机制的场景和使用MarkPSN 机制的场景。\textbf{MarkPSN} 机制为了避免重复重传，非首次丢失的 TP Packet 重传一般需要等待超时之后再次重传，而超时重传时间较难设置（见 6.4.2.1 节）。为此，UB 协议支持在逐流负载均衡模式下启用 MarkPSN 机制，优化非首次丢失的 TP Packet 的重传性能，使非首次丢失的 TP Packet 可以被快速识别并再次重传，无需等待超时重传。
+本章节中结合典型场景描述选择性重传-配合快速重传算法，在 TP Packet 丢失或应答包丢失场景下的流程。其中 TP Packet 丢失，分为首次丢失、非首次丢失、和尾丢失三种典型场景；应答包丢失区分TPACK 丢失或 TPACK 尾丢失两种典型场景。其中非首次丢失又分为不使用 MarkPSN 机制的场景和使用MarkPSN 机制的场景。\textbf{MarkPSN} 机制为了避免重复重传，非首次丢失的 TP Packet 重传一般需要等待超时之后再次重传，而超时重传时间较难设置（见 6.\allowbreak{}4.\allowbreak{}2.\allowbreak{}1 节）。为此，UB 协议支持在逐流负载均衡模式下启用 MarkPSN 机制，优化非首次丢失的 TP Packet 的重传性能，使非首次丢失的 TP Packet 可以被快速识别并再次重传，无需等待超时重传。
 
 MarkPSN 机制周期性地快速识别和重传 TP Packet。MarkPSN 机制将整个传输过程分为(i)新包发送阶段和(ii)丢包重传阶段，两个阶段交替进行。在新包发送阶段下，只发送新的 TP Packet，对于检测为丢失的 TP Packet，加入待重传集合而不进行重传；丢包重传阶段只重传上一新包发送阶段下记录的丢失的 TP Packet，不发送新的 TP Packet。两种阶段转移的关键变量为 MarkPSN。MarkPSN 由 TP Sender为每个 TP Channel 单独维护，表示上一次丢包重传阶段转移后发出的第一个新 TP Packet 的 PSN，初始设置为首个 TP Packet 的 PSN。当处于新包发送阶段时，若 TP Sender 收到的 TPSACK 应答中指示大于等于 MarkPSN 序列号的 TP Packet 被接收，说明 MarkPSN 及以前的所有 TP Packet 已经被 TP Receiver成功接收或已丢失，则新包发送阶段切换至丢包重传阶段。当处于丢包重传阶段时，若所有待重传的 TP Packet 均重传完毕，则切换回新包发送阶段，并用新发的第一个 TP Packet 的 PSN 更新 MarkPSN。
 
@@ -815,12 +801,12 @@ MarkPSN 机制周期性地快速识别和重传 TP Packet。MarkPSN 机制将整
 \textbf{TP Packet} 丢失重传流程
 
 \begin{enumerate}[label=\arabic*.]
-\item 首次 TP Packet 丢失当 TP Sender 收到指示 TP Packet 首次丢失的 TPSACK 应答时，会触发重传。为了避免重复重传，TP Sender 维护 HighRtxPSN，记录重传过的 TP Packet 的最大 PSN。收到新的 TPSACK时，从 HighRtxPSN 开始重传。选择性重传-配合快速重传，在 TP Packet 首次丢失场景下的重传流程如图 6-26 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m)到达 TP Receiver。TP Receiver 根据收到的 TP Packet 的 PSN 判断该
+\item 首次 TP Packet 丢失当 TP Sender 收到指示 TP Packet 首次丢失的 TPSACK 应答时，会触发重传。为了避免重复重传，TP Sender 维护 HighRtxPSN，记录重传过的 TP Packet 的最大 PSN。收到新的 TPSACK时，从 HighRtxPSN 开始重传。选择性重传-配合快速重传，在 TP Packet 首次丢失场景下的重传流程如图 6-26 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m)到达 TP Receiver。TP Receiver 根据收到的 TP Packet 的 PSN 判断该
 \end{enumerate}
 
 TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet(\allowbreak{}PSN=\allowbreak{}m)携带的 PSN 相同，TP Receiver 判断 TP Packet(\allowbreak{}PSN=\allowbreak{}m)为正序包，正确接收 TP Packet(\allowbreak{}PSN=\allowbreak{}m)并回复 TPACK(\allowbreak{}PSN=\allowbreak{}m)后更新 EPSN 为 m+1。
 
-(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)到达 TP Receiver，因为此时 TP Receiver 维护的 EPSN 为 m+1，TP Receiver 判断 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)为乱序包，接收 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)，更新维护的Bitmap；并且回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1])，其中 PSN=m 标识 TP Receiver 顺序接收到的最大 PSN，bitMap[\allowbreak{}1,\allowbreak{}0,\allowbreak{}1]标识 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)未被正确接收，TP Packet(\allowbreak{}PSN=\allowbreak{}m)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2) 均已被正确接收。为了方便描述，本章节中使用TPSACK(\allowbreak{}PSN,\allowbreak{}bitMap)的方式，在逻辑上表征 TPSACK 中 RTPH.PSN 和 Bitmap 所携带的信息。(5) TP Packet(\allowbreak{}PSN=\allowbreak{}m+3)到达 TP Receiver，类似地，TP Receiver 回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1,1])，标识 PSN=m+1 以外的其它 PSN<=m+3 的 TP Packet 均被正确接收。(6) TP Sender 收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1])，仅发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)的重传，并记录HighRtxPSN=\allowbreak{}m+1。(7) TP Sender 收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1,1])，指示 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)未收到，但因为TP Sender 维护的 HighRtxPSN=\allowbreak{}m+1 说明 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)通过 TPSACK 触发过重传，TP Sender 不进行重复重传。(8) TP Receiver 正确接收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)后回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+3)并被 TP Sender正确接收。
+(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中被丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)到达 TP Receiver，因为此时 TP Receiver 维护的 EPSN 为 m+1，TP Receiver 判断 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)为乱序包，接收 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)，更新维护的Bitmap；并且回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1])，其中 PSN=m 标识 TP Receiver 顺序接收到的最大 PSN，bitMap[\allowbreak{}1,\allowbreak{}0,\allowbreak{}1]标识 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)未被正确接收，TP Packet(\allowbreak{}PSN=\allowbreak{}m)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2) 均已被正确接收。为了方便描述，本章节中使用TPSACK(\allowbreak{}PSN,\allowbreak{}bitMap)的方式，在逻辑上表征 TPSACK 中 RTPH.\allowbreak{}PSN 和 Bitmap 所携带的信息。(5) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)到达 TP Receiver，类似地，TP Receiver 回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1])，标识 PSN=\allowbreak{}m+\allowbreak{}1 以外的其它 PSN<=m+3 的 TP Packet 均被正确接收。(6) TP Sender 收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1])，仅发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)的重传，并记录HighRtxPSN=\allowbreak{}m+\allowbreak{}1。(7) TP Sender 收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1])，指示 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)未收到，但因为TP Sender 维护的 HighRtxPSN=\allowbreak{}m+\allowbreak{}1 说明 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)通过 TPSACK 触发过重传，TP Sender 不进行重复重传。(8) TP Receiver 正确接收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)后回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)并被 TP Sender正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -832,12 +818,12 @@ TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item 非首次 TP Packet 丢失（不使用 MarkPSN 机制）选择性重传-配合快速重传，在 TP Packet 出现非首次丢失，且不使用 MarkPSN 机制场景下的重传流程如图 6-27 所示。(1) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)首次丢失后发起重传的逻辑和首次丢失重传(1)-(5)流程相同，此处不
+\item 非首次 TP Packet 丢失（不使用 MarkPSN 机制）选择性重传-配合快速重传，在 TP Packet 出现非首次丢失，且不使用 MarkPSN 机制场景下的重传流程如图 6-27 所示。(1) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)首次丢失后发起重传的逻辑和首次丢失重传(1)-(5)流程相同，此处不
 \end{enumerate}
 
 赘述。
 
-(2) TP Sender 发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)的重传，和新包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)的传输。(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被再次丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)到达 TP Receiver，TP Receiver 回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1,1,1])。(5) TP Sender 收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1,1,1]) ，因为无法区分此 TPSACK 是否为重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)到达前发出的应答包，因此不发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)的二次重传。(6) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)。(7) TP Receiver 正确接收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)，回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+4)并被 TP Sender正确接收。
+(2) TP Sender 发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)的重传，和新包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}4)的传输。(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中被再次丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}4)到达 TP Receiver，TP Receiver 回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1,\allowbreak{}1])。(5) TP Sender 收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1,\allowbreak{}1]) ，因为无法区分此 TPSACK 是否为重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)到达前发出的应答包，因此不发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)的二次重传。(6) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)。(7) TP Receiver 正确接收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)，回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}4)并被 TP Sender正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -848,21 +834,14 @@ TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
-\item 非首次 TP Packet 丢失（使用 MarkPSN 机制）选择性重传-配合快速重传，在 TP Packet 非首次丢失，且使用 MarkPSN 机制场景下的重传流程如图 6-28 所示。(1) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)首次丢失后发起重传的逻辑和首次丢失重传(1)-(5)流程相同，此处不
+\item 非首次 TP Packet 丢失（使用 MarkPSN 机制）选择性重传-配合快速重传，在 TP Packet 非首次丢失，且使用 MarkPSN 机制场景下的重传流程如图 6-28 所示。(1) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)首次丢失后发起重传的逻辑和首次丢失重传(1)-(5)流程相同，此处不
 \end{enumerate}
 
 赘述。
 
-(2) TP Sender 发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)的重传，和新包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)的传输。因为 TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)为重传 TP Packet 发送后发出的第一个 TP Packet，TP Sender需要记录 MarkPSN=m+4。(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被再次丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)到达 TP Receiver，TP Receiver 回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1,1,1])。
+(2) TP Sender 发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)的重传，和新包 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}4)的传输。因为 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}4)为重传 TP Packet 发送后发出的第一个 TP Packet，TP Sender需要记录 MarkPSN=\allowbreak{}m+\allowbreak{}4。(3) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中被再次丢失。(4) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}4)到达 TP Receiver，TP Receiver 回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1,\allowbreak{}1])。(5) TP Sender 收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1,\allowbreak{}1])，确认了除 PSN=\allowbreak{}m+\allowbreak{}1 以外的 PSN<=m+4 的TP Packet 均被接收。因为此时 TP Sender 维护的 MarkPSN=\allowbreak{}m+\allowbreak{}4，且 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}4)被正确接收，此时可以重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch06/p208_f1.png}
-\end{center}
-
-TP Packet 均被接收。因为此时 TP Sender 维护的 MarkPSN=m+4，且 TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)被正确接收，此时可以重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)。
-
-(6) TP Receiver 正确接收到 Packet(\allowbreak{}PSN=\allowbreak{}m+1)后回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+4)并被 TP Sender 正确接收。
+(6) TP Receiver 正确接收到 Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)后回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}4)并被 TP Sender 正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -873,12 +852,12 @@ TP Packet 均被接收。因为此时 TP Sender 维护的 MarkPSN=m+4，且 TP P
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
-\item 尾 TP Packet 丢失选择性重传-配合快速重传，在 TP Packet 尾丢失场景下的重传流程如图 6-29 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+4 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)在传输过程中被丢失。(3) 与首次 TP Packet 场景中的流程类似，TP Sender 在收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1])后开始
+\item 尾 TP Packet 丢失选择性重传-配合快速重传，在 TP Packet 尾丢失场景下的重传流程如图 6-29 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}4 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}4)在传输过程中被丢失。(3) 与首次 TP Packet 场景中的流程类似，TP Sender 在收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1])后开始
 \end{enumerate}
 
-重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)并被 TP Receiver 成功接收。
+重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)并被 TP Receiver 成功接收。
 
-(4) 因为 TP Receiver 无法检测尾包丢失，TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+4)。
+(4) 因为 TP Receiver 无法检测尾包丢失，TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}4)。
 
 \begin{center}
 \vspace{2pt}
@@ -891,14 +870,14 @@ TP Packet 均被接收。因为此时 TP Sender 维护的 MarkPSN=m+4，且 TP P
 \begin{enumerate}[label=\arabic*.]
 \item TPACK 丢失选择性重传 -配合快速重传时， TPACK 丢失的重传流程与 GoBackN 重传 - 配合快速重传时，TPACK 丢失的重传流程类似。
 \item 尾 TPACK 丢失选择性重传-配合快速重传时，尾 TPACK 丢失的重传流程与 GoBackN 重传-配合快速重传时，尾TPACK 丢失的重传流程类似。
-\item TPSACK 丢失选择性重传-配合快速重传，在 TPSACK 丢失场景下的重传流程如图 6-30 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被丢失。(3) TP Receiver 在收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)时回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1])；类似地，在
+\item TPSACK 丢失选择性重传-配合快速重传，在 TPSACK 丢失场景下的重传流程如图 6-30 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中被丢失。(3) TP Receiver 在收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)时回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1])；类似地，在
 \end{enumerate}
 
-收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3)时回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1,1])。
+收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)时回复 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1])。
 
 (4) TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1])在传输过程中被丢失。
 
-(5) TP Sender 在收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,0,1,1]) 后确认 PSN=m+1 以外的其它 PSN<=m+3的 TP Packet 均被正确接收，发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)的重传。(6) TP Receiver 正确接收到 Packet(\allowbreak{}PSN=\allowbreak{}m+1)后回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+3)并被 TP Sender 正确接收。
+(5) TP Sender 在收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m,[1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1]) 后确认 PSN=\allowbreak{}m+\allowbreak{}1 以外的其它 PSN<=m+3的 TP Packet 均被正确接收，发起 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)的重传。(6) TP Receiver 正确接收到 Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)后回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)并被 TP Sender 正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -920,12 +899,12 @@ TP Packet 均被接收。因为此时 TP Sender 维护的 MarkPSN=m+4，且 TP P
 \textbf{TP Receiver} 接收乱序区间\textbf{TP Packet}
 
 \begin{enumerate}[label=\arabic*.]
-\item 首次检测到 TP Packet 乱序（丢包未实际发生）选择性重传-无快速重传，在首次检测到 TP Packet 乱序（丢包未实际发生），即 TP Receiver接收到属于乱序区间的 TP Packet 场景下的重传流程如图 6-31 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中因为网络拥塞等原因晚于 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2)和 TP
+\item 首次检测到 TP Packet 乱序（丢包未实际发生）选择性重传-无快速重传，在首次检测到 TP Packet 乱序（丢包未实际发生），即 TP Receiver接收到属于乱序区间的 TP Packet 场景下的重传流程如图 6-31 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中因为网络拥塞等原因晚于 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2)和 TP
 \end{enumerate}
 
-Packet(\allowbreak{}PSN=\allowbreak{}m+3)到达 TP Receiver。
+Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)到达 TP Receiver。
 
-(3) TP Receiver 在收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2) 和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3) 时分别回复TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1])和 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1,1])。(4) TP Sender 在收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1]) 和 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1,1]) 后确认PSN=m+1 以外的其它 PSN<=m+3 的 TP Packet 均被正确接收。(5) TP Receiver 在收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)后回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+3)。(6) TP Sender 收到 TPACK(\allowbreak{}PSN=\allowbreak{}m+3)，因为 TPACK(\allowbreak{}PSN=\allowbreak{}m+3)可以累计确认 PSN<=m+3的 TP Packet 被正确接收，所以 TP Sender 会更新发送状态为 PSN<=m+3 的 TP Packet均被正确接收，TP Sender 取消超时重传计时。
+(3) TP Receiver 在收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2) 和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3) 时分别回复TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1])和 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1])。(4) TP Sender 在收到 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1]) 和 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1]) 后确认PSN=\allowbreak{}m+\allowbreak{}1 以外的其它 PSN<=m+3 的 TP Packet 均被正确接收。(5) TP Receiver 在收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)后回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)。(6) TP Sender 收到 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)，因为 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)可以累计确认 PSN<=m+3的 TP Packet 被正确接收，所以 TP Sender 会更新发送状态为 PSN<=m+3 的 TP Packet均被正确接收，TP Sender 取消超时重传计时。
 
 \begin{center}
 \vspace{2pt}
@@ -936,10 +915,10 @@ Packet(\allowbreak{}PSN=\allowbreak{}m+3)到达 TP Receiver。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item 首次 TP Packet 丢失（丢包实际发生）选择性重传-无快速重传，在首次检测到 TP Packet 乱序（丢包实际发生），即 TP Receiver 接收到属于乱序区间的 TP Packet 场景下的重传流程如图 6-32 所示。(1) TP Sender 发送 PSN=m 至 PSN=m+3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)在传输过程中被丢失。
+\item 首次 TP Packet 丢失（丢包实际发生）选择性重传-无快速重传，在首次检测到 TP Packet 乱序（丢包实际发生），即 TP Receiver 接收到属于乱序区间的 TP Packet 场景下的重传流程如图 6-32 所示。(1) TP Sender 发送 PSN=m 至 PSN=\allowbreak{}m+\allowbreak{}3 的 TP Packet。(2) TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)在传输过程中被丢失。
 \end{enumerate}
 
-(3) TP Receiver 在收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+2) 和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+3) 时分别回复TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1])和 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1,1])。(4) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+1)。(5) TP Receiver 正确接收到 Packet(\allowbreak{}PSN=\allowbreak{}m+1)后回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+3)并被 TP Sender 正确接收。
+(3) TP Receiver 在收到 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}2) 和 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3) 时分别回复TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,0,1])和 TPSACK(\allowbreak{}PSN=\allowbreak{}m, [1,\allowbreak{}0,\allowbreak{}1,\allowbreak{}1])。(4) TP Sender 等待 TPACK 的时间达到 RTO，触发超时重传，重传 TP Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)。(5) TP Receiver 正确接收到 Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}1)后回复 TPACK(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)并被 TP Sender 正确接收。
 
 \begin{center}
 \vspace{2pt}
@@ -988,11 +967,11 @@ TPG 是 UB 传输层可靠传输服务为事务层提供传输服务的传输通
 \begin{center}
 \begin{tabular}{|@{}l|>{\raggedright\arraybackslash}p{340pt}@{}|}
 \hline
- & \textbf{TP Channel1（目的，源物理端口1，UDP source port1，…）} \\
+ & \textbf{TP Channel1（目的，源物理端口1，UDP source port1，\ldots{}）} \\
 \hline
-TPG & TP Channel2（目的，源物理端口1，UDP source port2，…）\newline{}TP Channel3（目的，源物理端口2，UDP source port3，…） \\
+TPG & TP Channel2（目的，源物理端口1，UDP source port2，\ldots{}）\newline{}TP Channel3（目的，源物理端口2，UDP source port3，\ldots{}） \\
 \hline
- & TP Channel4（目的，源物理端口2，UDP source port4，…） \\
+ & TP Channel4（目的，源物理端口2，UDP source port4，\ldots{}） \\
 \hline
 \end{tabular}
 \end{center}
@@ -1031,13 +1010,13 @@ CTP 提供灵活、轻量级的负载均衡机制。CTP 支持基于 Entity 的�
 
 \subsection{RTP 拥塞控制机制}
 
-UB 传输层提供拥塞控制机制用于控制 TP Sender 的发送窗口或发送速率以避免或缓解网络拥塞。UB支持多种拥塞控制算法，也支持用户自定义拥塞控制算法。拥塞控制算法在建立 TP Channel 时协商确定，TP Channel 的建立流程具体实现方式不在本规范定义。传输层端侧有 TPACK-CC 、 TPNAK-CC 、TPSACK-CC 和 CNP 四种可以向发送侧反馈拥塞信号的 packet，其类型由 TPOpcode 指定，具体拥塞控制信息由 packet 中的 CETPH（Congestion Extended Transport Header）包头来携带，不同拥塞控制算法拥有不同结构的 CETPH，CETPH 包头应符合 6.2.2 节相关要求。
+UB 传输层提供拥塞控制机制用于控制 TP Sender 的发送窗口或发送速率以避免或缓解网络拥塞。UB支持多种拥塞控制算法，也支持用户自定义拥塞控制算法。拥塞控制算法在建立 TP Channel 时协商确定，TP Channel 的建立流程具体实现方式不在本规范定义。传输层端侧有 TPACK-\allowbreak{}CC 、 TPNAK-\allowbreak{}CC 、TPSACK-\allowbreak{}CC 和 CNP 四种可以向发送侧反馈拥塞信号的 packet，其类型由 TPOpcode 指定，具体拥塞控制信息由 packet 中的 CETPH（Congestion Extended Transport Header）包头来携带，不同拥塞控制算法拥有不同结构的 CETPH，CETPH 包头应符合 6.2.2 节相关要求。
 
 传输层 TP Sender 可以基于发送窗口或者发送速率对发出的数据量进行控制。UB 传输层可选支持LDCP（Low Delay Control Protocol），LDCP 为基于窗口的拥塞控制算法；UB 也可选支持 CNP 能力，可用以实现 DCQCN ； UB 可选支持 UB 交换机主动队列管理拥塞控制算法（ Confined Active Queue Management，CAQM）。除 UB 支持的几种拥塞控制算法外，UB 也支持用户自定义拥塞控制算法。
 
 \subsubsection{基于窗口的拥塞控制}
 
-拥塞控制以调节发送窗口的方式控制网络拥塞时，该窗口被称为拥塞窗口(congestion window,cw)。拥塞窗口的单位在建立 TP Channel 时协商，默认以 1 字节为单位，其大小受到网络拥塞情况的影响。
+拥塞控制以调节发送窗口的方式控制网络拥塞时，该窗口被称为拥塞窗口(congestion window,\allowbreak{}cw)。拥塞窗口的单位在建立 TP Channel 时协商，默认以 1 字节为单位，其大小受到网络拥塞情况的影响。
 
 \paragraph{发送侧状态}
 
@@ -1060,7 +1039,7 @@ data\allowbreak{}\_size\allowbreak{}\_sent & data size sent & TP Sender 已经�
 \hline
 data\allowbreak{}\_size\allowbreak{}\_recvd & data size received & 已被TP Receiver 接收的数据量 \\
 \hline
-aval\_win & available window & TP Sender 剩余被允许发送的数据量 \\
+aval\allowbreak{}\_win & available window & TP Sender 剩余被允许发送的数据量 \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -1068,19 +1047,19 @@ aval\_win & available window & TP Sender 剩余被允许发送的数据量 \\
 
 \paragraph{发送侧处理逻辑}
 
-TP Sender 发送数据前需要检查可用窗口 (available window,\allowbreak{}aval\allowbreak{}\_win) 是否足够， aval\_win 为 TP Sender 当前可以向网络中注入的数据量，当 aval\_win 大于等于 TP Packet 所对应的数据量时数据才能发出。aval\_win 由拥塞窗口（cw）减去飞行流量（inflight）得到，即 aval\_win = cw - inflight。
+TP Sender 发送数据前需要检查可用窗口 (available window,\allowbreak{}aval\allowbreak{}\_win) 是否足够， aval\allowbreak{}\_win 为 TP Sender 当前可以向网络中注入的数据量，当 aval\allowbreak{}\_win 大于等于 TP Packet 所对应的数据量时数据才能发出。aval\allowbreak{}\_win 由拥塞窗口（cw）减去飞行流量（inflight）得到，即 aval\allowbreak{}\_win = cw - inflight。
 
 TP Sender 通过感知网络拥塞状态调整 cw 值。一般地，TP Sender 在检测到拥塞时执行减小 cw 操作，在检测到拥塞解除时执行增加 cw 操作。 TP Sender 通过 TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC 中CETPH 携带的拥塞信息检测拥塞状态。例如当 TP 启用 LDCP 时，TP Sender 通过 CETPH.\allowbreak{}Ce\allowbreak{}\_Seq 获取被打标的 TP Packet 数量，从而减少 cw 值。
 
 TP Sender 需要统计飞行流量（inflight），飞行流量指的是 TP Sender 已经发送到网络中、但是还未被确认的数据量。 inflight 的更新分别发生在 TP Sender 发出 TP Packet 和收到TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC 时。当发送出新的 TP Packet 时，inflight 变量增加 TP Packet 大小；在收到 TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC 时，inflight 变量减少其确认接收的 TP Packet 大小；特别地，在触发重传时，inflight 变量需相应减少。
 
-为了计算 inflight，TP Sender 需要维护 data\allowbreak{}\_size\allowbreak{}\_sent 变量，初始化为 0。每发出一个 TP Packet，该变量增加对应的数据量。TP Sender 和 TP Receiver 分别维护 data\allowbreak{}\_size\allowbreak{}\_recvd，用于记录已经被 TP Receiver 确认接收的数据量。TP Receiver 产生 TPACK-CC 时，data\allowbreak{}\_size\allowbreak{}\_recvd 通过 CETPH 的 Ack\_seq域段返回，用于更新 TP Sender 维护的 data\allowbreak{}\_size\allowbreak{}\_recvd。TP Sender 所维护的 inflight 由 data\allowbreak{}\_size\allowbreak{}\_sent减去 data\allowbreak{}\_size\allowbreak{}\_recvd 得到。
+为了计算 inflight，TP Sender 需要维护 data\allowbreak{}\_size\allowbreak{}\_sent 变量，初始化为 0。每发出一个 TP Packet，该变量增加对应的数据量。TP Sender 和 TP Receiver 分别维护 data\allowbreak{}\_size\allowbreak{}\_recvd，用于记录已经被 TP Receiver 确认接收的数据量。TP Receiver 产生 TPACK-\allowbreak{}CC 时，data\allowbreak{}\_size\allowbreak{}\_recvd 通过 CETPH 的 Ack\allowbreak{}\_seq域段返回，用于更新 TP Sender 维护的 data\allowbreak{}\_size\allowbreak{}\_recvd。TP Sender 所维护的 inflight 由 data\allowbreak{}\_size\allowbreak{}\_sent减去 data\allowbreak{}\_size\allowbreak{}\_recvd 得到。
 
 UB 支持选择性重传和 GoBackN 两种重传算法，在不同重传算法下 inflight 变量的更新方式有所不同。
 
-在使用 GoBackN 重传时：当 TP Sender 发起 GoBackN 重传时，data\allowbreak{}\_size\allowbreak{}\_sent 回退至 TPNAK-CC中的 CETPH.\allowbreak{}Ack\allowbreak{}\_seq，此时 inflight 会减为 0，即重传时放弃所有飞行流量。
+在使用 GoBackN 重传时：当 TP Sender 发起 GoBackN 重传时，data\allowbreak{}\_size\allowbreak{}\_sent 回退至 TPNAK-\allowbreak{}CC中的 CETPH.\allowbreak{}Ack\allowbreak{}\_seq，此时 inflight 会减为 0，即重传时放弃所有飞行流量。
 
-在使用选择性重传时：当 TP Sender 发起选择性重传时，data\allowbreak{}\_size\allowbreak{}\_sent 需要额外减去 TPSACK-CC指示的需重传的 TP Packet 大小，用于 inflight 的更新。
+在使用选择性重传时：当 TP Sender 发起选择性重传时，data\allowbreak{}\_size\allowbreak{}\_sent 需要额外减去 TPSACK-\allowbreak{}CC指示的需重传的 TP Packet 大小，用于 inflight 的更新。
 
 特别地，当 TP Sender 检测到超时重传时，直接重置 inflight 为 0 。等到下一个TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC 返回时，恢复按照以上逻辑执行 inflight 计算。
 
@@ -1094,15 +1073,15 @@ TP Receiver 维护 data\allowbreak{}\_size\allowbreak{}\_recvd 变量，初始�
 
 \paragraph{接收侧处理逻辑}
 
-若 TP Receiver 正确接收到 TP Packet，未触发重传，则生成 TPACK-CC，将 data\allowbreak{}\_size\allowbreak{}\_recvd 通过TPACK-CC 中的 CETPH.\allowbreak{}Ack\allowbreak{}\_seq 域段返回 TP Sender。
+若 TP Receiver 正确接收到 TP Packet，未触发重传，则生成 TPACK-\allowbreak{}CC，将 data\allowbreak{}\_size\allowbreak{}\_recvd 通过TPACK-\allowbreak{}CC 中的 CETPH.\allowbreak{}Ack\allowbreak{}\_seq 域段返回 TP Sender。
 
 UB 支持选择性重传和 GoBackN 两种重传算法，在不同重传算法下 TP Receiver 处理方式有所不同。
 
-在使用 GoBackN 重传时：当 TP Receiver 收到乱序 TP Packet 时，data\allowbreak{}\_size\allowbreak{}\_recvd 不增加，生成TPNAK-CC，同时 data\allowbreak{}\_size\allowbreak{}\_recvd 通过 TPNAK-CC 中的 CETPH.\allowbreak{}Ack\allowbreak{}\_seq 域段返回给 TP Sender。
+在使用 GoBackN 重传时：当 TP Receiver 收到乱序 TP Packet 时，data\allowbreak{}\_size\allowbreak{}\_recvd 不增加，生成TPNAK-\allowbreak{}CC，同时 data\allowbreak{}\_size\allowbreak{}\_recvd 通过 TPNAK-\allowbreak{}CC 中的 CETPH.\allowbreak{}Ack\allowbreak{}\_seq 域段返回给 TP Sender。
 
-在使用选择性重传时：若 TP Receiver 收到乱序 TP Packet，但 TP Packet 处于乱序区间内，则正常接收该 TP Packet，data\allowbreak{}\_size\allowbreak{}\_recvd 增加对应 TP Packet 大小，生成 TPSACK-CC，同时 data\allowbreak{}\_size\allowbreak{}\_recvd通过 TPSACK-CC 的 CETPH.\allowbreak{}Ack\allowbreak{}\_seq 域段返回 TP Sender。
+在使用选择性重传时：若 TP Receiver 收到乱序 TP Packet，但 TP Packet 处于乱序区间内，则正常接收该 TP Packet，data\allowbreak{}\_size\allowbreak{}\_recvd 增加对应 TP Packet 大小，生成 TPSACK-\allowbreak{}CC，同时 data\allowbreak{}\_size\allowbreak{}\_recvd通过 TPSACK-\allowbreak{}CC 的 CETPH.\allowbreak{}Ack\allowbreak{}\_seq 域段返回 TP Sender。
 
-TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC 中的 CETPH 除携带基本的 Ack\_seq 域段外，在不同拥塞控制算法下，还会携带其它拥塞信息，相应的 CETPH 格式应符合 6.2.2 节相关要求。
+TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC 中的 CETPH 除携带基本的 Ack\allowbreak{}\_seq 域段外，在不同拥塞控制算法下，还会携带其它拥塞信息，相应的 CETPH 格式应符合 6.2.2 节相关要求。
 
 \subsubsection{基于速率的拥塞控制}
 
@@ -1110,7 +1089,7 @@ TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\al
 
 \begin{enumerate}[label=\arabic*.]
 \item TP Sender 根据应答包中带回的网络拥塞信息，以一定的速率发送 TP Packet。因为 TP Sender不设置发送窗口，不能精确控制网络的飞行中 TP Packet。
-\item 因为没有发送窗口的限制，不需要计算 inflight 和 aval\_win，因此应答包中不需要携带 Ack\_seq，TP Sender 的 CC Context 中不需要维护和序列号相关的变量。资源占用量相对较少。
+\item 因为没有发送窗口的限制，不需要计算 inflight 和 aval\allowbreak{}\_win，因此应答包中不需要携带 Ack\allowbreak{}\_seq，TP Sender 的 CC Context 中不需要维护和序列号相关的变量。资源占用量相对较少。
 \end{enumerate}
 
 \subsubsection{基于交换机主动队列管理的拥塞控制}
@@ -1121,7 +1100,7 @@ UB 可选支持基于交换机主动队列管理的拥塞控制（Confined Activ
 
 \paragraph{CAQM 域段}
 
-在 TP Sender，随 TP Packet 携带“窗口增加的请求”需要三个域段，分别是拥塞标记位(1 bit)、请求增加指示位(1 bit)和 Hint 域段(8 bits)，其中拥塞标记位（C 位）表示该 TP Packet 在传输过程中是否经历过拥塞，请求增加指示位（I 位）用于指示 Hint 域段是否有效，当 I 位的值为 1 时，Hint 域段携带的是TP Sender 请求的拥塞窗口增加量（见 5.3.5.3 节）。此三个域段在 TP Packet 中由网络层 CCI 域段来承载。UB Switch 依据这三个域段携带的信息运行 CAQM 算法，算法得出的决策结果由 C 位和 I 位表示。这三个域段通过 TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC 的 CETPH 返回给 TP Sender。
+在 TP Sender，随 TP Packet 携带“窗口增加的请求”需要三个域段，分别是拥塞标记位(1 bit)、请求增加指示位(1 bit)和 Hint 域段(8 bits)，其中拥塞标记位（C 位）表示该 TP Packet 在传输过程中是否经历过拥塞，请求增加指示位（I 位）用于指示 Hint 域段是否有效，当 I 位的值为 1 时，Hint 域段携带的是TP Sender 请求的拥塞窗口增加量（见 5.\allowbreak{}3.\allowbreak{}5.\allowbreak{}3 节）。此三个域段在 TP Packet 中由网络层 CCI 域段来承载。UB Switch 依据这三个域段携带的信息运行 CAQM 算法，算法得出的决策结果由 C 位和 I 位表示。这三个域段通过 TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC 的 CETPH 返回给 TP Sender。
 
 \paragraph{CAQM 发送侧流程}
 
@@ -1139,9 +1118,9 @@ TP Sender 接收到返还的应答包（TPACK-\allowbreak{}CC/\allowbreak{}TPNAK
 \hline
 大于0 & 0 & 降低拥塞窗口 \\
 \hline
-大于0 & 1 & 窗口同时有增量和减量，增量\textcolor{ubc0}{由}大小由CETPH.Hint 表示，减量受CETPH.C 影响 \\
+大于0 & 1 & 窗口同时有增量和减量，增量\textcolor{ubc0}{由}大小由CETPH.\allowbreak{}Hint 表示，减量受CETPH.\allowbreak{}C 影响 \\
 \hline
-0 & 1 & 增加拥塞窗口，大小由CETPH.Hint 表示 \\
+0 & 1 & 增加拥塞窗口，大小由CETPH.\allowbreak{}Hint 表示 \\
 \hline
 0 & 0 & 保持窗口不变 \\
 \hline
@@ -1154,9 +1133,9 @@ TP Packet 经过 UB Switch 时，UB Switch 根据自身拥塞情况，更新网�
 
 \paragraph{CAQM 接收侧流程}
 
-TP Receiver 处理方式分两种情况：在 TPACK 未聚合场景下，TP Receiver 直接将收到的 TP Packet的网络层包头 NTH.CCI 域段中的 C、I、Hint 域段通过应答中（TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC）的CETPH 头部返回 TP Sender。在 TPACK 聚合场景下，TP Receiver 需在本地维护 Hint、C、I 变量用于聚合拥塞信息。TP Receiver 每收到一个 TP Packet，若 NTH.CCI 域段的 C 域段为 0 且 I 域段为 1 时，则
+TP Receiver 处理方式分两种情况：在 TPACK 未聚合场景下，TP Receiver 直接将收到的 TP Packet的网络层包头 NTH.\allowbreak{}CCI 域段中的 C、I、Hint 域段通过应答中（TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC）的CETPH 头部返回 TP Sender。在 TPACK 聚合场景下，TP Receiver 需在本地维护 Hint、C、I 变量用于聚合拥塞信息。TP Receiver 每收到一个 TP Packet，若 NTH.\allowbreak{}CCI 域段的 C 域段为 0 且 I 域段为 1 时，则
 
-本地 Hint 累加，且将本地 I 变量设置为 1；若 NTH.CCI 的 C 域段为 1，则本地 C 变量累加 1。在 TP Receiver返回应答时将本地维护的 C、I、Hint 变量通过应答包对应域段带回 TP Sender，并将 TP Receiver 本地维护的 C、I、Hint 变量清零。
+本地 Hint 累加，且将本地 I 变量设置为 1；若 NTH.\allowbreak{}CCI 的 C 域段为 1，则本地 C 变量累加 1。在 TP Receiver返回应答时将本地维护的 C、I、Hint 变量通过应答包对应域段带回 TP Sender，并将 TP Receiver 本地维护的 C、I、Hint 变量清零。
 
 \subsubsection{拥塞控制适配多路径负载均衡}
 
@@ -1181,13 +1160,13 @@ CTP 适配逐包负载均衡使用时和 RTP 适配逐包负载均衡类似，�
 TP Sender 发送 TP Packet 的处理流程如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item TP Channel 选择传输层从事务层接收事务操作，通过事务信息得到 TPN 或 TPGN（TPG 编号），选中相应的 TP Channel 或 TPG 来传输数据；若使用 TPG，还需根据 TPG Context，以一定的策略（见 6.5.1.1节）根据事务操作的粒度选择一条合适的 TP Channel 传输数据。
+\item TP Channel 选择传输层从事务层接收事务操作，通过事务信息得到 TPN 或 TPGN（TPG 编号），选中相应的 TP Channel 或 TPG 来传输数据；若使用 TPG，还需根据 TPG Context，以一定的策略（见 6.\allowbreak{}5.\allowbreak{}1.\allowbreak{}1节）根据事务操作的粒度选择一条合适的 TP Channel 传输数据。
 \end{enumerate}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item PSN 生成TP Sender 会将事务层下发的操作以传输层 MTU（Maximum Transmission Unit）的大小切分为 TP Packet 进行传输。TP Sender 必须在 TP Packet 的 RTPH 中设置 PSN。TP Sender 根据当前维护的 PSN 值为 TP Packet 进行编号。TP Sender 每生成一个非重传的 TP Packet 后，当前 PSN 的值加一。根据以上规则，设当前 PSN 为 curr\_PSN，下一个 PSN 为 next\_PSN，则 next\_PSN = (curr\_PSN + 1) mod 2\textasciicircum{}24。再次生成 TP Packet 包时，令 curr\_PSN = next\_PSN，然后继续计算出 next\_PSN。
-\item 操作码生成RTPH 中操作码 TPOpcode 长度为 8bits，其中 TPOpcode[6:0]表示 packet 类型，该场景下类型为 TP Packet，因此 TPOpcode[6:0]的值应设置为 1；TPOpcode[7]（记为 last 标记）表示该 TP Packet 是否为当前事务操作的最后一个 TP Packet，last 标记为 0 时，此 TP Packet 非当前操作的最后一个 TP Packet；last 标记为 1 时，此 TP Packet 为当前事务操作的最后一个 TP Packet。
+\item PSN 生成TP Sender 会将事务层下发的操作以传输层 MTU（Maximum Transmission Unit）的大小切分为 TP Packet 进行传输。TP Sender 必须在 TP Packet 的 RTPH 中设置 PSN。TP Sender 根据当前维护的 PSN 值为 TP Packet 进行编号。TP Sender 每生成一个非重传的 TP Packet 后，当前 PSN 的值加一。根据以上规则，设当前 PSN 为 curr\allowbreak{}\_PSN，下一个 PSN 为 next\allowbreak{}\_PSN，则 next\allowbreak{}\_PSN = (curr\allowbreak{}\_PSN + 1) mod 2\textasciicircum{}24。再次生成 TP Packet 包时，令 curr\allowbreak{}\_PSN = next\allowbreak{}\_PSN，然后继续计算出 next\allowbreak{}\_PSN。
+\item 操作码生成RTPH 中操作码 TPOpcode 长度为 8bits，其中 TPOpcode[\allowbreak{}6:0]表示 packet 类型，该场景下类型为 TP Packet，因此 TPOpcode[\allowbreak{}6:0]的值应设置为 1；TPOpcode[\allowbreak{}7]（记为 last 标记）表示该 TP Packet 是否为当前事务操作的最后一个 TP Packet，last 标记为 0 时，此 TP Packet 非当前操作的最后一个 TP Packet；last 标记为 1 时，此 TP Packet 为当前事务操作的最后一个 TP Packet。
 \item 载荷生成如果操作码指定了当前 TP Packet 为非当前操作的最后一个 TP Packet，则传输层有效载荷（指事务层数据，不包含事务层包头）的长度必须等于一个传输层 MTU，如果操作码指定了当前 TP Packet 为当前操作的最后一个 TP Packet，则有效载荷的长度必须介于 0 至传输层 MTU 之间。当事务操作对应的有效载荷总长度超过一个 MTU ，即传输层需要执行切包时，最后一个 TP Packet 的有效载荷长度必须大于 0。
 \end{enumerate}
 
@@ -1203,13 +1182,13 @@ TP Receiver 接收 TP Packet 的处理流程如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item TP Packet 接收根据 TP Packet 中的 RTPH. DstTPN 找到对应的 TP 上下文，接收对应 TP Packet。
-\item PSN 校验TP Receiver 根据维护的 EPSN 字段与 TP Packet 携带的 PSN 进行校验，具体处理逻辑见\textcolor{ubc0}{6.4.16.4.2}节。
+\item PSN 校验TP Receiver 根据维护的 EPSN 字段与 TP Packet 携带的 PSN 进行校验，具体处理逻辑见\textcolor{ubc0}{6.\allowbreak{}4.\allowbreak{}16.\allowbreak{}4.\allowbreak{}2}节。
 \item 提交事务层将 TP Packet 中的 Payload 提交事务层。
 \end{enumerate}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
-\item 操作接收完成检查TP Receiver 需检查收到的 TP Packet 是否为当前操作的最后一个 TP Packet，该信息通过 RTPH中的 TPOpcode[7]（即 last 标记）来确定，当前操作的编号由 RTPH 中的 TPMSN 确定。若 last标记为 0，说明 TP Packet 不是当前操作的最后一个 TP Packet。若 last 标记为 1，则说明 TP Packet 是当前操作的最后一个 TP Packet。若已接收到当前操作的最后一个 TP Packet，且之前的所有 TP Packet 也都接收完毕，说明当前操作已被完整接收，传输层通知事务层编号为 TPMSN的操作接收完成，事务层可以执行该操作。事务层执行操作成功后，若返回 TAACK 给 TP Receiver，传输层将该 TAACK 作为 TP Packet 发出；注意此时该 TP Receiver 转换为 TP Sender 的角色发送载荷为 TAACK 的 TP Packet，对端传输层接收后会执行其 TP Receiver 逻辑接收 TP Packet并发出 TPACK/\allowbreak{}TPNAK/\allowbreak{}TPSACK。
+\item 操作接收完成检查TP Receiver 需检查收到的 TP Packet 是否为当前操作的最后一个 TP Packet，该信息通过 RTPH中的 TPOpcode[\allowbreak{}7]（即 last 标记）来确定，当前操作的编号由 RTPH 中的 TPMSN 确定。若 last标记为 0，说明 TP Packet 不是当前操作的最后一个 TP Packet。若 last 标记为 1，则说明 TP Packet 是当前操作的最后一个 TP Packet。若已接收到当前操作的最后一个 TP Packet，且之前的所有 TP Packet 也都接收完毕，说明当前操作已被完整接收，传输层通知事务层编号为 TPMSN的操作接收完成，事务层可以执行该操作。事务层执行操作成功后，若返回 TAACK 给 TP Receiver，传输层将该 TAACK 作为 TP Packet 发出；注意此时该 TP Receiver 转换为 TP Sender 的角色发送载荷为 TAACK 的 TP Packet，对端传输层接收后会执行其 TP Receiver 逻辑接收 TP Packet并发出 TPACK/\allowbreak{}TPNAK/\allowbreak{}TPSACK。
 \end{enumerate}
 
 \paragraph{TP Receiver 发送传输层应答}
@@ -1223,7 +1202,7 @@ TP Receiver 接收 TP Packet 的处理流程如下：
 TP Sender 发送 TP Packet 的处理流程如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item 操作码生成CTPH 中操作码 TPOpcode 长度为 2bits，CTP 下，事务层下发的事务操作均可用一个 TP Packet承载，设置 TPOpcode[1:0]的值为 0x0。
+\item 操作码生成CTPH 中操作码 TPOpcode 长度为 2bits，CTP 下，事务层下发的事务操作均可用一个 TP Packet承载，设置 TPOpcode[\allowbreak{}1:0]的值为 0x0。
 \item 载荷生成有效载荷的长度必须介于 0\textasciitilde{}传输层 MTU 之间。
 \end{enumerate}
 
@@ -1250,10 +1229,10 @@ TP Receiver 接收 TP Packet 的处理流程如下：
 本章节以 Write 事务为例，描述事务层 ROI、ROT 模式下 RTP 传输层传输流程如图 6-34\textcolor{ubc0}{。}所示（注：此处的流程示例中事务操作大小为 2 个 TP Packet，且 Initiator 传输层和 Target 传输层发送前协商的起始PSN 为 m 和 n）。事务层的应答包为 TAACK/\allowbreak{}TANAK，值得说明的是，从传输层看，事务层下发的事务操作以及 TAACK 都由若干个 TP Packet 组成，因而在 Initiator 传输层收到承载事务层 TAACK 的事务操作时，应回复 TPACK。
 
 \begin{enumerate}[label=\arabic*.]
-\item Initiator 传输层接收事务层下发的操作并根据传输层 MTU 进行切包和封装。假设此事务操作可以用两个 TP Packet 承载，TP Sender 发送 PSN=m 和 PSN=m+1 的两个 TP Packet。
-\item Target 传输层根据收到的 TP Packet 的 PSN 判断 PSN=m 的 TP Packet 为正序包，因此回复携带 PSN=m 的 TPACK，之后又收到 PSN=m+1 的正序包，同理回复携带 PSN=m+1 的 TPACK。
-\item 因为本示例中事务操作用两个 TP Packet 承载，所以接收到 PSN=m+1 的 TP Packet 意味着事务操作的成功接收。Target 传输层上报 Target 事务操作成功接收，Target 事务层回复 TAACK。Target 传输层发送承载 TAACK 的 PSN=n 的 TP Packet。
-\item Initiator 传输层收到 PSN=m+1 的 TPACK，即指示 PSN 为 m+1 及之前的 TP Packet 已被成功接收，更新本地发送状态。
+\item Initiator 传输层接收事务层下发的操作并根据传输层 MTU 进行切包和封装。假设此事务操作可以用两个 TP Packet 承载，TP Sender 发送 PSN=m 和 PSN=\allowbreak{}m+\allowbreak{}1 的两个 TP Packet。
+\item Target 传输层根据收到的 TP Packet 的 PSN 判断 PSN=m 的 TP Packet 为正序包，因此回复携带 PSN=m 的 TPACK，之后又收到 PSN=\allowbreak{}m+\allowbreak{}1 的正序包，同理回复携带 PSN=\allowbreak{}m+\allowbreak{}1 的 TPACK。
+\item 因为本示例中事务操作用两个 TP Packet 承载，所以接收到 PSN=\allowbreak{}m+\allowbreak{}1 的 TP Packet 意味着事务操作的成功接收。Target 传输层上报 Target 事务操作成功接收，Target 事务层回复 TAACK。Target 传输层发送承载 TAACK 的 PSN=n 的 TP Packet。
+\item Initiator 传输层收到 PSN=\allowbreak{}m+\allowbreak{}1 的 TPACK，即指示 PSN 为 m+1 及之前的 TP Packet 已被成功接收，更新本地发送状态。
 \item Initiator 传输层收到承载 TAACK 的 PSN=n 的 TP Packet 后，回复 PSN=n 的 TPACK。因为这个 TP Packet 接收成功后，对应的事务操作（TAACK）也接收成功，Initiator 传输层上报 Initiator事务层。
 \end{enumerate}
 
@@ -1270,10 +1249,10 @@ TP Receiver 接收 TP Packet 的处理流程如下：
 事务层 ROL 模式与其它事务层模式不同，事务层 ROL 模式不生成独立的事务层应答包，而由传输层应答包捎带事务层应答。此时传输层应答包不仅承载了对 TP Packet 的应答，也承载了事务操作的应答信息，所以传输层应答需要等待事务层的响应结果。本章节以 Write 事务为例，描述事务层 ROL 模式下 RTP传输层传输流程，如图 6-35 所示。
 
 \begin{enumerate}[label=\arabic*.]
-\item Initiator 传输层接收事务层下发的事务操作并进行切包和封装。此事务操作用两个 TP Packet 承载，TP Sender 发送携带 PSN=m 和 PSN=m+1 的 TP Packet（Initiator 传输层的起始 PSN 为 m）。
+\item Initiator 传输层接收事务层下发的事务操作并进行切包和封装。此事务操作用两个 TP Packet 承载，TP Sender 发送携带 PSN=m 和 PSN=\allowbreak{}m+\allowbreak{}1 的 TP Packet（Initiator 传输层的起始 PSN 为 m）。
 \item Target 传输层根据收到的 TP Packet 的 PSN 判断 PSN=m 的 TP Packet 为正序包，因此回复携带 PSN=m 的 TPACK。当收到 PSN 为 m+1 的 TP Packet 时，与 ROI 等其它事务层模式不同的是，此时 TP Receiver 不会立即回复 TPACK。
-\item 因为 PSN=m+1 为承载事务操作的最后一个 TP Packet，此 TP Packet 的成功接收也意味着事务操作的成功接收。Target 传输层上报 Target 事务层事务操作成功接收，Target 事务层处理完成通知 Target 传输层。Target 传输层生成 PSN=m+1 的 TPACK，此应答同时承载了 Target 传输层和事务层对 Initiator 传输层和事务层的应答。
-\item Initiator 传输层接收到 PSN=m+1 的 TPACK，即指示 PSN=m 和 PSN=m+1 的两个 TP Packet已被成功接收，因此更新本地发送状态。因为此 TPACK 同时承载了对 Initiator 事务层的应答，所以 Initiator 传输层会通知事务层事务完成情况。
+\item 因为 PSN=\allowbreak{}m+\allowbreak{}1 为承载事务操作的最后一个 TP Packet，此 TP Packet 的成功接收也意味着事务操作的成功接收。Target 传输层上报 Target 事务层事务操作成功接收，Target 事务层处理完成通知 Target 传输层。Target 传输层生成 PSN=\allowbreak{}m+\allowbreak{}1 的 TPACK，此应答同时承载了 Target 传输层和事务层对 Initiator 传输层和事务层的应答。
+\item Initiator 传输层接收到 PSN=\allowbreak{}m+\allowbreak{}1 的 TPACK，即指示 PSN=m 和 PSN=\allowbreak{}m+\allowbreak{}1 的两个 TP Packet已被成功接收，因此更新本地发送状态。因为此 TPACK 同时承载了对 Initiator 事务层的应答，所以 Initiator 传输层会通知事务层事务完成情况。
 \end{enumerate}
 
 \begin{center}

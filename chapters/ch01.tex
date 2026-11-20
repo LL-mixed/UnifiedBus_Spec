@@ -29,15 +29,15 @@
 \begin{enumerate}[label=\arabic*.]
 \item IANA 地址解析协议（ARP）参数（Address Resolution Protocol (ARP) Parameters）
 \item IANA 服务名称与传输协议端口号注册表（Service Name and Transport Protocol Port Number Registry）
-\item IEEE Std 802.1ABTM - 2016 工作站和介质接入控制连接发现（ IEEE Standard for Local and \textcolor{ubc0}{Metropolitan Area Networks – Station and Media Access Control Connectivity Discovery）}
-\item IEEE Std 802.1AXTM - 2020 链路聚合（ IEEE Standard for Local and Metropolitan Area \textcolor{ubc0}{Networks--Link Aggregation）}
+\item IEEE Std 802.\allowbreak{}1ABTM - 2016 工作站和介质接入控制连接发现（ IEEE Standard for Local and \textcolor{ubc0}{Metropolitan Area Networks – Station and Media Access Control Connectivity Discovery）}
+\item IEEE Std 802.\allowbreak{}1AXTM - 2020 链路聚合（ IEEE Standard for Local and Metropolitan Area \textcolor{ubc0}{Networks--Link Aggregation）}
 \item IEEE Std 802.3™- 2022 IEEE 以太网标准（IEEE Standard for Ethernet）
 \end{enumerate}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{5}
-\item IEEE Std 802.3ck™ ‐ 2022 IEEE 以太网每通道 100Gb/s 物理层标准（ IEEE Standard for Ethernet Amendment 4: Physical Layer Specifications and Management Parameters for 100 Gb/s, 200 Gb/s, and 400 Gb/s Electrical Interfaces Based on 100 Gb/s Signaling）
-\item IEEE Std 802.3dj™ IEEE 以太网每通道 200Gb/s 物理层标准（ IEEE Standard for Ethernet \textcolor{ubc0}{Amendment 13: Media Access Control Parameters for 1.6 Tb/s and Physical Layers and} \textcolor{ubc0}{Management Parameters for 200 Gb/s, 400 Gb/s, 800 Gb/s, and 1.6 Tb/s Operation）}
+\item IEEE Std 802.\allowbreak{}3ck™ ‐ 2022 IEEE 以太网每通道 100Gb/\allowbreak{}s 物理层标准（ IEEE Standard for Ethernet Amendment 4: Physical Layer Specifications and Management Parameters for 100 Gb/s, 200 Gb/s, and 400 Gb/s Electrical Interfaces Based on 100 Gb/s Signaling）
+\item IEEE Std 802.\allowbreak{}3dj™ IEEE 以太网每通道 200Gb/\allowbreak{}s 物理层标准（ IEEE Standard for Ethernet \textcolor{ubc0}{Amendment 13: Media Access Control Parameters for 1.6 Tb/s and Physical Layers and} \textcolor{ubc0}{Management Parameters for 200 Gb/s, 400 Gb/s, 800 Gb/s, and 1.6 Tb/s Operation）}
 \end{enumerate}
 
 \textcolor{ubc0}{IEEE 802.\allowbreak{}1AX-\allowbreak{}2020 链路聚合（ IEEE Standard for Local and Metropolitan Area Networks--Link} \textcolor{ubc0}{Aggregation）}
@@ -58,8 +58,8 @@
 \item DMTF DSP0236 管理组件传输协议（MCTP）基础规范（Management Component Transport Protocol (MCTP) Base Specification）
 \item DMTF DSP0274 安全协议与数据模型（ SPDM ）规范（ Security Protocol and Data Model (SPDM) Specification）
 \item IETF RFC 9334 远程证明程序架构（Remote ATtestation procedureS (RATS) Architecture）
-\item GM/T 0002-2012 SM4 分组密码算法
-\item NIST SP 800-38D 推荐使用分组密码操作模式：伽罗瓦 / 计数器模式（ GCM ）和 GMAC（ Recommendation for Block Cipher Modes of Operation: Galois/\allowbreak{}Counter Mode (GCM) and GMAC）
+\item GM/T 0002-\allowbreak{}2012 SM4 分组密码算法
+\item NIST SP 800-\allowbreak{}38D 推荐使用分组密码操作模式：伽罗瓦 / 计数器模式（ GCM ）和 GMAC（ Recommendation for Block Cipher Modes of Operation: Galois/\allowbreak{}Counter Mode (GCM) and GMAC）
 \item OIF CEI-\allowbreak{}112G-\allowbreak{}LINEAR-\allowbreak{}PAM4 112G 线性光学组件电气标准
 \item OIF CEI-\allowbreak{}224G-\allowbreak{}LINEAR-\allowbreak{}PAM4 224G 线性光学组件电气标准
 \end{enumerate}
@@ -98,13 +98,13 @@ Entity & 实体 & 设备分配其自身资源的基本单元，每个Entity 都�
 \hline
 Entity Identifier（EID） & Entity 身份标识 & 分配给Entity 使用，唯一标识Entity 的通信对象身份。 \\
 \hline
-Execution Environment\newline{}bits（EE\_bits） & 执行环境标识位 & 标识可信执行环境安全通信请求来源所处计算环境的安\newline{}全状态。 \\
+Execution Environment\newline{}bits（EE\allowbreak{}\_bits） & 执行环境标识位 & 标识可信执行环境安全通信请求来源所处计算环境的安\newline{}全状态。 \\
 \hline
 Flit & 微片 & 组成数据链路层包的基本单位，长度为20 个字节。 \\
 \hline
 Globally Unique Identifier\newline{}（GUID） & 全局唯一身份标识 & Entity 的永久身份标识，具备全局唯一性。 \\
 \hline
-Home & 待访问方 & Home-User 访问模型中内存的拥有者。 \\
+Home & 待访问方 & Home-\allowbreak{}User 访问模型中内存的拥有者。 \\
 \hline
 Initiator & 发起端 & 发起事务请求的Entity。 \\
 \hline
@@ -162,7 +162,7 @@ Transport Receiver（TP\newline{}Receiver） & 传输接收方 & 接收传输层
 \hline
 Transport Sender（TP\newline{}Sender） & 传输发送方 & 发送传输层数据包的传输端点。 \\
 \hline
-Trusted Execution\newline{}Environment（TEE） & 可信执行环境 & 基于硬件级隔离及安全启动机制，为确保安全敏感应用\newline{}相关数据和代码的机密性、完整性、真实性和不可否认\newline{}性目标构建的一种计算环境。[来源：GB/T\newline{}41388-2022 ,3.3,有修改] \\
+Trusted Execution\newline{}Environment（TEE） & 可信执行环境 & 基于硬件级隔离及安全启动机制，为确保安全敏感应用\newline{}相关数据和代码的机密性、完整性、真实性和不可否认\newline{}性目标构建的一种计算环境。[来源：GB/T\newline{}41388-\allowbreak{}2022 ,3.3,有修改] \\
 \hline
 TX Lane & 发送通道 & 端口的发送通道，一个端口的标准发送通道数是1，2，4，\newline{}8。UB 支持非对称链路，一个端口的发送通道数量可以\newline{}和接收通道数量不一样。 \\
 \hline
@@ -203,7 +203,7 @@ Unreliable and\newline{}Non-\allowbreak{}Ordering（UNO） & 不可靠无保序�
 \hline
 Unreliable Transport\newline{}（UTP） & 不可靠传输模式 & 一种传输层模式，提供不可靠的传输服务。 \\
 \hline
-User & 访问方 & Home-User 访问模型中的内存访问者。 \\
+User & 访问方 & Home-\allowbreak{}User 访问模型中的内存访问者。 \\
 \hline
 \end{tabular}
 \end{center}

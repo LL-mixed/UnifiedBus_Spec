@@ -67,19 +67,19 @@ Version & 4 & URPC PLOG EXT Request 版本号，当前版本号为1 \\
 \textbf{域段名} & \textbf{位宽（\textbf{Bits}）} & \textbf{说明} \\
 \hline
 \endhead
-Data Mode & 4 & 数据传输模式：\newline{}●0: Send (Push)，Client 使用Send 语义将请求数据推送给\newline{}Server；\newline{}●1: Send (Push or Pull)，Client 使用Send 语义将请求数据推送\newline{}给Server；当Server 内存不足时，由Server 使用Read 语义反\newline{}向从Client 拉取请求数据；\newline{}●2: Send + Read，Client 使用Send 语义将请求数据地址推送给\newline{}Server，由Server 使用Read 语义反向从Client 拉取请求数据；\newline{}●3: Send + Write, Client 使用Send 语义将响应存放的数据地址\newline{}推送给Server，由Server 使用Write 语义将响应返回Client，由\newline{}Server 确保先返回响应数据再返回响应结果；\newline{}●4: Send + Write\allowbreak{}\_with\allowbreak{}\_immediate, Client 使用Send 语义将响应\newline{}存放的数据地址推送给Server ，由Server 使用\newline{}Write\allowbreak{}\_with\allowbreak{}\_immediate 语义将响应返回Client, 由Client 确保先\newline{}返回响应数据再返回响应结果；\newline{}●5: Send + Read + Write，Client 使用Send 语义将请求数据地\newline{}址和响应存放的数据地址推送给Server ，由Server 使用Read\newline{}语义反向从Client 拉取请求数据，使用W\textcolor{ubc0}{i}r\textcolor{ubc0}{i}te 语义将响应返回\newline{}Client； \\
+Data Mode & 4 & 数据传输模式：\newline{}\textbullet{}0: Send (Push)，Client 使用Send 语义将请求数据推送给\newline{}Server；\newline{}\textbullet{}1: Send (Push or Pull)，Client 使用Send 语义将请求数据推送\newline{}给Server；当Server 内存不足时，由Server 使用Read 语义反\newline{}向从Client 拉取请求数据；\newline{}\textbullet{}2: Send + Read，Client 使用Send 语义将请求数据地址推送给\newline{}Server，由Server 使用Read 语义反向从Client 拉取请求数据；\newline{}\textbullet{}3: Send + Write, Client 使用Send 语义将响应存放的数据地址\newline{}推送给Server，由Server 使用Write 语义将响应返回Client，由\newline{}Server 确保先返回响应数据再返回响应结果；\newline{}\textbullet{}4: Send + Write\allowbreak{}\_with\allowbreak{}\_immediate, Client 使用Send 语义将响应\newline{}存放的数据地址推送给Server ，由Server 使用\newline{}Write\allowbreak{}\_with\allowbreak{}\_immediate 语义将响应返回Client, 由Client 确保先\newline{}返回响应数据再返回响应结果；\newline{}\textbullet{}5: Send + Read + Write，Client 使用Send 语义将请求数据地\newline{}址和响应存放的数据地址推送给Server ，由Server 使用Read\newline{}语义反向从Client 拉取请求数据，使用W\textcolor{ubc0}{i}r\textcolor{ubc0}{i}te 语义将响应返回\newline{}Client； \\
 \hline
 User Head Offset & 8 & 用户头区域（User Head）相对扩展头起始的偏移 \\
 \hline
 User Data Offset & 16 & 用户数据区域相对扩展头起始的偏移\newline{}注：用户数据区域支持User Data（数据）和Data SGL（数据SGE\newline{}数组）两种格式 \\
 \hline
-DMA's Count & 16 & ●0：用户数据区域采用User Data 格式；\newline{}●>0：用户数据区区域采用Data SGL 格式，指示Data SGL 的\newline{}SGE 数量； \\
+DMA's Count & 16 & \textbullet{}0：用户数据区域采用User Data 格式；\newline{}\textbullet{}>0：用户数据区区域采用Data SGL 格式，指示Data SGL 的\newline{}SGE 数量； \\
 \hline
 Local Queue ID & 16 & 本地Q\textcolor{ubc0}{e}ueue 的ID，进程内唯一，用于远端回复时作为索引关联本\newline{}地Queue 的上下文信息（例如：可用的tjetty）\newline{}0 为无效值 \\
 \hline
 Server's URPC\newline{}Channel & 24 & Server 为Client 的连接分配的Channel ID \\
 \hline
-Early RSP & 1 & 指示Server 是否返回RSP：\newline{}●0：指示Server 需要返回RSP；\newline{}●1：指示Server 无需返回RSP； \\
+Early RSP & 1 & 指示Server 是否返回RSP：\newline{}\textbullet{}0：指示Server 需要返回RSP；\newline{}\textbullet{}1：指示Server 无需返回RSP； \\
 \hline
 \end{longtable}
 
@@ -88,9 +88,9 @@ Early RSP & 1 & 指示Server 是否返回RSP：\newline{}●0：指示Server 需
 \hline
 \textbf{域段名} & \textbf{位宽（\textbf{Bits}）} & \textbf{说明} \\
 \hline
-FC(Flow Control\newline{}Flag) & 2 & 流控标记：\newline{}●0: schedule，报文接受流控调度；\newline{}●1: unschedule：报文不接受流控调度； \\
+FC(\allowbreak{}Flow Control\newline{}Flag) & 2 & 流控标记：\newline{}\textbullet{}0: schedule，报文接受流控调度；\newline{}\textbullet{}1: unschedule：报文不接受流控调度； \\
 \hline
-DMA Redirect & 1 & 开启DMA 的目的端重定向到第三方（除Client/\allowbreak{}Server 外）能力，\newline{}具体目的端根据Data DMA's UB EID Index 索引确定：\newline{}●0：关闭到第三方UB 设备DMA 的能力，默认DMA 目的地是\newline{}Client 端UB 设备；\newline{}●1：开启到第三方UB 设备DMA 的能力； \\
+DMA Redirect & 1 & 开启DMA 的目的端重定向到第三方（除Client/\allowbreak{}Server 外）能力，\newline{}具体目的端根据Data DMA's UB EID Index 索引确定：\newline{}\textbullet{}0：关闭到第三方UB 设备DMA 的能力，默认DMA 目的地是\newline{}Client 端UB 设备；\newline{}\textbullet{}1：开启到第三方UB 设备DMA 的能力； \\
 \hline
 Local Queue\newline{}TokenValue & 32 & 本地Q\textcolor{ubc0}{e}ueue 的TokenValue 值，响应返回时用于校验Queue 的合\newline{}法性 \\
 \hline
@@ -102,7 +102,7 @@ Data DMA's UB\newline{}Address & 64 & DMA 的数据地址 \\
 \hline
 Data DMA's Size & 32 & DMA 的数据大小 \\
 \hline
-Data DMA's SGL\newline{}Type & 8 & SGL 数据类型：\newline{}●0x0B: Server 端处理本SG；\newline{}●0x1B: Server 端不处理本SG，跳过继续处理下一个SG； \\
+Data DMA's SGL\newline{}Type & 8 & SGL 数据类型：\newline{}\textbullet{}0x0B: Server 端处理本SG；\newline{}\textbullet{}0x1B: Server 端不处理本SG，跳过继续处理下一个SG； \\
 \hline
 Data DMA's UB\newline{}TokenID & 20 & 数据DMA 的TokenID，用于远端访问内存的合法性校验 \\
 \hline
@@ -110,7 +110,7 @@ Data DMA's UB\newline{}EID Index & 12 & 数据DMA 的目的UB EID 索引，用�
 \hline
 Data DMA's UB\newline{}TokenValue & 32 & 数据DMA 的TokenValue，用于远端访问内存的合法性校验 \\
 \hline
-Data DMA's Flag & 4 & 数据DMA 的属性标记：\newline{}●0: Read，用于Server 向Client 读此地址的数据；\newline{}●1: Write, 用于Server 向Client 写数据到此地址；\newline{}约束：不支持Read 和Write 交叉填写，Read 的SGE 必须在Write\newline{}的SGE 前面 \\
+Data DMA's Flag & 4 & 数据DMA 的属性标记：\newline{}\textbullet{}0: Read，用于Server 向Client 读此地址的数据；\newline{}\textbullet{}1: Write, 用于Server 向Client 写数据到此地址；\newline{}约束：不支持Read 和Write 交叉填写，Read 的SGE 必须在Write\newline{}的SGE 前面 \\
 \hline
 \end{tabular}
 \end{center}
@@ -135,7 +135,7 @@ URPC Response & 16 * 8 & URPC 响应基础头，具体域段定义详见H.3.4 �
 \hline
 Version & 4 & URPC PLOG EXT Response 版本号，当前版本号为1 \\
 \hline
-Data Mode & 4 & 数据传输模式：\newline{}●0: Send (Push)，Client 使用Send 语义将请求数据推\newline{}送给Server；\newline{}●1: Send (Push or Pull)，Client 使用Send 语义将请求\newline{}数据推送给Server；当Server 内存不足时，由Server\newline{}使用Read 语义反向从Client 拉取请求数据；\newline{}●2: Send + Read，Client 使用Send 语义将请求数据地\newline{}址推送给Server，由Server 使用Read 语义反向从\newline{}Client 拉取请求数据；\newline{}●3: Send + Write, Client 使用Send 语义将响应存放的\newline{}数据地址推送给Server，由Server 使用Write 语义将\newline{}响应返回Client，由Server 确保先返回响应数据再返回\newline{}响应结果；\newline{}●4: Send + Write\allowbreak{}\_with\allowbreak{}\_immediate, Client 使用Send 语\newline{}义将响应存放的数据地址推送给Server，由Server 使\newline{}用Write\allowbreak{}\_with\allowbreak{}\_immediate 语义将响应返回Client, 由\newline{}Client 确保先返回响应数据再返回响应结果；\newline{}●5: Send + Read + Write，Client 使用Send 语义将请\newline{}求数据地址和响应存放的数据地址推送给Server ，由\newline{}Server 使用Read 语义反向从Client 拉取请求数据，使\newline{}用W\textcolor{ubc0}{i}r\textcolor{ubc0}{i}te 语义将响应返回Client； \\
+Data Mode & 4 & 数据传输模式：\newline{}\textbullet{}0: Send (Push)，Client 使用Send 语义将请求数据推\newline{}送给Server；\newline{}\textbullet{}1: Send (Push or Pull)，Client 使用Send 语义将请求\newline{}数据推送给Server；当Server 内存不足时，由Server\newline{}使用Read 语义反向从Client 拉取请求数据；\newline{}\textbullet{}2: Send + Read，Client 使用Send 语义将请求数据地\newline{}址推送给Server，由Server 使用Read 语义反向从\newline{}Client 拉取请求数据；\newline{}\textbullet{}3: Send + Write, Client 使用Send 语义将响应存放的\newline{}数据地址推送给Server，由Server 使用Write 语义将\newline{}响应返回Client，由Server 确保先返回响应数据再返回\newline{}响应结果；\newline{}\textbullet{}4: Send + Write\allowbreak{}\_with\allowbreak{}\_immediate, Client 使用Send 语\newline{}义将响应存放的数据地址推送给Server，由Server 使\newline{}用Write\allowbreak{}\_with\allowbreak{}\_immediate 语义将响应返回Client, 由\newline{}Client 确保先返回响应数据再返回响应结果；\newline{}\textbullet{}5: Send + Read + Write，Client 使用Send 语义将请\newline{}求数据地址和响应存放的数据地址推送给Server ，由\newline{}Server 使用Read 语义反向从Client 拉取请求数据，使\newline{}用W\textcolor{ubc0}{i}r\textcolor{ubc0}{i}te 语义将响应返回Client； \\
 \hline
 User Head Offset & 8 & 用户头区域（User Head）相对扩展头起始的偏移 \\
 \hline
@@ -254,13 +254,13 @@ User Data & - & 返回时响应携带的用户数据 \\
 \hline
 \textbf{\textbf{Data Mode}} & \textbf{推荐场景} & \textbf{特点} \\
 \hline
-Mode0：\newline{}Send(Push) & 小IO Request 传输 & ●数据直传，仅需0.5 个RTT 完成传输，时延低；\newline{}●Server 需预占足量接收内存，内存占用大，利用\newline{}率低； \\
+Mode0：\newline{}Send(\allowbreak{}Push) & 小IO Request 传输 & \textbullet{}数据直传，仅需0.5 个RTT 完成传输，时延低；\newline{}\textbullet{}Server 需预占足量接收内存，内存占用大，利用\newline{}率低； \\
 \hline
-Mode1：\newline{}Send(Push or Pull) & 小IO Request 传输 & ●Server 内存足够时，数据直传，仅需0.5 个\newline{}R\textcolor{ubc0}{TR}T 完成传输，时延低；\newline{}●Push 和Pull 模式切换处理流程复杂，且两种\newline{}模式性能存在差距，造成访存时延抖动，0.5 或\newline{}者1.5 个RTT 完成Request 传输；\newline{}●Server 无需预占大量内存用于接收Request，\newline{}不足时可灵活切换为pull 模式； \\
+Mode1：\newline{}Send(\allowbreak{}Push or Pull) & 小IO Request 传输 & \textbullet{}Server 内存足够时，数据直传，仅需0.5 个\newline{}R\textcolor{ubc0}{TR}T 完成传输，时延低；\newline{}\textbullet{}Push 和Pull 模式切换处理流程复杂，且两种\newline{}模式性能存在差距，造成访存时延抖动，0.5 或\newline{}者1.5 个RTT 完成Request 传输；\newline{}\textbullet{}Server 无需预占大量内存用于接收Request，\newline{}不足时可灵活切换为pull 模式； \\
 \hline
-Mode2：\newline{}Send+Read & 大IO Request 传输 & ●需1.5 个RTT 完成Request 传输；\newline{}●Server 无需预占大量内存用于接收Request； \\
+Mode2：\newline{}Send+\allowbreak{}Read & 大IO Request 传输 & \textbullet{}需1.5 个RTT 完成Request 传输；\newline{}\textbullet{}Server 无需预占大量内存用于接收Request； \\
 \hline
-Mode3：\newline{}Send+Write\newline{}(Server\newline{}Order-\allowbreak{}Preserving) & 大IO Respon\textcolor{ubc0}{s}e 传输\newline{}网络传输距离短 & ●需1.5 个RTT 完成Response 传输；\newline{}●Client 无需预占大量内存用于接收Response；\newline{}●消耗Server 端资源进行保序操作； \\
+Mode3：\newline{}Send+\allowbreak{}Write\newline{}(Server\newline{}Order-\allowbreak{}Preserving) & 大IO Respon\textcolor{ubc0}{s}e 传输\newline{}网络传输距离短 & \textbullet{}需1.5 个RTT 完成Response 传输；\newline{}\textbullet{}Client 无需预占大量内存用于接收Response；\newline{}\textbullet{}消耗Server 端资源进行保序操作； \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -271,11 +271,11 @@ Mode3：\newline{}Send+Write\newline{}(Server\newline{}Order-\allowbreak{}Preser
 \hline
 \textbf{\textbf{Data Mode}} & \textbf{推荐场景} & \textbf{特点} \\
 \hline
-Mode4：\newline{}Send+\newline{}Write\allowbreak{}\_with\allowbreak{}\_immediate\newline{}(Client\newline{}Order-\allowbreak{}Preserving) & 大IO Respon\textcolor{ubc0}{s}e 传输\newline{}网络传输距离长 & ●需0.5 个RTT 完成Response 传输；\newline{}●Client 无需预占大量内存用于接收Response；\newline{}●消耗Client 端资源进行保序操作； \\
+Mode4：\newline{}Send+\newline{}Write\allowbreak{}\_with\allowbreak{}\_immediate\newline{}(Client\newline{}Order-\allowbreak{}Preserving) & 大IO Respon\textcolor{ubc0}{s}e 传输\newline{}网络传输距离长 & \textbullet{}需0.5 个RTT 完成Response 传输；\newline{}\textbullet{}Client 无需预占大量内存用于接收Response；\newline{}\textbullet{}消耗Client 端资源进行保序操作； \\
 \hline
-Mode5：\newline{}Send+Read+Write & 大IO Request \&\newline{}Respon\textcolor{ubc0}{s}e 传输 & ●需1.5 个RTT 完成Request 传输；\newline{}●需1.5 个RTT 完成Response 传输；\newline{}●Server 无需预占大量内存用于接收Request；\newline{}●Client 无需预占大量内存用于接收Response； \\
+Mode5：\newline{}Send+\allowbreak{}Read+\allowbreak{}Write & 大IO Request \&\newline{}Respon\textcolor{ubc0}{s}e 传输 & \textbullet{}需1.5 个RTT 完成Request 传输；\newline{}\textbullet{}需1.5 个RTT 完成Response 传输；\newline{}\textbullet{}Server 无需预占大量内存用于接收Request；\newline{}\textbullet{}Client 无需预占大量内存用于接收Response； \\
 \hline
 \end{tabular}
 \end{center}
 
-注：RTT（Round-Trip Time）表示往返时间
+注：RTT（Round-\allowbreak{}Trip Time）表示往返时间

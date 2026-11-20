@@ -8,9 +8,9 @@
 
 UB 功能层包含两类内容：编程模型以及基于编程模型构建的高级功能。开发者可通过编程模型直接调用事务层能力，完成各种事务操作；UB 功能层也提供了一些高级功能，简化用户开发，提升使用效率。UB 支持用户自定义编程模型以及高级功能，用户也可选使用 UB 功能层已定义内容。
 
-针对编程模型，UB 功能层支持 Load/Store 同步访问以及 URMA 异步访问两种编程模型。使用两种模型均可调用事务层事务操作，包括内存事务、消息事务、维护事务、管理事务。对于 Load/Store 同步访问，UB Controller 配合片上总线将 Load/Store 指令转换为事务操作（如 Read、Write、Atomic 等）；对于 URMA 异步访问，应用可调用 Jetty 提供的接口，完成通信对关系建立、事务操作提交与查询响应等功能。URMA 编程模型需要绑定事务队列或其它载体用于承载 Jetty 事务请求。
+针对编程模型，UB 功能层支持 Load/\allowbreak{}Store 同步访问以及 URMA 异步访问两种编程模型。使用两种模型均可调用事务层事务操作，包括内存事务、消息事务、维护事务、管理事务。对于 Load/\allowbreak{}Store 同步访问，UB Controller 配合片上总线将 Load/\allowbreak{}Store 指令转换为事务操作（如 Read、Write、Atomic 等）；对于 URMA 异步访问，应用可调用 Jetty 提供的接口，完成通信对关系建立、事务操作提交与查询响应等功能。URMA 编程模型需要绑定事务队列或其它载体用于承载 Jetty 事务请求。
 
-UB 功能层也提供了三种高级功能，包括统一远程过程调用（URPC）、多 Entity 协同以及 Entity 管理。URPC 基于 Load/Store 或 URMA 编程模型提供的编程能力，支持 UBPU 之间通过统一的函数接口平等互访；多 Entity 协同通过灵活组合事务层机制实现更高效的通信任务，如融合操作、集合通信操作以及全局维护等；Entity 管理从单 UBPU 角度调用事务层能力完成 Entity 管理配置，包括本地 Entity 发现、池化 Entity 注册、配置管理、中断与消息通知、通信与远端内存注册控制、虚拟化等管理功能。
+UB 功能层也提供了三种高级功能，包括统一远程过程调用（URPC）、多 Entity 协同以及 Entity 管理。URPC 基于 Load/\allowbreak{}Store 或 URMA 编程模型提供的编程能力，支持 UBPU 之间通过统一的函数接口平等互访；多 Entity 协同通过灵活组合事务层机制实现更高效的通信任务，如融合操作、集合通信操作以及全局维护等；Entity 管理从单 UBPU 角度调用事务层能力完成 Entity 管理配置，包括本地 Entity 发现、池化 Entity 注册、配置管理、中断与消息通知、通信与远端内存注册控制、虚拟化等管理功能。
 
 \section{基本概念}
 
@@ -191,7 +191,7 @@ Initiator 和 Target 需要交换信息，包括内存段以及 Jetty 的信息�
 \hline
 3-31 & Reserved \\
 \hline
-32-1023 & User defined \\
+32-\allowbreak{}1023 & User defined \\
 \hline
 \end{tabular}
 \end{center}
@@ -325,15 +325,15 @@ UB 系统实现者可以通过资源预留规划、设定消息处理专属资�
 \captionof{figure}{图8-11 消息操作死锁避免}
 \end{center}
 
-\section{Load/Store 同步访问}
+\section{Load/\allowbreak{}Store 同步访问}
 
-本规范的 Load/Store 同步访问，泛指处理器指令集直接发出的各类操作行为。指令集操作本身以及它在工作中产生的次生事务，通过片上总线传递到 UB Controller，UB Controller 转换成 UB 事务层的各类事务操作。UB 不限定指令集架构，不同的指令集 Load/Store 行为，通过映射的 UB 事务层基础操作可实现互通。
+本规范的 Load/\allowbreak{}Store 同步访问，泛指处理器指令集直接发出的各类操作行为。指令集操作本身以及它在工作中产生的次生事务，通过片上总线传递到 UB Controller，UB Controller 转换成 UB 事务层的各类事务操作。UB 不限定指令集架构，不同的指令集 Load/\allowbreak{}Store 行为，通过映射的 UB 事务层基础操作可实现互通。
 
-UB 协议支持跨层协同优化以获得系统最优，所以，针对不同的端到端部署环境特征，UB Controller可以采用适宜的事务层以及下层的特性组合完成工作。比如，针对服务器内、机架内、小范围集群等网络质量好的场景，Load/Store 指令的事务操作使用 TP Bypass 的工作模式，依赖数据链路层重传保障事务可靠传输，无需消耗传输层资源，优化时延以及带宽利用率。UB Controller 也支持将 Load/Store 指令扩展到数据中心范围，此时，传输层的 TP Channel 为 Load/Store 同步访问的事务提供端到端独立工作的可靠管道。
+UB 协议支持跨层协同优化以获得系统最优，所以，针对不同的端到端部署环境特征，UB Controller可以采用适宜的事务层以及下层的特性组合完成工作。比如，针对服务器内、机架内、小范围集群等网络质量好的场景，Load/\allowbreak{}Store 指令的事务操作使用 TP Bypass 的工作模式，依赖数据链路层重传保障事务可靠传输，无需消耗传输层资源，优化时延以及带宽利用率。UB Controller 也支持将 Load/\allowbreak{}Store 指令扩展到数据中心范围，此时，传输层的 TP Channel 为 Load/\allowbreak{}Store 同步访问的事务提供端到端独立工作的可靠管道。
 
 UB 也支持各指令集将 UB 事务作为原生组件，比如多对多消息发送、消息接收、事件通知、Order信息传递、全局同步操作等，以支持多 UBPU 更加高效的协同工作。
 
-另外，使用 Load/Store 同步访问调用事务层时，可使用事务层的 ROI，ROL 等事务服务模式（见7.3.3 节）。
+另外，使用 Load/\allowbreak{}Store 同步访问调用事务层时，可使用事务层的 ROI，ROL 等事务服务模式（见7.3.3 节）。
 
 \section{URMA 异步访问}
 
@@ -460,9 +460,9 @@ URPC 支持如下三种参数传递方式：
 \hline
 \textbf{参数传递方式} & \textbf{特点} & \textbf{适用场景} \\
 \hline
-值传递（内联） & ●参数数据大小受URPC Request 的大小上限约束；\newline{}●参数数据随URPC Request 传递，参数传递需0.5\newline{}个RTT；\newline{}●参数数据从Client 传递给Server，再传递给Worker & 参数数据小，内存资源充足\newline{}例如：存储场景，数据大小\newline{}40K 以下 \\
+值传递（内联） & \textbullet{}参数数据大小受URPC Request 的大小上限约束；\newline{}\textbullet{}参数数据随URPC Request 传递，参数传递需0.5\newline{}个RTT；\newline{}\textbullet{}参数数据从Client 传递给Server，再传递给Worker & 参数数据小，内存资源充足\newline{}例如：存储场景，数据大小\newline{}40K 以下 \\
 \hline
-值传递（外联） & ●参数数据大小不受URPC Request 的大小上限约\newline{}束；\newline{}●Server 接收URPC Request 后，再发起参数传输，\newline{}参数传递需1.5 个RTT；\newline{}●参数数据从Client 传递给Server，再传递给Worker\newline{}●Server 拉取参数数据后，Worker 开始执行函数时，\newline{}Client 即可释放参数的内存资源； & 参数数据大，内存资源不足\newline{}例如：存储场景，数据大小\newline{}40K 以上 \\
+值传递（外联） & \textbullet{}参数数据大小不受URPC Request 的大小上限约\newline{}束；\newline{}\textbullet{}Server 接收URPC Request 后，再发起参数传输，\newline{}参数传递需1.5 个RTT；\newline{}\textbullet{}参数数据从Client 传递给Server，再传递给Worker\newline{}\textbullet{}Server 拉取参数数据后，Worker 开始执行函数时，\newline{}Client 即可释放参数的内存资源； & 参数数据大，内存资源不足\newline{}例如：存储场景，数据大小\newline{}40K 以上 \\
 \hline
 \end{tabular}
 \end{center}
@@ -472,12 +472,12 @@ URPC 支持如下三种参数传递方式：
 \hline
 \textbf{参数传递方式} & \textbf{特点} & \textbf{适用场景} \\
 \hline
-引用传递 & ●参数数据大小不受URPC Request 的大小上限约\newline{}束；\newline{}●Worker 开始执行函数后，发起参数传输，参数传递\newline{}需1.5 个RTT；\newline{}●参数数据从Client 直接传递给Worker，传递时机由\newline{}Worker 灵活可控；\newline{}●Worker 执行函数拉取参数数据后，Client 才可释放\newline{}参数的内存资源； & 参数传递和函数执行时间\newline{}较接近\newline{}例如：AI 训练/推理场景，\newline{}数据传输和NPU 运算需相\newline{}互掩盖执行时间 \\
+引用传递 & \textbullet{}参数数据大小不受URPC Request 的大小上限约\newline{}束；\newline{}\textbullet{}Worker 开始执行函数后，发起参数传输，参数传递\newline{}需1.5 个RTT；\newline{}\textbullet{}参数数据从Client 直接传递给Worker，传递时机由\newline{}Worker 灵活可控；\newline{}\textbullet{}Worker 执行函数拉取参数数据后，Client 才可释放\newline{}参数的内存资源； & 参数传递和函数执行时间\newline{}较接近\newline{}例如：AI 训练/推理场景，\newline{}数据传输和NPU 运算需相\newline{}互掩盖执行时间 \\
 \hline
 \end{tabular}
 \end{center}
 
-注：RTT（Round-Trip Time）表示往返时间
+注：RTT（Round-\allowbreak{}Trip Time）表示往返时间
 
 \section{多 Entity 协同}
 

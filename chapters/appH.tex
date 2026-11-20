@@ -28,7 +28,7 @@ UBPU Class & 12 & 指示UBPU 类型 \\
 \hline
 UBPU Subclass & 12 & 指示UBPU 子类型 \\
 \hline
-P[rivate] & 1 & ●0：Method 是固定的公共函数（Public Method）；\newline{}●1：Method 是可部署的定制函数（Customized Method）； \\
+P[\allowbreak{}rivate] & 1 & \textbullet{}0：Method 是固定的公共函数（Public Method）；\newline{}\textbullet{}1：Method 是可部署的定制函数（Customized Method）； \\
 \hline
 Method & 23 & 指示URPC 的调用函数 \\
 \hline
@@ -37,7 +37,7 @@ Method & 23 & 指示URPC 的调用函数 \\
 
 Client 可以通过预定义的 Method 实现对 Server/\allowbreak{}Worker 的公共函数/定制函数的查询、定制函数的部署、定制函数的删除等。
 
-保留的 P[rivate] + Method：
+保留的 P[\allowbreak{}rivate] + Method：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 公共函数：
@@ -67,7 +67,7 @@ Client 可以通过预定义的 Method 实现对 Server/\allowbreak{}Worker 的�
 \hline
 [47:36] & [35:24] & [23:23] & [22:0] \\
 \hline
-0x002 & 0x001 & 0 & … \\
+0x002 & 0x001 & 0 & \ldots{} \\
 \hline
 \end{tabular}
 \end{center}
@@ -86,7 +86,7 @@ URPC Message 是 URPC Client 和 URPC Server 之间的交互报文，其格式�
 \hline
 \textbf{域段名} & \textbf{位宽（\textbf{Bits}）} & \textbf{说明} \\
 \hline
-Type & 4 & 指示URPC Message 的类型格式：\newline{}●0：URPC Request；\newline{}●1：URPC Ack；\newline{}●2：URPC Response；\newline{}●3：URPC Ack + URPC Response（Message格式与URPC Response相同）； \\
+Type & 4 & 指示URPC Message 的类型格式：\newline{}\textbullet{}0：URPC Request；\newline{}\textbullet{}1：URPC Ack；\newline{}\textbullet{}2：URPC Response；\newline{}\textbullet{}3：URPC Ack + URPC Response（Message格式与URPC Response相同）； \\
 \hline
 \end{tabular}
 \end{center}
@@ -111,7 +111,7 @@ Version & 4 & URPC 版本号，当前版本号为1 \\
 \hline
 Type & 4 & 指示URPC Message 的类型格式，本报文填0 \\
 \hline
-Ack & 1 & 指示URPC 调用流程中是否需要URPC Ack。Server 自主决定\newline{}URPC Ack 与URPC Response 是否合并返回。\newline{}●0：不包含URPC Ack；\newline{}●1：包含URPC Ack； \\
+Ack & 1 & 指示URPC 调用流程中是否需要URPC Ack。Server 自主决定\newline{}URPC Ack 与URPC Response 是否合并返回。\newline{}\textbullet{}0：不包含URPC Ack；\newline{}\textbullet{}1：包含URPC Ack； \\
 \hline
 Argument DMA\newline{}Count & 6 & 指示Server 执行的Argument DMA 的数量\newline{}当Argument DMA Count == 0 时，Argument DMA Table 不存在 \\
 \hline
@@ -123,7 +123,7 @@ Request ID & 32 & 唯一的URPC 调用标识，用于匹配Request 与Ack/\allow
 \hline
 Client's URPC\newline{}Channel & 24 & 指示发送URPC Request、接收URPC Ack/\allowbreak{}Response 的Client 侧\newline{}URPC Channel \\
 \hline
-Function Defined & 8 & 指示函数面向的领域，用于确定URPC 扩展头的类型：\newline{}●0：无扩展头；\newline{}●1：通用计算扩展；\newline{}●2：存储PLOG 扩展；\newline{}●其它：待定义； \\
+Function Defined & 8 & 指示函数面向的领域，用于确定URPC 扩展头的类型：\newline{}\textbullet{}0：无扩展头；\newline{}\textbullet{}1：通用计算扩展；\newline{}\textbullet{}2：存储PLOG 扩展；\newline{}\textbullet{}其它：待定义； \\
 \hline
 Argument DMA's\newline{}Size & 32 & 指示Server 执行的Argument DMA 的大小 \\
 \hline
@@ -158,9 +158,9 @@ Inline Data & - & 在URPC Request 中直接传输的数据，包含URPC 扩展�
 \hline
 Version & 4 & URPC 版本号，当前版本号为1 \\
 \hline
-Type & 4 & 指示URPC Message 的类型格式：\newline{}●1：URPC Ack 报文独立；\newline{}●3：URPC Ack 和URPC Response 报文合并（Message 格式与\newline{}URPC Response 相同）； \\
+Type & 4 & 指示URPC Message 的类型格式：\newline{}\textbullet{}1：URPC Ack 报文独立；\newline{}\textbullet{}3：URPC Ack 和URPC Response 报文合并（Message 格式与\newline{}URPC Response 相同）； \\
 \hline
-Request ID\newline{}Range & 16 & 指示URPC Ack/\allowbreak{}Response 包含的Request ID 的范围。URPC\newline{}Ack/\allowbreak{}Response 集体传输需满足条件：\newline{}●Request ID 连续；\newline{}●URPC Channel 相同；\newline{}●Status 相同；\newline{}Request ID Range 的默认值是1，仅包含当前Request ID 的URPC\newline{}Response \\
+Request ID\newline{}Range & 16 & 指示URPC Ack/\allowbreak{}Response 包含的Request ID 的范围。URPC\newline{}Ack/\allowbreak{}Response 集体传输需满足条件：\newline{}\textbullet{}Request ID 连续；\newline{}\textbullet{}URPC Channel 相同；\newline{}\textbullet{}Status 相同；\newline{}Request ID Range 的默认值是1，仅包含当前Request ID 的URPC\newline{}Response \\
 \hline
 Request ID & 32 & 唯一的URPC 调用标识，用于匹配Request 与Ack/\allowbreak{}Response \\
 \hline
@@ -187,17 +187,17 @@ Client's URPC\newline{}Channel & 24 & 指示发送URPC Request、接收URPC Ack/
 \hline
 Version & 4 & URPC 版本号，当前版本号为1 \\
 \hline
-Type & 4 & 指示URPC Message 的类型格式：\newline{}●2：URPC Response 报文独立；\newline{}●3：URPC Ack 和URPC Response 报文合并（Message 格式\newline{}与URPC Response 相同）； \\
+Type & 4 & 指示URPC Message 的类型格式：\newline{}\textbullet{}2：URPC Response 报文独立；\newline{}\textbullet{}3：URPC Ack 和URPC Response 报文合并（Message 格式\newline{}与URPC Response 相同）； \\
 \hline
-Status & 8 & ●0：Worker 执行URPC 完成；\newline{}●1：Server 拒绝执行；\newline{}●2：调用Function 不支持；\newline{}●3：Server 的Argument Buffer 不足；\newline{}●4：URPC 调用超时；\newline{}●5：Version 不匹配；\newline{}●6：URPC 协议头错误；\newline{}●其它：待定义； \\
+Status & 8 & \textbullet{}0：Worker 执行URPC 完成；\newline{}\textbullet{}1：Server 拒绝执行；\newline{}\textbullet{}2：调用Function 不支持；\newline{}\textbullet{}3：Server 的Argument Buffer 不足；\newline{}\textbullet{}4：URPC 调用超时；\newline{}\textbullet{}5：Version 不匹配；\newline{}\textbullet{}6：URPC 协议头错误；\newline{}\textbullet{}其它：待定义； \\
 \hline
-Request ID\newline{}Range & 16 & 指示URPC Ack/\allowbreak{}Response 包含的Request ID 的范围。URPC\newline{}Ack/\allowbreak{}Response 集体传输需满足条件：\newline{}●Request ID 连续；\newline{}●URPC Channel 相同；\newline{}●Status 相同；\newline{}Request ID Range 的默认值是1，仅包含当前Request ID 的URPC\newline{}Response \\
+Request ID\newline{}Range & 16 & 指示URPC Ack/\allowbreak{}Response 包含的Request ID 的范围。URPC\newline{}Ack/\allowbreak{}Response 集体传输需满足条件：\newline{}\textbullet{}Request ID 连续；\newline{}\textbullet{}URPC Channel 相同；\newline{}\textbullet{}Status 相同；\newline{}Request ID Range 的默认值是1，仅包含当前Request ID 的URPC\newline{}Response \\
 \hline
 Request ID & 32 & 唯一的URPC 调用标识，用于匹配Request 与Ack/\allowbreak{}Response \\
 \hline
 Client's URPC\newline{}Channel & 24 & 指示发送URPC Request、接收URPC Ack/\allowbreak{}Response 的Client 侧\newline{}URPC Channel \\
 \hline
-Function\newline{}Defined & 8 & 指示函数面向的领域，用于确定URPC 扩展头的类型：\newline{}●0：无扩展头；\newline{}●1：通用计算扩展；\newline{}●2：存储PLOG 扩展；\newline{}●其它：待定义； \\
+Function\newline{}Defined & 8 & 指示函数面向的领域，用于确定URPC 扩展头的类型：\newline{}\textbullet{}0：无扩展头；\newline{}\textbullet{}1：通用计算扩展；\newline{}\textbullet{}2：存储PLOG 扩展；\newline{}\textbullet{}其它：待定义； \\
 \hline
 Response Total\newline{}Size & 32 & 指示URPC Response 的大小（单位Byte），包含协议头（Head）\newline{}和Return Data 的总大小，不包含Return Data Offset 的大小 \\
 \hline
@@ -209,7 +209,7 @@ Response Total\newline{}Size & 32 & 指示URPC Response 的大小（单位Byte�
 \hline
 \textbf{域段名} & \textbf{位宽（\textbf{Bits}）} & \textbf{说明} \\
 \hline
-Return Data\newline{}Offset & 32 & 当Return Data 存在时，指示集体传输URPC Response 的每个\newline{}Request ID 的Return Data 的偏移。集体传输URPC Response 的\newline{}第一个URPC Request（Request ID - Request ID Range + 1）的\newline{}Return Data Offset 默认等于0，并且省略。因此，Return Data Offset\newline{}的排列顺序依次从（Request ID - Request ID Range + 2）到Request\newline{}ID\newline{}●当Return Data 不存在时，Return Data Offset 不存在；\newline{}●当Request ID Range == 1 时，Return Data Offset 不存在； \\
+Return Data\newline{}Offset & 32 & 当Return Data 存在时，指示集体传输URPC Response 的每个\newline{}Request ID 的Return Data 的偏移。集体传输URPC Response 的\newline{}第一个URPC Request（Request ID - Request ID Range + 1）的\newline{}Return Data Offset 默认等于0，并且省略。因此，Return Data Offset\newline{}的排列顺序依次从（Request ID - Request ID Range + 2）到Request\newline{}ID\newline{}\textbullet{}当Return Data 不存在时，Return Data Offset 不存在；\newline{}\textbullet{}当Request ID Range == 1 时，Return Data Offset 不存在； \\
 \hline
 EXT Head & - & URPC Response 扩展协议，具体域段自定义 \\
 \hline

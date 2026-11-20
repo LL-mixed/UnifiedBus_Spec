@@ -53,7 +53,7 @@ UB 的不对称链路支持静态配置，也支持在不中断业务时动态�
 \hline
 \textbf{模式} & \textbf{PHY Mode-1} & \textbf{PHY Mode-2} \\
 \hline
-数据速率（\textbf{Gbps}） & 4.0，自定义速率\textcolor{ubc0}{（支持224.0），}\newline{}\textcolor{ubc0}{256.0} & 2.578125，25.78125，53.125，106.25\textcolor{ubc0}{，212.5} \\
+数据速率（\textbf{Gbps}） & 4.0，自定义速率\textcolor{ubc0}{（支持224.0），}\newline{}\textcolor{ubc0}{256.0} & 2.\allowbreak{}578125，25.\allowbreak{}78125，53.125，106.25\textcolor{ubc0}{，212.5} \\
 \hline
 调制模式 & 4.0 Gbps：NRZ\newline{}自定义速率：NRZ 或PAM4 & 2.\allowbreak{}578125/\allowbreak{}25.\allowbreak{}78125 Gbps：NRZ\newline{}53.\allowbreak{}125/\allowbreak{}106.\allowbreak{}25\textcolor{ubc0}{/212.5} Gbps：PAM4 \\
 \hline
@@ -65,9 +65,9 @@ Port 在系统上电前应配置成某一种物理层模式，系统上电后不
 UB 物理层支持的电气特征如下：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 在DAC 电缆、背板、有重定时的光模块场景，PHY Mode-2 中数据速率的电气特征可参考IEEE Std 802.3™‐2022\textcolor{ubc0}{ 及,}IEEE Std 802.3ck™‐2022\textcolor{ubc0}{ 及 IEEE Std 802.3dj™}。
+\item 在DAC 电缆、背板、有重定时的光模块场景，PHY Mode-2 中数据速率的电气特征可参考IEEE Std 802.3™‐2022\textcolor{ubc0}{ 及,}IEEE Std 802.\allowbreak{}3ck™‐2022\textcolor{ubc0}{ 及 IEEE Std 802.\allowbreak{}3dj™}。
 \item 在无重定时的线性光组件场景，106.25 Gbps 速率的电气特征可参考OIF CEI-\allowbreak{}112G-\allowbreak{}LINEAR-\allowbreak{}PAM4\textcolor{ubc0}{，212.5 Gbps 速率的电气特征可参考 OIF CEI-\allowbreak{}224G-\allowbreak{}LINEAR-\allowbreak{}PAM4}。
-\item UB 可选的在背板场景支持最高速率224.0 118Gbps 速率，其电气特征可参考OIF-CEI-06 最大\textcolor{ubc0}{插损 40dB(\allowbreak{}bump2bump,@奈奎斯特频率)}。
+\item UB 可选的在背板场景支持最高速率224.0 118Gbps 速率，其电气特征可参考OIF-\allowbreak{}CEI-\allowbreak{}06 最大\textcolor{ubc0}{插损 40dB(\allowbreak{}bump2bump,@奈奎斯特频率)}。
 \item UB 可选的在DAC 电缆场景支持最大插损42dB(\allowbreak{}bump2bump,@奈奎斯特频率)。
 \end{itemize}
 
@@ -91,19 +91,14 @@ UB 物理层支持的电气特征如下：
 
 \subsubsection{前向纠错编码}
 
-PCS 使用 RS（Reed-\allowbreak{}Solomon）码字进行编码。RS 码字工作在有限域空间。编码器对接收到的 K个 FEC 消息符号进行编码，生成 N-K 个校验符号，组成 N 个 RS FEC 符号，得到 RS(N,K,T)的 RS FEC码字\textcolor{ubc0}{，其中 T 是该码字能够纠正的最大错误符号数目}。
+PCS 使用 RS（Reed-\allowbreak{}Solomon）码字进行编码。RS 码字工作在有限域空间。编码器对接收到的 K个 FEC 消息符号进行编码，生成 N-K 个校验符号，组成 N 个 RS FEC 符号，得到 RS(\allowbreak{}N,\allowbreak{}K,\allowbreak{}T)的 RS FEC码字\textcolor{ubc0}{，其中 T 是该码字能够纠正的最大错误符号数目}。
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=49pt]{figures/ch03/p025_f1.png}
+\includegraphics[width=42pt]{figures/ch03/p025_f1.png}
 \end{center}
 
-RS FEC 编码器工作在有限域
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=236pt]{figures/ch03/p025_f2.png}
-\end{center}
+RS FEC 编码器工作在有限域，其中 m 为每个 RS FEC 符号中含有的比特数。
 
 \paragraph{FEC 模式}
 
@@ -138,21 +133,23 @@ RS FEC 编码器工作在有限域
 
 \paragraph{RS FEC 编码}
 
-RS\textcolor{ubc0}{(128,120)} FEC 码字的生成多项式 g ( x ) 如下所示：
+RS\textcolor{ubc0}{(128,\allowbreak{}120)} FEC 码字的生成多项式 g ( x ) 如下所示：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=281pt]{figures/ch03/p026_f0.png}
+\includegraphics[width=275pt]{figures/ch03/p026_f0.png}
 \end{center}
 
-\textcolor{ubc0}{对于 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)及 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)，上式中 T 均取值为 4，即编码时 RS(128,120, T=2)模式}\textcolor{ubc0}{下的 8 个校验符号与 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)模式下的 8 个校验符号的生成方法和数值相同。}
+\textcolor{ubc0}{对于 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)及 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)，上式中 T 均取值为 4，即编码时 RS(\allowbreak{}128,\allowbreak{}120, T=2)模式}\textcolor{ubc0}{下的 8 个校验符号与 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)模式下的 8 个校验符号的生成方法和数值相同。}
 
-\textcolor{ubc0}{RS(256,240) FEC 码字是扩展码字，它是在 RS(255,240) FEC 码字的基础上增加一个全局校验符号}\textcolor{ubc0}{得到。}
+\textcolor{ubc0}{RS(\allowbreak{}256,\allowbreak{}240) FEC 码字是扩展码字，它是在 RS(\allowbreak{}255,\allowbreak{}240) FEC 码字的基础上增加一个全局校验符号}\textcolor{ubc0}{得到。}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p026_f1.png}
+\includegraphics[width=348pt]{figures/ch03/p026_f1.png}
 \end{center}
+
+其中，\ensuremath{\cdot}为 GF 2m 的本原多项式的根。对于 GF 28 有限域，其本原多项式为\ensuremath{\cdot}=x 8 +x 4 +x 3 +x 2 +1\textcolor{ubc0}{。：}
 
 \begin{center}
 \vspace{2pt}
@@ -175,11 +172,11 @@ RS\textcolor{ubc0}{(128,120)} FEC 码字的生成多项式 g ( x ) 如下所示�
 \captionof{figure}{图3-4 RS FEC 编码电路}
 \end{center}
 
-RS FEC 编码后的符号从先到后依次是：mK-1,mK-2,…,m0,p\textcolor{ubc0}{2TN-K}-1,…,p0。
+RS FEC 编码后的符号从先到后依次是：mK-\allowbreak{}1,\allowbreak{}mK-\allowbreak{}2,\ldots{},m0,p\textcolor{ubc0}{2TN-K}-1,\ldots{},p0。
 
-\textcolor{ubc0}{对于 RS(128,120)，其编码后的符号从先到后依次是：m119,m118,…,m0,p7,…,p0。}
+\textcolor{ubc0}{对于 RS(\allowbreak{}128,\allowbreak{}120)，其编码后的符号从先到后依次是：m119,\allowbreak{}m118,\ldots{},m0,p7,\ldots{},p0。}
 
-\textcolor{ubc0}{对于 RS(256,240)，一个码字由一个 RS(255,240)码字和一个全局校验符号组成，其编码后的符号从}\textcolor{ubc0}{先到后依次是：m239,m238,…,m0,p14,…,p0,p+。}
+\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240)，一个码字由一个 RS(\allowbreak{}255,\allowbreak{}240)码字和一个全局校验符号组成，其编码后的符号从}\textcolor{ubc0}{先到后依次是：m239,\allowbreak{}m238,\ldots{},m0,p14,\ldots{},p0,p+。}
 
 \textcolor{ubc0}{RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}FEC} 编码器生成多项式系数表如下：
 
@@ -197,10 +194,10 @@ gi & 24 & 200 & 173 & 239 & 54 & 81 & 11 & 255 & 1 \\
 \end{tabular}
 \end{center}
 
-\textcolor{ubc0}{RS(255,240)编码器生成多项式系数表如下：}
+\textcolor{ubc0}{RS(\allowbreak{}255,\allowbreak{}240)编码器生成多项式系数表如下：}
 
-\begin{center}\small 表3-4 RS(255,240)编码器生成多项式系数表 gi (十进制)\end{center}%
-\addcontentsline{lot}{table}{表3-4 RS(255,240)编码器生成多项式系数表 gi (十进制)}
+\begin{center}\small 表3-4 RS(\allowbreak{}255,\allowbreak{}240)编码器生成多项式系数表 gi (十进制)\end{center}%
+\addcontentsline{lot}{table}{表3-4 RS(\allowbreak{}255,\allowbreak{}240)编码器生成多项式系数表 gi (十进制)}
 
 \begin{center}
 \scriptsize
@@ -215,7 +212,7 @@ gi & 24 & 200 & 173 & 239 & 54 & 81 & 11 & 255 & 1 \\
 
 \textcolor{ubc0}{UB 支持的 FEC 工作在有限域 GF(28)，根据纠错能力的不同分为 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)和 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)}\textcolor{ubc0}{两种模式，分别具有纠正 4 个符号和 2 个符号的能力。}
 
-\textcolor{ubc0}{编码时 RS(128,120, T=2)模式下的 8 个校验符号与 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)模式下的 8 个校验符号的生成方}\textcolor{ubc0}{法和数值相同。}
+\textcolor{ubc0}{编码时 RS(\allowbreak{}128,\allowbreak{}120, T=2)模式下的 8 个校验符号与 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)模式下的 8 个校验符号的生成方}\textcolor{ubc0}{法和数值相同。}
 
 \textcolor{ubc0}{如果使能了 FEC，任何时候发送端和对应的接收端均应使用相同的 FEC 模式。}
 
@@ -223,10 +220,7 @@ gi & 24 & 200 & 173 & 239 & 54 & 81 & 11 & 255 & 1 \\
 
 \textcolor{ubc0}{对应的 RS FEC 码字如下表所示：}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=91pt]{figures/ch03/p028_f0.png}
-\end{center}
+\begin{center}\small RS FEC 码字列表\end{center}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{289pt}|c|c|c|c@{}|}
@@ -240,70 +234,77 @@ gi & 24 & 200 & 173 & 239 & 54 & 81 & 11 & 255 & 1 \\
 \end{tabular}
 \end{center}
 
-\subsubsection{Pre-FEC 分发}
+\subsubsection{Pre-\allowbreak{}FEC 分发}
 
-Pre-FEC 分发规则如下所示，其中 mA、mB 表示不同的 FEC 编码器的消息符号，每个 FEC 编码器包含 K 个消息符号，i =（0 : K-1）表示 RS FEC 消息符号的索引，每个 FEC 符号包含 m 比特。对于 RS\textcolor{ubc0}{（(}128,120\textcolor{ubc0}{）)}，K=120，m=8\textcolor{ubc0}{；对于 RS（(256,240）)，K=240，m=8}。
+Pre-\allowbreak{}FEC 分发规则如下所示，其中 mA、mB 表示不同的 FEC 编码器的消息符号，每个 FEC 编码器包含 K 个消息符号，i =（0 : K-1）表示 RS FEC 消息符号的索引，每个 FEC 符号包含 m 比特。对于 RS\textcolor{ubc0}{（(}128,\allowbreak{}120\textcolor{ubc0}{）)}，K=120，m=8\textcolor{ubc0}{；对于 RS（(256,\allowbreak{}240）)，K=240，m=8}。
 
 PCS 支持一个编码器（FEC 非交织模式）或者两个编码器（FEC 交织模式）。
 
-从数据链路层来的数据视为一个串行数据流（tx\_data），当 PCS 支持两个 FEC 编码器时数据流以RS FEC 符号粒度交织分发到两个编码器。如下公式中 CodecNum 表示编码器数量。
+从数据链路层来的数据视为一个串行数据流（tx\allowbreak{}\_data），当 PCS 支持两个 FEC 编码器时数据流以RS FEC 符号粒度交织分发到两个编码器。如下公式中 CodecNum 表示编码器数量。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 当CodecNum=1 时（FEC 非交织模式）：mA<K-1-i> = tx\_data<(m*i+m-1) : (m*i)>
-\item 当CodecNum=2 时（FEC 交织模式）：mA<K-1-i> = tx\_data<(2m*i+m-1) : (2m*i)> mB<K-1-i> = tx\_data<(2m*i+2m-1) : (2m*i+m)>
+\item 当CodecNum=\allowbreak{}1 时（FEC 非交织模式）：mA<\allowbreak{}K-\allowbreak{}1-\allowbreak{}i> = tx\allowbreak{}\_data<(m*\allowbreak{}i+\allowbreak{}m-\allowbreak{}1) : (m*i)>
+\item 当CodecNum=\allowbreak{}2 时（FEC 交织模式）：
 \end{itemize}
 
-\subsubsection{Post-FEC 分发}
+\begin{verbatim}
+mA<K-1-i> = tx_data<(2m*i+m-1) : (2m*i)>
+mB<K-1-i> = tx_data<(2m*i+2m-1) : (2m*i+m)>
+\end{verbatim}
 
-CA、CB 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 N 个 FEC 符号（对 RS(128,120）,N=128\textcolor{ubc0}{；}\textcolor{ubc0}{对于 RS(256,240)，N=256)）}，Lane<j,i>代表编码器分发到 Lanej 上的第 i 个符号，LaneNum 表示 TX包括的 Lane 数量。
+\subsubsection{Post-\allowbreak{}FEC 分发}
+
+CA、CB 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 N 个 FEC 符号（对 RS(\allowbreak{}128,\allowbreak{}120）,N=128\textcolor{ubc0}{；}\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240)，N=256)）}，Lane<\allowbreak{}j,\allowbreak{}i>代表编码器分发到 Lanej 上的第 i 个符号，LaneNum 表示 TX包括的 Lane 数量。
 
 FEC 符号分发规则如下：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 当CodecNum=1 时（非交织）：for i=0 to (N/LaneNum – 1)
+\item 当CodecNum=\allowbreak{}1 时（非交织）：for i=0 to (N/\allowbreak{}LaneNum – 1)
 \end{itemize}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=119pt]{figures/ch03/p029_f0.png}
-\end{center}
-
-Lane<j,i> = CA<(N-1)-i*\allowbreak{}LaneNum-\allowbreak{}j>
+\begin{verbatim}
+for j=0 to (LaneNum -1)
+  Lane<j,i> = CA<(N-1)-i*LaneNum-j>
+\end{verbatim}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 当CodecNum=2 时（交织）：− if LaneNum=1:
+\item 当CodecNum=\allowbreak{}2 时（交织）：
 \end{itemize}
 
-for i=0 to (N*2-1)
+\begin{verbatim}
+− if LaneNum=1:
+  for i=0 to (N*2-1)
+    if i mod 2 = 0
+      Lane<0,i> = CA<(N-1)-i/2>
+    if i mod 2 = 1
+      Lane<0,i> = CB<(N-1)-(i-1)/2>
+− if LaneNum=2/4/8:
+  for i=0 to (N*2/LaneNum-1)
+    for j=0 to (LaneNum/2-1)
+      if i mod 2 = 0
+        Lane<j*2,i> = CA<(N-1)-i*(LaneNum/2)-j>
+        Lane<j*2+1,i> = CB<(N-1)-i*(LaneNum/2)-j>
+      if i mod 2 = 1
+        Lane<j*2,i> = CB<(N-1)-i*(LaneNum/2)-j>
+        Lane<j*2+1,i> = CA<(N-1)-i*(LaneNum/2)-j>
+\end{verbatim}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=169pt]{figures/ch03/p029_f1.png}
-\end{center}
+\textcolor{ubc0}{以}RS\textcolor{ubc0}{(（}128,\allowbreak{}120\textcolor{ubc0}{)）为例，的}Post-\allowbreak{}FEC 符号分发示意图如\textcolor{ubc0}{图 3-5 和图 3-6 图 3-5 和图 3-6} 所示。CA、CB 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 128 个符号，由 120 个消息符号 m119\textasciitilde{}m0和 8 个校验符号 p7\textasciitilde{}p0 组成。
 
-− if LaneNum=\allowbreak{}2/\allowbreak{}4/\allowbreak{}8: for i=0 to (N*\allowbreak{}2/\allowbreak{}LaneNum-\allowbreak{}1)
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=254pt]{figures/ch03/p029_f2.png}
-\end{center}
-
-\textcolor{ubc0}{以}RS\textcolor{ubc0}{(（}128,120\textcolor{ubc0}{)）为例，的}Post-FEC 符号分发示意图如\textcolor{ubc0}{图 3-5 和图 3-6 图 3-5 和图 3-6} 所示。CA、CB 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 128 个符号，由 120 个消息符号 m119\textasciitilde{}m0和 8 个校验符号 p7\textasciitilde{}p0 组成。
-
-下图以 x8 链路示例\textcolor{ubc0}{RS(128,120)}FEC 非交织时的符号分发：
+下图以 x8 链路示例\textcolor{ubc0}{RS(\allowbreak{}128,\allowbreak{}120)}FEC 非交织时的符号分发：
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=391pt]{figures/ch03/p030_f0.png}
-\captionof{figure}{图3-5 非交织 FEC 模式下 Post-FEC 符号到 Lane 分发示意图（x8）}
+\captionof{figure}{图3-5 非交织 FEC 模式下 Post-\allowbreak{}FEC 符号到 Lane 分发示意图（x8）}
 \end{center}
 
-下图以 x8 链路示例\textcolor{ubc0}{RS(128,120)}FEC 交织时的符号分发：
+下图以 x8 链路示例\textcolor{ubc0}{RS(\allowbreak{}128,\allowbreak{}120)}FEC 交织时的符号分发：
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=432pt]{figures/ch03/p031_f0.png}
-\captionof{figure}{图3-6 交织模式下 Post-FEC 符号到 Lane 分发示意图（x8）}
+\captionof{figure}{图3-6 交织模式下 Post-\allowbreak{}FEC 符号到 Lane 分发示意图（x8）}
 \end{center}
 
 \subsubsection{扰码}
@@ -317,18 +318,18 @@ for i=0 to (N*2-1)
 TX 和 RX 方向的扰码规则应保持一致，扰码规则如下：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item EEIB（Exit Electrical Idle Block，见3.4.1.2 节）的全部symbol 不扰码。
+\item EEIB（Exit Electrical Idle Block，见3.\allowbreak{}4.\allowbreak{}1.\allowbreak{}2 节）的全部symbol 不扰码。
 \item AMCTL 的全部symbol 不扰码。
-\item LTB（Link Training Block，见3.4.1.1 节）的全部symbol 都应进行扰码。
+\item LTB（Link Training Block，见3.\allowbreak{}4.\allowbreak{}1.\allowbreak{}1 节）的全部symbol 都应进行扰码。
 \item 全部来自数据链路层的数据都应进行扰码。所有需要加扰及解扰的symbol，lsb（least significant bit）首先进行加扰或解扰，msb（most significant bit）最后进行加扰或解扰。
-\item 非Send\allowbreak{}\_NullBlock（见3.4.3.6 节）和非Link\allowbreak{}\_Active（见3.4.3.7 节）状态下，AMCTL with EDF（End of Data Flit）及后续每个 AMCTL 都应复位扰码种子。在 Send\allowbreak{}\_NullBlock 状态收到 AMCTL with SDF（Start of Data Flit）之后的后续每个 AMCTL，以及 Link\allowbreak{}\_Active 状态的每个 AMCTL不复位扰码种子（AMCTL with SDF 应复位扰码种子）。
+\item 非Send\allowbreak{}\_NullBlock（见3.\allowbreak{}4.\allowbreak{}3.\allowbreak{}6 节）和非Link\allowbreak{}\_Active（见3.\allowbreak{}4.\allowbreak{}3.\allowbreak{}7 节）状态下，AMCTL with EDF（End of Data Flit）及后续每个 AMCTL 都应复位扰码种子。在 Send\allowbreak{}\_NullBlock 状态收到 AMCTL with SDF（Start of Data Flit）之后的后续每个 AMCTL，以及 Link\allowbreak{}\_Active 状态的每个 AMCTL不复位扰码种子（AMCTL with SDF 应复位扰码种子）。
 \end{itemize}
 
 \subsection{接收侧编码子层功能}
 
 \subsubsection{帧锁定及 Lane 对齐}
 
-接收侧逐 Lane 接收比特流。每条 Lane 按照接收比特的顺序生成对应的数据流。PCS 首先进行 AMCTL锁定（见 3.2.4.4 节）；由于 AMCTL 插入是周期性的，因此接收侧按 AMCTL 插入的周期进行识别和锁定。
+接收侧逐 Lane 接收比特流。每条 Lane 按照接收比特的顺序生成对应的数据流。PCS 首先进行 AMCTL锁定（见 3.\allowbreak{}2.\allowbreak{}4.\allowbreak{}4 节）；由于 AMCTL 插入是周期性的，因此接收侧按 AMCTL 插入的周期进行识别和锁定。
 
 当 AMCTL 锁定之后，接收侧根据各条 Lane 收到 AMCTL with SDF 的时序对各条 Lane 进行对齐处理，消除 Lane 之间的 skew。PCS 在不同速率下支持的最大 skew 如下表所示。
 
@@ -351,15 +352,15 @@ TX 和 RX 方向的扰码规则应保持一致，扰码规则如下：
 
 \subsubsection{全乱序}
 
-PCS Lane 的接收序号与发送侧的发送序号可以不同，AMCTL 中携带数据码流的 Lane 序号识别信息AMCTL.LID。
+PCS Lane 的接收序号与发送侧的发送序号可以不同，AMCTL 中携带数据码流的 Lane 序号识别信息AMCTL.\allowbreak{}LID。
 
-全乱序定义为：Lane0-\allowbreak{}LaneN-\allowbreak{}1 不按\{0,1,2,…,N-1\}或者\{N-1,…,2,1,0\}这样的顺序排列，或者 Lane0不在物理通道\{0,1,3,7\}上。
+全乱序定义为：Lane0-\allowbreak{}LaneN-\allowbreak{}1 不按\{0,1,2,\ldots{},N-1\}或者\{N-1,\ldots{},2,1,0\}这样的顺序排列，或者 Lane0不在物理通道\{0,\allowbreak{}1,\allowbreak{}3,\allowbreak{}7\}上。
 
 全乱序支持静态配置或自适应调整。
 
 在静态配置时，Port 两端的 Lane 顺序静态配置好。静态配置全乱序应设置自定义信号通知 LMSM，以使 LMSM 不进行自适应调整。
 
-在自适应调整时，Primary Port 应根据收到的 AMCTL.LID 调整本端的 TX 和 RX 的 Lane 顺序来适配Secondary Port 的 Lane 顺序，Secondary Port 保持不变。\textcolor{ubc0}{自适应调整的全乱序场景中链路两个方向的 Lane}\textcolor{ubc0}{乱序顺序应保持相同。}
+在自适应调整时，Primary Port 应根据收到的 AMCTL.\allowbreak{}LID 调整本端的 TX 和 RX 的 Lane 顺序来适配Secondary Port 的 Lane 顺序，Secondary Port 保持不变。\textcolor{ubc0}{自适应调整的全乱序场景中链路两个方向的 Lane}\textcolor{ubc0}{乱序顺序应保持相同。}
 
 \subsubsection{解交织}
 
@@ -367,26 +368,21 @@ PCS Lane 的接收序号与发送侧的发送序号可以不同，AMCTL 中携�
 
 \subsubsection{FEC 解码}
 
-RS FEC 译码器根据 FEC 码字长度接收一个完整的 FEC 帧（对于 RS\textcolor{ubc0}{(（}128\textcolor{ubc0}{,，}120\textcolor{ubc0}{)）}，一个完整的FEC 帧应包含 128 个 Symbol\textcolor{ubc0}{；对于 RS(256,240)，一个完整的 FEC 帧应包含 256 个 Symbol}），进行纠错译码，并删除发送侧生成的校验位。
+RS FEC 译码器根据 FEC 码字长度接收一个完整的 FEC 帧（对于 RS\textcolor{ubc0}{(（}128\textcolor{ubc0}{,，}120\textcolor{ubc0}{)）}，一个完整的FEC 帧应包含 128 个 Symbol\textcolor{ubc0}{；对于 RS(\allowbreak{}256,\allowbreak{}240)，一个完整的 FEC 帧应包含 256 个 Symbol}），进行纠错译码，并删除发送侧生成的校验位。号对应的多项式为当 RS(\allowbreak{}128,\allowbreak{}120)工作在纠错能力r(x)=r\_127\ensuremath{\cdot}x\textasciicircum{}127+\allowbreak{}r\allowbreak{}\_126\ensuremath{\cdot}x\textasciicircum{}126+\allowbreak{}T=\allowbreak{}4 的模式下, 也写作\ensuremath{\cdots}+r\_1\ensuremath{\cdot}x+\allowbreak{}r\allowbreak{}\_0RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4) ，其中 r\_i，接收端接收到的 表示收到的第 i128 个符号 个符
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p033_f0.png}
-\end{center}
+(0<=i<=127)，r\_127 代表首个收到的符号，r\_0 代表最晚收到的符号。解码过程首先计算 8 个校正子，即第 j 个校正子 S\_j 利用公式 S\_j=r(\ensuremath{\alpha}\textasciicircum{}j )计算(0<=j<8)。
 
-(0<=i<=127)，r\_127 代表首个收到的符号，r\_0 代表最晚收到的符号。解码过程首先计算 8 个校正子，即第 j 个校正子 S\_j 利用公式 S\_j=r(α\textasciicircum{}j )计算(0<=j<8)。
+当 RS(\allowbreak{}128,\allowbreak{}120)工作在纠错能力 T=2 的模式下, 也写作 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)（即只具有 2 个符号的纠错能力），在接收端计算校正子时仅计算 4 个校正子即 S\_j=r(\ensuremath{\alpha}\textasciicircum{}j )，其中(0<=j<4)；另外 4 个校正子 S\_j=r(\ensuremath{\alpha} \textasciicircum{}j )在解码完成之后用于验证错误是否被正确纠正时使用，其中(4<=j<8)。
 
-当 RS(128,120)工作在纠错能力 T=2 的模式下, 也写作 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)（即只具有 2 个符号的纠错能力），在接收端计算校正子时仅计算 4 个校正子即 S\_j=r(α\textasciicircum{}j )，其中(0<=j<4)；另外 4 个校正子 S\_j=r(α \textasciicircum{}j )在解码完成之后用于验证错误是否被正确纠正时使用，其中(4<=j<8)。
-
-\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8)，接收端收到一个包含 256 个符号的 FEC 帧，用 r\_i 表示收到的第 i 个符号}\textcolor{ubc0}{(0<=i<=255)，r\_255 代表首个收到的符号，r\_0 代表最晚收到的符号。逻辑上分两部分处理，第一部分处}\textcolor{ubc0}{理前 255 个符号，这 255 个符号对应的多项式为 r(x)=r\_255∙x\textasciicircum{}254+r\_254∙x\textasciicircum{}253+⋯ +r\_2∙x+r\_1，此部分}\textcolor{ubc0}{计算 15 个校正子，即第 j 个校正子 S\_j 利用公式 S\_j=r(α\textasciicircum{}j )计算(0<=j<15)。第二部分计算 1 个校正子 S\_ext，}\textcolor{ubc0}{此校正子等于全码字累加，即 r\_255+r\_254+r\_253+…+r\_1+r\_0。}
+\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8)，接收端收到一个包含 256 个符号的 FEC 帧，用 r\_i 表示收到的第 i 个符号}\textcolor{ubc0}{(0<=i<=255)，r\_255 代表首个收到的符号，r\_0 代表最晚收到的符号。逻辑上分两部分处理，第一部分处}\textcolor{ubc0}{理前 255 个符号，这 255 个符号对应的多项式为 r(x)=r\_255\ensuremath{\cdot}x\textasciicircum{}254+\allowbreak{}r\allowbreak{}\_254\ensuremath{\cdot}x\textasciicircum{}253+\ensuremath{\cdots} +r\_2\ensuremath{\cdot}x+r\_1，此部分}\textcolor{ubc0}{计算 15 个校正子，即第 j 个校正子 S\_j 利用公式 S\_j=r(\ensuremath{\alpha}\textasciicircum{}j )计算(0<=j<15)。第二部分计算 1 个校正子 S\_ext，}\textcolor{ubc0}{此校正子等于全码字累加，即 r\allowbreak{}\_255+\allowbreak{}r\allowbreak{}\_254+\allowbreak{}r\allowbreak{}\_253+\ldots{}+r\allowbreak{}\_1+\allowbreak{}r\allowbreak{}\_0。}
 
 当码字所含错误符号数不大于 T 时，RS FEC 译码器应具备对全部错误符号的纠错能力。当码字所含错误符号数大于 T 时，RS FEC 译码器应给出错误符号数超过纠错能力的指示，用于标识 FEC 纠错失败。FEC 纠错失败会触发数据链路层重传机制，重传失败将触发物理层链路管理状态机进入 Retrain 状态。
 
-FEC 译码器可提供链路质量监测功能。当启用此功能时，可设置 T+2 个计数器，分别对每个 FEC 码字中包含 0,1…T，大于 T 个错误 Symbol 的码字数量进行统计（当码字中错误 Symbol 数大于 T 时，表示FEC 纠错失败）。计数器统计应包括全部 FEC 译码器。可以设置 hi\_FEC\_BER 变量用于指示链路质量，当统计的不可纠正的错误符号（每次 FEC 纠错失败时，错误符号数累加 T+1）超过规定阈值时（阈值由具体实现决定），hi\_FEC\_BER 置 1，表示 FEC 纠错能力不足，系统可根据该信号进行 FEC 模式的切换。反之，若长期无错误符号（时间间隔由具体实现决定），表明链路质量非常好，或者 FEC 纠错能力充足或过剩，系统可尝试切换为更轻的 FEC 模式或者 FEC Bypass。
+FEC 译码器可提供链路质量监测功能。当启用此功能时，可设置 T+2 个计数器，分别对每个 FEC 码字中包含 0,1\ldots{}T，大于 T 个错误 Symbol 的码字数量进行统计（当码字中错误 Symbol 数大于 T 时，表示FEC 纠错失败）。计数器统计应包括全部 FEC 译码器。可以设置 hi\allowbreak{}\_FEC\allowbreak{}\_BER 变量用于指示链路质量，当统计的不可纠正的错误符号（每次 FEC 纠错失败时，错误符号数累加 T+1）超过规定阈值时（阈值由具体实现决定），hi\allowbreak{}\_FEC\allowbreak{}\_BER 置 1，表示 FEC 纠错能力不足，系统可根据该信号进行 FEC 模式的切换。反之，若长期无错误符号（时间间隔由具体实现决定），表明链路质量非常好，或者 FEC 纠错能力充足或过剩，系统可尝试切换为更轻的 FEC 模式或者 FEC Bypass。
 
-\subsubsection{Post-FEC 交织}
+\subsubsection{Post-\allowbreak{}FEC 交织}
 
-FEC 译码器的输出数据按照 m-bits 为粒度交织合并为一个数据流，恢复发送侧的原始码流，发送到数据链路层。其中 m 为每个 RS FEC 符号中所含的比特数（对于 RS\textcolor{ubc0}{(（}128,120\textcolor{ubc0}{)）和 RS(256,240)},m=8）。
+FEC 译码器的输出数据按照 m-bits 为粒度交织合并为一个数据流，恢复发送侧的原始码流，发送到数据链路层。其中 m 为每个 RS FEC 符号中所含的比特数（对于 RS\textcolor{ubc0}{(（}128,\allowbreak{}120\textcolor{ubc0}{)）和 RS(\allowbreak{}256,\allowbreak{}240)},m=8）。
 
 \subsection{帧定界与控制码字}
 
@@ -407,38 +403,38 @@ UB 物理层的帧定界与控制码字 AMCTL（Alignment Marker Control）用�
 
 PCS 应在发送方向周期性插入 AMCTL。
 
-\subsubsection{eBCH-16 编码}
+\subsubsection{eBCH-\allowbreak{}16 编码}
 
 由于不在 FEC 覆盖范围内，AMCTL 应采用具有检错和纠错能力的编码。
 
-AMCTL 使用 eBCH-16 编码，eBCH 全称为 extended Bose-\allowbreak{}Chaudhuri-\allowbreak{}Hocquenghem，简写为 eBCH编码。
+AMCTL 使用 eBCH-\allowbreak{}16 编码，eBCH 全称为 extended Bose-\allowbreak{}Chaudhuri-\allowbreak{}Hocquenghem，简写为 eBCH编码。
 
-eBCH-16 编码具有检错和纠错能力，每个 eBCH-16 码字具有如下能力：
+eBCH-\allowbreak{}16 编码具有检错和纠错能力，每个 eBCH-\allowbreak{}16 码字具有如下能力：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 检错能力，可检测7 比特错误。
 \item 纠错能力，可纠正任意3 比特随机错误及部分4 比特随机错误。
 \end{itemize}
 
-每个 eBCH-16 码字由 BCH(15,5)和 1 比特偶校验构成，其中 BCH(15,5)的净荷部分为 5 比特，码长
+每个 eBCH-\allowbreak{}16 码字由 BCH(\allowbreak{}15,\allowbreak{}5)和 1 比特偶校验构成，其中 BCH(\allowbreak{}15,\allowbreak{}5)的净荷部分为 5 比特，码长
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=227pt]{figures/ch03/p034_f0.png}
+\includegraphics[width=176pt]{figures/ch03/p034_f0.png}
 \end{center}
 
-15 比特，eBCH 编码的生成多项式表示为 BCH (15,5每个 eBCH-16 码字包含 16 比特，分为 Byte\_A 和 Byte\_B，其格式如下图所示。
+15 比特，eBCH 编码的生成多项式表示为 BCH (15,5每个 eBCH-\allowbreak{}16 码字包含 16 比特，分为 Byte\_A 和 Byte\_B，其格式如下图所示。
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=318pt]{figures/ch03/p034_f1.png}
-\captionof{figure}{图3-7 eBCH-16 码字格式}
+\captionof{figure}{图3-7 eBCH-\allowbreak{}16 码字格式}
 \end{center}
 
 整个 eBCH 码字集合共 32 个，任意两个码字之间的汉明距离为 8，如下表所示。
 
-\begin{center}\small 表3-6 eBCH(16,5)码字集合\end{center}%
-\addcontentsline{lot}{table}{表3-6 eBCH(16,5)码字集合}
+\begin{center}\small 表3-6 eBCH(\allowbreak{}16,\allowbreak{}5)码字集合\end{center}%
+\addcontentsline{lot}{table}{表3-6 eBCH(\allowbreak{}16,\allowbreak{}5)码字集合}
 
 \scriptsize
 \begin{longtable}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
@@ -529,27 +525,27 @@ eBCH-16 编码具有检错和纠错能力，每个 eBCH-16 码字具有如下能
 \end{tabular}
 \end{center}
 
-\paragraph{eBCH-16 码字选取及位序调整}
+\paragraph{eBCH-\allowbreak{}16 码字选取及位序调整}
 
-在 NRZ 和 PAM4 调制下，用于 AMCTL 的 eBCH-16 码字均应满足 symbol 直流均衡原则，即每个symbol 的 0 或者 1 的个数（NRZ）或者负电平和正电平（PAM4）的数量相等。PAM4 调制下应使用格雷编码。
+在 NRZ 和 PAM4 调制下，用于 AMCTL 的 eBCH-\allowbreak{}16 码字均应满足 symbol 直流均衡原则，即每个symbol 的 0 或者 1 的个数（NRZ）或者负电平和正电平（PAM4）的数量相等。PAM4 调制下应使用格雷编码。
 
 从“eBCH（16,5）码字集合”表列出的全部 eBCH（16,5）码字集合可选取 8 个满足直流均衡的比特序列，每个码字的高 8 比特和低 8 比特包含的 0,1 数目相等。eBCH（16,5）码字在 NRZ 调制下天然满足直流均衡。
 
 eBCH（16,5）码字对原始比特顺序进行调整，使其在 NRZ 和 PAM4 下都满足直流均衡，调整规则如下所示：
 
-Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}7] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}4] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}6] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}3] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}5] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}2] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}4] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}7] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}3] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}5] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}2] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}1] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}1] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}6] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}0] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}0] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}7] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}7] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}6] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}5] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}5] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}4] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}4] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}3] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}3] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}2] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}2] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}1] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}1] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}6] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}0] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}0]用于 AMCTL 的 8 个 eBCH-16 码字及其位序调整如下表所示：
+Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}7] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}4] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}6] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}3] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}5] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}2] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}4] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}7] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}3] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}5] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}2] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}1] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}1] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}6] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}0] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}0] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}7] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}7] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}6] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}5] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}5] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}4] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}4] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}3] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}3] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}2] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}2] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}1] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}1] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}6] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}0] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}0]用于 AMCTL 的 8 个 eBCH-\allowbreak{}16 码字及其位序调整如下表所示：
 
-\begin{center}\small 表3-7 eBCH-16 码字位序调整表\end{center}%
-\addcontentsline{lot}{table}{表3-7 eBCH-16 码字位序调整表}
+\begin{center}\small 表3-7 eBCH-\allowbreak{}16 码字位序调整表\end{center}%
+\addcontentsline{lot}{table}{表3-7 eBCH-\allowbreak{}16 码字位序调整表}
 
 \begin{center}
 \begin{tabular}{|@{}l|>{\centering\arraybackslash}p{32pt}|>{\raggedright\arraybackslash}p{128pt}|>{\raggedright\arraybackslash}p{166pt}|>{\centering\arraybackslash}p{77pt}@{}|}
 \hline
 \textbf{\textbf{No.}} & \textbf{\textbf{eBCH}}\newline{}\textbf{\textbf{Code}} & \textbf{\textbf{Original BCH Code}} & \textbf{\textbf{NRZ}} & \textbf{\textbf{PAM4}} \\
 \hline
- &  & \textbf{(76543210\allowbreak{}\_76543210)} & \textbf{Orig: (43275160\allowbreak{}\_75432160)}\newline{}\textbf{New: (76543210\allowbreak{}\_76543210)} & \textbf{Symbol \#}\newline{}\textbf{(3210\_3210)} \\
+ &  & \textbf{(76543210\allowbreak{}\_76543210)} & \textbf{Orig: (43275160\allowbreak{}\_75432160)}\newline{}\textbf{New: (76543210\allowbreak{}\_76543210)} & \textbf{Symbol \#}\newline{}\textbf{(3210\allowbreak{}\_3210)} \\
 \hline
-0 & CW8 & 01000111\allowbreak{}\_10101100 & 00100111\allowbreak{}\_11011000 & 0312\_2130 \\
+0 & CW8 & 01000111\allowbreak{}\_10101100 & 00100111\allowbreak{}\_11011000 & 0312\allowbreak{}\_2130 \\
 \hline
 \end{tabular}
 \end{center}
@@ -559,28 +555,28 @@ Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}7] = Byte\allowbreak{}\_A\al
 \hline
 \textbf{\textbf{No.}} & \textbf{\textbf{eBCH}}\newline{}\textbf{\textbf{Code}} & \textbf{\textbf{Original BCH Code}} & \textbf{\textbf{NRZ}} & \textbf{\textbf{PAM4}} \\
 \hline
- &  & \textbf{(76543210\allowbreak{}\_76543210)} & \textbf{Orig: (43275160\allowbreak{}\_75432160)}\newline{}\textbf{New: (76543210\allowbreak{}\_76543210)} & \textbf{Symbol \#}\newline{}\textbf{(3210\_3210)} \\
+ &  & \textbf{(76543210\allowbreak{}\_76543210)} & \textbf{Orig: (43275160\allowbreak{}\_75432160)}\newline{}\textbf{New: (76543210\allowbreak{}\_76543210)} & \textbf{Symbol \#}\newline{}\textbf{(3210\allowbreak{}\_3210)} \\
 \hline
-1 & CW28 & 11100001\allowbreak{}\_01001101 & 00011011\allowbreak{}\_00011011 & 0132\_0132 \\
+1 & CW28 & 11100001\allowbreak{}\_01001101 & 00011011\allowbreak{}\_00011011 & 0132\allowbreak{}\_0132 \\
 \hline
-2 & CW3 & 00011110\allowbreak{}\_10110010 & 11100100\allowbreak{}\_11100100 & 2310\_2310 \\
+2 & CW3 & 00011110\allowbreak{}\_10110010 & 11100100\allowbreak{}\_11100100 & 2310\allowbreak{}\_2310 \\
 \hline
-3 & CW23 & 10111000\allowbreak{}\_01010011 & 11011000\allowbreak{}\_00100111 & 2130\_0312 \\
+3 & CW23 & 10111000\allowbreak{}\_01010011 & 11011000\allowbreak{}\_00100111 & 2130\allowbreak{}\_0312 \\
 \hline
-4 & CW9 & 01001101\allowbreak{}\_11000011 & 01100011\allowbreak{}\_10000111 & 1302\_3012 \\
+4 & CW9 & 01001101\allowbreak{}\_11000011 & 01100011\allowbreak{}\_10000111 & 1302\allowbreak{}\_3012 \\
 \hline
-5 & CW21 & 10101100\allowbreak{}\_10001110 & 01111000\allowbreak{}\_10011100 & 1230\_3120 \\
+5 & CW21 & 10101100\allowbreak{}\_10001110 & 01111000\allowbreak{}\_10011100 & 1230\allowbreak{}\_3120 \\
 \hline
-6 & CW10 & 01010011\allowbreak{}\_01110001 & 10000111\allowbreak{}\_01100011 & 3012\_1302 \\
+6 & CW10 & 01010011\allowbreak{}\_01110001 & 10000111\allowbreak{}\_01100011 & 3012\allowbreak{}\_1302 \\
 \hline
-7 & CW22 & 10110010\allowbreak{}\_00111100 & 10011100\allowbreak{}\_01111000 & 3120\_1230 \\
+7 & CW22 & 10110010\allowbreak{}\_00111100 & 10011100\allowbreak{}\_01111000 & 3120\allowbreak{}\_1230 \\
 \hline
 \end{tabular}
 \end{center}
 
-\paragraph{eBCH-16 纠错能力}
+\paragraph{eBCH-\allowbreak{}16 纠错能力}
 
-eBCH(16,5)在 BCH(15,5)基础上增加了 1 比特偶校验位，具备 3 比特纠错能力，特定情况下可纠正 4比特错误。下图给出了全部可纠正的错误分布示意，说明如下：
+eBCH(\allowbreak{}16,\allowbreak{}5)在 BCH(\allowbreak{}15,\allowbreak{}5)基础上增加了 1 比特偶校验位，具备 3 比特纠错能力，特定情况下可纠正 4比特错误。下图给出了全部可纠正的错误分布示意，说明如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item 整个 eBCH 码字共 16 比特，任意位置只出现 1 比特错误，可纠。
@@ -592,19 +588,19 @@ eBCH(16,5)在 BCH(15,5)基础上增加了 1 比特偶校验位，具备 3 比特
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=312pt]{figures/ch03/p037_f0.png}
-\captionof{figure}{图3-8 eBCH-16 全部可纠正的错误图示}
+\captionof{figure}{图3-8 eBCH-\allowbreak{}16 全部可纠正的错误图示}
 \end{center}
 
 \subsubsection{AMCTL 结构}
 
-一个 AMCTL 长度为 40 个 symbol，由 BODY、END、LID、CTRL\_TYPE、CTRL\allowbreak{}\_DETAIL 组成。
+一个 AMCTL 长度为 40 个 symbol，由 BODY、END、LID、CTRL\allowbreak{}\_TYPE、CTRL\allowbreak{}\_DETAIL 组成。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item BODY 是AMCTL 的开始域段，有12 个symbol，由3 组相同的2 个eBCH-16 码字组合（CW21，CW28）组成。BODY 用于 AMCTL 锁定过程中码流的辅助识别。
-\item END 长度为4 个symbol，由2 个eBCH-16 码字CW22 组成。END 在AMCTL 锁定过程中用于确定 AMCTL。
-\item LID 长度为8 个symbol，由2 组相同的4 个symbol 组成，每组4 个symbol 由2 个eBCH-16码字组成。LID 用于识别当前的 Lane ID。
-\item CTRL\_TYPE 长度为8 个symbol，由2 组相同的4 个symbol 组成，每组4 个symbol 由2 个eBCH-16 码字组成。CTRL\_TYPE 用于携带控制命令，不同控制命令种类的编码不同。在无控制命令下发时，CTRL\_TYPE 置为 No Command，接收侧识别到 No Command 后忽略CTRL\allowbreak{}\_DETAIL 的内容。
-\item CTRL\_ DETAIL 长度为8 个symbol，由2 组相同的4 个symbol 组成，每组4 个symbol 由2 个eBCH-16 码字组成。CTRL\_ DETAIL 用于区分每种 CTRL\_TYPE 命令的进一步分类。
+\item BODY 是AMCTL 的开始域段，有12 个symbol，由3 组相同的2 个eBCH-\allowbreak{}16 码字组合（CW21，CW28）组成。BODY 用于 AMCTL 锁定过程中码流的辅助识别。
+\item END 长度为4 个symbol，由2 个eBCH-\allowbreak{}16 码字CW22 组成。END 在AMCTL 锁定过程中用于确定 AMCTL。
+\item LID 长度为8 个symbol，由2 组相同的4 个symbol 组成，每组4 个symbol 由2 个eBCH-\allowbreak{}16码字组成。LID 用于识别当前的 Lane ID。
+\item CTRL\allowbreak{}\_TYPE 长度为8 个symbol，由2 组相同的4 个symbol 组成，每组4 个symbol 由2 个eBCH-\allowbreak{}16 码字组成。CTRL\allowbreak{}\_TYPE 用于携带控制命令，不同控制命令种类的编码不同。在无控制命令下发时，CTRL\allowbreak{}\_TYPE 置为 No Command，接收侧识别到 No Command 后忽略CTRL\allowbreak{}\_DETAIL 的内容。
+\item CTRL\_ DETAIL 长度为8 个symbol，由2 组相同的4 个symbol 组成，每组4 个symbol 由2 个eBCH-\allowbreak{}16 码字组成。CTRL\_ DETAIL 用于区分每种 CTRL\allowbreak{}\_TYPE 命令的进一步分类。
 \end{itemize}
 
 AMCTL 的结构如下表所示：
@@ -623,21 +619,21 @@ AMCTL 的结构如下表所示：
 \hline
 16 \textasciitilde{} 23 & LID：Lane ID Indicator \\
 \hline
-24 \textasciitilde{} 31 & CTRL\_TYPE：Control Command Type \\
+24 \textasciitilde{} 31 & CTRL\allowbreak{}\_TYPE：Control Command Type \\
 \hline
 32 \textasciitilde{} 39 & CTRL\allowbreak{}\_DETAIL：Control Command Detail \\
 \hline
 \end{tabular}
 \end{center}
 
-\paragraph{AMCTL.LID}
+\paragraph{AMCTL.\allowbreak{}LID}
 
 指示当前的 Lane ID 编号，用于获取扰码种子，全乱序功能等。
 
-AMCTL.LID 编码如下：
+AMCTL.\allowbreak{}LID 编码如下：
 
-\begin{center}\small 表3-9 AMCTL.LID 编码表\end{center}%
-\addcontentsline{lot}{table}{表3-9 AMCTL.LID 编码表}
+\begin{center}\small 表3-9 AMCTL.\allowbreak{}LID 编码表\end{center}%
+\addcontentsline{lot}{table}{表3-9 AMCTL.\allowbreak{}LID 编码表}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{133pt}|c|c|c|c@{}|}
@@ -675,7 +671,7 @@ NULL & CW21 & CW3 & CW21 & CW3 \\
 
 在传输顺序上，LID[63:48]映射到 Symbol16,\allowbreak{}17，LID[47:32]映射到 Symbol18,\allowbreak{}19，LID[31:16]映射到Symbol20,\allowbreak{}21，LID[15:0]映射到 Symbol22,\allowbreak{}23。
 
-CTRL\_TYPE，CTRL\allowbreak{}\_DETAIL 均包括 64 比特，它们映射到 Symbol 上的顺序和 LID 一样。
+CTRL\allowbreak{}\_TYPE，CTRL\allowbreak{}\_DETAIL 均包括 64 比特，它们映射到 Symbol 上的顺序和 LID 一样。
 
 \paragraph{AMCTL 控制功能}
 
@@ -702,7 +698,7 @@ Link 将从发送 Flit 切换到发送 LTB。
 \item Remote TX Link Width Switch Indicator
 \end{itemize}
 
-此控制模式用于在 Link\allowbreak{}\_Active 状态下强制请求对端 TX 快速降 Lane，降 Lane 过程不进入 Retrain状态。详细内容和过程见 3.4.2.4 节。
+此控制模式用于在 Link\allowbreak{}\_Active 状态下强制请求对端 TX 快速降 Lane，降 Lane 过程不进入 Retrain状态。详细内容和过程见 3.\allowbreak{}4.\allowbreak{}2.\allowbreak{}4 节。
 
 AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 编码定义如下表：
 
@@ -741,7 +737,7 @@ AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码如下表：
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{91pt}|>{\raggedright\arraybackslash}p{112pt}|>{\raggedright\arraybackslash}p{112pt}|>{\raggedright\arraybackslash}p{128pt}@{}|}
 \hline
-\textbf{\textbf{CTRL\_TYPE}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:48] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [31:16]}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}47:32] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [15:0]}} & \textbf{详细分类} \\
+\textbf{\textbf{CTRL\allowbreak{}\_TYPE}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:48] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [31:16]}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}47:32] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [15:0]}} & \textbf{详细分类} \\
 \hline
 FEC Control & CW3 & CW9 & Reserved \\
 \hline
@@ -784,12 +780,12 @@ Link Width\newline{}Switch Indicator & CW3 & CW9 & \textcolor{ubc0}{xX}0（End o
 
 \begin{longtable}{|@{}>{\raggedright\arraybackslash}p{84pt}|>{\raggedright\arraybackslash}p{118pt}|>{\raggedright\arraybackslash}p{118pt}|>{\raggedright\arraybackslash}p{123pt}@{}|}
 \hline
-\textbf{\textbf{CTRL\_TYPE}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:48] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [31:16]}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}47:32] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [15:0]}} & \textbf{详细分类} \\
+\textbf{\textbf{CTRL\allowbreak{}\_TYPE}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:48] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [31:16]}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}47:32] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [15:0]}} & \textbf{详细分类} \\
 \hline
 \endfirsthead
 \multicolumn{4}{l}{\small 续表} \\
 \hline
-\textbf{\textbf{CTRL\_TYPE}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:48] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [31:16]}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}47:32] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [15:0]}} & \textbf{详细分类} \\
+\textbf{\textbf{CTRL\allowbreak{}\_TYPE}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:48] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [31:16]}} & \textbf{\textbf{CTRL\allowbreak{}\_DETAIL[\allowbreak{}47:32] /}}\newline{}\textbf{\textbf{CTRL\_ DETAIL [15:0]}} & \textbf{详细分类} \\
 \hline
 \endhead
 EI Indicator & CW3 & CW9 & Reserved \\
@@ -850,17 +846,17 @@ No Command & CW3 & CW9 & No Command \\
 
 \paragraph{AMCTL 识别机制}
 
-由于两个相邻 AMCTL 之间的数据长度为定值，接收侧定期检测 END。AMCTL 采用 eBCH-16 编码，每个码字都有一定的纠错能力。
+由于两个相邻 AMCTL 之间的数据长度为定值，接收侧定期检测 END。AMCTL 采用 eBCH-\allowbreak{}16 编码，每个码字都有一定的纠错能力。
 
 当接收到的 END 在经过纠错后和期望值相同时，接收侧认为接收到了正确的 AMCTL。
 
-当接收到的 END 的错误比特数量超过 eBCH-16 编码的纠错能力时，接收侧认为未接收到正确的AMCTL，不对其进行任何操作。如果链路处于 Link\allowbreak{}\_Active 或者 Send\allowbreak{}\_NullBlock 状态时，可能会触发链路管理状态机进入 Retrain 状态进行链路训练，滑码重新锁定 AMCTL；如果链路处于别的状态时，会滑码进行 AMCTL 的重新锁定，参考 AMCTL 锁定流程。
+当接收到的 END 的错误比特数量超过 eBCH-\allowbreak{}16 编码的纠错能力时，接收侧认为未接收到正确的AMCTL，不对其进行任何操作。如果链路处于 Link\allowbreak{}\_Active 或者 Send\allowbreak{}\_NullBlock 状态时，可能会触发链路管理状态机进入 Retrain 状态进行链路训练，滑码重新锁定 AMCTL；如果链路处于别的状态时，会滑码进行 AMCTL 的重新锁定，参考 AMCTL 锁定流程。
 
-LID[63:0]分为 LID[63:32]和 LID[31:0] ，两部分内容应完全一致；若收到的 AMCTL 中 LID[63:32]和LID[31:0]不一致，则认为是无效 LID。在 AMCTL 锁定后会记录经过 eBCH-16 纠错后的 LID，如果连续收到两个 AMCTL，经过纠错后的 LID 一致，则刷新当前 Lane 的 Lane ID 值。LTB 中的 Lane ID 也可用于判断当前 Lane 的 ID 值，具体使用哪种方式由实现决定。
+LID[63:0]分为 LID[63:32]和 LID[31:0] ，两部分内容应完全一致；若收到的 AMCTL 中 LID[63:32]和LID[31:0]不一致，则认为是无效 LID。在 AMCTL 锁定后会记录经过 eBCH-\allowbreak{}16 纠错后的 LID，如果连续收到两个 AMCTL，经过纠错后的 LID 一致，则刷新当前 Lane 的 Lane ID 值。LTB 中的 Lane ID 也可用于判断当前 Lane 的 ID 值，具体使用哪种方式由实现决定。
 
-CTRL\allowbreak{}\_TYPE[\allowbreak{}63:0] 分为 CTRL\allowbreak{}\_TYPE[\allowbreak{}63:32] 和 CTRL\allowbreak{}\_TYPE[\allowbreak{}31:0], 两部分定义完全一样。只要CTRL\allowbreak{}\_TYPE[\allowbreak{}63:32]和 CTRL\allowbreak{}\_TYPE[\allowbreak{}31:0]中任意一个经过 eBCH-16 纠错后成功匹配有效编码，则可认为其为有效值。如果两部分都匹配了有效编码，但是两部分内容不一致，接收端不执行控制动作。
+CTRL\allowbreak{}\_TYPE[\allowbreak{}63:0] 分为 CTRL\allowbreak{}\_TYPE[\allowbreak{}63:32] 和 CTRL\allowbreak{}\_TYPE[\allowbreak{}31:0], 两部分定义完全一样。只要CTRL\allowbreak{}\_TYPE[\allowbreak{}63:32]和 CTRL\allowbreak{}\_TYPE[\allowbreak{}31:0]中任意一个经过 eBCH-\allowbreak{}16 纠错后成功匹配有效编码，则可认为其为有效值。如果两部分都匹配了有效编码，但是两部分内容不一致，接收端不执行控制动作。
 
-CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:0]分为 CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:32]和 CTRL\allowbreak{}\_DETAIL[\allowbreak{}31:0]，两部分定义完全相同。只要CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:32]和 CTRL\allowbreak{}\_DETAIL[\allowbreak{}31:0]中任意一个经过 eBCH-16 纠错后成功匹配有效编码，则可认为其为有效值。若两部分都匹配了有效编码，但内容不一致，接收端不执行控制动作。
+CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:0]分为 CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:32]和 CTRL\allowbreak{}\_DETAIL[\allowbreak{}31:0]，两部分定义完全相同。只要CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:32]和 CTRL\allowbreak{}\_DETAIL[\allowbreak{}31:0]中任意一个经过 eBCH-\allowbreak{}16 纠错后成功匹配有效编码，则可认为其为有效值。若两部分都匹配了有效编码，但内容不一致，接收端不执行控制动作。
 
 \subsubsection{发送侧 AMCTL 处理规则}
 
@@ -903,23 +899,23 @@ CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:0]分为 CTRL\allowbreak{}\_DETAIL[\al
 \textbf{AMCTL} 锁定过程涉及的状态：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item Lock\_Init开始 AMCTL 检测前的初始状态，在此状态中所有变量默认为 False。当链路训练开始时，比如进入 Discovery 状态时，变量 AMCTL\allowbreak{}\_Lock\allowbreak{}\_EN = True，进入下一个状态 AMCTL\_Slip。
-\item AMCTL\_Slip
+\item Lock\allowbreak{}\_Init开始 AMCTL 检测前的初始状态，在此状态中所有变量默认为 False。当链路训练开始时，比如进入 Discovery 状态时，变量 AMCTL\allowbreak{}\_Lock\allowbreak{}\_EN = True，进入下一个状态 AMCTL\allowbreak{}\_Slip。
+\item AMCTL\allowbreak{}\_Slip
 \end{itemize}
 
 在此状态中，除 AMCTL\allowbreak{}\_Lock\allowbreak{}\_EN 之外的其它变量都复位为 False。开始在接收的比特流中滑码寻找 END ，找到一个有效的 AMCTL 后，变量 AMCTL\allowbreak{}\_Valid = True ，进入下一个状态AMCTL\allowbreak{}\_Align。此状态中 AMCTL 有效的判断是：END 正确，END 之前的那个 BODY 可以作为辅助判断依据。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item AMCTL\allowbreak{}\_Align此状态是一个临时状态，表示找到了第一个 AMCTL 识别符。滑码寻找过程完成，变量 Slip\_Done = True。在 END 之后再经过 24 个 symbol，变量 AMCTL\allowbreak{}\_CNT\allowbreak{}\_Start = True，启动计数器计数，以便检查在规定的间隔处 AMCTL 是否再次按预期出现。在链路训练过程中，AMCTL 间隔是 416个 LTB （ 6656 个 symbol ， 53248 比特），计数器记到 53248 时停止，进入下一个状态AMCTL\allowbreak{}\_Confirm。
-\item AMCTL\allowbreak{}\_Confirm在此状态中，变量 AMCTL\allowbreak{}\_CNT\allowbreak{}\_Done = True。检查是否收到有效的 AMCTL。− 如果收到了若干个（数量可配置）有效的 AMCTL，进入下一个状态 AMCTL\_Lock，完成 AMCTL
+\item AMCTL\allowbreak{}\_Align此状态是一个临时状态，表示找到了第一个 AMCTL 识别符。滑码寻找过程完成，变量 Slip\allowbreak{}\_Done = True。在 END 之后再经过 24 个 symbol，变量 AMCTL\allowbreak{}\_CNT\allowbreak{}\_Start = True，启动计数器计数，以便检查在规定的间隔处 AMCTL 是否再次按预期出现。在链路训练过程中，AMCTL 间隔是 416个 LTB （ 6656 个 symbol ， 53248 比特），计数器记到 53248 时停止，进入下一个状态AMCTL\allowbreak{}\_Confirm。
+\item AMCTL\allowbreak{}\_Confirm在此状态中，变量 AMCTL\allowbreak{}\_CNT\allowbreak{}\_Done = True。检查是否收到有效的 AMCTL。− 如果收到了若干个（数量可配置）有效的 AMCTL，进入下一个状态 AMCTL\allowbreak{}\_Lock，完成 AMCTL
 \end{itemize}
 
 锁定。
 
-− 如果没有收到有效的 AMCTL，跳转到 AMCTL\_Slip 状态。
+− 如果没有收到有效的 AMCTL，跳转到 AMCTL\allowbreak{}\_Slip 状态。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item AMCTL\_Lock此状态为 AMCTL 锁定状态，是临时状态，设置变量 AMCTL\_Lock = True 后跳转到AMCTL\allowbreak{}\_Lock\allowbreak{}\_Count 状态。
+\item AMCTL\allowbreak{}\_Lock此状态为 AMCTL 锁定状态，是临时状态，设置变量 AMCTL\allowbreak{}\_Lock = True 后跳转到AMCTL\allowbreak{}\_Lock\allowbreak{}\_Count 状态。
 \item AMCTL\allowbreak{}\_Lock\allowbreak{}\_Count在此状态在各条 Lane 上周期性地检查在期望位置是否收到有效的 AMCTL。− 链路训练状态，间隔周期是 6656 个 symbol。有效 AMCTL 的判断是 END 正确，BODY 作为
 \end{itemize}
 
@@ -929,7 +925,7 @@ CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:0]分为 CTRL\allowbreak{}\_DETAIL[\al
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 若此时处于Link\allowbreak{}\_Active 或Send\allowbreak{}\_NullBlock 状态，跳转到链路管理状态机的Retrain 状态。
-\item 若此时处于其它链路训练状态，跳转到AMCTL 锁定参考流程的AMCTL\_Slip 状态。
+\item 若此时处于其它链路训练状态，跳转到AMCTL 锁定参考流程的AMCTL\allowbreak{}\_Slip 状态。
 \end{itemize}
 
 \subsection{通道符号分发与位序}
@@ -938,7 +934,7 @@ CTRL\allowbreak{}\_DETAIL[\allowbreak{}63:0]分为 CTRL\allowbreak{}\_DETAIL[\al
 
 \paragraph{NRZ 模式}
 
-NRZ 模式下每个 symbol 包括 8 比特（bit7 \textasciitilde{} bit0），其中 bit0 是 lsb，bit7 是 msb。每个 symbol（包括数据、LMB 和 AMCTL）发到 Lane 上的顺序是 bit0, bit1, … bit7。
+NRZ 模式下每个 symbol 包括 8 比特（bit7 \textasciitilde{} bit0），其中 bit0 是 lsb，bit7 是 msb。每个 symbol（包括数据、LMB 和 AMCTL）发到 Lane 上的顺序是 bit0, bit1, \ldots{} bit7。
 
 NRZ 模式下的 symbol 在 Lane 上的传输位序如下图所示：
 
@@ -968,11 +964,11 @@ PAM4 模式下的 symbol 在 Lane 上的传输位序如下图所示：
 
 发送方向上的 AMCTL 长度为 40 个 symbol，每个 symbol 长度为 8 比特。
 
-Symbol 传输顺序为 symbol0，symbol1，symbol2 …… symbol39。
+Symbol 传输顺序为 symbol0，symbol1，symbol2 \ldots{}\ldots{} symbol39。
 
-每个 symbol 先传输 bit0，后传输 bit1…bit7。
+每个 symbol 先传输 bit0，后传输 bit1\ldots{}bit7。
 
-比如：symbol0\textasciitilde{}symbol3 是 AMCTL.BODY，其对应关系如下图所示：
+比如：symbol0\textasciitilde{}symbol3 是 AMCTL.\allowbreak{}BODY，其对应关系如下图所示：
 
 \begin{center}
 \vspace{2pt}
@@ -993,9 +989,9 @@ Symbol 传输顺序为 symbol0，symbol1，symbol2 …… symbol39。
 
 \subsubsection{LMB 的传输位序}
 
-每个 LMB（包括 LTB,EEIB。见 3.4.1 节）长度为 16 个 symbol，先传输 symbol0，后传输 symbol1…15。
+每个 LMB（包括 LTB,\allowbreak{}EEIB。见 3.4.1 节）长度为 16 个 symbol，先传输 symbol0，后传输 symbol1\ldots{}15。
 
-每个 symbol 长度为 8 比特，先传输 bit0，后传输 bit1…7。
+每个 symbol 长度为 8 比特，先传输 bit0，后传输 bit1\ldots{}7。
 
 \begin{center}
 \vspace{2pt}
@@ -1007,17 +1003,17 @@ PAM4 模式下 LMB 在 Lane 上的传输位序见图 3-11。
 
 \subsubsection{FEC Bypass 模式下 Symbol 分发}
 
-在 Send\allowbreak{}\_NullBlock 及 Link\allowbreak{}\_Active 状态下，Link 上传输 Flit。一个数据链路层 packet 包括若干个 Flit，每个 Flit 有 20 个 symbol。上层无业务包，或者业务包不能充满 Link 带宽时，在 Link 上传输 Null Block（见 4.3.3.2 节）。每条 Lane 上周期性插入 AMCTL 以进行物理层帧定界。
+在 Send\allowbreak{}\_NullBlock 及 Link\allowbreak{}\_Active 状态下，Link 上传输 Flit。一个数据链路层 packet 包括若干个 Flit，每个 Flit 有 20 个 symbol。上层无业务包，或者业务包不能充满 Link 带宽时，在 Link 上传输 Null Block（见 4.\allowbreak{}3.\allowbreak{}3.\allowbreak{}2 节）。每条 Lane 上周期性插入 AMCTL 以进行物理层帧定界。
 
 FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 Null Block，在 Send\allowbreak{}\_NullBlock状态中在 AMCTL with SDF 之后从 Lane0 开始以 symbol 为单位按顺序轮转发送到各条 Lane 上；后续Packet 依次发出。
 
 除非要进行链路训练状态跳转，否则数据中间只能间插 AMCTL。
 
-每个 symbol 在 Lane 上的传输位序见 3.2.5.1 节。
+每个 symbol 在 Lane 上的传输位序见 3.\allowbreak{}2.\allowbreak{}5.\allowbreak{}1 节。
 
 \textcolor{ubc0}{图 3-16 以 AMCTL 间插周期为 640 个 symbol 为例，说明 FEC Bypass 情况下在一个 x8 Link 上的数}\textcolor{ubc0}{据分发方式。下图中每个 AMCTL 包括一个完整的 AMCTL 结构。}
 
-\textcolor{ubc0}{假设有 3 个数据链路层 Packet，数据链路层}每个 Packet 包括若干个 symbol，每个\textcolor{ubc0}{sS}ymbol 由 Packet No., Flit No., Symbol No.来表达（比如 P0.F1.S2 代表 Packet0 的 Flit1 中的 Symbol2）。Packet0 发在Link 上的第一个 symbol 是 P0.F0.S0，即 LPH（Link Packet Header）的 Byte0（见 4.3.2.2.2 节）。\textcolor{ubc0}{数据}\textcolor{ubc0}{链路层包第一个 Flit 包括的 Symbol 表达示意图见图 3-15 图 3-15。}
+\textcolor{ubc0}{假设有 3 个数据链路层 Packet，数据链路层}每个 Packet 包括若干个 symbol，每个\textcolor{ubc0}{sS}ymbol 由 Packet No., Flit No., Symbol No.来表达（比如 P0.\allowbreak{}F1.\allowbreak{}S2 代表 Packet0 的 Flit1 中的 Symbol2）。Packet0 发在Link 上的第一个 symbol 是 P0.\allowbreak{}F0.\allowbreak{}S0，即 LPH（Link Packet Header）的 Byte0（见 4.\allowbreak{}3.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节）。\textcolor{ubc0}{数据}\textcolor{ubc0}{链路层包第一个 Flit 包括的 Symbol 表达示意图见图 3-15 图 3-15。}
 
 \begin{center}
 \vspace{2pt}
@@ -1026,16 +1022,16 @@ FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 N
 
 \begin{center}\small 图3-15 数据链路层包第一个 Flit Symbol 示意图\end{center}
 
-\textcolor{ubc0}{图 3-16 以 RS(128,120)，AMCTL 间插周期为 640 个 symbol 为例，说明 FEC Bypass 情况下在一个}\textcolor{ubc0}{x8 Link 上的数据分发方式。下图中每个 AMCTL 包括一个完整的 AMCTL 结构。}
+\textcolor{ubc0}{图 3-16 以 RS(\allowbreak{}128,\allowbreak{}120)，AMCTL 间插周期为 640 个 symbol 为例，说明 FEC Bypass 情况下在一个}\textcolor{ubc0}{x8 Link 上的数据分发方式。下图中每个 AMCTL 包括一个完整的 AMCTL 结构。}
 
 每个 Null Block 包括一个 Flit，Null Block 的 Symbol 表达为 NB.Sx。
 
 图中包括 3 个数据链路层包 Packet0，Packet1，Packet2 以及若干个 Null Block。
 
 \begin{enumerate}[label=\arabic*.]
-\item Packet0 包括 2 个 Flits，共 40 个 symbol 依次进入 Link 传输，表达为：P0.F0.S0, P0.F0.S1 …P0.F0.S19, P0.F1.S0, P0.F1.S1 … P0.F1.S19。
-\item Packet1 包括 2 个 Flits，共 40 个 symbol 依次进入 Link 传输，表达为：P1.F0.S0, P1.F0.S1 …P1.F0.S19, P1.F1.S0, P1.F1.S1 … P1.F1.S19。
-\item Packet2 包括 1 个 Flit，共 20 个 symbol 依次进入 Link 传输，表达为：P2.F0.S0, P2.F0.S1 …P2.F0.S19。
+\item Packet0 包括 2 个 Flits，共 40 个 symbol 依次进入 Link 传输，表达为：P0.\allowbreak{}F0.\allowbreak{}S0, P0.\allowbreak{}F0.\allowbreak{}S1 \ldots{}P0.\allowbreak{}F0.\allowbreak{}S19, P0.\allowbreak{}F1.\allowbreak{}S0, P0.\allowbreak{}F1.\allowbreak{}S1 \ldots{} P0.\allowbreak{}F1.\allowbreak{}S19。
+\item Packet1 包括 2 个 Flits，共 40 个 symbol 依次进入 Link 传输，表达为：P1.\allowbreak{}F0.\allowbreak{}S0, P1.\allowbreak{}F0.\allowbreak{}S1 \ldots{}P1.\allowbreak{}F0.\allowbreak{}S19, P1.\allowbreak{}F1.\allowbreak{}S0, P1.\allowbreak{}F1.\allowbreak{}S1 \ldots{} P1.\allowbreak{}F1.\allowbreak{}S19。
+\item Packet2 包括 1 个 Flit，共 20 个 symbol 依次进入 Link 传输，表达为：P2.\allowbreak{}F0.\allowbreak{}S0, P2.\allowbreak{}F0.\allowbreak{}S1 \ldots{}P2.\allowbreak{}F0.\allowbreak{}S19。
 \end{enumerate}
 
 \begin{center}
@@ -1048,9 +1044,9 @@ FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 N
 
 \paragraph{FEC 交织模式下 Symbol 分发}
 
-\textcolor{ubc0}{以 RS(128,120)为例，}从数据链路层来的数据以及 Null Block 以 8 比特为粒度从 S0 开始顺序分发到各 FEC 编码器，FEC 编码器附加校验符号 p7\textasciitilde{}p0（p7 是 MSB）后，各编码器将本 FEC 帧符号交织发送到各 Lane 上。
+\textcolor{ubc0}{以 RS(\allowbreak{}128,\allowbreak{}120)为例，}从数据链路层来的数据以及 Null Block 以 8 比特为粒度从 S0 开始顺序分发到各 FEC 编码器，FEC 编码器附加校验符号 p7\textasciitilde{}p0（p7 是 MSB）后，各编码器将本 FEC 帧符号交织发送到各 Lane 上。
 
-每个符号在 Lane 上的比特传输顺序见 3.2.5.1 节。
+每个符号在 Lane 上的比特传输顺序见 3.\allowbreak{}2.\allowbreak{}5.\allowbreak{}1 节。
 
 \begin{center}
 \vspace{2pt}
@@ -1072,12 +1068,12 @@ FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 N
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=405pt]{figures/ch03/p051_f0.png}
-\captionof{figure}{图3-19 RS(128,120) FEC 交织模式数据分发及成帧示意图}
+\captionof{figure}{图3-19 RS(\allowbreak{}128,\allowbreak{}120) FEC 交织模式数据分发及成帧示意图}
 \end{center}
 
 \paragraph{FEC 模式非交织模式下 Symbol 分发}
 
-\textcolor{ubc0}{以 RS(128,120)为例，}FEC 非交织模式分发规则如下图所示：
+\textcolor{ubc0}{以 RS(\allowbreak{}128,\allowbreak{}120)为例，}FEC 非交织模式分发规则如下图所示：
 
 \begin{center}
 \vspace{2pt}
@@ -1183,7 +1179,7 @@ UB 支持预编码功能用于消除突发信道下的错误传递。发送方�
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 在发送方向，输入Precoding 数据是Pn，输出数据是Tn，Tn-1 代表Precoding 前一个UI 的输出，Tn=(Pn-\allowbreak{}Tn-\allowbreak{}1)\allowbreak{}mod4, 如果前一个 UI 的数据不加扰，Tn-1 需要置为 2'b00。
-\item 在接收方向，输入Precoding 数据是Rn，输出数据是P'n，Rn-1 代表Precoding 前一个UI 的输出，P'n=(Rn+Rn-1)mod4, 如果前一个 UI 的数据不加扰，Rn-1 需要置为 2'b00。
+\item 在接收方向，输入Precoding 数据是Rn，输出数据是P'n，Rn-1 代表Precoding 前一个UI 的输出，P'n=(Rn+\allowbreak{}Rn-\allowbreak{}1)\allowbreak{}mod4, 如果前一个 UI 的数据不加扰，Rn-1 需要置为 2'b00。
 \end{itemize}
 
 仅对扰码的比特做 Precoding。
@@ -1224,10 +1220,7 @@ LTB 中的 Reserved bit 要求如下：
 \item LTB 的symbol0 \textasciitilde{} symbol11 参与CRC 计算且将CRC 结果填入LTB CRC[7:0]（symbol 12）和LTB CRC[15:8]（symbol 13）；CRC 多项式如下：
 \end{itemize}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=262pt]{figures/ch03/p056_f0.png}
-\end{center}
+\begin{center}x\textasciicircum{}16 + x\textasciicircum{}14 + x\textasciicircum{}12 + x\textasciicircum{}11 + x\textasciicircum{}8 + x\textasciicircum{}5 + x\textasciicircum{}4 + x\textasciicircum{}2 + 1\end{center}
 
 各种 LTB 的主要功能如下：
 
@@ -1259,13 +1252,13 @@ LTB 中的 Reserved bit 要求如下：
 \hline
  & Others: Reserved。 \\
 \hline
-1 & \textbf{Link\_ID} \\
+1 & \textbf{Link\allowbreak{}\_ID} \\
 \hline
  & \textbf{Bits [7:0]:} 0-254, NULL； \\
 \hline
  & NULL 值是8’hFF。 \\
 \hline
-2 & \textbf{Lane\_ID} \\
+2 & \textbf{Lane\allowbreak{}\_ID} \\
 \hline
  & \textbf{Bits [7:0]:} 0-7, NULL； \\
 \hline
@@ -1279,11 +1272,11 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 \textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-3 & \textbf{TLW (TX Link Width)}\newline{}\textbf{Bits [5:0]:}\newline{}6’b00\_0001: x1\newline{}6’b00\_0010: x2\newline{}6’b00\_0100: x4\newline{}6’b00\_1000: x8\newline{}Others: Reserved\newline{}Bits [7:6]: Reserved。 \\
+3 & \textbf{TLW (TX Link Width)}\newline{}\textbf{Bits [5:0]:}\newline{}6’b00\allowbreak{}\_0001: x1\newline{}6’b00\allowbreak{}\_0010: x2\newline{}6’b00\allowbreak{}\_0100: x4\newline{}6’b00\allowbreak{}\_1000: x8\newline{}Others: Reserved\newline{}Bits [7:6]: Reserved。 \\
 \hline
-4 & \textbf{RLW (RX Link Width)}\newline{}\textbf{Bits [5:0]:}\newline{}6’b00\_0001: x1\newline{}6’b00\_0010: x2\newline{}6’b00\_0100: x4\newline{}6’b00\_1000: x8\newline{}Others: Reserved\newline{}Bits [7:6]: Reserved。 \\
+4 & \textbf{RLW (RX Link Width)}\newline{}\textbf{Bits [5:0]:}\newline{}6’b00\allowbreak{}\_0001: x1\newline{}6’b00\allowbreak{}\_0010: x2\newline{}6’b00\allowbreak{}\_0100: x4\newline{}6’b00\allowbreak{}\_1000: x8\newline{}Others: Reserved\newline{}Bits [7:6]: Reserved。 \\
 \hline
-5 & \textbf{Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1}\newline{}每个比特值为1’b1 表示支持相应的速率等级，为1’b0 表示不支持相应的速率等级。\newline{}\textbf{Bit 0:} Data Rate 0 (PHY Mode-1：4.0 Gbps；PHY Mode-2：2.578125 Gbps)。\newline{}\textbf{Bit 1:} Data Rate 1 (Reserved)。\newline{}\textbf{Bit 2:} Data Rate 2 (PHY Mode-2：25.78125 Gbps)。\newline{}\textbf{Bit 3:} Data Rate 3 （PHY Mode-1：自定义速率1）。\newline{}\textbf{Bit 4:} Data Rate 4 (PHY Mode-2：53.125 Gbps)。\newline{}\textbf{Bit 5:} Data Rate 5（PHY Mode-1：自定义速率2）。\newline{}\textbf{Bit 6:} Data Rate 6 (Reserved)。\newline{}\textbf{Bit 7:} Data Rate 7 (PHY Mode-1：自定义速率3)。 \\
+5 & \textbf{Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1}\newline{}每个比特值为1’b1 表示支持相应的速率等级，为1’b0 表示不支持相应的速率等级。\newline{}\textbf{Bit 0:} Data Rate 0 (PHY Mode-1：4.0 Gbps；PHY Mode-2：2.\allowbreak{}578125 Gbps)。\newline{}\textbf{Bit 1:} Data Rate 1 (Reserved)。\newline{}\textbf{Bit 2:} Data Rate 2 (PHY Mode-2：25.\allowbreak{}78125 Gbps)。\newline{}\textbf{Bit 3:} Data Rate 3 （PHY Mode-1：自定义速率1）。\newline{}\textbf{Bit 4:} Data Rate 4 (PHY Mode-2：53.125 Gbps)。\newline{}\textbf{Bit 5:} Data Rate 5（PHY Mode-1：自定义速率2）。\newline{}\textbf{Bit 6:} Data Rate 6 (Reserved)。\newline{}\textbf{Bit 7:} Data Rate 7 (PHY Mode-1：自定义速率3)。 \\
 \hline
 6 & \textbf{Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2}\newline{}\textbf{Bit 0:} Data Rate 8 (PHY Mode-2：106.25 Gbps)。\newline{}\textcolor{ubc0}{\textbf{Bit 1:}}\textcolor{ubc0}{ Data Rate 9 (PHY Mode-1：自定义速率4（224.0 Gbps）)。}\newline{}\textcolor{ubc0}{\textbf{Bit 2:}}\textcolor{ubc0}{ Data Rate 10 (PHY Mode-1：256.0 Gbps；PHY Mode-2：212.5 Gbps)。}\newline{}Bits [7:\textcolor{ubc0}{13}]: Reserved。 \\
 \hline
@@ -1297,7 +1290,7 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 7 & \textbf{FEC\allowbreak{}\_Mode\allowbreak{}\_Support}\newline{}\textbf{Bit 0:} RS (128, 120, T=2)。\newline{}1’b0：不支持此FEC 模式；\newline{}1’b1：支持此FEC 模式。\newline{}\textbf{Bit 1:} RS (128, 120, T=4)。\newline{}1’b0：不支持此FEC 模式；\newline{}1’b1：支持此FEC 模式。\newline{}\textcolor{ubc0}{\textbf{Bit 2:}}\textcolor{ubc0}{ RS (256, 240, T=8)。}\newline{}\textcolor{ubc0}{1’b0：不支持此FEC 模式；}\newline{}\textcolor{ubc0}{1’b1：支持此FEC 模式。}\newline{}Bits [7:\textcolor{ubc0}{23}]: Reserved。 \\
 \hline
-8 & \textbf{Bit 0: Port\_Type}\newline{}1'b0: Secondary Port；\newline{}1'b1: Primary Port。\newline{}\textbf{Bits [7:1]: PortNego\allowbreak{}\_Random\allowbreak{}\_Value}\newline{}1-127, NULL；\newline{}NULL 值为0。 \\
+8 & \textbf{Bit 0: Port\allowbreak{}\_Type}\newline{}1'b0: Secondary Port；\newline{}1'b1: Primary Port。\newline{}\textbf{Bits [7:1]: PortNego\allowbreak{}\_Random\allowbreak{}\_Value}\newline{}1-127, NULL；\newline{}NULL 值为0。 \\
 \hline
 9 & Reserved \\
 \hline
@@ -1342,7 +1335,7 @@ LTB 中的 Reserved bit 要求如下：
 \hline
  & Others: Reserved \\
 \hline
-1 & \textbf{Link\_ID} \\
+1 & \textbf{Link\allowbreak{}\_ID} \\
 \hline
  & \textbf{Bits [7:0]:} 0-254, NULL \\
 \hline
@@ -1356,15 +1349,15 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 \textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-2 & \textbf{Lane\_ID}\newline{}\textbf{Bits [7:0]:} 0-7, NULL\newline{}NULL 值为8’hFF \\
+2 & \textbf{Lane\allowbreak{}\_ID}\newline{}\textbf{Bits [7:0]:} 0-7, NULL\newline{}NULL 值为8’hFF \\
 \hline
-3 & \textbf{TLW (TX Link Width)}\newline{}\textbf{Bits [5:0]:}\newline{}6’b00\_0001: x1\newline{}6’b00\_0010: x2\newline{}6’b00\_0100: x4\newline{}6’b00\_1000: x8\newline{}Others: Reserved\newline{}Bits [7:6]: Reserved \\
+3 & \textbf{TLW (TX Link Width)}\newline{}\textbf{Bits [5:0]:}\newline{}6’b00\allowbreak{}\_0001: x1\newline{}6’b00\allowbreak{}\_0010: x2\newline{}6’b00\allowbreak{}\_0100: x4\newline{}6’b00\allowbreak{}\_1000: x8\newline{}Others: Reserved\newline{}Bits [7:6]: Reserved \\
 \hline
-4 & \textbf{RLW (RX Link Width)}\newline{}\textbf{Bits [5:0]:}\newline{}6’b00\_0001: x1\newline{}6’b00\_0010: x2\newline{}6’b00\_0100: x4\newline{}6’b00\_1000: x8\newline{}Others: Reserved\newline{}Bits [7:6]: Reserved \\
+4 & \textbf{RLW (RX Link Width)}\newline{}\textbf{Bits [5:0]:}\newline{}6’b00\allowbreak{}\_0001: x1\newline{}6’b00\allowbreak{}\_0010: x2\newline{}6’b00\allowbreak{}\_0100: x4\newline{}6’b00\allowbreak{}\_1000: x8\newline{}Others: Reserved\newline{}Bits [7:6]: Reserved \\
 \hline
 5 & Reserved \\
 \hline
-6 & \textbf{EQ\allowbreak{}\_Mode\allowbreak{}\_Ctrl}\newline{}\textbf{Bits [1:0]: EQ\_Mode}\newline{}2'b00: Full\_EQ\newline{}2'b01: Only\allowbreak{}\_Highest\allowbreak{}\_Data\allowbreak{}\_Rate\allowbreak{}\_EQ\newline{}2'b10: Skip\_EQ\newline{}2'b11: Reserved\newline{}当变量LinkUp==0 且支持Data Rate 1 或者更高速率时，此域段用于Config 状态进\newline{}行均衡模式协商确定。\newline{}\textbf{Bits [4:2]: FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl}\newline{}3’b000: FEC Bypass\newline{}3’b001: RS\textcolor{ubc0}{（(}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2\textcolor{ubc0}{）)}\newline{}3’b010: RS\textcolor{ubc0}{（(}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4\textcolor{ubc0}{）)}\newline{}\textcolor{ubc0}{3’b011: RS（(256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8）)}\newline{}Others: Reserved\newline{}\textbf{Bit 5}：\textbf{FEC\allowbreak{}\_Interleave\allowbreak{}\_Ctrl}\newline{}1’b1: Enable FEC Interleave\newline{}1’b0: Disable FEC Interleave\newline{}Bits [7:6]: Reserved \\
+6 & \textbf{EQ\allowbreak{}\_Mode\allowbreak{}\_Ctrl}\newline{}\textbf{Bits [1:0]: EQ\allowbreak{}\_Mode}\newline{}2'b00: Full\allowbreak{}\_EQ\newline{}2'b01: Only\allowbreak{}\_Highest\allowbreak{}\_Data\allowbreak{}\_Rate\allowbreak{}\_EQ\newline{}2'b10: Skip\allowbreak{}\_EQ\newline{}2'b11: Reserved\newline{}当变量LinkUp==0 且支持Data Rate 1 或者更高速率时，此域段用于Config 状态进\newline{}行均衡模式协商确定。\newline{}\textbf{Bits [4:2]: FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl}\newline{}3’b000: FEC Bypass\newline{}3’b001: RS\textcolor{ubc0}{（(}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2\textcolor{ubc0}{）)}\newline{}3’b010: RS\textcolor{ubc0}{（(}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4\textcolor{ubc0}{）)}\newline{}\textcolor{ubc0}{3’b011: RS（(256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8）)}\newline{}Others: Reserved\newline{}\textbf{Bit 5}：\textbf{FEC\allowbreak{}\_Interleave\allowbreak{}\_Ctrl}\newline{}1’b1: Enable FEC Interleave\newline{}1’b0: Disable FEC Interleave\newline{}Bits [7:6]: Reserved \\
 \hline
 \end{tabular}
 \end{center}
@@ -1429,13 +1422,13 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 \textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-2 & \textbf{EQ\_Ctrl1}\newline{}\textbf{Bits [5:0]:}\newline{}当RLTB.Type == Retrain.\allowbreak{}EQ\allowbreak{}\_Initial 时，该域段为：\newline{}\textbf{Local\_HS}：在Retrain.\allowbreak{}Confirm 状态中用于下一个速率的Local\_HS 值。\newline{}否则，该域段为：\newline{}\textbf{Post-\allowbreak{}Cursor}：当前速率下的Post-\allowbreak{}Cursor 系数值。\newline{}Bits [7:6]: Reserved \\
+2 & \textbf{EQ\allowbreak{}\_Ctrl1}\newline{}\textbf{Bits [5:0]:}\newline{}当RLTB.\allowbreak{}Type == Retrain.\allowbreak{}EQ\allowbreak{}\_Initial 时，该域段为：\newline{}\textbf{Local\allowbreak{}\_HS}：在Retrain.\allowbreak{}Confirm 状态中用于下一个速率的Local\allowbreak{}\_HS 值。\newline{}否则，该域段为：\newline{}\textbf{Post-\allowbreak{}Cursor}：当前速率下的Post-\allowbreak{}Cursor 系数值。\newline{}Bits [7:6]: Reserved \\
 \hline
-3 & \textbf{EQ\_Ctrl2}\newline{}当RLTB.Type == Retrain.\allowbreak{}EQ\allowbreak{}\_Initial 时：\newline{}\textbf{Bits [5:0]: Local\_LS}\newline{}在Retrain.\allowbreak{}Confirm 状态中传递用于下一个速率的Local\_LS 值。\newline{}Bits [7:6]: Reserved\newline{}否则:\newline{}如果当前速率的调制模式是NRZ：\newline{}\textbf{Bits [5:0]: Pre-Cursor} 当前速率下的Pre-Cursor 系数值。\newline{}Bits [7:6]: Reserved\newline{}如果当前速率的调制模式是PAM4：\newline{}\textbf{Bits [3:0]: Second\allowbreak{}\_Pre-\allowbreak{}Cursor} 当前速率下的Second\allowbreak{}\_Pre-\allowbreak{}Cursor 系数值。\newline{}\textbf{Bits [7:4]: Third\allowbreak{}\_Pre-\allowbreak{}Cursor} 当前速率下的Third\allowbreak{}\_Pre-\allowbreak{}Cursor 系数值。 \\
+3 & \textbf{EQ\allowbreak{}\_Ctrl2}\newline{}当RLTB.\allowbreak{}Type == Retrain.\allowbreak{}EQ\allowbreak{}\_Initial 时：\newline{}\textbf{Bits [5:0]: Local\allowbreak{}\_LS}\newline{}在Retrain.\allowbreak{}Confirm 状态中传递用于下一个速率的Local\allowbreak{}\_LS 值。\newline{}Bits [7:6]: Reserved\newline{}否则:\newline{}如果当前速率的调制模式是NRZ：\newline{}\textbf{Bits [5:0]: Pre-\allowbreak{}Cursor} 当前速率下的Pre-\allowbreak{}Cursor 系数值。\newline{}Bits [7:6]: Reserved\newline{}如果当前速率的调制模式是PAM4：\newline{}\textbf{Bits [3:0]: Second\allowbreak{}\_Pre-\allowbreak{}Cursor} 当前速率下的Second\allowbreak{}\_Pre-\allowbreak{}Cursor 系数值。\newline{}\textbf{Bits [7:4]: Third\allowbreak{}\_Pre-\allowbreak{}Cursor} 当前速率下的Third\allowbreak{}\_Pre-\allowbreak{}Cursor 系数值。 \\
 \hline
-4 & \textbf{EQ\_Ctrl3}\newline{}当RLTB.Type == Retrain.\allowbreak{}EQ\allowbreak{}\_Initial 时：\newline{}\textbf{Bits [3:0]: Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset}\newline{}Bits [7:4]: Reserved\newline{}否则：\newline{}\textbf{Bits [7:0]: Cursor} 当前速率下的Cursor 系数值。 \\
+4 & \textbf{EQ\allowbreak{}\_Ctrl3}\newline{}当RLTB.\allowbreak{}Type == Retrain.\allowbreak{}EQ\allowbreak{}\_Initial 时：\newline{}\textbf{Bits [3:0]: Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset}\newline{}Bits [7:4]: Reserved\newline{}否则：\newline{}\textbf{Bits [7:0]: Cursor} 当前速率下的Cursor 系数值。 \\
 \hline
-5 & \textbf{Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1}\newline{}每个比特值为1’b1 表示支持相应的速率等级，为1’b0 表示不支持相应的速率等级。\newline{}\textbf{Bit 0:} Data Rate 0 (PHY Mode-1：4.0 Gbps；PHY Mode-2：2.578125 Gbps)\newline{}\textbf{Bit 1:} Data Rate 1 (Reserved)\newline{}\textbf{Bit 2:} Data Rate 2 (PHY Mode-2：25.78125 Gbps)\newline{}\textbf{Bit 3:} Data Rate 3 (PHY Mode-1：自定义速率1)\newline{}\textbf{Bit 4:} Data Rate 4 (PHY Mode-2：53.125 Gbps)\newline{}\textbf{Bit 5:} Data Rate 5 (PHY Mode-1：自定义速率2)\newline{}\textbf{Bit 6:} Data Rate 6 (Reserved)\newline{}\textbf{Bit 7:} Data Rate 7 (PHY Mode-1：自定义速率3) \\
+5 & \textbf{Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1}\newline{}每个比特值为1’b1 表示支持相应的速率等级，为1’b0 表示不支持相应的速率等级。\newline{}\textbf{Bit 0:} Data Rate 0 (PHY Mode-1：4.0 Gbps；PHY Mode-2：2.\allowbreak{}578125 Gbps)\newline{}\textbf{Bit 1:} Data Rate 1 (Reserved)\newline{}\textbf{Bit 2:} Data Rate 2 (PHY Mode-2：25.\allowbreak{}78125 Gbps)\newline{}\textbf{Bit 3:} Data Rate 3 (PHY Mode-1：自定义速率1)\newline{}\textbf{Bit 4:} Data Rate 4 (PHY Mode-2：53.125 Gbps)\newline{}\textbf{Bit 5:} Data Rate 5 (PHY Mode-1：自定义速率2)\newline{}\textbf{Bit 6:} Data Rate 6 (Reserved)\newline{}\textbf{Bit 7:} Data Rate 7 (PHY Mode-1：自定义速率3) \\
 \hline
 \end{tabular}
 \end{center}
@@ -1451,7 +1444,7 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 8 & Bits [7:0]: Reserved \\
 \hline
-9 & \textbf{Link\_Ctrl}\newline{}Bits [6:0]: Reserved\newline{}\textbf{Bit 7: Equalization\allowbreak{}\_Redo\allowbreak{}\_Request}\newline{}1’b0：无重做均衡请求；\newline{}1’b1：有重做均衡请求。 \\
+9 & \textbf{Link\allowbreak{}\_Ctrl}\newline{}Bits [6:0]: Reserved\newline{}\textbf{Bit 7: Equalization\allowbreak{}\_Redo\allowbreak{}\_Request}\newline{}1’b0：无重做均衡请求；\newline{}1’b1：有重做均衡请求。 \\
 \hline
 \end{tabular}
 \end{center}
@@ -1492,7 +1485,7 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 1 & Bits [4:0]: Reserved \\
 \hline
- & \textbf{Bit 5: EQ\_Reject} \\
+ & \textbf{Bit 5: EQ\allowbreak{}\_Reject} \\
 \hline
  & 1’b0: 接受； \\
 \hline
@@ -1508,13 +1501,13 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 \textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-2 & \textbf{EQ\_Ctrl1}\newline{}\textbf{Bits [1:0]: Current\allowbreak{}\_EQ\allowbreak{}\_Phase}\newline{}2’b00: Coarsetune\allowbreak{}\_Active\newline{}2’b01: Coarsetune\allowbreak{}\_Confirm\newline{}2’b10: Secondary Port: EQ.\allowbreak{}Active/\allowbreak{}Primary Port: EQ.Passive\newline{}2’b11: Secondary Port: EQ.\allowbreak{}Passive/\allowbreak{}Primary Port: EQ.Active\newline{}Bit 2: Reserved\newline{}\textbf{Bit 3: Preset\allowbreak{}\_Mode\allowbreak{}\_En}\newline{}1’b0: 不使用Preset 方式；\newline{}1’b1: 使用Preset 方式。\newline{}\textbf{Bits [7:4]: TX\_Preset} \\
+2 & \textbf{EQ\allowbreak{}\_Ctrl1}\newline{}\textbf{Bits [1:0]: Current\allowbreak{}\_EQ\allowbreak{}\_Phase}\newline{}2’b00: Coarsetune\allowbreak{}\_Active\newline{}2’b01: Coarsetune\allowbreak{}\_Confirm\newline{}2’b10: Secondary Port: EQ.\allowbreak{}Active/\allowbreak{}Primary Port: EQ.\allowbreak{}Passive\newline{}2’b11: Secondary Port: EQ.\allowbreak{}Passive/\allowbreak{}Primary Port: EQ.\allowbreak{}Active\newline{}Bit 2: Reserved\newline{}\textbf{Bit 3: Preset\allowbreak{}\_Mode\allowbreak{}\_En}\newline{}1’b0: 不使用Preset 方式；\newline{}1’b1: 使用Preset 方式。\newline{}\textbf{Bits [7:4]: TX\allowbreak{}\_Preset} \\
 \hline
-3 & \textbf{EQ\_Ctrl2}\newline{}仅当Preset\allowbreak{}\_Mode\allowbreak{}\_En==0 时有效。\newline{}如果当前速率的调制模式是NRZ：\newline{}\textbf{Bits [5:0]: Pre-Cursor} 当前速率下的Pre-Cursor 系数值。\newline{}Bits [7:6]: Reserved。\newline{}如果当前速率的调制模式是PAM4：\newline{}\textbf{Bits [3:0]: Second\allowbreak{}\_Pre-\allowbreak{}Cursor} 当前速率下的Second\allowbreak{}\_Pre-\allowbreak{}Cursor 系数值。\newline{}\textbf{Bits [7:4]: Third\allowbreak{}\_Pre-\allowbreak{}Cursor} 当前速率下的Third\allowbreak{}\_Pre-\allowbreak{}Cursor 系数值。 \\
+3 & \textbf{EQ\allowbreak{}\_Ctrl2}\newline{}仅当Preset\allowbreak{}\_Mode\allowbreak{}\_En==0 时有效。\newline{}如果当前速率的调制模式是NRZ：\newline{}\textbf{Bits [5:0]: Pre-\allowbreak{}Cursor} 当前速率下的Pre-\allowbreak{}Cursor 系数值。\newline{}Bits [7:6]: Reserved。\newline{}如果当前速率的调制模式是PAM4：\newline{}\textbf{Bits [3:0]: Second\allowbreak{}\_Pre-\allowbreak{}Cursor} 当前速率下的Second\allowbreak{}\_Pre-\allowbreak{}Cursor 系数值。\newline{}\textbf{Bits [7:4]: Third\allowbreak{}\_Pre-\allowbreak{}Cursor} 当前速率下的Third\allowbreak{}\_Pre-\allowbreak{}Cursor 系数值。 \\
 \hline
-4 & \textbf{EQ\_Ctrl3}\newline{}仅当Preset\allowbreak{}\_Mode\allowbreak{}\_En==0 时有效。\newline{}\textbf{Bits [5:0]: Post-\allowbreak{}Cursor} 当前速率下的Post-\allowbreak{}Cursor 系数值。\newline{}Bits [7:6]: Reserved。 \\
+4 & \textbf{EQ\allowbreak{}\_Ctrl3}\newline{}仅当Preset\allowbreak{}\_Mode\allowbreak{}\_En==0 时有效。\newline{}\textbf{Bits [5:0]: Post-\allowbreak{}Cursor} 当前速率下的Post-\allowbreak{}Cursor 系数值。\newline{}Bits [7:6]: Reserved。 \\
 \hline
-5 & \textbf{EQ\_Ctrl4}\newline{}仅当Preset\allowbreak{}\_Mode\allowbreak{}\_En==0 时有效。\newline{}\textbf{Bits [7:0]: Cursor} 当前速率下的Cursor 系数值。 \\
+5 & \textbf{EQ\allowbreak{}\_Ctrl4}\newline{}仅当Preset\allowbreak{}\_Mode\allowbreak{}\_En==0 时有效。\newline{}\textbf{Bits [7:0]: Cursor} 当前速率下的Cursor 系数值。 \\
 \hline
 6 & 如果当前速率的调制模式是PAM4：\newline{}Bits [5:0]:\textbf{ First\allowbreak{}\_Pre-\allowbreak{}Cursor} 当前速率下的First\allowbreak{}\_Pre-\allowbreak{}Cursor 系数值。\newline{}Bits [7:6]: Reserved。\newline{}否则：\newline{}Bits [7:0]: Reserved。 \\
 \hline
@@ -1549,7 +1542,7 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 
 速率小于或等于 4.0 Gbps 时包括 1 个 EEIB；
 
-速率为 25.78125 Gbps 时包括 2 个 EEIB；
+速率为 25.\allowbreak{}78125 Gbps 时包括 2 个 EEIB；
 
 速率为 53.125 Gbps 时包括 4 个 EEIB；
 
@@ -1574,8 +1567,8 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-18 25.78125 Gbps 的 EEIB 序列（NRZ）\end{center}%
-\addcontentsline{lot}{table}{表3-18 25.78125 Gbps 的 EEIB 序列（NRZ）}
+\begin{center}\small 表3-18 25.\allowbreak{}78125 Gbps 的 EEIB 序列（NRZ）\end{center}%
+\addcontentsline{lot}{table}{表3-18 25.\allowbreak{}78125 Gbps 的 EEIB 序列（NRZ）}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{159pt}|c|>{\raggedright\arraybackslash}p{259pt}@{}|}
@@ -1694,10 +1687,7 @@ UB 也支持两个具有不同的 TX 和 RX Lane 数量的 Port 来建立不对�
 
 链路宽度可以通过链路管理状态机来改变，状态流程跳变如下：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=350pt]{figures/ch03/p068_f1.png}
-\end{center}
+Link\allowbreak{}\_Active->Retrain->Discovery->Config->Send\allowbreak{}\_NullBlock->Link\allowbreak{}\_Active
 
 在这种方法中 Link 跳进了训练状态从而会中断业务数据，这种途径通常在链路异常需要重新协商链路宽度时使用。
 
@@ -1727,7 +1717,7 @@ QDLWS 流程如下：
 
 PortA 发起降 Lane 请求，请求本端 TX 宽度从 x4 切换到 x2。
 
-\textbf{1.A}：PortA 的数据链路层发送动态升降 Lane 的数据链路层控制块 LM Block（见 4.3.3.7 节），LM Block的 CMD.\allowbreak{}Byte0.\allowbreak{}Bit0 = 1’b1（Change TLW request），CMD.\allowbreak{}Byte2.\allowbreak{}Bits[\allowbreak{}5:0] = 6’b000010（TX Link Width = x2），向 PortB 发起降 TX Lane 到 x2 的请求。
+\textbf{1.A}：PortA 的数据链路层发送动态升降 Lane 的数据链路层控制块 LM Block（见 4.\allowbreak{}3.\allowbreak{}3.\allowbreak{}7 节），LM Block的 CMD.\allowbreak{}Byte0.\allowbreak{}Bit0 = 1’b1（Change TLW request），CMD.\allowbreak{}Byte2.\allowbreak{}Bits[\allowbreak{}5:0] = 6’b000010（TX Link Width = x2），向 PortB 发起降 TX Lane 到 x2 的请求。
 
 \textbf{2.B}：PortB 的数据链路层收到 PortA 发送的 LM Block，解析各个域段，确认当前可以进行降 Lane动作，则向 PortA 发送响应 LM Block，LM Block 的 CMD.\allowbreak{}Byte1.\allowbreak{}Bit0 = 1’b1（Change TLW request RSP = ACK），CMD.\allowbreak{}Byte3.\allowbreak{}Bits[\allowbreak{}5:0] = 6’b000010（RX Link Width = x2），确认接受 PortA 的降 Lane 请求。
 
@@ -1761,7 +1751,7 @@ PortA 发起升 Lane 请求，请求本端 TX 宽度从 x2 切换到 x4。
 
 若 PortA 接收到的 LM Block 里 PortB 返回的是 NAK，流程结束。
 
-\textbf{4.A}：PortA 的数据链路层指示本端物理层发起升 Lane 过程，物理层在 Lane0-\allowbreak{}Lane1 上继续发送当前数据，同时指示物理层的 Lane2-\allowbreak{}Lane3 退出电气空闲状态，开启发送电路。Lane2-\allowbreak{}Lane3 完成电气空闲退出后，即开始连续不断的发送 RLTB 码流，除了 RLTB.Type == Retrain.\allowbreak{}LP1\allowbreak{}\_PHY\allowbreak{}\_Up 之外，RLTB的其它域段值和 Retrain.\allowbreak{}Active 状态中 RLTB 域段值一样（非切速，非 EQ request）。在发送 RLTB 前，需将 AMCTL 插入周期协商切换为短周期，其周期值可以配置，默认值为 6656 个 symbol 插入一次(配置值需保证一个连续的 RLTB 不被打断)。在升 Lane 期间，发送数据的 Lane 和发送 RLTB 的 Lane，需按配置的短周期定期插入 AMCTL。
+\textbf{4.A}：PortA 的数据链路层指示本端物理层发起升 Lane 过程，物理层在 Lane0-\allowbreak{}Lane1 上继续发送当前数据，同时指示物理层的 Lane2-\allowbreak{}Lane3 退出电气空闲状态，开启发送电路。Lane2-\allowbreak{}Lane3 完成电气空闲退出后，即开始连续不断的发送 RLTB 码流，除了 RLTB.\allowbreak{}Type == Retrain.\allowbreak{}LP1\allowbreak{}\_PHY\allowbreak{}\_Up 之外，RLTB的其它域段值和 Retrain.\allowbreak{}Active 状态中 RLTB 域段值一样（非切速，非 EQ request）。在发送 RLTB 前，需将 AMCTL 插入周期协商切换为短周期，其周期值可以配置，默认值为 6656 个 symbol 插入一次(配置值需保证一个连续的 RLTB 不被打断)。在升 Lane 期间，发送数据的 Lane 和发送 RLTB 的 Lane，需按配置的短周期定期插入 AMCTL。
 
 \textbf{4.B}：PortB 接收端在 Lane2-\allowbreak{}Lane3 上持续检测 RLTB 码流，并校验 RLTB 的 CRC 是否正确，如果可以收到连续 8 个 CRC 正确的 RLTB，则数据链路层向对端发送 LM Block，指示 PortB 当前 Lane2-\allowbreak{}Lane3已经可以正常工作；如果超过一定的时间 T0(T0==2ms)仍然无法收到连续 8 个 CRC 正确的 RLTB，则控制物理层启动 RX 自适应，调节 RX 的参数，并持续检测 RLTB，如果超过 T1(T1==22ms)时间仍然无法收到，则此次升 Lane 失败，流程结束。
 
@@ -1792,7 +1782,7 @@ UB 支持在 Link\allowbreak{}\_Active 状态快速降 Lane，降 Lane 过程通
 \captionof{figure}{图3-26 Link\allowbreak{}\_Active 下快速降 Lane 流程图}
 \end{center}
 
-步骤 1 PortB 接收侧周期性检测各 Lane 是否收到 AMCTL ，如果部分 Lane( 非 Lane0) 连续 N 次(0<N<255，用户自定义配置，默认为 3)无法正确检测到 AMCTL，则触发快速降 Lane 流程。
+步骤 1 PortB 接收侧周期性检测各 Lane 是否收到 AMCTL ，如果部分 Lane( 非 Lane0) 连续 N 次(0<\allowbreak{}N<\allowbreak{}255，用户自定义配置，默认为 3)无法正确检测到 AMCTL，则触发快速降 Lane 流程。
 
 步骤 2 PortB 在所有激活的 Lane 上使用 AMCTL 向对端发起快速降 Lane 流程，AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 置为 Remote TX Link Width Switch Indicator，AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 置为目标 Link Width。
 
@@ -1844,22 +1834,22 @@ TX 边每条 Lane 上发送的 AMCTL 不翻转，如果对端 RX 检测到某条
 
 有些情况下为了板级布线方便，两个 Port 之间的 Lane 连接顺序可以被翻转。比如对于一个 x4 Link，PortA 的 TX0，TX1，TX2，TX3 连接到 PortB 的 RX3，RX2，RX1，RX0；PortA 的 RX0，RX1，RX2，RX3 连接到 PortB 的 TX3，TX2，TX1，TX0。
 
-Port 在 Probe\textcolor{ubc0}{ 或者 Discovery} 状态期间检测及调整 Lane0 的位置。详情见 3.4.3.2\textcolor{ubc0}{ 及 3.4.3.4} 节。
+Port 在 Probe\textcolor{ubc0}{ 或者 Discovery} 状态期间检测及调整 Lane0 的位置。详情见 3.\allowbreak{}4.\allowbreak{}3.\allowbreak{}2\textcolor{ubc0}{ 及 3.\allowbreak{}4.\allowbreak{}3.\allowbreak{}4} 节。
 
 Primary Port 和 Secondary Port 都应支持 Lane 顺序翻转特性。
 
 \subsubsection{FEC 模式/CRC 模式切换}
 
-Port 在 Link\allowbreak{}\_Active 状态允许测量 Pre-FEC BER 并通过进入 Retrain 状态进行 FEC\&CRC 模式协商和切换，Port 可以选择使用一种匹配当前 Pre-FEC BER 相应水平的 FEC 模式和 CRC 模式。
+Port 在 Link\allowbreak{}\_Active 状态允许测量 Pre-\allowbreak{}FEC BER 并通过进入 Retrain 状态进行 FEC\&CRC 模式协商和切换，Port 可以选择使用一种匹配当前 Pre-\allowbreak{}FEC BER 相应水平的 FEC 模式和 CRC 模式。
 
-如果某个 Port 检测到当前 FEC/CRC 模式和当前 BER 不匹配，希望切换到一个匹配的模式，它可以发起 FEC/CRC 模式切换请求。对端 Port 可以根据自己的测量和判断决定接受切换请求或者拒绝请求。
+如果某个 Port 检测到当前 FEC/\allowbreak{}CRC 模式和当前 BER 不匹配，希望切换到一个匹配的模式，它可以发起 FEC/\allowbreak{}CRC 模式切换请求。对端 Port 可以根据自己的测量和判断决定接受切换请求或者拒绝请求。
 
 FEC 模式和 CRC 模式切换参考流程见下图：
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=413pt]{figures/ch03/p074_f0.png}
-\captionof{figure}{图3-27 FEC/CRC 模式切换协商流程图}
+\captionof{figure}{图3-27 FEC/\allowbreak{}CRC 模式切换协商流程图}
 \end{center}
 
 注 1：Port 允许只切换 FEC 模式，CRC 模式或者同时切换 FEC 及 CRC 模式。
@@ -1868,7 +1858,7 @@ FEC 模式和 CRC 模式切换参考流程见下图：
 
 注 3：Port 使用携带在 RLTB 中的 FEC 模式/CRC 模式域段进行切换协商。
 
-注 4：软件允许通过更改配置空间中 PHY Link Control 6,7,8,9 寄存器中相应速率下的 FEC 模式/CRC 模式，然后写PHY Control 1 寄存器中的 Retrain Link 比特来进行 FEC/CRC 模式切换。在进入 Retrain 状态之后的流程和上图相同。
+注 4：软件允许通过更改配置空间中 PHY Link Control 6,\allowbreak{}7,\allowbreak{}8,\allowbreak{}9 寄存器中相应速率下的 FEC 模式/CRC 模式，然后写PHY Control 1 寄存器中的 Retrain Link 比特来进行 FEC/\allowbreak{}CRC 模式切换。在进入 Retrain 状态之后的流程和上图相同。
 
 \subsubsection{链路均衡}
 
@@ -1880,19 +1870,19 @@ FEC 模式和 CRC 模式切换参考流程见下图：
 
 UB 支持如下均衡模式，均衡模式在 Config 状态期间协商。
 
-\textbf{Skip\_EQ} 模式：
+\textbf{Skip\allowbreak{}\_EQ} 模式：
 
 在此模式链路从初始速率直接切换到两端所支持的最高速率，链路管理状态机不会在任何速率执行均衡过程。此模式用于以前执行过 EQ 过程的 Link，两端存储有协商好的均衡参数，节省链路训练时间。
 
 \textbf{Only\allowbreak{}\_Highest\allowbreak{}\_Data\allowbreak{}\_Rate\allowbreak{}\_EQ} 模式：
 
-在此模式链路从初始速率直接切换到两端所支持的最高速率，并且只在此最高速率上执行均衡过程。例如两端支持的速率为 2.578125，25.78125，53.125，106.25 Gbps，LMSM 将直接从 2.578125 Gbps切换到 106.25 Gbps，并在 106.25 Gbps 速率上执行均衡过程。
+在此模式链路从初始速率直接切换到两端所支持的最高速率，并且只在此最高速率上执行均衡过程。例如两端支持的速率为 2.\allowbreak{}578125，25.\allowbreak{}78125，53.125，106.25 Gbps，LMSM 将直接从 2.\allowbreak{}578125 Gbps切换到 106.25 Gbps，并在 106.25 Gbps 速率上执行均衡过程。
 
-\textbf{Full\_EQ} 模式：
+\textbf{Full\allowbreak{}\_EQ} 模式：
 
-在此模式链路应逐级切换直到两端所支持的最高速率，并在每一个 Data Rate 1（包含）以上速率执行均衡过程。例如两端共同支持的速率是 2.578125，25.78125，53.125，106.25 Gbps，则速率逐级从2.578125 -> 25.78125 -> 53.125 -> 106.25 Gbps 跳变，并在 25.78125，53.125，106.25 Gbps 速率上执行均衡过程。
+在此模式链路应逐级切换直到两端所支持的最高速率，并在每一个 Data Rate 1（包含）以上速率执行均衡过程。例如两端共同支持的速率是 2.\allowbreak{}578125，25.\allowbreak{}78125，53.125，106.25 Gbps，则速率逐级从2.\allowbreak{}578125 -> 25.\allowbreak{}78125 -> 53.125 -> 106.25 Gbps 跳变，并在 25.\allowbreak{}78125，53.125，106.25 Gbps 速率上执行均衡过程。
 
-Link 处于光链路模式时仅支持 Skip\_EQ 模式，且均衡模式在链路训练开始之前配置好。
+Link 处于光链路模式时仅支持 Skip\allowbreak{}\_EQ 模式，且均衡模式在链路训练开始之前配置好。
 
 如果是不对称链路，TX 可以使用固定均衡参数，接收端在 Equalization 状态执行均衡参数适配过程。
 
@@ -1914,10 +1904,10 @@ Link 处于光链路模式时仅支持 Skip\_EQ 模式，且均衡模式在链�
 
 UB LMSM 状态说明如下。
 
-\subsubsection{Link\_Idle}
+\subsubsection{Link\allowbreak{}\_Idle}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 退出复位后LMSM 进入Link\_Idle 状态，在此状态全部的TX Lanes 处于电气空闲状态。
+\item 退出复位后LMSM 进入Link\allowbreak{}\_Idle 状态，在此状态全部的TX Lanes 处于电气空闲状态。
 \item LMSM 在此状态依据两个Port 之间的连接类型来决定是否bypass Probe 状态：− AC 耦合模式：TX 发出检测脉冲，通过 RC 电路（resistor-\allowbreak{}capacitor circuit）来检测对端接收
 \end{itemize}
 
@@ -1929,7 +1919,7 @@ UB LMSM 状态说明如下。
 \item 在此状态变量初始化如下：光链路模式下变量 over\allowbreak{}\_fibre\allowbreak{}\_optical\allowbreak{}\_enable 置为 1；其它情况下置为 0。光链路模式下或者链路不支持速率切换时，变量 fix\allowbreak{}\_data\allowbreak{}\_rate\allowbreak{}\_mode 置为 1；否则置为 0。固定速率模式下变量 bypass\allowbreak{}\_equalization 置为 1 ；其它情况下置为 0 。当变量bypass\allowbreak{}\_equalization 为 1 时，LMSM 不应经过 Equalization 状态。光链路模式下，或者无法或不需要支持 Probe 时，变量 bypass\allowbreak{}\_Probe 置为 1；其它情况下置为 0。当变量 bypass\allowbreak{}\_Probe 为 1 时，LMSM 不应经过 Probe 状态。变量 Tx\_M 等于寄存器 PHY Link Control 1 中 Target TX Link Width 域段的值。变量 Rx\_N 等于寄存器 PHY Link Control 1 中 Target RX Link Width 域段的值。注：在 PHY Mode-2 时，Tx\_M 等于Rx\_N。变量 LinkUp = 0；
 \end{itemize}
 
-变量 LinkReady = 0；变量 change\allowbreak{}\_speed = 0；变量 start\allowbreak{}\_eq\allowbreak{}\_init = 0;变量 symmetry\allowbreak{}\_link = 0；变量 Retrain\allowbreak{}\_num = 0；当不使用 Skip\_EQ 模式时（即需要执行 EQ 协商过程），变量 eq\allowbreak{}\_complete\allowbreak{}\_data\allowbreak{}\_rate1 - eq\allowbreak{}\_complete\allowbreak{}\_data\allowbreak{}\_ratex 复位为 0；变量 rx\allowbreak{}\_lane0\allowbreak{}\_id = 0；变量 tx\allowbreak{}\_lane0\allowbreak{}\_id = 0；准备激活的 TX Lane 编号是：Lane Tx\_0 到 Lane Tx\_M-1；准备激活的 RX Lane 编号是：Lane Rx\_0 到 Lane Rx\_N-1；
+变量 LinkReady = 0；变量 change\allowbreak{}\_speed = 0；变量 start\allowbreak{}\_eq\allowbreak{}\_init = 0;变量 symmetry\allowbreak{}\_link = 0；变量 Retrain\allowbreak{}\_num = 0；当不使用 Skip\allowbreak{}\_EQ 模式时（即需要执行 EQ 协商过程），变量 eq\allowbreak{}\_complete\allowbreak{}\_data\allowbreak{}\_rate1 - eq\allowbreak{}\_complete\allowbreak{}\_data\allowbreak{}\_ratex 复位为 0；变量 rx\allowbreak{}\_lane0\allowbreak{}\_id = 0；变量 tx\allowbreak{}\_lane0\allowbreak{}\_id = 0；准备激活的 TX Lane 编号是：Lane Tx\_0 到 Lane Tx\_M-1；准备激活的 RX Lane 编号是：Lane Rx\_0 到 Lane Rx\_N-1；
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 如果变量bypass\allowbreak{}\_Probe == 0 且PHY ready 且上层指示进入，则下一个状态是：Probe。
@@ -1943,12 +1933,12 @@ Probe 状态的目的是探测每条 Lane 对端的接收器是否存在，确�
 
 Probe 的子状态描述如下：
 
-\paragraph{Probe.Wait}
+\paragraph{Probe.\allowbreak{}Wait}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 所有准备激活的TX Lane 均处于电气空闲状态。
 \item 所有准备激活的RX Lane 打开对地端接电阻。
-\item 链路训练的起始速率是Data Rate 0。如果进入Probe.Wait 时的速率不是Data Rate 0，LMSM应该保持在此子状态至少 1ms，并在此期间改变速率到 Data Rate 0。
+\item 链路训练的起始速率是Data Rate 0。如果进入Probe.\allowbreak{}Wait 时的速率不是Data Rate 0，LMSM应该保持在此子状态至少 1ms，并在此期间改变速率到 Data Rate 0。
 \item 如果满足下面任一条件，则下一个状态是Probe.\allowbreak{}Confirm：− 在任何准备激活的 RX Lane 上面检测到电气空闲退出。− 12ms 超时。
 \end{itemize}
 
@@ -1957,19 +1947,19 @@ Probe 的子状态描述如下：
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 进入此状态后，TX 开始在所有准备激活的TX Lane 上发送检测脉冲（在正极和负极上都要发送），以检测对端接收侧是否有端接电阻存在。检测结果可用于决定是否做 Lane reversal。
 \item 如果在全部准备激活的TX Lane 上检测到了对端端接，则下一状态是Discovery。
-\item 如果在任何准备激活的TX Lane 上都没有检测到对端端接，则下一状态是Probe.Wait。
+\item 如果在任何准备激活的TX Lane 上都没有检测到对端端接，则下一状态是Probe.\allowbreak{}Wait。
 \item 如果至少一条，但不是全部准备激活的TX Lane 上检测到了对端端接，做以下动作：− 等 12ms；− 在全部准备激活的 TX Lane 上再发送一遍检测脉冲。
 \begin{itemize}
 \item 如果检测结果和第一次一样，做完以下动作后，跳入下一状态Discovery：− 如果 Lane0 上面没有检测到端接，则根据检测结果进行 Lane reversal，依据 TX Link
 \end{itemize}
 \end{itemize}
 
-宽度，将 Lane0 翻转到 Lane1/3/7。
+宽度，将 Lane0 翻转到 Lane1/\allowbreak{}3/\allowbreak{}7。
 
 − 根据最终检测结果更新变量 Tx\_M 值留待后用。例如：如果检测到了 Lane1 \textasciitilde{} Lane7 有端接，则 Lane0 翻转到 Lane7，更新 Tx\_M 值为 x4；
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 否则，下一状态是Probe.Wait。
+\item 否则，下一状态是Probe.\allowbreak{}Wait。
 \item 激活的TX Lane 编号是Lane Tx\_0 到Lane Tx\_M-1。
 \item 依据当前Lane0 的位置更新变量rx\allowbreak{}\_lane0\allowbreak{}\_id 和tx\allowbreak{}\_lane0\allowbreak{}\_id。
 \end{itemize}
@@ -1979,20 +1969,13 @@ Probe 的子状态描述如下：
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 进入该状态后，链路两端退出电气空闲状态，开始发送DLTB 和AMCTL with EDF。
 \item 接收端检测AMCTL 以进行symbol lock；如果需要，RX 应该在所有准备激活的RX Lane 上执行 RX 均衡参数适配。
-\item 在此状态中发送的DLTB 除了DLTB.Type = RXEQ\allowbreak{}\_Optimize 外，其它内容和Discovery.\allowbreak{}Active状态中发送的 DLTB 一致。
+\item 在此状态中发送的DLTB 除了DLTB.\allowbreak{}Type = RXEQ\allowbreak{}\_Optimize 外，其它内容和Discovery.\allowbreak{}Active状态中发送的 DLTB 一致。
 \item 如果满足下面任一条件，则下一状态是Discovery.\allowbreak{}Active：− 全部准备激活的 RX Lane 完成了 RX 均衡参数适配过程。− 在此状态超时。
 \end{itemize}
 
 超时值如下：
 
-Data rate <= Data Rate 4：
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=36pt]{figures/ch03/p078_f0.png}
-\end{center}
-
-Data Rate 4 < Data rate <= Data Rate 6： 72ms Data Rate 6 < Data rate <= Data Rate\textcolor{ubc0}{ 810}： 120ms
+Data rate <= Data Rate 4：48ms Data Rate 4 < Data rate <= Data Rate 6： 72ms Data Rate 6 < Data rate <= Data Rate\textcolor{ubc0}{ 810}： 120ms
 
 \subsubsection{Discovery}
 
@@ -2001,49 +1984,49 @@ Data Rate 4 < Data rate <= Data Rate 6： 72ms Data Rate 6 < Data rate <= Data R
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 进入该状态后，本端退出电气空闲状态，开始发送DLTB 和AMCTL with EDF。在从电气空闲状态退出并发送 DLTB 之前，TX 必须要等它的共模电压稳定下来。
 \item 接收端检测AMCTL 以进行symbol lock。如果检测到Lane 极性翻转了，则调整Lane 的正负极性。
-\item TX 在所有激活的TX Lane（如果跳过Probe 阶段，则所有TX Lane 为激活状态）上发送具有如下特征的 DLTB：− DLTB.Type = Discovery.\allowbreak{}Active。− Primary Port 将 DLTB.\allowbreak{}Link\allowbreak{}\_ID 设置为一个有效值； Secondary Port 设置 DLTB.\allowbreak{}Link\allowbreak{}\_ID =
+\item TX 在所有激活的TX Lane（如果跳过Probe 阶段，则所有TX Lane 为激活状态）上发送具有如下特征的 DLTB：− DLTB.\allowbreak{}Type = Discovery.\allowbreak{}Active。− Primary Port 将 DLTB.\allowbreak{}Link\allowbreak{}\_ID 设置为一个有效值； Secondary Port 设置 DLTB.\allowbreak{}Link\allowbreak{}\_ID =
 \end{itemize}
 
 NULL。
 
-− DLTB.\allowbreak{}Lane\allowbreak{}\_ID 值设置为当前 Lane 的物理 Lane ID。− DLTB.TLW 设置为最新的 Tx\_M。− DLTB.RLW 设置为 Rx\_N。− DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播包括本 Port 不准备使用的速率在内的所有支持的速率。− DLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Support symbol 广播本 Port 支持的所有 FEC 模式。− Primary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 1；Secondary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 0。− 如果端口类型协商没有被激活，则 DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 设置为 NULL。−\textcolor{ubc0}{当前 Link 的 Logic Lane0 的 DLTB.\allowbreak{}Lane\allowbreak{}\_ID 设为 0DLTB.\allowbreak{}RX\allowbreak{}\_Lane0\allowbreak{}\_ID 应设置为当前 Link 的}\textcolor{ubc0}{逻辑 Lane0 所在的物理 Lane ID}。
+− DLTB.\allowbreak{}Lane\allowbreak{}\_ID 值设置为当前 Lane 的物理 Lane ID。− DLTB.\allowbreak{}TLW 设置为最新的 Tx\_M。− DLTB.\allowbreak{}RLW 设置为 Rx\_N。− DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播包括本 Port 不准备使用的速率在内的所有支持的速率。− DLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Support symbol 广播本 Port 支持的所有 FEC 模式。− Primary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 1；Secondary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 0。− 如果端口类型协商没有被激活，则 DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 设置为 NULL。−\textcolor{ubc0}{当前 Link 的 Logic Lane0 的 DLTB.\allowbreak{}Lane\allowbreak{}\_ID 设为 0DLTB.\allowbreak{}RX\allowbreak{}\_Lane0\allowbreak{}\_ID 应设置为当前 Link 的}\textcolor{ubc0}{逻辑 Lane0 所在的物理 Lane ID}。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果收到的DLTB 中Port\_Type 和发送的Port\_Type 一样，则端口类型协商功能被激活。本Port产生一个 7 比特的随机数，并填入它发送的 DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 域段。
-\item 在此子状态应根据收到的AMCTL.LID 判断是否发生全乱序。若有全乱序，应根据3.2.3.3 节进行处理。
+\item 如果收到的DLTB 中Port\allowbreak{}\_Type 和发送的Port\allowbreak{}\_Type 一样，则端口类型协商功能被激活。本Port产生一个 7 比特的随机数，并填入它发送的 DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 域段。
+\item 在此子状态应根据收到的AMCTL.\allowbreak{}LID 判断是否发生全乱序。若有全乱序，应根据3.\allowbreak{}2.\allowbreak{}3.\allowbreak{}3 节进行处理。
 \item 根据在任何激活的RX Lanes 上收到的DLTB 实时更新以下变量：− Tx\_M (Tx\_M = Min\{RX.\allowbreak{}DLTB.\allowbreak{}RLW,\allowbreak{}TX.\allowbreak{}DLTB.\allowbreak{}TLW\})；− 根据在连续收到的 8 个 DLTB 中的 RX\allowbreak{}\_Lane0\allowbreak{}\_ID 值可能翻转 TX Lane0；− 根据当前 TX Lane0 位置更新变量 tx\allowbreak{}\_lane0\allowbreak{}\_id。
-\item 如果Lane0 没有收到8 个连续的，且满足以上全部条件的DLTB，则根据激活的RX lanes 来翻转（reverse）RX Lane0 到 Lane7/3/1。
+\item 如果Lane0 没有收到8 个连续的，且满足以上全部条件的DLTB，则根据激活的RX lanes 来翻转（reverse）RX Lane0 到 Lane7/\allowbreak{}3/\allowbreak{}1。
 \item 在全部激活的RX Lane 上收到8 个连续的DLTB，并且在收到1 个DLTB 之后发送了至少一定数量的 DLTB（当从 Retrain 状态进入此状态时此值为 256 个 DLTB；如果是从别的状态进入的，此值为 1024 个 DLTB），且收到的 DLTB 满足下列全部条件之后，下一个状态是 Discovery.\allowbreak{}Confirm：
 \end{itemize}
 
-− DLTB.Type 是 Discovery.\allowbreak{}Active 或者 Discovery.\allowbreak{}Confirm。− 收到的 DLTB.\allowbreak{}Port\allowbreak{}\_Type 和发送的 DLTB.\allowbreak{}Port\allowbreak{}\_Type 不一样。− RX.\allowbreak{}DLTB.\allowbreak{}TLW 是标准的 Link Width 且小于或等于 Rx\_N。− RX.\allowbreak{}DLTB.\allowbreak{}RLW 是标准的 Link Width 且小于或等于 Tx\_M。
+− DLTB.\allowbreak{}Type 是 Discovery.\allowbreak{}Active 或者 Discovery.\allowbreak{}Confirm。− 收到的 DLTB.\allowbreak{}Port\allowbreak{}\_Type 和发送的 DLTB.\allowbreak{}Port\allowbreak{}\_Type 不一样。− RX.\allowbreak{}DLTB.\allowbreak{}TLW 是标准的 Link Width 且小于或等于 Rx\_N。− RX.\allowbreak{}DLTB.\allowbreak{}RLW 是标准的 Link Width 且小于或等于 Tx\_M。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 否则，在超时之后（如果是从Retrain 或者Config 状态进入本状态的，超时时间是10us；如果从别的状态进入的，超时时间是 24ms），如果在任何激活的 RX Lane 上收到连续 8 个满足下列全部条件的 DLTB，则下一个状态是 Discovery.\allowbreak{}Confirm：− DLTB.Type 是 Discovery.\allowbreak{}Active 或者 Discovery.\allowbreak{}Confirm。− DLTB.TLW 和 DLTB.RLW 是有效的。− 在收到 1 个 DLTB 之后发送了至少 1024 个 DLTB。− 收到的 DLTB 中的 Port\_Type 和发送的不一样。
+\item 否则，在超时之后（如果是从Retrain 或者Config 状态进入本状态的，超时时间是10us；如果从别的状态进入的，超时时间是 24ms），如果在任何激活的 RX Lane 上收到连续 8 个满足下列全部条件的 DLTB，则下一个状态是 Discovery.\allowbreak{}Confirm：− DLTB.\allowbreak{}Type 是 Discovery.\allowbreak{}Active 或者 Discovery.\allowbreak{}Confirm。− DLTB.\allowbreak{}TLW 和 DLTB.\allowbreak{}RLW 是有效的。− 在收到 1 个 DLTB 之后发送了至少 1024 个 DLTB。− 收到的 DLTB 中的 Port\allowbreak{}\_Type 和发送的不一样。
 \item 当状态机跳转时，需要完成以下动作：− 根据当前 RX Lane0 更新变量 rx\allowbreak{}\_lane0\allowbreak{}\_id − 更新变量 Rx\_N 留待后面使用，Rx\_N = Min\{RX.\allowbreak{}DLTB.\allowbreak{}TLW,\allowbreak{}TX.\allowbreak{}DLTB.\allowbreak{}RLW\}。
 \item 如果发送的DLTB.\allowbreak{}Port\allowbreak{}\_Type 是1，则本Port 是Primary Port。
 \item 激活的RX Lane 编号是Lane Rx\_0 到Lane Rx\_N-1。
-\item 否则下一个状态是Link\_Idle。
+\item 否则下一个状态是Link\allowbreak{}\_Idle。
 \end{itemize}
 
 \paragraph{Discovery.\allowbreak{}Confirm}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item TX 在全部激活的TX Lane 上发送带有有效Link ID 的DLTB：− DLTB.Type = Discovery.\allowbreak{}Confirm。− 当 DLTB.\allowbreak{}Port\allowbreak{}\_Type 是 Primary Port 时设置 DLTB.\allowbreak{}Link\allowbreak{}\_ID 为一个有效值；当 DLTB.\allowbreak{}Port\allowbreak{}\_Type
+\item TX 在全部激活的TX Lane 上发送带有有效Link ID 的DLTB：− DLTB.\allowbreak{}Type = Discovery.\allowbreak{}Confirm。− 当 DLTB.\allowbreak{}Port\allowbreak{}\_Type 是 Primary Port 时设置 DLTB.\allowbreak{}Link\allowbreak{}\_ID 为一个有效值；当 DLTB.\allowbreak{}Port\allowbreak{}\_Type
 \end{itemize}
 
-是 Secondary Port 时设置 DLTB.\allowbreak{}Link\allowbreak{}\_ID 为它从激活的 RX Lane0 上收到的 Link\_ID 值。
+是 Secondary Port 时设置 DLTB.\allowbreak{}Link\allowbreak{}\_ID 为它从激活的 RX Lane0 上收到的 Link\allowbreak{}\_ID 值。
 
-− DLTB.TLW 设置为变量 Tx\_M。− DLTB.RLW 设置为变量 Rx\_N。− DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 保持和它在 Discovery.\allowbreak{}Active状态中所发送的值相同。− DLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Support 保持和它在 Discovery.\allowbreak{}Active 状态中所发送的值相同。− Primary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 1；Secondary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 0。− DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 保持和在 Discovery.\allowbreak{}Active 状态发送的值一样。
+− DLTB.\allowbreak{}TLW 设置为变量 Tx\_M。− DLTB.\allowbreak{}RLW 设置为变量 Rx\_N。− DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 保持和它在 Discovery.\allowbreak{}Active状态中所发送的值相同。− DLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Support 保持和它在 Discovery.\allowbreak{}Active 状态中所发送的值相同。− Primary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 1；Secondary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 0。− DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 保持和在 Discovery.\allowbreak{}Active 状态发送的值一样。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果任何激活的RX Lane 收到8 个连续的满足以上条件的DLTB，但是Rx.\allowbreak{}DLTB.\allowbreak{}RLW != Tx\_M：− Port 可能根据收到的 8 个连续 DLTB 中的 RX\allowbreak{}\_Lane0\allowbreak{}\_ID 来翻转 TX Lane0。− 更新变量 Tx\_M (Tx\_M=Min\{RX.\allowbreak{}DLTB.\allowbreak{}RLW,\allowbreak{}TX.\allowbreak{}DLTB.\allowbreak{}TLW\})。− 根据当前 TX Lane0 位置更新变量 tx\allowbreak{}\_lane0\allowbreak{}\_id。
+\item 如果任何激活的RX Lane 收到8 个连续的满足以上条件的DLTB，但是Rx.\allowbreak{}DLTB.\allowbreak{}RLW != Tx\_M：− Port 可能根据收到的 8 个连续 DLTB 中的 RX\allowbreak{}\_Lane0\allowbreak{}\_ID 来翻转 TX Lane0。− 更新变量 Tx\_M (Tx\allowbreak{}\_M=\allowbreak{}Min\{RX.\allowbreak{}DLTB.\allowbreak{}RLW,\allowbreak{}TX.\allowbreak{}DLTB.\allowbreak{}TLW\})。− 根据当前 TX Lane0 位置更新变量 tx\allowbreak{}\_lane0\allowbreak{}\_id。
 \end{itemize}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果全部激活的RX Lane 收到8 个连续的DLTB，且在收到1 个DLTB 之后发送了至少16 个DLTB，且收到的 8 个连续的 DLTB 满足下列全部条件，则下一个状态是 Config：− DLTB.Type = Discovery.\allowbreak{}Confirm。− DLTB.\allowbreak{}Link\allowbreak{}\_ID 和发送的值相同。− RX.\allowbreak{}DLTB.\allowbreak{}TLW 是标准的 Link Width 且等于 Rx\_N。− RX.\allowbreak{}DLTB.\allowbreak{}RLW 是标准的 Link Width 且等于 Tx\_M。− 在端口类型协商激活的情况下 RX.\allowbreak{}DLTB.\allowbreak{}Port\allowbreak{}\_Type != TX.\allowbreak{}DLTB.\allowbreak{}Port\allowbreak{}\_Type。
+\item 如果全部激活的RX Lane 收到8 个连续的DLTB，且在收到1 个DLTB 之后发送了至少16 个DLTB，且收到的 8 个连续的 DLTB 满足下列全部条件，则下一个状态是 Config：− DLTB.\allowbreak{}Type = Discovery.\allowbreak{}Confirm。− DLTB.\allowbreak{}Link\allowbreak{}\_ID 和发送的值相同。− RX.\allowbreak{}DLTB.\allowbreak{}TLW 是标准的 Link Width 且等于 Rx\_N。− RX.\allowbreak{}DLTB.\allowbreak{}RLW 是标准的 Link Width 且等于 Tx\_M。− 在端口类型协商激活的情况下 RX.\allowbreak{}DLTB.\allowbreak{}Port\allowbreak{}\_Type != TX.\allowbreak{}DLTB.\allowbreak{}Port\allowbreak{}\_Type。
 \item 如果Tx\_M != Rx\_N，则变量symmetric\allowbreak{}\_link = 0；如果Tx\_M == Rx\_N，则变量symmetric\allowbreak{}\_link = 1。
-\item 否则，在48 ms 超时后下一个状态为Link\_Idle。
+\item 否则，在48 ms 超时后下一个状态为Link\allowbreak{}\_Idle。
 \end{itemize}
 
 \subsubsection{Config}
@@ -2051,7 +2034,7 @@ NULL。
 \paragraph{Config.\allowbreak{}Active}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item TX 在所有于Discovery 状态中确定激活的Lane 上发送带有有效Link ID 的CLTB：− CLTB.Type = Config.\allowbreak{}Active。− CLTB.TLW 设置为变量 Tx\_M。− CLTB.RLW 设置为变量 Rx\_N。− 各个 Lane 的 Lane ID 设置为不重复的，非 NULL 的值。在同一组激活的 Lane 中，从 Lane Tx\_0
+\item TX 在所有于Discovery 状态中确定激活的Lane 上发送带有有效Link ID 的CLTB：− CLTB.\allowbreak{}Type = Config.\allowbreak{}Active。− CLTB.\allowbreak{}TLW 设置为变量 Tx\_M。− CLTB.\allowbreak{}RLW 设置为变量 Rx\_N。− 各个 Lane 的 Lane ID 设置为不重复的，非 NULL 的值。在同一组激活的 Lane 中，从 Lane Tx\_0
 \end{itemize}
 
 到 Lane Tx\_M-1 从 0 到 M-1 的顺序分配 Lane ID。
@@ -2059,13 +2042,13 @@ NULL。
 − 根据 PHY Link Control 2 寄存器的 EQ Mode Control 域段值来设置 CLTB.\allowbreak{}EQ\allowbreak{}\_Mode 值。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果在全部激活的Lane 上收到2 个连续的带有non-NULL Link ID 以及non-NULL Lane ID，且匹配当前 Port TX Lane 上发送的 non-NULL Link ID 和 non-NULL Lane ID 的 CLTB（或者如果支持 Lane reversal 时，匹配 reversed Lane ID），且在收到 1 个 CLTB 之后发送了至少 16 个 CLTB，且收到的连续 2 个 CLTB 满足下列全部条件，则下一个状态是 Config.\allowbreak{}Check：− CLTB.Type 是 Config.\allowbreak{}Active 或者 Config.\allowbreak{}Check。− Link ID 等于发送的 CLTB.\allowbreak{}Link\allowbreak{}\_ID。− 收到的 CLTB.TLW 等于变量 Rx\_N。− 收到的 CLTB.RLW 等于变量 Tx\_M。− Lane ID 是 non-NULL 值。
-\item 否则，满足下列任一条件时，下一个状态是Link\_Idle：− 2ms 超时。− 没有 Link 可以被配置。− 在全部激活的 Lane 上收到 2 个连续的 Discovery.\allowbreak{}Active 类型的 DLTB。
+\item 如果在全部激活的Lane 上收到2 个连续的带有non-\allowbreak{}NULL Link ID 以及non-\allowbreak{}NULL Lane ID，且匹配当前 Port TX Lane 上发送的 non-\allowbreak{}NULL Link ID 和 non-\allowbreak{}NULL Lane ID 的 CLTB（或者如果支持 Lane reversal 时，匹配 reversed Lane ID），且在收到 1 个 CLTB 之后发送了至少 16 个 CLTB，且收到的连续 2 个 CLTB 满足下列全部条件，则下一个状态是 Config.\allowbreak{}Check：− CLTB.\allowbreak{}Type 是 Config.\allowbreak{}Active 或者 Config.\allowbreak{}Check。− Link ID 等于发送的 CLTB.\allowbreak{}Link\allowbreak{}\_ID。− 收到的 CLTB.\allowbreak{}TLW 等于变量 Rx\_N。− 收到的 CLTB.\allowbreak{}RLW 等于变量 Tx\_M。− Lane ID 是 non-\allowbreak{}NULL 值。
+\item 否则，满足下列任一条件时，下一个状态是Link\allowbreak{}\_Idle：− 2ms 超时。− 没有 Link 可以被配置。− 在全部激活的 Lane 上收到 2 个连续的 Discovery.\allowbreak{}Active 类型的 DLTB。
 \end{itemize}
 
 Primary Port 根据己方支持的 FEC 模式以及 Secondary Port 广播支持的 FEC 模式选择一种当前速率下双方都支持的 FEC 模式。
 
-EQ mode 的确定由收到的两个连续的 CLTB 中的 EQ\_Mode 值以及自身发送的 CLTB 中的 EQ\_Mode值来决定，如下表：
+EQ mode 的确定由收到的两个连续的 CLTB 中的 EQ\allowbreak{}\_Mode 值以及自身发送的 CLTB 中的 EQ\allowbreak{}\_Mode值来决定，如下表：
 
 \begin{center}\small 表3-3 EQ 模式协商表\end{center}%
 \addcontentsline{lot}{table}{表3-3 EQ 模式协商表}
@@ -2103,25 +2086,25 @@ EQ mode 的确定由收到的两个连续的 CLTB 中的 EQ\_Mode 值以及自�
 \paragraph{Config.\allowbreak{}Check}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item TX 在所有于Discovery 状态中确定激活的Lane 上发送带有有效Link ID 的CLTB：− CLTB.Type = Config.\allowbreak{}Check。− CLTB.TLW 设置为变量 Tx\_M。− CLTB.RLW 设置为变量 Rx\_N。− 各个 Lane 的 Lane ID 设置为不重复的，非 NULL 的值。在同一组激活的 Lane 中，从 Lane Tx\_0
+\item TX 在所有于Discovery 状态中确定激活的Lane 上发送带有有效Link ID 的CLTB：− CLTB.\allowbreak{}Type = Config.\allowbreak{}Check。− CLTB.\allowbreak{}TLW 设置为变量 Tx\_M。− CLTB.\allowbreak{}RLW 设置为变量 Rx\_N。− 各个 Lane 的 Lane ID 设置为不重复的，非 NULL 的值。在同一组激活的 Lane 中，从 Lane Tx\_0
 \end{itemize}
 
 到 Lane Tx\_M-1 从 0 到 M-1 的顺序分配 Lane ID。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果在全部激活的Lane 上收到2 个连续的带有non-NULL Link ID 以及non-NULL Lane ID，且匹配当前 Port 的 non-NULL Link ID 和 non-NULL Lane ID 的 CLTB，且在收到 1 个 CLTB 之后发送了至少 16 个 CLTB，且收到的 CLTB 满足下列全部条件，则下一个状态是 Config.\allowbreak{}Confirm：− CLTB.Type 是 Config.\allowbreak{}Check 或者 Config.\allowbreak{}Confirm。− Link ID 等于发送的 CLTB.\allowbreak{}Link\allowbreak{}\_ID。− 收到的 CLTB.TLW 等于变量 Rx\_N。− 收到的 CLTB.RLW 等于变量 Tx\_M。
-\item 否则，满足下列任一条件时，下一个状态是Link\_Idle：− 2ms 超时。− 没有 Link 可以被配置。− 在全部激活的 Lane 上收到 2 个连续的 Discovery.\allowbreak{}Active 类型的 DLTB。
+\item 如果在全部激活的Lane 上收到2 个连续的带有non-\allowbreak{}NULL Link ID 以及non-\allowbreak{}NULL Lane ID，且匹配当前 Port 的 non-\allowbreak{}NULL Link ID 和 non-\allowbreak{}NULL Lane ID 的 CLTB，且在收到 1 个 CLTB 之后发送了至少 16 个 CLTB，且收到的 CLTB 满足下列全部条件，则下一个状态是 Config.\allowbreak{}Confirm：− CLTB.\allowbreak{}Type 是 Config.\allowbreak{}Check 或者 Config.\allowbreak{}Confirm。− Link ID 等于发送的 CLTB.\allowbreak{}Link\allowbreak{}\_ID。− 收到的 CLTB.\allowbreak{}TLW 等于变量 Rx\_N。− 收到的 CLTB.\allowbreak{}RLW 等于变量 Tx\_M。
+\item 否则，满足下列任一条件时，下一个状态是Link\allowbreak{}\_Idle：− 2ms 超时。− 没有 Link 可以被配置。− 在全部激活的 Lane 上收到 2 个连续的 Discovery.\allowbreak{}Active 类型的 DLTB。
 \end{itemize}
 
 \paragraph{Config.\allowbreak{}Confirm}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item TX 在所有于Discovery 状态中确定激活的Lane 上发送带有有效Link ID 的CLTB：− CLTB.Type = Config.\allowbreak{}Confirm。− CLTB.TLW 设置为变量 Tx\_M。− CLTB.RLW 设置为变量 Rx\_N。− Lane ID 保持和 Config.\allowbreak{}Check 状态中发送的相同。
-\item 如果在全部激活的Lane 上收到2 个连续的带有有效Link ID 以及non-NULL Lane ID，且匹配当前 Port 的 non-NULL Link ID 和 non-NULL Lane ID 的 CLTB，且在收到 1 个 CLTB 之后发送了至少 16 个 CLTB，且收到的 CLTB 满足下列全部条件，则下一个状态是 Send\allowbreak{}\_NullBlock：− CLTB.Type == Config.\allowbreak{}Confirm。− Link ID 等于发送的 CLTB.\allowbreak{}Link\allowbreak{}\_ID。− 收到的 CLTB.TLW 等于变量 Rx\_N。− 收到的 CLTB.RLW 等于变量 Tx\_M。
+\item TX 在所有于Discovery 状态中确定激活的Lane 上发送带有有效Link ID 的CLTB：− CLTB.\allowbreak{}Type = Config.\allowbreak{}Confirm。− CLTB.\allowbreak{}TLW 设置为变量 Tx\_M。− CLTB.\allowbreak{}RLW 设置为变量 Rx\_N。− Lane ID 保持和 Config.\allowbreak{}Check 状态中发送的相同。
+\item 如果在全部激活的Lane 上收到2 个连续的带有有效Link ID 以及non-\allowbreak{}NULL Lane ID，且匹配当前 Port 的 non-\allowbreak{}NULL Link ID 和 non-\allowbreak{}NULL Lane ID 的 CLTB，且在收到 1 个 CLTB 之后发送了至少 16 个 CLTB，且收到的 CLTB 满足下列全部条件，则下一个状态是 Send\allowbreak{}\_NullBlock：− CLTB.\allowbreak{}Type == Config.\allowbreak{}Confirm。− Link ID 等于发送的 CLTB.\allowbreak{}Link\allowbreak{}\_ID。− 收到的 CLTB.\allowbreak{}TLW 等于变量 Rx\_N。− 收到的 CLTB.\allowbreak{}RLW 等于变量 Tx\_M。
 \item 配置好的RX Lane number 是：Lane Rx\_0 到Lane Rx\_N-1
 \item 配置好的TX Lane number 是：Lane Tx\_0 到Lane Tx\_M-1
 \item LMSM 跳变必须发生在准备发送AMCTL 的边界。
-\item 否则，满足下列任一条件时，下一个状态是Link\_Idle：− 2ms 超时。− 没有 Link 可以被配置。− 在全部激活的 Lane 上收到 2 个连续的 Discovery.\allowbreak{}Active 类型的 DLTB。
+\item 否则，满足下列任一条件时，下一个状态是Link\allowbreak{}\_Idle：− 2ms 超时。− 没有 Link 可以被配置。− 在全部激活的 Lane 上收到 2 个连续的 Discovery.\allowbreak{}Active 类型的 DLTB。
 \end{itemize}
 
 \subsubsection{Send\allowbreak{}\_NullBlock}
@@ -2158,7 +2141,7 @@ EQ mode 的确定由收到的两个连续的 CLTB 中的 EQ\_Mode 值以及自�
 
 每跳入一次 Retrain，Retrain\allowbreak{}\_num 就加 1。
 
-− 否则，下一个状态是 Link\_Idle。
+− 否则，下一个状态是 Link\allowbreak{}\_Idle。
 
 \subsubsection{Link\allowbreak{}\_Active}
 
@@ -2182,35 +2165,21 @@ Retrain.\allowbreak{}Active 状态。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 变量LinkReady = 0。
-\item 如果Port 想做或者重做伴随着速率切换的equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.Type = Retrain.\allowbreak{}Active。
+\item 如果Port 想做或者重做伴随着速率切换的equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.\allowbreak{}Type = Retrain.\allowbreak{}Active。
 \end{itemize}
 
-− RLTB 中的均衡系数值设置到当前链路速率相应的值。− 如果 Port 想重做 equalization，则 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 1。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset 被设置为下一个速率的 DATA\_RATEx Control 寄存器中相应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 域段值。− 如果寄存器 DATA\_RATEx Control 中相应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 的值是Reserved 或者不支持的值，TX 使用实现特定的方式选择一个支持的 Preset 值。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。（比如 Primary Port 和 Secondary Port 的共同最高速率为106.25 Gbps，工作在 PHY Mode-2，使用 Full\_EQ 模式，则 Primary Port 在此处的目标速率将依次分别为 25.78125 Gbps，53.125 Gbps，106.25 Gbps）。− 如果 Port 想要改变链路速率，或者在任何配置的 Lane 上收到 8 个连续的
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=327pt]{figures/ch03/p085_f0.png}
-\end{center}
-
-− 如果变量 change\allowbreak{}\_speed == 1，则 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为下一个速率要使用的 FEC 模式。
+− RLTB 中的均衡系数值设置到当前链路速率相应的值。− 如果 Port 想重做 equalization，则 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 1。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset 被设置为下一个速率的 DATA\allowbreak{}\_RATEx Control 寄存器中相应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 域段值。− 如果寄存器 DATA\allowbreak{}\_RATEx Control 中相应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 的值是Reserved 或者不支持的值，TX 使用实现特定的方式选择一个支持的 Preset 值。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。（比如 Primary Port 和 Secondary Port 的共同最高速率为106.25 Gbps，工作在 PHY Mode-2，使用 Full\allowbreak{}\_EQ 模式，则 Primary Port 在此处的目标速率将依次分别为 25.\allowbreak{}78125 Gbps，53.125 Gbps，106.25 Gbps）。− 如果 Port 想要改变链路速率，或者在任何配置的 Lane 上收到 8 个连续的RLTB.\allowbreak{}Change\allowbreak{}\_Speed == 1 的 RLTB，则变量 change\allowbreak{}\_speed = 1。− 如果变量 change\allowbreak{}\_speed == 1，则 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为下一个速率要使用的 FEC 模式。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果Port 只想做速率切换，但不想做或者重做equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.Type = Retrain.\allowbreak{}Active。− RLTB 中的均衡系数值设置到当前链路速率相应的值。− RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 0。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset = 0。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要
+\item 如果Port 只想做速率切换，但不想做或者重做equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.\allowbreak{}Type = Retrain.\allowbreak{}Active。− RLTB 中的均衡系数值设置到当前链路速率相应的值。− RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 0。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset = 0。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要
 \end{itemize}
 
 使用的全部速率。
 
-− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。（比如 Primary Port 和 Secondary Port 的共同最高速率为106.25 Gbps，工作在 PHY Mode-2，想要切速到 53.125 Gbps，则 Primary Port 在此处的目标速率是 53.125 Gbps 及以下速率，不广播 106.25 Gbps）。− 如果 Port 想要改变链路速率，或者在任何配置的 Lane 上收到 8 个连续的
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=319pt]{figures/ch03/p085_f1.png}
-\end{center}
-
-− 如果变量 change\allowbreak{}\_speed == 1，则发送的 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为下一个速率要使用的 FEC 模式。
+− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。（比如 Primary Port 和 Secondary Port 的共同最高速率为106.25 Gbps，工作在 PHY Mode-2，想要切速到 53.125 Gbps，则 Primary Port 在此处的目标速率是 53.125 Gbps 及以下速率，不广播 106.25 Gbps）。− 如果 Port 想要改变链路速率，或者在任何配置的 Lane 上收到 8 个连续的RLTB.\allowbreak{}Change\allowbreak{}\_Speed == 1 的 RLTB，则变量 change\allowbreak{}\_speed = 1。− 如果变量 change\allowbreak{}\_speed == 1，则发送的 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为下一个速率要使用的 FEC 模式。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果Port 想做刚刚完成速率切换及想做equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 1，则TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.Type = Retrain.\allowbreak{}Active。
+\item 如果Port 想做刚刚完成速率切换及想做equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 1，则TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.\allowbreak{}Type = Retrain.\allowbreak{}Active。
 \end{itemize}
 
 − RLTB 中的均衡系数值设置到当前链路速率相应的值。− RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 0。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset = 0。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播当前速率及当前速率以下的全部速率。− 变量 change\allowbreak{}\_speed = 0。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为当前 Port 使用的 FEC 模式。
@@ -2224,12 +2193,12 @@ Retrain.\allowbreak{}Active 状态。
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 如果在最近跳转的Retrain.\allowbreak{}Confirm 状态中收到8 个连续的包含有效TX Preset 值的Retrain.\allowbreak{}EQ\allowbreak{}\_Initial 类型的 RLTB，则此 TX Preset 值被使用。
 \begin{itemize}
-\item 如果寄存器DATA\_RATEx Control 中相应Lane 的Local\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 域段包含的TX Preset 值有效的话，则使用这个 TX Preset 值。
+\item 如果寄存器DATA\allowbreak{}\_RATEx Control 中相应Lane 的Local\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 域段包含的TX Preset 值有效的话，则使用这个 TX Preset 值。
 \item 否则，使用实现特定的方法获得有效的TX Preset 值。
 \end{itemize}
 \item 否则：− TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：
 \begin{itemize}
-\item RLTB.Type = Retrain.\allowbreak{}Active。
+\item RLTB.\allowbreak{}Type = Retrain.\allowbreak{}Active。
 \item RLTB 中的均衡系数值设置到当前链路速率相应的值。
 \item RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 0。
 \item RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset = 0。
@@ -2239,25 +2208,20 @@ Retrain.\allowbreak{}Active 状态。
 \end{itemize}
 \end{itemize}
 
-− 变量 change\allowbreak{}\_speed = 0。− TX 使用最近一次 equalization 过程中协商好的 EQ coefficient 设置。− 如果是从 Equalization 状态进入本状态的，且在 EQ.Passive 状态中接受的是 Preset 请求，那么发送的 RLTB 中设置 RLTB.\allowbreak{}Local\allowbreak{}\_TX\allowbreak{}\_Preset 为最新一次在 EQ.Passive 状态中接受的Preset 值。
+− 变量 change\allowbreak{}\_speed = 0。− TX 使用最近一次 equalization 过程中协商好的 EQ coefficient 设置。− 如果是从 Equalization 状态进入本状态的，且在 EQ.\allowbreak{}Passive 状态中接受的是 Preset 请求，那么发送的 RLTB 中设置 RLTB.\allowbreak{}Local\allowbreak{}\_TX\allowbreak{}\_Preset 为最新一次在 EQ.\allowbreak{}Passive 状态中接受的Preset 值。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 如果在全部配置的Lane 上收到8 个连续的RLTB ，RLTB.\allowbreak{}Change\allowbreak{}\_Speed 值等于变量change\allowbreak{}\_speed 值；且在收到一个 RLTB 之后发出了至少 16 个 RLTB 之后，则下一个状态是Retrain.\allowbreak{}Confirm。
 \item 如果是从Equalization 状态进入本状态的，本Port 评估所有Lane 上收到的RLTB 中的均衡coefficients 或者 preset，判断它们是否和在 Equalization 状态中协商好的最终参数相同；如果不同，则在 Retrain.\allowbreak{}Confirm 状态中发送的 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request = 1。TX 使用最近一次均衡过程中协商好的均衡 coefficients 设置进行发送。
 \item 如果满足下列条件，则下一个状态是Discovery：− 在任何配置的 Lane 上收到至少 2 个连续的 DLTB。
-\item 允许Primary Port 在此状态评估Pre-FEC BER 值以及重新协商FEC 模式，通过测量链路的Pre-FEC BER，Port 可以选择匹配当前 Pre-FEC BER 的 FEC 模式。Primary Port 允许通过统计LTB CRC 错误来测量 Pre-FEC BER。Port 测量 Pre-FEC BER 来选择 FEC 模式时满足下列要求：− 如果想测量 Pre-FEC BER，Port 设置 RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status = 2’b01。− 在完成测量及 FEC 模式选择之后，设置
+\item 允许Primary Port 在此状态评估Pre-\allowbreak{}FEC BER 值以及重新协商FEC 模式，通过测量链路的Pre-\allowbreak{}FEC BER，Port 可以选择匹配当前 Pre-\allowbreak{}FEC BER 的 FEC 模式。Primary Port 允许通过统计LTB CRC 错误来测量 Pre-\allowbreak{}FEC BER。Port 测量 Pre-\allowbreak{}FEC BER 来选择 FEC 模式时满足下列要求：− 如果想测量 Pre-\allowbreak{}FEC BER，Port 设置 RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status = 2’b01。− 在完成测量及 FEC 模式选择之后，设置
 \end{itemize}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=172pt]{figures/ch03/p087_f0.png}
-\end{center}
+Port Pre-\allowbreak{}FEC BER RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status = 2’b10。
 
-RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status = 2’b10。
+注：Port 必须在 22ms 内完成 Pre-\allowbreak{}FEC BER 测量及 FEC 模式选择。
 
-注：Port 必须在 22ms 内完成 Pre-FEC BER 测量及 FEC 模式选择。
-
-− 在完成最终 FEC 模式选择后，Port 在 RLTB 中广播所选择的 FEC 模式。− 如果不想测量 Pre-FEC BER ，而想使用软件来配置 FEC 模式， Port 设置RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status = 2’b00。
+− 在完成最终 FEC 模式选择后，Port 在 RLTB 中广播所选择的 FEC 模式。− 如果不想测量 Pre-\allowbreak{}FEC BER ，而想使用软件来配置 FEC 模式， Port 设置RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status = 2’b00。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 否则，在24ms 超时之后：− 如果在任何配置的 Lane 上收到 8 个连续的 RLTB.\allowbreak{}Change\allowbreak{}\_Speed == 1 的 RLTB，且当前速
@@ -2273,27 +2237,20 @@ RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measureme
 \item 变量changed\allowbreak{}\_speed\allowbreak{}\_retrain == 0，且收到的RLTB.\allowbreak{}Change\allowbreak{}\_Speed == 0。
 \end{itemize}
 
-− 否则，下一个状态是 Link\_Idle。
+− 否则，下一个状态是 Link\allowbreak{}\_Idle。
 
 \paragraph{Retrain.\allowbreak{}Confirm}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果Port 想做或者重做伴随着速率切换的equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.Type = Retrain.\allowbreak{}EQ\allowbreak{}\_Initial。− 将当前 Lane 上 RLTB.\allowbreak{}Local\allowbreak{}\_HS 和 RLTB.\allowbreak{}Local\allowbreak{}\_LS 设置为下一个速率要用的值。− 如果 Port 想重做 equalization，则 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request 设置为 1。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset 被设置为下一个速率的 DATA\_RATEx Control 寄存器中相
+\item 如果Port 想做或者重做伴随着速率切换的equalization，且变量start\allowbreak{}\_eq\allowbreak{}\_init == 0，则TX 在所有配置的 Lane 上发送具有如下特征的 RLTB：− RLTB.\allowbreak{}Type = Retrain.\allowbreak{}EQ\allowbreak{}\_Initial。− 将当前 Lane 上 RLTB.\allowbreak{}Local\allowbreak{}\_HS 和 RLTB.\allowbreak{}Local\allowbreak{}\_LS 设置为下一个速率要用的值。− 如果 Port 想重做 equalization，则 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request 设置为 1。− RLTB.\allowbreak{}Remote\allowbreak{}\_Initial\allowbreak{}\_TX\allowbreak{}\_Preset 被设置为下一个速率的 DATA\allowbreak{}\_RATEx Control 寄存器中相
 \end{itemize}
 
 应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 值。
 
-− 如果寄存器 DATA\_RATEx Control 中相应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 的值是Reserved 或者不支持的值，TX 使用实现特定的方式选择一个支持的 Preset。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。− 如果 Port 想要改变链路速率，或者在任何配置的 Lane 上收到 8 个连续的
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=319pt]{figures/ch03/p088_f0.png}
-\end{center}
-
-− 如果变量 change\allowbreak{}\_speed == 1，则发送的 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为下一个速率要使用的 FEC 模式。
+− 如果寄存器 DATA\allowbreak{}\_RATEx Control 中相应 Lane 的 Remote\allowbreak{}\_TX\allowbreak{}\_Preset\allowbreak{}\_Lanex 的值是Reserved 或者不支持的值，TX 使用实现特定的方式选择一个支持的 Preset。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要使用的全部速率。− Primary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播目标速率及目标速率以下的全部速率。− 如果 Port 想要改变链路速率，或者在任何配置的 Lane 上收到 8 个连续的RLTB.\allowbreak{}Change\allowbreak{}\_Speed == 1 的 RLTB，则变量 change\allowbreak{}\_speed = 1。− 如果变量 change\allowbreak{}\_speed == 1，则发送的 RLTB.\allowbreak{}Change\allowbreak{}\_Speed = 1。− RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 设置为下一个速率要使用的 FEC 模式。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 否则，TX 在所有配置的Lane 上发送具有如下特征的RLTB：− RLTB.Type = Retrain.\allowbreak{}Confirm。− 如果 Port 想重做 equalization，则 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request 设置为 1。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要
+\item 否则，TX 在所有配置的Lane 上发送具有如下特征的RLTB：− RLTB.\allowbreak{}Type = Retrain.\allowbreak{}Confirm。− 如果 Port 想重做 equalization，则 RLTB.\allowbreak{}Equalization\allowbreak{}\_Redo\allowbreak{}\_Request 设置为 1。− Secondary Port 通过 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 RLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播想要
 \end{itemize}
 
 使用的全部速率。
@@ -2338,7 +2295,7 @@ RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measureme
 在进入 Send\allowbreak{}\_NullBlock 时变量 changed\allowbreak{}\_speed\allowbreak{}\_retrain 和 change\allowbreak{}\_speed 复位为 0。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item Port 需要判断对端在前一个状态是否做了Pre-FEC BER 测量以及FEC 模式协商。如果做了，且接收到的 FEC 模式收益低于所要求的 FEC 模式（即 FEC 模式纠错能力不够）,则Port 需要选择使用默认的 FEC 模式并在发送的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 域段反映默认的 FEC 模式且将 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject 置为 1。否则使用对端指定的 FEC 模式，并在发送的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 中反映此 FEC 模式且将RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject 置为 0。如果对端收到的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject == 1，则对端使用默认的 FEC 模式。\textcolor{ubc0}{默认的 FEC 模}\textcolor{ubc0}{式是 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)。}
+\item Port 需要判断对端在前一个状态是否做了Pre-\allowbreak{}FEC BER 测量以及FEC 模式协商。如果做了，且接收到的 FEC 模式收益低于所要求的 FEC 模式（即 FEC 模式纠错能力不够）,则Port 需要选择使用默认的 FEC 模式并在发送的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 域段反映默认的 FEC 模式且将 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject 置为 1。否则使用对端指定的 FEC 模式，并在发送的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 中反映此 FEC 模式且将RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject 置为 0。如果对端收到的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject == 1，则对端使用默认的 FEC 模式。\textcolor{ubc0}{默认的 FEC 模}\textcolor{ubc0}{式是 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)。}
 \item 如果从Link\allowbreak{}\_Active 进入Retrain 以来速率已经改变到了共同的协商速率，且在任何配置的Lane上收到一个 AMCTL with EEI 或者检测到/推断出电气空闲，且自进入 Retrain.\allowbreak{}Confirm 以来没有配置的 Lane 收到过类型为 Retrain.\allowbreak{}Confirm 的 RLTB，则下一个状态是 Change\allowbreak{}\_Speed。在离开 Change\allowbreak{}\_Speed 之后，新速率将变回到从 Link\allowbreak{}\_Active 进入 Retrain 时的速率。
 \item 如果从Link\allowbreak{}\_Active 进入Retrain 以来速率没有改变到共同的协商速率，且在任何配置的Lane 上收到一个 AMCTL with EEI 或者检测到/推断出电气空闲，且自进入 Retrain.\allowbreak{}Confirm 以来没有配置的 Lane 收到过类型为 Retrain.\allowbreak{}Confirm 或者 Retrain.\allowbreak{}EQ\allowbreak{}\_Initial 的 RLTB ，则下一个状态是Change\allowbreak{}\_Speed。在离开 Change\allowbreak{}\_Speed 之后，新速率将切换到 Data Rate 0。
 \item 否则，在48ms 超时之后：− 如果变量 fix\allowbreak{}\_data\allowbreak{}\_rate\allowbreak{}\_mode == 1，如果自进入此子状态（Retrain.\allowbreak{}Confirm）以来在任何配
@@ -2358,7 +2315,7 @@ RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measureme
 
 进入 Send\allowbreak{}\_NullBlock 状态后，变量 changed\allowbreak{}\_speed\allowbreak{}\_retrain = 0。
 
-− 否则下一个状态是 Link\_Idle。
+− 否则下一个状态是 Link\allowbreak{}\_Idle。
 
 \subsubsection{Change\allowbreak{}\_Speed}
 
@@ -2376,7 +2333,7 @@ RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measureme
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 变量change\allowbreak{}\_speed\allowbreak{}\_retrain = 0。切速后的新速率被反映在PHY Link Status 1 寄存器的Current Link Speed 域段。
-\item 否则，在48ms 超时后，下一个状态是Link\_Idle。
+\item 否则，在48ms 超时后，下一个状态是Link\allowbreak{}\_Idle。
 \end{itemize}
 
 \subsubsection{Equalization}
@@ -2390,7 +2347,7 @@ RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measureme
 注：如果 RX Lane 的顺序和 TX Lane 的顺序不同，则应在均衡过程中翻转均衡信息。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item TX 在所有配置好的Lane 上发送具有以下特征的ELTB：− ELTB.Type = Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase = Coarsetune\allowbreak{}\_Active。− 每条 Lane 的 TX\_Preset 域段设置为它当前速率相应的 TX Preset 设置值。− 每条 Lane 的 Pre-Cursor 和 Post-\allowbreak{}Cursor 域段设置为它当前速率相应的 TX Pre-Cursor 和
+\item TX 在所有配置好的Lane 上发送具有以下特征的ELTB：− ELTB.\allowbreak{}Type = Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase = Coarsetune\allowbreak{}\_Active。− 每条 Lane 的 TX\allowbreak{}\_Preset 域段设置为它当前速率相应的 TX Preset 设置值。− 每条 Lane 的 Pre-\allowbreak{}Cursor 和 Post-\allowbreak{}Cursor 域段设置为它当前速率相应的 TX Pre-\allowbreak{}Cursor 和
 \end{itemize}
 
 Post-\allowbreak{}Cursor 值。
@@ -2399,7 +2356,7 @@ Post-\allowbreak{}Cursor 值。
 \item 进入本状态后，端口允许等500ns 开始评估接收到的信息。如果 RX 完成了 AMCTL 锁定，且全部配置的 Lane 收到 2 个连续的满足以下所有条件的 ELTB，则下一个状态是 EQ.\allowbreak{}Coarsetune\allowbreak{}\_Confirm：
 \end{itemize}
 
-− ELTB.Type == Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Coarsetune\allowbreak{}\_Confirm。− 如果需要，RX 完成 Rx Equalization 自适应过程。
+− ELTB.\allowbreak{}Type == Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Coarsetune\allowbreak{}\_Confirm。− 如果需要，RX 完成 Rx Equalization 自适应过程。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 否则在12ms 超时之后：− 如果寄存器 PHY Link Control 11 中域段 Skip EQ Coarsetune Enable 所指示的当前速率对应
@@ -2421,7 +2378,7 @@ Post-\allowbreak{}Cursor 值。
 如下变量置为 0：eq\allowbreak{}\_complete\allowbreak{}\_data\allowbreak{}\_rate1 \textasciitilde{} eq\allowbreak{}\_complete\allowbreak{}\_data\allowbreak{}\_ratex（eq\allowbreak{}\_complete\allowbreak{}\_data\allowbreak{}\_ratex 由本 Port 支持的最高速率决定），start\allowbreak{}\_eq\allowbreak{}\_init。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item TX 在所有配置好的Lane 上发送具有以下特征的ELTB：− ELTB.Type = Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase = Coarsetune\allowbreak{}\_Confirm。− 每条 Lane 的 TX\_Preset 域段设置为它当前速率相应的 TX Preset 设置值。− 每条 Lane 的 Pre-Cursor 和 Post-\allowbreak{}Cursor 域段设置为它当前速率相应的 TX Pre-Cursor 和
+\item TX 在所有配置好的Lane 上发送具有以下特征的ELTB：− ELTB.\allowbreak{}Type = Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase = Coarsetune\allowbreak{}\_Confirm。− 每条 Lane 的 TX\allowbreak{}\_Preset 域段设置为它当前速率相应的 TX Preset 设置值。− 每条 Lane 的 Pre-\allowbreak{}Cursor 和 Post-\allowbreak{}Cursor 域段设置为它当前速率相应的 TX Pre-\allowbreak{}Cursor 和
 \end{itemize}
 
 Post-\allowbreak{}Cursor 值。
@@ -2430,8 +2387,8 @@ Post-\allowbreak{}Cursor 值。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 进入本状态后，端口允许等500ns 开始评估接收到的信息。
-\item 如果RX 完成了AMCTL 锁定，且全部配置的Lane 收到2 个连续的满足以下所有条件的ELTB，且本 Port 需要执行 EQ.Active 和 EQ.Passive 阶段，则下一个状态是 EQ.Passive：− ELTB.Type == Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Coarsetune\allowbreak{}\_Confirm。− 如果需要，RX 完成 Rx Equalization 自适应过程。在跳转到 EQ.Passive 状态之前完成下列动作：当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete，Equalization Coarsetune Phase Successful 比特置为 1。
-\item 否则，如果RX 完成了AMCTL 锁定，且全部配置的Lane 收到2 个连续的满足以下所有条件的ELTB，且本 Port 不需要执行 EQ.Active 和 EQ.Passive 阶段，则下一个状态是 Retrain.\allowbreak{}Active：− ELTB.Type = Equalization。
+\item 如果RX 完成了AMCTL 锁定，且全部配置的Lane 收到2 个连续的满足以下所有条件的ELTB，且本 Port 需要执行 EQ.\allowbreak{}Active 和 EQ.\allowbreak{}Passive 阶段，则下一个状态是 EQ.\allowbreak{}Passive：− ELTB.\allowbreak{}Type == Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Coarsetune\allowbreak{}\_Confirm。− 如果需要，RX 完成 Rx Equalization 自适应过程。在跳转到 EQ.\allowbreak{}Passive 状态之前完成下列动作：当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete，Equalization Coarsetune Phase Successful 比特置为 1。
+\item 否则，如果RX 完成了AMCTL 锁定，且全部配置的Lane 收到2 个连续的满足以下所有条件的ELTB，且本 Port 不需要执行 EQ.\allowbreak{}Active 和 EQ.\allowbreak{}Passive 阶段，则下一个状态是 Retrain.\allowbreak{}Active：− ELTB.\allowbreak{}Type = Equalization。
 \end{itemize}
 
 − ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase = Coarsetune\allowbreak{}\_Confirm。− 如果需要，RX 完成了 Rx Equalization 自适应过程。在跳转到 Retrain.\allowbreak{}Active 状态之前完成下列动作：当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete，Equalization Coarsetune Phase Successful，Equalization Active Phase Successful, Equalization Passive Phase Successful, Equalization Complete 比特置为 1。
@@ -2440,9 +2397,9 @@ Post-\allowbreak{}Cursor 值。
 \item 否则在24ms 超时之后：− 如果寄存器 PHY Link Control 11 中域段 Skip EQ Coarsetune Enable 所指示的当前速率对应
 \end{itemize}
 
-比特是 1 时，下一个状态是 EQ.Passive。
+比特是 1 时，下一个状态是 EQ.\allowbreak{}Passive。
 
-在跳转到 EQ.Passive 状态之前完成下列动作：当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete，Equalization Coarsetune Phase Successful 比特置为 1。
+在跳转到 EQ.\allowbreak{}Passive 状态之前完成下列动作：当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete，Equalization Coarsetune Phase Successful 比特置为 1。
 
 − 否则，下一个状态是 Change\allowbreak{}\_Speed：
 
@@ -2453,19 +2410,19 @@ Post-\allowbreak{}Cursor 值。
 对于\textbf{Secondary Port}：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 如果全部配置的Lane 收到2 个连续的满足以下所有条件的ELTB，则下一个状态是EQ.Active：− ELTB.Type == Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Passive\allowbreak{}\_Phase。
+\item 如果全部配置的Lane 收到2 个连续的满足以下所有条件的ELTB，则下一个状态是EQ.\allowbreak{}Active：− ELTB.\allowbreak{}Type == Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Passive\allowbreak{}\_Phase。
 \end{itemize}
 
-在跳转到 EQ.Active 状态之前完成下列动作：当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete，Equalization Coarsetune Phase Successful 比特置为 1。
+在跳转到 EQ.\allowbreak{}Active 状态之前完成下列动作：当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete，Equalization Coarsetune Phase Successful 比特置为 1。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 否则，如果全部配置的Lane 收到8 个连续的RLTB，则下一个状态是Retrain.\allowbreak{}Active。在跳转到 Retrain.\allowbreak{}Active 状态之前完成下列动作：当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete ， Equalization Coarsetune Phase Successful ， Equalization Complete 比特置为 1。
 \item 否则在12ms 超时之后：− 如果寄存器 PHY Link Control 11 中域段 Skip EQ Coarsetune Enable 所指示的当前速率对应
 \end{itemize}
 
-比特是 1 时，且本 Port 想执行 EQ.Active 和 EQ.Passive 阶段，则下一个状态是 EQ.Active。
+比特是 1 时，且本 Port 想执行 EQ.\allowbreak{}Active 和 EQ.\allowbreak{}Passive 阶段，则下一个状态是 EQ.\allowbreak{}Active。
 
-在跳转到 EQ.Active 状态之前完成下列动作：当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete，Equalization Coarsetune Phase Successful 比特置为 1。
+在跳转到 EQ.\allowbreak{}Active 状态之前完成下列动作：当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete，Equalization Coarsetune Phase Successful 比特置为 1。
 
 − 否则，下一个状态是 Change\allowbreak{}\_Speed：
 
@@ -2475,14 +2432,14 @@ Post-\allowbreak{}Cursor 值。
 
 在完成 EQ.\allowbreak{}Coarsetune\allowbreak{}\_Confirm 阶段之后，Primary Port 和 Secondary Port 的 BER 都应该小于 10-4。
 
-\paragraph{EQ.Passive}
+\paragraph{EQ.\allowbreak{}Passive}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item TX 在所有配置好的Lane 上发送具有以下特征的ELTB：− ELTB.Type = Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase 设置为 Passive\allowbreak{}\_Phase
+\item TX 在所有配置好的Lane 上发送具有以下特征的ELTB：− ELTB.\allowbreak{}Type = Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase 设置为 Passive\allowbreak{}\_Phase
 \item 如果收到2 个连续的ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Active\allowbreak{}\_Phase 的ELTB：− 如果收到的 ELTB 中的 Preset 或者 coefficient 是合法的：
 \begin{itemize}
 \item 设置TX EQ 到所要求的Preset 或者coefficient，且确保新设定的EQ 值在500ns 之内在TX 引脚上生效。
-\item 在发送的ELTB 中，如果EQ 请求是Preset 形式，则ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En = 1；如果是 coefficient 形式，则 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En = 0。无论是 Preset 还是 coefficient 请求，Pre-Cursor 和 Post-\allowbreak{}Cursor 域段都填充为和当前设定的 TX EQ 相应的值。ELTB.\allowbreak{}EQ\allowbreak{}\_Reject = 0。
+\item 在发送的ELTB 中，如果EQ 请求是Preset 形式，则ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En = 1；如果是 coefficient 形式，则 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En = 0。无论是 Preset 还是 coefficient 请求，Pre-\allowbreak{}Cursor 和 Post-\allowbreak{}Cursor 域段都填充为和当前设定的 TX EQ 相应的值。ELTB.\allowbreak{}EQ\allowbreak{}\_Reject = 0。
 \end{itemize}
 \end{itemize}
 
@@ -2491,27 +2448,27 @@ Post-\allowbreak{}Cursor 值。
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 不改变TX EQ 设定。
 \begin{itemize}
-\item 在发送的ELTB 中，如果EQ 请求是Preset 形式，则ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En = 1；如果是 coefficient 形式，则 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En = 0；通过 Pre-Cursor 和 Post-\allowbreak{}Cursor 值反映所收到的 Preset 或者 coefficient 请求值，ELTB.\allowbreak{}EQ\allowbreak{}\_Reject = 1。
+\item 在发送的ELTB 中，如果EQ 请求是Preset 形式，则ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En = 1；如果是 coefficient 形式，则 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En = 0；通过 Pre-\allowbreak{}Cursor 和 Post-\allowbreak{}Cursor 值反映所收到的 Preset 或者 coefficient 请求值，ELTB.\allowbreak{}EQ\allowbreak{}\_Reject = 1。
 \end{itemize}
-\item 对于Primary Port，如果在所有配置好的Lane 上收到2 个连续的ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Passive\allowbreak{}\_Phase 的 ELTB，则下一个状态是 EQ.Active。− 当前速率下的寄存器 State 1 中 Equalization Passive Phase Successful 置为 1。
+\item 对于Primary Port，如果在所有配置好的Lane 上收到2 个连续的ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Passive\allowbreak{}\_Phase 的 ELTB，则下一个状态是 EQ.\allowbreak{}Active。− 当前速率下的寄存器 State 1 中 Equalization Passive Phase Successful 置为 1。
 \item 如果在所有配置好的Lane 上收到2 个连续的RLTB，则下一个状态是Retrain.\allowbreak{}Active。− 当前速率下的寄存器 State 1 中 Equalization Passive Phase Successful 置为 1。− 保持 TX EQ 设定为最近收到的合法的值。
 \item 在超时（速率<=Data Rate 4 时：32ms；速率> Data Rate 4 时：64ms）之后，下一个状态是Change\allowbreak{}\_Speed：− 变量 successful\allowbreak{}\_speed\allowbreak{}\_change = 0。− 当前速率下的寄存器 State 1 中 Equalization Complete = 1。
 \end{itemize}
 
-\paragraph{EQ.Active}
+\paragraph{EQ.\allowbreak{}Active}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item TX 在所有配置好的Lane 上发送具有以下特征的ELTB：− ELTB.Type 是 Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase = Active\allowbreak{}\_Phase
+\item TX 在所有配置好的Lane 上发送具有以下特征的ELTB：− ELTB.\allowbreak{}Type 是 Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase = Active\allowbreak{}\_Phase
 \item 如果是光链路模式，Port 不需要执行远端FFE training，但是需要做RX CTLE 适应调整。
 \item 如果不是光链路模式，Port 需要根据以下要求在每个配置的Lane 上独立进行EQ 评估：
 \end{itemize}
 
-− 如果想使用 Preset 方式，则在发送的 ELTB 中将 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En 设置为 1，将 ELTB. \textcolor{ubc0}{Request\_}TX\_Preset 设置为希望评估的 Preset 值。− 如果想使用 coefficient 方式，则在发送的 ELTB 中将 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En 设置为 0，将Pre-Cursor 和 Post-\allowbreak{}Cursor 域段设置为希望评估的 coefficient 值。− 一旦更新了一个新 EQ 值评估请求，此请求必须保持至少 1us，或者等到这个评估完成。− 等待至少 500ns，以确保对端 Port（处于 EQ.Passive 状态的 Port）在接受请求后已经使用所请求的 EQ setting 发送码流，此后本 Port 可以通过接收码流评估当前 setting。− 如果收到 2 个满足下列条件的连续的 ELTB：
+− 如果想使用 Preset 方式，则在发送的 ELTB 中将 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En 设置为 1，将 ELTB. \textcolor{ubc0}{Request\_}TX\allowbreak{}\_Preset 设置为希望评估的 Preset 值。− 如果想使用 coefficient 方式，则在发送的 ELTB 中将 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En 设置为 0，将Pre-\allowbreak{}Cursor 和 Post-\allowbreak{}Cursor 域段设置为希望评估的 coefficient 值。− 一旦更新了一个新 EQ 值评估请求，此请求必须保持至少 1us，或者等到这个评估完成。− 等待至少 500ns，以确保对端 Port（处于 EQ.\allowbreak{}Passive 状态的 Port）在接受请求后已经使用所请求的 EQ setting 发送码流，此后本 Port 可以通过接收码流评估当前 setting。− 如果收到 2 个满足下列条件的连续的 ELTB：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Passive\allowbreak{}\_Phase。
 \item ELTB.\allowbreak{}EQ\allowbreak{}\_Reject == 0。
-\item ELTB.\allowbreak{}Request\allowbreak{}\_TX\allowbreak{}\_Preset（使用Preset 方式时）或者Pre-Cursor 和Post-\allowbreak{}Cursor 域段值等于本端所请求的 EQ 值。
+\item ELTB.\allowbreak{}Request\allowbreak{}\_TX\allowbreak{}\_Preset（使用Preset 方式时）或者Pre-\allowbreak{}Cursor 和Post-\allowbreak{}Cursor 域段值等于本端所请求的 EQ 值。
 \end{itemize}
 
 这意味着对端 Port 已经接受了所请求的 EQ 值，本端 RX 可以开始评估当前的 EQ setting。
@@ -2523,7 +2480,7 @@ Post-\allowbreak{}Cursor 值。
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Passive\allowbreak{}\_Phase。
 \item ELTB.\allowbreak{}EQ\allowbreak{}\_Reject == 1。
-\item ELTB.\allowbreak{}Request\allowbreak{}\_TX\allowbreak{}\_Preset（使用Preset 方式时）或者Pre-Cursor 和Post-\allowbreak{}Cursor 域段值等于本端所请求的 EQ 值。
+\item ELTB.\allowbreak{}Request\allowbreak{}\_TX\allowbreak{}\_Preset（使用Preset 方式时）或者Pre-\allowbreak{}Cursor 和Post-\allowbreak{}Cursor 域段值等于本端所请求的 EQ 值。
 \end{itemize}
 
 这意味着对端 Port 已经拒绝了所请求的 EQ 值，本端 RX 不评估当前的 EQ setting。
@@ -2534,7 +2491,7 @@ Post-\allowbreak{}Cursor 值。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 对于Primary Port，如果所有配置好的Lane 达到了优化的EQ setting，且其RX 如有必要完成了RX EQ 参数调优适配过程，下一个状态是 Retrain.\allowbreak{}Active。当前速率下的 State 1 寄存器的 Equalization Active Successful，Equalization Complete 比特设置为 1。
-\item 对于Secondary Port，如果所有配置好的Lane 达到了优化的EQ setting，且其RX 如有必要完成了 RX EQ 参数调优适配过程，下一个状态是 EQ.Passive。当前速率下的 State 1 寄存器的 Equalization Active Successful，Equalization Complete 比特设置为 1。
+\item 对于Secondary Port，如果所有配置好的Lane 达到了优化的EQ setting，且其RX 如有必要完成了 RX EQ 参数调优适配过程，下一个状态是 EQ.\allowbreak{}Passive。当前速率下的 State 1 寄存器的 Equalization Active Successful，Equalization Complete 比特设置为 1。
 \end{itemize}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
@@ -2553,7 +2510,7 @@ Post-\allowbreak{}Cursor 值。
 
 \textcolor{ubc0}{UB Gearbox 一侧通过低速链路连接一个 UBPU，另一侧通过高速链路连接另一个 UBPU，低速链路}\textcolor{ubc0}{和高速链路的速率比为 1:2，包含的物理通道数量比为 2:1。}
 
-\textcolor{ubc0}{UB Gearbox 不感知协议，主要功能块包括 CDR 和比特交织/解交织（bit-mux）。}
+\textcolor{ubc0}{UB Gearbox 不感知协议，主要功能块包括 CDR 和比特交织/解交织（bit-\allowbreak{}mux）。}
 
 \textcolor{ubc0}{当链路中包含 UB Gearbox 时，具有高速 Lane 的 UBPU 应配置为 UB Gearbox 模式，具有低速 Lane}\textcolor{ubc0}{的 UBPU 不感知 UB Gearbox 模式。}
 
@@ -2595,26 +2552,26 @@ Post-\allowbreak{}Cursor 值。
 
 \textcolor{ubc0}{UB Gearbox 模式下，包含高速物理 Lane 的 UBPU 的内部 Lane 应满足如下要求：}
 
-\textcolor{ubc0}{·内部 Lane 应遵守本规范物理层规定的各种编解码及链路状态管理要求；}
+\textcolor{ubc0}{\ensuremath{\cdot}内部 Lane 应遵守本规范物理层规定的各种编解码及链路状态管理要求；}
 
-\textcolor{ubc0}{·内部 Lane 的速率和高速物理 Lane 速率比应为 1:2，通道数量比应为 2:1；}
+\textcolor{ubc0}{\ensuremath{\cdot}内部 Lane 的速率和高速物理 Lane 速率比应为 1:2，通道数量比应为 2:1；}
 
-\textcolor{ubc0}{·内部 Lane 和本 UBPU 对应的高速物理 Lane 应支持比特交织、解交织。}
+\textcolor{ubc0}{\ensuremath{\cdot}内部 Lane 和本 UBPU 对应的高速物理 Lane 应支持比特交织、解交织。}
 
 \subsection{UBPU 要求}
 
 \textcolor{ubc0}{UB Gearbox 模式下的 UBPU 应满足以下要求：}
 
-\textcolor{ubc0}{·两个 UBPU 应配置为相同的物理层模式。}
+\textcolor{ubc0}{\ensuremath{\cdot}两个 UBPU 应配置为相同的物理层模式。}
 
-\textcolor{ubc0}{·具有高速物理 Lane 的 UBPU 应配置为 UB Gearbox 模式，具有低速物理 Lane 的 UBPU 不感知}\textcolor{ubc0}{UB Gearbox 模式。}
+\textcolor{ubc0}{\ensuremath{\cdot}具有高速物理 Lane 的 UBPU 应配置为 UB Gearbox 模式，具有低速物理 Lane 的 UBPU 不感知}\textcolor{ubc0}{UB Gearbox 模式。}
 
-\textcolor{ubc0}{·两个 UBPU 应遵守本规范物理层规定的各种编解码及链路状态管理要求。对于包含高速物理 Lane}\textcolor{ubc0}{的 UBPU，其物理层编解码以及链路状态管理的对象为其内部 Lane。}
+\textcolor{ubc0}{\ensuremath{\cdot}两个 UBPU 应遵守本规范物理层规定的各种编解码及链路状态管理要求。对于包含高速物理 Lane}\textcolor{ubc0}{的 UBPU，其物理层编解码以及链路状态管理的对象为其内部 Lane。}
 
-\textcolor{ubc0}{·进行链路训练时，包含低速物理 Lane 的 UBPU 和包含高速物理 Lane 的 UBPU 的内部 Lane 直}\textcolor{ubc0}{接进行链路训练，UB Gearbox 对它们是透明的（即 UB Gearbox 不参与链路训练）。}
+\textcolor{ubc0}{\ensuremath{\cdot}进行链路训练时，包含低速物理 Lane 的 UBPU 和包含高速物理 Lane 的 UBPU 的内部 Lane 直}\textcolor{ubc0}{接进行链路训练，UB Gearbox 对它们是透明的（即 UB Gearbox 不参与链路训练）。}
 
-\textcolor{ubc0}{·两个 UBPU 的 FEC 模式及交织方式应相同。}
+\textcolor{ubc0}{\ensuremath{\cdot}两个 UBPU 的 FEC 模式及交织方式应相同。}
 
-\textcolor{ubc0}{·两个 UBPU 应配置为固定速率模式。}
+\textcolor{ubc0}{\ensuremath{\cdot}两个 UBPU 应配置为固定速率模式。}
 
-\textcolor{ubc0}{·两个 UBPU 的物理 Lane 的调制模式均应为 PAM4 模式。}
+\textcolor{ubc0}{\ensuremath{\cdot}两个 UBPU 的物理 Lane 的调制模式均应为 PAM4 模式。}

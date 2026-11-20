@@ -79,8 +79,8 @@ UB Switch 应按需支持如下能力：
 UB Controller 和 UB Switch 采用相同的模型结构。如上图所示，UB Controller 和 UB Switch 均由 Entity和 Port 组成，应包含至少一个 Entity 以及至少一个 Port。Port 可以是 physical Port 或 virtual Port（vPort），由一个模型结构内的所有 Entity 共享使用。
 
 \begin{enumerate}[label=\arabic*.]
-\item 一个模型结构包含的多个 Entity 应从 0 开始递增编号，且必须连续编号。若包含了 N≤65536 个Entity，则 Entity 编号为 Entity 0, Entity 1, … ,Entity N-1，应至少包含 Entity 0。
-\item 一个模型结构包含的多个 Port 应从 0 开始递增编号，且必须连续编号。若包含了 M≤16384 个Port，则 Port 编号为 Port 0, Port 1, … , Port M-1，应至少包含 Port 0。
+\item 一个模型结构包含的多个 Entity 应从 0 开始递增编号，且必须连续编号。若包含了 N\ensuremath{\leq}65536 个Entity，则 Entity 编号为 Entity 0, Entity 1, \ldots{} ,Entity N-1，应至少包含 Entity 0。
+\item 一个模型结构包含的多个 Port 应从 0 开始递增编号，且必须连续编号。若包含了 M\ensuremath{\leq}16384 个Port，则 Port 编号为 Port 0, Port 1, \ldots{} , Port M-1，应至少包含 Port 0。
 \end{enumerate}
 
 Entity 是 UB Controller 和 UB Switch 分配其自身资源的基本单元，具有配置空间和资源空间，用于存储配置信息和设备信息。Entity 0 额外承担网络层、数据链路层、物理层等公共资源和其它 Entity 的配置管理功能。Entity 的配置空间与资源空间整体视图如下图所示：
@@ -120,7 +120,7 @@ MUE 为其所属 UBPU 内的其它 Entity 提供 TP Channel 等共享资源，�
 \captionof{figure}{图10-5 EID 示意图}
 \end{center}
 
-EID 是一个 128-bit ID，有且仅有一个 ID 地址空间。系统管理员应为 UB Domain 规划 EID 前缀，具体规划方式由系统管理员决定，本规范不做约束。一个 UB Domain 可占用一个前缀标识的子 ID 地址空间，由 UBFM 规划并可信配置 Domain 内 Entity 的 EID，其中 20-bit EID 的 0 值由协议保留使用，不应被分配。在具体实现中，UB 链路上传输的数据包可以携带全长 128-bit EID 格式，也可以携带简短 EID 格式（20-bit EID）或不显式地携带 EID。
+EID 是一个 128-\allowbreak{}bit ID，有且仅有一个 ID 地址空间。系统管理员应为 UB Domain 规划 EID 前缀，具体规划方式由系统管理员决定，本规范不做约束。一个 UB Domain 可占用一个前缀标识的子 ID 地址空间，由 UBFM 规划并可信配置 Domain 内 Entity 的 EID，其中 20-bit EID 的 0 值由协议保留使用，不应被分配。在具体实现中，UB 链路上传输的数据包可以携带全长 128-\allowbreak{}bit EID 格式，也可以携带简短 EID 格式（20-bit EID）或不显式地携带 EID。
 
 一个 Entity 可使用一个或多个网络地址实现多端口聚合通信，共享物理端口的多个 Entity 可使用相同的网络地址。一个 Entity 被分配 EID 后，应与其所在拓扑位置的网络地址绑定，该 Entity 迁移后，应被重新绑定到对应拓扑位置的网络地址。EID 与网络地址绑定的具体实现不在本规范定义。
 
@@ -193,15 +193,19 @@ UB 定义了 Type 1 和 Type 2 两种中断实现方式，在实际部署中应�
 
 \subsubsection{Type 1 中断寄存器}
 
-\begin{center}\small 表10-1 Type 1 中断配置寄存器组 Interrupt Enable\end{center}%
-\addcontentsline{lot}{table}{表10-1 Type 1 中断配置寄存器组 Interrupt Enable}
+\begin{center}\small 表10-1 Type 1 中断配置寄存器组\end{center}%
+\addcontentsline{lot}{table}{表10-1 Type 1 中断配置寄存器组}
+
+Interrupt Enable
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=125pt]{figures/ch10/p337_f1.png}
 \end{center}
 
-CFG1\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 1 中断，若支持则 CFG1 应实现上表所示的 Type 1 中断配置寄存器组，详见 D.4.3 节，各寄存器说明如下：
+\begin{center}Interrupt Pending\end{center}
+
+CFG1\allowbreak{}\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 1 中断，若支持则 CFG1 应实现上表所示的 Type 1 中断配置寄存器组，详见 D.4.3 节，各寄存器说明如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item Interrupt Enable：软件配置该寄存器控制 Entity 中断功能是否启用。
@@ -234,15 +238,19 @@ X 为配置到 Interrupt Data 寄存器的值
 
 \paragraph{中断能力寄存器组}
 
-\begin{center}\small 表10-2 Type 2 中断能力寄存器组 Max Index of Interrupt Address\end{center}%
-\addcontentsline{lot}{table}{表10-2 Type 2 中断能力寄存器组 Max Index of Interrupt Address}
+\begin{center}\small 表10-2 Type 2 中断能力寄存器组\end{center}%
+\addcontentsline{lot}{table}{表10-2 Type 2 中断能力寄存器组}
+
+Max Index of Interrupt Address
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=186pt]{figures/ch10/p339_f1.png}
 \end{center}
 
-CFG1\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 2 中断，若支持则 CFG1 应实现上表所示的 Type 2 中断能力寄存器组，详见 D.4.4 节，各寄存器说明如下：
+\begin{center}Interrupt Enable\end{center}
+
+CFG1\allowbreak{}\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 2 中断，若支持则 CFG1 应实现上表所示的 Type 2 中断能力寄存器组，详见 D.4.4 节，各寄存器说明如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item Max Index of Interrupt Address：指示中断地址的最大索引，Entity 支持配置的中断地址数量为M+1,M 为该寄存器的值；
@@ -276,7 +284,7 @@ CFG1\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 2 中断，若支持�
 \hline
 1 & Interrupt Address & RSVD & Valid & TokenID & DEID & RSVD \\
 \hline
-… & … & … & … & … & … & … \\
+\ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} \\
 \hline
 M & Interrupt Address & RSVD & Valid & TokenID & DEID & RSVD \\
 \hline
@@ -310,7 +318,7 @@ M & Interrupt Address & RSVD & Valid & TokenID & DEID & RSVD \\
 \hline
 1 & Interrupt Data & RSVD & Mask & Address Index \\
 \hline
-… & … & … & … & … \\
+\ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} \\
 \hline
 \end{tabular}
 \end{center}
@@ -371,7 +379,7 @@ N & Interrupt Data & RSVD & Mask & Address Index \\
 
 Interrupt ID：标识上报中断的 Entity 身份，Entity 发送 USI 消息时使用 CFG1 中 Interrupt ID 寄存器的值。
 
-Interrupt Data：标识上报的中断向量编号，Entity 发送 USI 消息时生成规则详见 10.3.4.2 节和 10.3.4.3节中断寄存器描述。
+Interrupt Data：标识上报的中断向量编号，Entity 发送 USI 消息时生成规则详见 10.\allowbreak{}3.\allowbreak{}4.\allowbreak{}2 节和 10.\allowbreak{}3.\allowbreak{}4.\allowbreak{}3节中断寄存器描述。
 
 \subsection{消息通知}
 
@@ -431,14 +439,14 @@ Target 在处理事务请求过程中发生错误时，可将错误信息携带�
 配置空间是 Entity 开放给 UBFM 和具有其使用权的 UBPU 的配置管理接口，存储设备的能力、状态、配置等信息。具有 Entity 使用权的 UBPU 拥有其部分管理权限，简称为 User。UBFM 与 User 的管理权限不同，说明如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item CFG0：UBFM 具有读写权限，User 仅具有读权限，不具有写权限。(1) 管理消息的 NTH.Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的
+\item CFG0：UBFM 具有读写权限，User 仅具有读权限，不具有写权限。(1) 管理消息的 NTH.\allowbreak{}Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.\allowbreak{}Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的
 \end{enumerate}
 
 UPI 时，具有读权限，不具有写权限。管理消息的 UPI 与 Entity 的 UPI 不匹配时，则为非法命令。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item CFG1：UBFM 具有读写权限，User 具有读写权限。(1) 管理消息的 NTH.Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的
+\item CFG1：UBFM 具有读写权限，User 具有读写权限。(1) 管理消息的 NTH.\allowbreak{}Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.\allowbreak{}Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的
 \end{enumerate}
 
 UPI 时，具有读写权限。管理消息的 UPI 与 Entity 的 UPI 不匹配时，则为非法命令。
@@ -490,25 +498,25 @@ Slice Version & 3:0 & Slice 的版本号 & RO & 0x0 & - \\
 \hline
 \textbf{\textbf{Category}} & \textbf{\textbf{Start Address}} & \textbf{\textbf{End Address}} & \textbf{\textbf{CAP Name}} \\
 \hline
-CFG0\_BASIC & 0x0000\allowbreak{}\_0000 & 0x0000\allowbreak{}\_00FF & CFG0\_BASIC \\
+CFG0\allowbreak{}\_BASIC & 0x0000\allowbreak{}\_0000 & 0x0000\allowbreak{}\_00FF & CFG0\allowbreak{}\_BASIC \\
 \hline
-CFG0\_CAP & 0x0000\allowbreak{}\_0100 & 0x0000\allowbreak{}\_01FF & CFG0\allowbreak{}\_CAP1\allowbreak{}\_RSVD \\
+CFG0\allowbreak{}\_CAP & 0x0000\allowbreak{}\_0100 & 0x0000\allowbreak{}\_01FF & CFG0\allowbreak{}\_CAP1\allowbreak{}\_RSVD \\
 \hline
  & 0x0000\allowbreak{}\_0200 & 0x0000\allowbreak{}\_02FF & CFG0\allowbreak{}\_CAP2\allowbreak{}\_SHP \\
 \hline
- & 0x0000\allowbreak{}\_0300 & 0x0000\allowbreak{}\_03FF & CFG0\_CAP3\_\newline{}DEVICE\allowbreak{}\_ERR\allowbreak{}\_RECORD \\
+ & 0x0000\allowbreak{}\_0300 & 0x0000\allowbreak{}\_03FF & CFG0\allowbreak{}\_CAP3\_\newline{}DEVICE\allowbreak{}\_ERR\allowbreak{}\_RECORD \\
 \hline
- & 0x0000\allowbreak{}\_0400 & 0x0000\allowbreak{}\_04FF & CFG0\_CAP4\_ DEVICE\allowbreak{}\_ERR\allowbreak{}\_INFO \\
+ & 0x0000\allowbreak{}\_0400 & 0x0000\allowbreak{}\_04FF & CFG0\allowbreak{}\_CAP4\_ DEVICE\allowbreak{}\_ERR\allowbreak{}\_INFO \\
 \hline
- & 0x0000\allowbreak{}\_0500 & 0x0000\allowbreak{}\_05FF & CFG0\_CAP5\_ EMQ \\
+ & 0x0000\allowbreak{}\_0500 & 0x0000\allowbreak{}\_05FF & CFG0\allowbreak{}\_CAP5\_ EMQ \\
 \hline
- & … & … &  \\
+ & \ldots{} & \ldots{} &  \\
 \hline
  & 0x0000\allowbreak{}\_FF00 & 0x0000\allowbreak{}\_FFFF &  \\
 \hline
-CFG1\_BASIC & 0x0001\allowbreak{}\_0000 & 0x0001\allowbreak{}\_00FF & CFG1\_BASIC \\
+CFG1\allowbreak{}\_BASIC & 0x0001\allowbreak{}\_0000 & 0x0001\allowbreak{}\_00FF & CFG1\allowbreak{}\_BASIC \\
 \hline
-CFG1\_CAP & 0x0001\allowbreak{}\_0100 & 0x0001\allowbreak{}\_01FF & CFG1\allowbreak{}\_CAP1\allowbreak{}\_DECODER \\
+CFG1\allowbreak{}\_CAP & 0x0001\allowbreak{}\_0100 & 0x0001\allowbreak{}\_01FF & CFG1\allowbreak{}\_CAP1\allowbreak{}\_DECODER \\
 \hline
  & 0x0001\allowbreak{}\_0200 & 0x0001\allowbreak{}\_02FF & CFG1\allowbreak{}\_CAP2\allowbreak{}\_JETTY \\
 \hline
@@ -520,7 +528,7 @@ CFG1\_CAP & 0x0001\allowbreak{}\_0100 & 0x0001\allowbreak{}\_01FF & CFG1\allowbr
 \hline
  & 0x0001\allowbreak{}\_0600 & 0x0001\allowbreak{}\_06FF & CFG1\allowbreak{}\_CAP6\allowbreak{}\_UB\allowbreak{}\_MEM \\
 \hline
- & … & … &  \\
+ & \ldots{} & \ldots{} &  \\
 \hline
  & 0x0001\allowbreak{}\_FF00 & 0x0001\allowbreak{}\_FFFF &  \\
 \hline
@@ -583,7 +591,7 @@ CFG0\allowbreak{}\_PORT0\allowbreak{}\_CAP & 0x0002\allowbreak{}\_0100 & 0x0002\
 \hline
  & \textcolor{ubc0}{0x0002\allowbreak{}\_1600} & \textcolor{ubc0}{0x0002\allowbreak{}\_16FF} & \textcolor{ubc0}{CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP22\allowbreak{}\_DATA\allowbreak{}\_RATE10} \\
 \hline
- & … & … &  \\
+ & \ldots{} & \ldots{} &  \\
 \hline
  & 0x0002\allowbreak{}\_FF00 & 0x0002\allowbreak{}\_FFFF &  \\
 \hline
@@ -593,11 +601,11 @@ CFG0\allowbreak{}\_PORT1\allowbreak{}\_CAP & 0x0003\allowbreak{}\_0100 & 0x0003\
 \hline
  & 0x0003\allowbreak{}\_0200 & 0x0003\allowbreak{}\_02FF & CFG0\allowbreak{}\_PORT1\allowbreak{}\_CAP2\allowbreak{}\_LINK\allowbreak{}\_LOG \\
 \hline
- & … & … &  \\
+ & \ldots{} & \ldots{} &  \\
 \hline
  & 0x0003\allowbreak{}\_FF00 & 0x0003\allowbreak{}\_FFFF &  \\
 \hline
-… & … & … &  \\
+\ldots{} & \ldots{} & \ldots{} &  \\
 \hline
 \end{longtable}
 
@@ -613,13 +621,13 @@ CFG0\allowbreak{}\_ROUTE\allowbreak{}\_TABLE & 0xF000\allowbreak{}\_0000 & 0xFFF
 
 Start Address 和 End Address 的单位为 4 字节。
 
-CFG0\_BASIC 中 CFG0\_CAP Bitmap 寄存器指示哪些 CFG0 CAP 存在。
+CFG0\allowbreak{}\_BASIC 中 CFG0\allowbreak{}\_CAP Bitmap 寄存器指示哪些 CFG0 CAP 存在。
 
-CFG1\_BASIC 中 CFG1\_CAP Bitmap 寄存器指示哪些 CFG1 CAP 存在。
+CFG1\allowbreak{}\_BASIC 中 CFG1\allowbreak{}\_CAP Bitmap 寄存器指示哪些 CFG1 CAP 存在。
 
-CFG0\allowbreak{}\_PORT\allowbreak{}\_BASIC 中 PORT\_CAP Bitmap 寄存器指示哪些 PORT CAP 存在。
+CFG0\allowbreak{}\_PORT\allowbreak{}\_BASIC 中 PORT\allowbreak{}\_CAP Bitmap 寄存器指示哪些 PORT CAP 存在。
 
-CFG0\_BASIC 中 Route Table Supported 寄存器指示 CFG0\allowbreak{}\_ROUTE\allowbreak{}\_TABLE 是否存在。
+CFG0\allowbreak{}\_BASIC 中 Route Table Supported 寄存器指示 CFG0\allowbreak{}\_ROUTE\allowbreak{}\_TABLE 是否存在。
 
 以上 Slice 中的具体寄存器列表见附录 D。
 
@@ -633,9 +641,9 @@ CFG0\_BASIC 中 Route Table Supported 寄存器指示 CFG0\allowbreak{}\_ROUTE\a
 \hline
 \textbf{属性} & \textbf{属性描述} \\
 \hline
-RO & Read-Only\newline{}只读 \\
+RO & Read-\allowbreak{}Only\newline{}只读 \\
 \hline
-RW & Read-Write\newline{}可读可写 \\
+RW & Read-\allowbreak{}Write\newline{}可读可写 \\
 \hline
 RW1C & Write-\allowbreak{}1-\allowbreak{}to-\allowbreak{}clear-\allowbreak{}status\newline{}可读可写，通过写1 将寄存器清0 \\
 \hline
@@ -667,7 +675,7 @@ RW1CS & Sticky-\allowbreak{}Write-\allowbreak{}1-\allowbreak{}to-\allowbreak{}cl
 
 \subsection{资源空间}
 
-资源空间是 Entity 开放给软件操作的配置管理接口，用于存放中断信息、功能或服务相关的配置信息和厂商自定义信息的设备存储区域。每个 Entity 的资源空间最多可分成三段，通过 CFG1\_BASIC 中的 ERS寄存器组进行配置。资源空间整体布局如下图所示：
+资源空间是 Entity 开放给软件操作的配置管理接口，用于存放中断信息、功能或服务相关的配置信息和厂商自定义信息的设备存储区域。每个 Entity 的资源空间最多可分成三段，通过 CFG1\allowbreak{}\_BASIC 中的 ERS寄存器组进行配置。资源空间整体布局如下图所示：
 
 \begin{center}
 \vspace{2pt}
@@ -683,7 +691,7 @@ RW1CS & Sticky-\allowbreak{}Write-\allowbreak{}1-\allowbreak{}to-\allowbreak{}cl
 \captionof{figure}{图10-19 资源空间 0}
 \end{center}
 
-User 可将 Entity 资源空间以 MMIO 方式映射到自身的内存地址空间中，User 为所有 Entity 分配的地址空间范围不能重叠。User 可以通过基于 LPH.CFG=6 数据包承载的 Read/Write 操作实现对 Entity 资源空间的访问，数据包携带 User 侧 UPI，Entity 在接收时校验 UPI，UPI 不匹配则为非法命令。
+User 可将 Entity 资源空间以 MMIO 方式映射到自身的内存地址空间中，User 为所有 Entity 分配的地址空间范围不能重叠。User 可以通过基于 LPH.\allowbreak{}CFG=\allowbreak{}6 数据包承载的 Read/\allowbreak{}Write 操作实现对 Entity 资源空间的访问，数据包携带 User 侧 UPI，Entity 在接收时校验 UPI，UPI 不匹配则为非法命令。
 
 \subsection{管理命令}
 
@@ -700,17 +708,24 @@ User 可将 Entity 资源空间以 MMIO 方式映射到自身的内存地址空�
 \end{center}
 
 \begin{enumerate}[label=\arabic*.]
-\item LPH.CFG = 6；
-\item NTH.Mgmt：UBFM 发起的命令该域段值为 1；
-\item NTH.SCNA：未分配 CNA 时，该域段为 0;
-\item NTH.DCNA：未分配 CNA 时，该域段为 0;
-\item NTH.NLP = 3'b001；
+\item LPH.\allowbreak{}CFG = 6；
+\item NTH.\allowbreak{}Mgmt：UBFM 发起的命令该域段值为 1；
+\end{enumerate}
+
+\begin{verbatim}
+3. NTH.SCNA：未分配 CNA 时，该域段为 0;
+4. NTH.DCNA：未分配 CNA 时，该域段为 0;
+\end{verbatim}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{4}
+\item NTH.\allowbreak{}NLP = 3'b001；
 \item UPIH：16-bit UPI 包头，低 15 bits 为 UPI 值，UBFM 发起的命令该域段值为 0x7FFF，0x7FFF为协议保留给 UBFM 管理使用；
 \item Padding：该域段长度 2 Bytes，填充为 0；
-\item Scan Header：详见 10.4.3.2 节枚举管理；
-\item Scan PDU：详见 10.4.3.2 节枚举管理；
+\item Scan Header：详见 10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}2 节枚举管理；
+\item Scan PDU：详见 10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}2 节枚举管理；
 \item ICRC：系统管理员可在上电启动配置中指定是否启用 ICRC 保护；
-\item 枚举管理消息的 Scan Header 和 Scan PDU 的总长度≤1024 Bytes，一个枚举管理消息只能承载在一个数据包内。
+\item 枚举管理消息的 Scan Header 和 Scan PDU 的总长度\ensuremath{\leq}1024 Bytes，一个枚举管理消息只能承载在一个数据包内。
 \item 枚举管理消息没有 TAACK 确认，不能保证传输的可靠性，由管理软件负责可靠性处理。
 \end{enumerate}
 
@@ -723,10 +738,10 @@ User 可将 Entity 资源空间以 MMIO 方式映射到自身的内存地址空�
 \end{center}
 
 \begin{enumerate}[label=\arabic*.]
-\item LPH.CFG = 6；
-\item NTH.Mgmt：UBFM 发起的命令该域段值为 1；
-\item NTH.DCNA：下发管理命令时为目标管理对象的地址；事件上报时为 UBFM 或 User 的地址。
-\item NTH.SCNA：下发管理命令时为 UBFM 或 User 的地址；事件上报时为产生该事件的节点地址。
+\item LPH.\allowbreak{}CFG = 6；
+\item NTH.\allowbreak{}Mgmt：UBFM 发起的命令该域段值为 1；
+\item NTH.\allowbreak{}DCNA：下发管理命令时为目标管理对象的地址；事件上报时为 UBFM 或 User 的地址。
+\item NTH.\allowbreak{}SCNA：下发管理命令时为 UBFM 或 User 的地址；事件上报时为产生该事件的节点地址。
 \item NTH. NLP = 0；
 \item UPIH：16-bit UPI 包头，低 15 bits 为 UPI 值，UBFM 发起的命令该域段值为 0x7FFF;User 发起的配置管理消息该域段值为 User 对应的 UPI 值。
 \end{enumerate}
@@ -734,7 +749,7 @@ User 可将 Entity 资源空间以 MMIO 方式映射到自身的内存地址空�
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{6}
 \item BTAH.\allowbreak{}Opcode = 0x10；
-\item 配置管理消息的 PDU 长度≤1024 Bytes，一个配置管理消息只能承载在一个数据包内；
+\item 配置管理消息的 PDU 长度\ensuremath{\leq}1024 Bytes，一个配置管理消息只能承载在一个数据包内；
 \item 配置管理消息没有 TAACK 确认，不能保证传输的可靠性，由管理软件负责可靠性处理。
 \end{enumerate}
 
@@ -793,7 +808,7 @@ UB Controller 和 UB Switch 收到枚举管理消息后，根据 Scan Header 的
 \item Type：长度为 4 bits，指示 Forward Path 和 Return Path 的出端口域段位宽。(1) 0：位宽为 4 bits；(2) 1：位宽为 8 bits；(3) 2：位宽为 16 bits；(4) 3\textasciitilde{}15：预留。
 \item Hops：长度为 8 bits，指示 Forward Path 和 Return Path 包含的跳数，Forward 和 Return Path的跳数相同。当 Hops 为 0 时表示 Scan Header 未携带 Forward Path 信息，可用于 UBFM 查找本节点的设备信息；当 Hops 大于 0 时表示 Scan Header 携带 Forward Path 信息。
 \item Step：长度为 8 bits，指示当前节点转发枚举管理消息的出端口在 Forward Path 出端口列表中的位置。Step 初始值为 0，从接收端口上收到枚举管理消息后首先将 step 加 1；当 Step 与 Hops相等时则表示已到达目的节点，当 Step 小于 Hops 时则表示需继续转发；
-\item Forward Path：指示 Forward 方向转发路径的出端口列表，出端口域段的位宽由 Type 决定，Forward Path 有效长度为 Hops*出端口域段位宽，Forward Path 总长度 4 Bytes 对齐，不足 4 Bytes 则用 Padding 补齐。将 Forward Path 看作一个数组，当前节点的出端口由 Forward Path[Step]决定。
+\item Forward Path：指示 Forward 方向转发路径的出端口列表，出端口域段的位宽由 Type 决定，Forward Path 有效长度为 Hops*出端口域段位宽，Forward Path 总长度 4 Bytes 对齐，不足 4 Bytes 则用 Padding 补齐。将 Forward Path 看作一个数组，当前节点的出端口由 Forward Path[\allowbreak{}Step]决定。
 \item Return Path：指示目的端回复响应消息时的反向出端口列表，每个出端口的位宽由 Type 决定，Return Path 有效长度为 Hops*出端口域段位宽，Return Path 总长度 4 Bytes 对齐，不足 4 Bytes则用 Padding 补齐。
 \end{enumerate}
 
@@ -810,7 +825,7 @@ Scan PDU 承载枚举管理命令，首 DW 定义如下：
 \hline
 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
-\multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{…} & \multicolumn{8}{l}{…} \\
+\multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{\ldots{}} & \multicolumn{8}{l}{\ldots{}} \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -856,7 +871,14 @@ Scan PDU 的前 2 个字节为命令头，用以识别不同的管理命令。
 \captionof{figure}{图10-24 拓扑查询请求 Scan PDU 格式}
 \end{center}
 
-UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所示：(1) Version：值为 1; (2) CMD: 值为 0; (3) Opcode：长度为 8 bits，操作码，值为 1：拓扑查询请求。(4) Slice\_ID：长度为 8 bits，本次拓扑查询请求所请求的设备信息分片 ID，Slice\_ID 从 0 开始编码。(5) MSGQ\_ID：长度为 8 bits，发送该命令请求的消息队列号，由本地 UB Controller 为该域段赋值。(6) Length：域段长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。(8) GUID：长度为 128 bits，目的节点的 GUID。
+UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所示：
+
+\begin{verbatim}
+(1) Version：值为 1;
+(2) CMD: 值为 0;
+\end{verbatim}
+
+(3) Opcode：长度为 8 bits，操作码，值为 1：拓扑查询请求。(4) Slice\allowbreak{}\_ID：长度为 8 bits，本次拓扑查询请求所请求的设备信息分片 ID，Slice\allowbreak{}\_ID 从 0 开始编码。(5) MSGQ\allowbreak{}\_ID：长度为 8 bits，发送该命令请求的消息队列号，由本地 UB Controller 为该域段赋值。(6) Length：域段长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。(8) GUID：长度为 128 bits，目的节点的 GUID。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -874,7 +896,7 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \hline
 \multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{Opcode} & \multicolumn{8}{l}{Status} \\
 \hline
-\multicolumn{8}{l}{MSGQ\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
+\multicolumn{8}{l}{MSGQ\allowbreak{}\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
 \hline
 \multicolumn{32}{l}{GUID0} \\
 \hline
@@ -892,7 +914,14 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 
 \begin{center}\small 图10-25 拓扑查询响应 Scan PDU 格式\end{center}
 
-目的节点收到拓扑查询请求后收集本节点的设备信息，向 UBFM 返回拓扑查询响应。拓扑查询响应 Scan PDU 格式由上表所示：(1) Version：值为 1; (2) CMD：0; (3) Opcode：长度为 8 bits，操作码，0：拓扑查询响应。(4) Status：长度为 8 bits，完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见10.4.3.1 节。(5) MSGQ\_ID：长度为 8 bits，返回拓扑查询请求携带的 MSGQ\_ID。(6) Length：长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，返回拓扑查询请求携带的 MSN。(8) GUID：长度为 128 bits，本节点的 GUID。(9) Resp\allowbreak{}\_content：拓扑查询响应的具体内容由多个连续 TLV 组成，TLV 结构如下：
+目的节点收到拓扑查询请求后收集本节点的设备信息，向 UBFM 返回拓扑查询响应。拓扑查询响应 Scan PDU 格式由上表所示：
+
+\begin{verbatim}
+(1) Version：值为 1;
+(2) CMD：0;
+\end{verbatim}
+
+(3) Opcode：长度为 8 bits，操作码，0：拓扑查询响应。(4) Status：长度为 8 bits，完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}1 节。(5) MSGQ\allowbreak{}\_ID：长度为 8 bits，返回拓扑查询请求携带的 MSGQ\allowbreak{}\_ID。(6) Length：长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，返回拓扑查询请求携带的 MSN。(8) GUID：长度为 128 bits，本节点的 GUID。(9) Resp\allowbreak{}\_content：拓扑查询响应的具体内容由多个连续 TLV 组成，TLV 结构如下：
 
 \begin{center}
 \scriptsize
@@ -927,15 +956,15 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \hline
 \textbf{\textbf{Type}} & \textbf{类型} & \textbf{定义} & \textbf{说明} \\
 \hline
-0 & Slice\_info & 拓扑查询响应的分片信息 & 必选 \\
+0 & Slice\allowbreak{}\_info & 拓扑查询响应的分片信息 & 必选 \\
 \hline
-1 & Port\_num & 端口数量信息 & 必选 \\
+1 & Port\allowbreak{}\_num & 端口数量信息 & 必选 \\
 \hline
-2 & Port\_info & 端口信息 & 必选 \\
+2 & Port\allowbreak{}\_info & 端口信息 & 必选 \\
 \hline
 3 & RSVD & 本规范保留 & / \\
 \hline
-4 & Cap\_info & 设备能力和配置信息 & 必选 \\
+4 & Cap\allowbreak{}\_info & 设备能力和配置信息 & 必选 \\
 \hline
 5 & RSVD & 本规范保留 & / \\
 \hline
@@ -959,7 +988,7 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \hline
 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
-\multicolumn{8}{l}{0} & \multicolumn{8}{l}{4} & \multicolumn{8}{l}{Total\allowbreak{}\_slice} & \multicolumn{8}{l}{Slice\_ID} \\
+\multicolumn{8}{l}{0} & \multicolumn{8}{l}{4} & \multicolumn{8}{l}{Total\allowbreak{}\_slice} & \multicolumn{8}{l}{Slice\allowbreak{}\_ID} \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -971,7 +1000,7 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item Total\allowbreak{}\_slice：长度为8 bits，设备信息分片的总数。
-\item Slice\_ID：长度为8 bits，本次拓扑查询响应返回的设备信息分片ID。
+\item Slice\allowbreak{}\_ID：长度为8 bits，本次拓扑查询响应返回的设备信息分片ID。
 \end{itemize}
 
 \begin{center}
@@ -1033,7 +1062,7 @@ Local\allowbreak{}\_port\allowbreak{}\_idx
 \end{center}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item Sup\_MTU：长度为3 bits，支持的最大传输层MTU。
+\item Sup\allowbreak{}\_MTU：长度为3 bits，支持的最大传输层MTU。
 \item MTU：长度为3 bits，配置的传输层MTU 大小。
 \item DA：device authentication，长度为1 bit，是否支持认证能力，0：不支持；1：支持。
 \item Class Code：Entity 0 的配置空间1 中Class Code 信息
@@ -1064,7 +1093,7 @@ RSVD
 \item 2：配置Primary CNA；
 \item 3：配置Port CNA；
 \item 4：配置Primary CNA，且同时配置所有端口的Port CNA 同Primary CNA；
-\item Others：保留。(3) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(4) MSGQ\_ID：发送该命令请求的消息队列号。(5) MSN：本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。(6) GUID：目的节点的 GUID。(7) Port\_idx：端口索引，Opcode=3 时有效；
+\item Others：保留。(3) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(4) MSGQ\allowbreak{}\_ID：发送该命令请求的消息队列号。(5) MSN：本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。(6) GUID：目的节点的 GUID。(7) Port\allowbreak{}\_idx：端口索引，Opcode=\allowbreak{}3 时有效；
 \end{itemize}
 
 \begin{enumerate}[label=\arabic*.]
@@ -1083,7 +1112,7 @@ RSVD
 \hline
 \multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{Opcode} & \multicolumn{8}{l}{Status} \\
 \hline
-\multicolumn{8}{l}{MSGQ\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
+\multicolumn{8}{l}{MSGQ\allowbreak{}\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
 \hline
 \multicolumn{32}{l}{GUID0} \\
 \hline
@@ -1112,7 +1141,7 @@ RSVD
 
 \begin{center}\small 图10-32 配置 CNA 响应 Scan PDU 格式\end{center}
 
-目的节点收到配置 CNA 请求后完成地址配置，向 UBFM 返回配置响应。配置 CNA 响应 Scan PDU格式由上表所示：(1) CMD：1。(2) Opcode：操作码，0：配置完成确认。(3) Status：完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见 10.4.3.1 节。(4) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(5) MSGQ\_ID：返回配置 CNA 请求携带的 MSGQ\_ID。(6) MSN：返回配置 CNA 请求携带的 MSN。(7) GUID：本节点的 GUID。
+目的节点收到配置 CNA 请求后完成地址配置，向 UBFM 返回配置响应。配置 CNA 响应 Scan PDU格式由上表所示：(1) CMD：1。(2) Opcode：操作码，0：配置完成确认。(3) Status：完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见 10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}1 节。(4) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(5) MSGQ\allowbreak{}\_ID：返回配置 CNA 请求携带的 MSGQ\allowbreak{}\_ID。(6) MSN：返回配置 CNA 请求携带的 MSN。(7) GUID：本节点的 GUID。
 
 \paragraph{查询 CNA}
 
@@ -1132,7 +1161,7 @@ RSVD
 
 - Others：保留。
 
-(3) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(4) MSGQ\_ID：发送该命令请求的消息队列号。(5) MSN：本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。(6) GUID：目的节点的 GUID。(7) Port\_idx：端口索引，opcode=3 时有效
+(3) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(4) MSGQ\allowbreak{}\_ID：发送该命令请求的消息队列号。(5) MSN：本消息的序号，该序号是单调递增的序列号，用于 UBFM 识别其发起的并发消息。(6) GUID：目的节点的 GUID。(7) Port\allowbreak{}\_idx：端口索引，opcode=\allowbreak{}3 时有效
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1150,7 +1179,7 @@ RSVD
 \hline
 \multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{Opcode} & \multicolumn{8}{l}{Status} \\
 \hline
-\multicolumn{8}{l}{MSGQ\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
+\multicolumn{8}{l}{MSGQ\allowbreak{}\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
 \hline
 \multicolumn{32}{l}{GUID0} \\
 \hline
@@ -1168,7 +1197,7 @@ RSVD
 
 \begin{center}\small 图10-34 查询 CNA 响应 Scan PDU 格式\end{center}
 
-查询 CNA 响应 Scan PDU 格式由上表所示：(1) CMD：2。(2) Opcode：操作码， 0：查询响应。(3) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(4) MSGQ\_ID：返回查询 CNA 请求携带的 MSGQ\_ID。(5) MSN：返回查询 CNA 请求携带的 MSN。(6) GUID：本节点的 GUID。(7) Status：完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见 10.4.3.1 节。
+查询 CNA 响应 Scan PDU 格式由上表所示：(1) CMD：2。(2) Opcode：操作码， 0：查询响应。(3) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(4) MSGQ\allowbreak{}\_ID：返回查询 CNA 请求携带的 MSGQ\allowbreak{}\_ID。(5) MSN：返回查询 CNA 请求携带的 MSN。(6) GUID：本节点的 GUID。(7) Status：完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见 10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}1 节。
 
 \subsubsection{配置管理}
 
@@ -1186,7 +1215,7 @@ RSVD
 \hline
 7  &  6  &  5  &  4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
-\multicolumn{4}{p{76pt}}{Sub\newline{}Code[3:0] } & \multicolumn{3}{l}{Code[2:0]} & p\newline{}s\newline{}R & \multicolumn{8}{l}{Status[7:0]} & \multicolumn{4}{l}{RSVD} & \multicolumn{12}{l}{PDU Length[11:0]} \\
+\multicolumn{4}{p{76pt}}{Sub\newline{}Code[3:0] } & \multicolumn{3}{l}{Code[2:0]} & p\newline{}s\newline{}R & \multicolumn{8}{l}{Status[\allowbreak{}7:0]} & \multicolumn{4}{l}{RSVD} & \multicolumn{12}{l}{PDU Length[\allowbreak{}11:0]} \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -1198,7 +1227,7 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 \item Sub Code：配置管理命令子码；
 \item Code：配置管理命令码；
 \item Rsp：命令请求消息或命令响应消息；(1) 0：Request；(2) 1：Response；
-\item Status：命令请求的完成状态，Rsp 为 1 时有效，该域段值为错误码，错误码定义见 10.4.3.1 节；
+\item Status：命令请求的完成状态，Rsp 为 1 时有效，该域段值为错误码，错误码定义见 10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}1 节；
 \item PDU Length：命令消息携带 PDU 的长度，单位 Byte，范围支持 0-1024。
 \end{enumerate}
 
@@ -1212,21 +1241,21 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 \hline
 3’b000\newline{}Error Message & 4’b0000 & Correctable Error event \\
 \hline
- & 4’b0001 & Non-Fatal Uncorrectable Error event \\
+ & 4’b0001 & Non-\allowbreak{}Fatal Uncorrectable Error event \\
 \hline
  & 4’b0010 & Fatal Uncorrectable Error event \\
 \hline
- & 4’b0011-4’b1111 & Reserved \\
+ & 4’b0011-\allowbreak{}4’b1111 & Reserved \\
 \hline
 3’b001\newline{}Link Change Message & 4’b0000 & Link Up event \\
 \hline
  & 4’b0001 & Link Down event \\
 \hline
- & 4’b0010 & Hot-plug Button Pressed event \\
+ & 4’b0010 & Hot-\allowbreak{}plug Button Pressed event \\
 \hline
- & 4’b0011 & Hot-plug Presence Detect Changed event \\
+ & 4’b0011 & Hot-\allowbreak{}plug Presence Detect Changed event \\
 \hline
- & 4’b0100-4’b1111 & Reserved \\
+ & 4’b0100-\allowbreak{}4’b1111 & Reserved \\
 \hline
 3’b010\newline{}Configuration Message & 4’b0000 & Configuration Space0 Read \\
 \hline
@@ -1236,13 +1265,13 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 \hline
  & 4’b0011 & Configuration Space1 Write \\
 \hline
- & 4’b0100-4’b1111 & Reserved \\
+ & 4’b0100-\allowbreak{}4’b1111 & Reserved \\
 \hline
 3’b011\newline{}VDM Message & 4’b0000 & MCTP Over UB \\
 \hline
  & 4’b0001 & Unified Virtual Bus \\
 \hline
- & 4’b0010-4’b1110 & Reserved for UB Spec \\
+ & 4’b0010-\allowbreak{}4’b1110 & Reserved for UB Spec \\
 \hline
 \end{tabular}
 \end{center}
@@ -1271,7 +1300,7 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 \hline
  & 4’b0111 & Link Neighbor Query \\
 \hline
- & 4’b1000-4’b1111 & Reserved \\
+ & 4’b1000-\allowbreak{}4’b1111 & Reserved \\
 \hline
 3’b101\newline{}Device Security\newline{}Management Message & 4’b0000 & Reserved \\
 \hline
@@ -1283,7 +1312,7 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 \hline
  & 4’b0100 & Reserved \\
 \hline
- & 4’b0101-4’b1111 & Reserved \\
+ & 4’b0101-\allowbreak{}4’b1111 & Reserved \\
 \hline
 3’b110\newline{}Pooled Resource\newline{}Management Message & 4’b0000 & Entity Registration \\
 \hline
@@ -1297,9 +1326,9 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 \hline
  & 4’b0101 & Port Reset Notification \\
 \hline
- & 4’b0110-4’b1111 & Reserved \\
+ & 4’b0110-\allowbreak{}4’b1111 & Reserved \\
 \hline
-3’b111\newline{}Reserved & 4’b0000-4’b1111 & Reserved \\
+3’b111\newline{}Reserved & 4’b0000-\allowbreak{}4’b1111 & Reserved \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -1307,7 +1336,7 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 
 \paragraph{Error Message}
 
-Error Message 用于上报 C 类错误事件给 UBFM，Correctable Error event、Non-Fatal Uncorrectable Error event、Fatal Uncorrectable Error event 的 PDU 格式均相同。
+Error Message 用于上报 C 类错误事件给 UBFM，Correctable Error event、Non-\allowbreak{}Fatal Uncorrectable Error event、Fatal Uncorrectable Error event 的 PDU 格式均相同。
 
 \begin{center}
 \scriptsize
@@ -1320,7 +1349,7 @@ Error Message 用于上报 C 类错误事件给 UBFM，Correctable Error event�
 \hline
 \multicolumn{8}{l}{RSVD} & \multicolumn{24}{l}{SCNA} \\
 \hline
-EL & \multicolumn{15}{l}{RSVD} & \multicolumn{16}{l}{Port\_idx} \\
+EL & \multicolumn{15}{l}{RSVD} & \multicolumn{16}{l}{Port\allowbreak{}\_idx} \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -1332,14 +1361,14 @@ Error Message PDU 格式如上表所示，各域段定义如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item SCNA：故障发生节点的网络地址，域段长度为 24 bits；
-\item Port\_idx：发生故障的端口索引，EL=0 时有效，域段长度为 16 bits；
+\item Port\allowbreak{}\_idx：发生故障的端口索引，EL=0 时有效，域段长度为 16 bits；
 \item EL：Error Level，域段长度为 1 bit，0 代表 Port 级错误；1 代表设备级错误；
 \end{enumerate}
 
 \paragraph{Link Change Message}
 
 \begin{enumerate}[label=\arabic*.]
-\item Link Up/Down Message Link Change Message 用于上报端口 Link 状态变化事件给 UBFM，触发 UBFM 处理设备动态上下线、链路故障切换和回切。Link Up event、Link Down event 的 PDU 格式相同。
+\item Link Up/\allowbreak{}Down Message Link Change Message 用于上报端口 Link 状态变化事件给 UBFM，触发 UBFM 处理设备动态上下线、链路故障切换和回切。Link Up event、Link Down event 的 PDU 格式相同。
 \end{enumerate}
 
 \begin{center}
@@ -1348,20 +1377,20 @@ Error Message PDU 格式如上表所示，各域段定义如下：
 \captionof{figure}{图10-36 Link Change Message PDU 格式}
 \end{center}
 
-Link Change Message PDU 格式如上表所示，各域段定义如下：(1) SCNA ：发生 Link 状态变化的端口的网络地址，不存在端口网络地址配置时上报 UB Controller 或 UB Switch 的网络地址，域段长度为 24 bits；(2) Port\_idx：发生 Link 状态变化的端口索引，域段长度为 16 bits；
+Link Change Message PDU 格式如上表所示，各域段定义如下：(1) SCNA ：发生 Link 状态变化的端口的网络地址，不存在端口网络地址配置时上报 UB Controller 或 UB Switch 的网络地址，域段长度为 24 bits；(2) Port\allowbreak{}\_idx：发生 Link 状态变化的端口索引，域段长度为 16 bits；
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
-\item Hot-plug Message Hot-plug Message 用于上报槽位工作状态，包含按键事件和在位状态变化事件。按键事件和在位状态变化事件的 PDU 格式相同。
+\item Hot-\allowbreak{}plug Message Hot-\allowbreak{}plug Message 用于上报槽位工作状态，包含按键事件和在位状态变化事件。按键事件和在位状态变化事件的 PDU 格式相同。
 \end{enumerate}
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch10/p362_f1.png}
-\captionof{figure}{图10-37 Hot-plug Message PDU 格式}
+\captionof{figure}{图10-37 Hot-\allowbreak{}plug Message PDU 格式}
 \end{center}
 
-Hot-plug Message PDU 如上表所示，各域段定义如下：Slot\_idx：上报事件的槽位编号索引，域段长度为 16 bits。
+Hot-\allowbreak{}plug Message PDU 如上表所示，各域段定义如下：Slot\allowbreak{}\_idx：上报事件的槽位编号索引，域段长度为 16 bits。
 
 \paragraph{Configuration Message}
 
@@ -1376,8 +1405,8 @@ Hot-plug Message PDU 如上表所示，各域段定义如下：Slot\_idx：上�
 配置请求消息 PDU 如上表所示，各域段定义如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item Byte\_En：指示是否启用本次写操作 byte，域段长度为 4 bits，分别对应 4 Bytes 数据的指示启用位。− 1：启用对应 byte 写操作；− 0：不启用对应 byte 写操作；
-\item Entity\_idx：Entity 编号，域段长度为 16 bits；
+\item Byte\allowbreak{}\_En：指示是否启用本次写操作 byte，域段长度为 4 bits，分别对应 4 Bytes 数据的指示启用位。− 1：启用对应 byte 写操作；− 0：不启用对应 byte 写操作；
+\item Entity\allowbreak{}\_idx：Entity 编号，域段长度为 16 bits；
 \item Request Address：请求地址，域段长度 4 Bytes, 单位为 4 Bytes;
 \item Data：配置数据，域段长度为 4 Bytes。
 \end{enumerate}
@@ -1436,7 +1465,7 @@ Resource Space Information Exchange 请求消息 PDU 如上表所示，各域段
 
 - 1：配置资源空间信息；
 
-(2) ERS0\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(3) ERS1\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(4) ERS2\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
+(2) ERS0\allowbreak{}\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(3) ERS1\allowbreak{}\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(4) ERS2\allowbreak{}\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
 
 \begin{center}
 \scriptsize
@@ -1447,23 +1476,23 @@ Resource Space Information Exchange 请求消息 PDU 如上表所示，各域段
 \hline
 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
-\multicolumn{32}{l}{ERS0\_SS} \\
+\multicolumn{32}{l}{ERS0\allowbreak{}\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS0\_SA0} \\
+\multicolumn{32}{l}{ERS0\allowbreak{}\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS0\_SA1} \\
+\multicolumn{32}{l}{ERS0\allowbreak{}\_SA1} \\
 \hline
-\multicolumn{32}{l}{ERS1\_SS} \\
+\multicolumn{32}{l}{ERS1\allowbreak{}\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS1\_SA0} \\
+\multicolumn{32}{l}{ERS1\allowbreak{}\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS1\_SA1} \\
+\multicolumn{32}{l}{ERS1\allowbreak{}\_SA1} \\
 \hline
-\multicolumn{32}{l}{ERS2\_SS} \\
+\multicolumn{32}{l}{ERS2\allowbreak{}\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS2\_SA0} \\
+\multicolumn{32}{l}{ERS2\allowbreak{}\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS2\_SA1} \\
+\multicolumn{32}{l}{ERS2\allowbreak{}\_SA1} \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -1471,7 +1500,7 @@ Resource Space Information Exchange 请求消息 PDU 如上表所示，各域段
 
 \begin{center}\small 图10-43 Resource Space Information Exchange 响应消息 PDU 格式\end{center}
 
-Resource Space Information Exchange 响应消息 PDU 如上表所示，各域段定义如下：(1) ERS0\_SS：资源空间 0 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS0，则该域段值为 0；(2) ERS1\_SS：资源空间 1 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS1，则该域段值为 0；(3) ERS2\_SS：资源空间 2 的大小，域段长度为 4 Bytes，单位为 SYS\_PGS；若不存在 RS2，则该域段值为 0；(4) ERS0\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(5) ERS1\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(6) ERS2\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
+Resource Space Information Exchange 响应消息 PDU 如上表所示，各域段定义如下：(1) ERS0\allowbreak{}\_SS：资源空间 0 的大小，域段长度为 4 Bytes，单位为 SYS\allowbreak{}\_PGS；若不存在 RS0，则该域段值为 0；(2) ERS1\allowbreak{}\_SS：资源空间 1 的大小，域段长度为 4 Bytes，单位为 SYS\allowbreak{}\_PGS；若不存在 RS1，则该域段值为 0；(3) ERS2\allowbreak{}\_SS：资源空间 2 的大小，域段长度为 4 Bytes，单位为 SYS\allowbreak{}\_PGS；若不存在 RS2，则该域段值为 0；(4) ERS0\allowbreak{}\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(5) ERS1\allowbreak{}\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(6) ERS2\allowbreak{}\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1502,7 +1531,7 @@ Resource Space Information Exchange 响应消息 PDU 如上表所示，各域段
 \hline
 \textbf{MUE1’s end UE idx} &  & \textbf{MUE1’s start UE idx} \\
 \hline
- & … &  \\
+ & \ldots{} &  \\
 \hline
 MUEx’s end UE idx &  & MUEx’s start UE idx \\
 \hline
@@ -1515,7 +1544,7 @@ Entity 信息获取请求消息不携带 PDU，Entity 信息获取响应消息 P
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
-\item Link Neighbor Query链路邻居查询允许 UBFM 查询目的节点的指定端口集合的邻居，响应消息 PDU 携带一个或多个拓扑查询响应的 Port\_info TLV，支持实现增量枚举等功能。
+\item Link Neighbor Query链路邻居查询允许 UBFM 查询目的节点的指定端口集合的邻居，响应消息 PDU 携带一个或多个拓扑查询响应的 Port\allowbreak{}\_info TLV，支持实现增量枚举等功能。
 \end{enumerate}
 
 \begin{center}
@@ -1527,11 +1556,11 @@ Entity 信息获取请求消息不携带 PDU，Entity 信息获取响应消息 P
 \hline
 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
-D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\_num} & \multicolumn{16}{l}{RSVD} \\
+D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\allowbreak{}\_num} & \multicolumn{16}{l}{RSVD} \\
 \hline
-\multicolumn{16}{l}{Port\_idx0} & \multicolumn{16}{l}{Port\_idx1} \\
+\multicolumn{16}{l}{Port\allowbreak{}\_idx0} & \multicolumn{16}{l}{Port\allowbreak{}\_idx1} \\
 \hline
-\multicolumn{16}{l}{Port\_idx2} & \multicolumn{16}{l}{…} \\
+\multicolumn{16}{l}{Port\allowbreak{}\_idx2} & \multicolumn{16}{l}{\ldots{}} \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -1539,20 +1568,22 @@ D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\_num} & \multicolumn{16}{
 
 \begin{center}\small 图10-45 链路邻居查询请求消息 PDU 格式\end{center}
 
-链路邻居查询请求消息 PDU 如上表所示，各域段定义如下：(1) D（Discrete）：指示查询模式，域段长度为 1 bit; - 0：针对连续端口号的批量查询，Port\_idx0 表示起始端口号，Port\_idx1 表示结束端口号；
+链路邻居查询请求消息 PDU 如上表所示，各域段定义如下：(1) D（Discrete）：指示查询模式，域段长度为 1 bit; - 0：针对连续端口号的批量查询，Port\allowbreak{}\_idx0 表示起始端口号，Port\allowbreak{}\_idx1 表示结束端口号；
 
-- 1：针对离散端口号的批量查询，Port\_idx0、Port\_idx1、Port\_idx2、…分别对应要查询的端口号。
+- 1：针对离散端口号的批量查询，Port\allowbreak{}\_idx0、Port\allowbreak{}\_idx1、Port\allowbreak{}\_idx2、\ldots{}分别对应要查询的端口号。
 
-(2) Port\_num：本请求要查询的端口数量，域段长度为 1 Byte，UBFM 应确保响应消息的大小不超过一个管理消息的承载能力。(3) Port\_idx：要查询的端口号，域段长度为 2 Bytes。
+(2) Port\allowbreak{}\_num：本请求要查询的端口数量，域段长度为 1 Byte，UBFM 应确保响应消息的大小不超过一个管理消息的承载能力。(3) Port\allowbreak{}\_idx：要查询的端口号，域段长度为 2 Bytes。
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch10/p366_f0.png}
 \end{center}
 
+\begin{center}Port\allowbreak{}\_info TLVs\end{center}
+
 \begin{center}\small 图10-46 链路邻居查询响应消息 PDU 格式\end{center}
 
-链路邻居查询响应消息 PDU 如上表所示，各域段定义如下：Port\_info TLVs：响应消息返回的一个或多个 TLV，格式定义见 10.4.3.2 节拓扑查询。
+链路邻居查询响应消息 PDU 如上表所示，各域段定义如下：Port\allowbreak{}\_info TLVs：响应消息返回的一个或多个 TLV，格式定义见 10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}2 节拓扑查询。
 
 \paragraph{Device Security Management Message}
 
@@ -1567,7 +1598,7 @@ D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\_num} & \multicolumn{16}{
 \captionof{figure}{图10-47 Token 校验配置请求消息 PDU 格式}
 \end{center}
 
-Token 校验配置请求消息 PDU 如上表所示，各域段定义如下：Check\_En：是否启用 Token 校验，域段长度为 1 bit；0：关闭；1：启用。
+Token 校验配置请求消息 PDU 如上表所示，各域段定义如下：Check\allowbreak{}\_En：是否启用 Token 校验，域段长度为 1 bit；0：关闭；1：启用。
 
 \begin{center}
 \scriptsize
@@ -1588,7 +1619,12 @@ Token 校验配置请求消息 PDU 如上表所示，各域段定义如下：Che
 
 \begin{center}\small 图10-48 Token 校验配置响应消息 PDU 格式\end{center}
 
-Token 校验配置响应消息 PDU 如上表所示，各域段定义如下：(1) TokenID：访问资源空间应携带的 TokenID，域段长度为 20 bits; (2) TokenValue：访问资源空间携带的 TokenValue，域段长度为 32 bits;
+Token 校验配置响应消息 PDU 如上表所示，各域段定义如下：
+
+\begin{verbatim}
+(1) TokenID：访问资源空间应携带的 TokenID，域段长度为 20 bits;
+(2) TokenValue：访问资源空间携带的 TokenValue，域段长度为 32 bits;
+\end{verbatim}
 
 \paragraph{Pooled Resource Management Message}
 
@@ -1605,7 +1641,7 @@ Token 校验配置响应消息 PDU 如上表所示，各域段定义如下：(1)
 \hline
 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
 \hline
-D\newline{}V\newline{}S\newline{}R & \multicolumn{15}{l}{UPI} & \multicolumn{16}{l}{Entity\_idx} \\
+D\newline{}V\newline{}S\newline{}R & \multicolumn{15}{l}{UPI} & \multicolumn{16}{l}{Entity\allowbreak{}\_idx} \\
 \hline
 \multicolumn{32}{l}{EID0} \\
 \hline
@@ -1633,23 +1669,23 @@ D\newline{}V\newline{}S\newline{}R & \multicolumn{15}{l}{UPI} & \multicolumn{16}
 \hline
 \multicolumn{32}{l}{UEID3} \\
 \hline
-\multicolumn{32}{l}{ERS0\_SS} \\
+\multicolumn{32}{l}{ERS0\allowbreak{}\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS0\_SA0} \\
+\multicolumn{32}{l}{ERS0\allowbreak{}\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS0\_SA1} \\
+\multicolumn{32}{l}{ERS0\allowbreak{}\_SA1} \\
 \hline
-\multicolumn{32}{l}{ERS1\_SS} \\
+\multicolumn{32}{l}{ERS1\allowbreak{}\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS1\_SA0} \\
+\multicolumn{32}{l}{ERS1\allowbreak{}\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS1\_SA1} \\
+\multicolumn{32}{l}{ERS1\allowbreak{}\_SA1} \\
 \hline
-\multicolumn{32}{l}{ERS2\_SS} \\
+\multicolumn{32}{l}{ERS2\allowbreak{}\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS2\_SA0} \\
+\multicolumn{32}{l}{ERS2\allowbreak{}\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS2\_SA1} \\
+\multicolumn{32}{l}{ERS2\allowbreak{}\_SA1} \\
 \hline
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
@@ -1657,9 +1693,34 @@ D\newline{}V\newline{}S\newline{}R & \multicolumn{15}{l}{UPI} & \multicolumn{16}
 
 \begin{center}\small 图10-49 Entity 注册请求 PDU 格式\end{center}
 
-Entity 注册请求消息 PDU 如上表所示，各域段定义如下：(1) Entity\_idx：注册给 User 使用的 Entity 索引，域段长度为 16 bits; (2) UPI：注册给 User 使用的 Entity 的 UPI，域段长度为 15 bits; (3) EID：注册给 User 使用的 Entity EID，域段长度为 128 bits; (4) GUID：注册给 User 使用的 Entity 的 GUID，域段长度为 128 bits; (5) CNA：注册给 User 使用的 Entity 的 CNA，域段长度为 24 bits; (6) UEID：User 的 EID，域段长度为 128 bits;
+Entity 注册请求消息 PDU 如上表所示，各域段定义如下：
 
-(7) ERS0\_SS：资源空间 0 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在 RS0，则该域段值为 0；(8) ERS0\_SA：资源空间 0 起始地址，域段长度为 64 bits; (9) ERS1\_SS：资源空间 1 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在 RS1，则该域段值为 0；(10) ERS1\_SA：资源空间 1 起始地址，域段长度为 64 bits; (11) ERS2\_SS：资源空间 2 的地址空间大小，域段长度为 32 bits，单位为 SYS\_PGS; 若不存在 RS2，则该域段值为 0；(12) ERS2\_SA：资源空间 2 起始地址，域段长度为 64 bits;
+\begin{verbatim}
+(1) Entity_idx：注册给 User 使用的 Entity 索引，域段长度为 16 bits;
+(2) UPI：注册给 User 使用的 Entity 的 UPI，域段长度为 15 bits;
+(3) EID：注册给 User 使用的 Entity EID，域段长度为 128 bits;
+(4) GUID：注册给 User 使用的 Entity 的 GUID，域段长度为 128 bits;
+(5) CNA：注册给 User 使用的 Entity 的 CNA，域段长度为 24 bits;
+(6) UEID：User 的 EID，域段长度为 128 bits;
+\end{verbatim}
+
+(7) ERS0\allowbreak{}\_SS：资源空间 0 的地址空间大小，域段长度为 32 bits，单位为 SYS\allowbreak{}\_PGS; 若不存在 RS0，则该域段值为 0；
+
+\begin{verbatim}
+(8) ERS0_SA：资源空间 0 起始地址，域段长度为 64 bits;
+(9) ERS1_SS：资源空间 1 的地址空间大小，域段长度为 32 bits，单位为 SYS_PGS; 若不存
+\end{verbatim}
+
+在 RS1，则该域段值为 0；
+
+\begin{verbatim}
+(10) ERS1_SA：资源空间 1 起始地址，域段长度为 64 bits;
+(11) ERS2_SS：资源空间 2 的地址空间大小，域段长度为 32 bits，单位为 SYS_PGS; 若不存
+\end{verbatim}
+
+在 RS2，则该域段值为 0；
+
+(12) ERS2\allowbreak{}\_SA：资源空间 2 起始地址，域段长度为 64 bits;
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -1674,7 +1735,7 @@ Entity 注册请求消息 PDU 如上表所示，各域段定义如下：(1) Enti
 
 Entity 注销请求消息 PDU 如上表所示，各域段定义如下：(1) EID：已分配的 Entity EID，域段长度为 128 bits；(2) Reason：注销的原因，域段长度为 8 bits；
 
-- 0x00：正常注销- 0x01：设备发生异常错误- 0x02：设备 link 异常- 0x03-0xFF：保留
+- 0x00：正常注销- 0x01：设备发生异常错误- 0x02：设备 link 异常- 0x03-\allowbreak{}0xFF：保留
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -1714,7 +1775,15 @@ Entity 注销请求消息 PDU 如上表所示，各域段定义如下：(1) EID�
 
 \begin{center}\small 图10-51 Bus Instance 创建请求消息 PDU 格式\end{center}
 
-Bus Instance 创建请求消息 PDU 如上表所示，各域段定义如下：(1) GUID：Bus Instance 的 GUID，域段长度为 128 bits; (2) EID：Bus Instance 的 EID，域段长度为 128 bits; (3) UPI：Bus Instance 的 UPI，域段长度为 15 bits;注：若 UBPU 存在多个总线控制器，使用该命令创建的总线控制器虚拟实例会在 UBPU 所有的总线控制器上生效。
+Bus Instance 创建请求消息 PDU 如上表所示，各域段定义如下：
+
+\begin{verbatim}
+(1) GUID：Bus Instance 的 GUID，域段长度为 128 bits;
+(2) EID：Bus Instance 的 EID，域段长度为 128 bits;
+(3) UPI：Bus Instance 的 UPI，域段长度为 15 bits;
+\end{verbatim}
+
+注：若 UBPU 存在多个总线控制器，使用该命令创建的总线控制器虚拟实例会在 UBPU 所有的总线控制器上生效。
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
@@ -1748,7 +1817,7 @@ Bus Instance 销毁请求消息 PDU 如上表所示，各域段定义如下：GU
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{4}
-\item Configuration Completion Notification配置完成通知用于通知 UBPU 其总线控制器配置已完成，UB 总线驱动可以开始为上层提供服务。请求消息携带 36-Byte PDU；响应消息不携带 PDU。
+\item Configuration Completion Notification配置完成通知用于通知 UBPU 其总线控制器配置已完成，UB 总线驱动可以开始为上层提供服务。请求消息携带 36-\allowbreak{}Byte PDU；响应消息不携带 PDU。
 \end{enumerate}
 
 \begin{center}
@@ -1770,7 +1839,7 @@ Bus Instance 销毁请求消息 PDU 如上表所示，各域段定义如下：GU
 \captionof{figure}{图10-54 Port Reset Notification 请求消息 PDU 格式}
 \end{center}
 
-端口复位通知请求消息 PDU 如上表所示，各域段定义如下：(1) T：端口复位通知类型，域段长度为 1 bit；0：端口复位准备；1：端口复位完成；(2) Port\_idx：域段长度为 16 bits，进行复位操作的端口编号。
+端口复位通知请求消息 PDU 如上表所示，各域段定义如下：(1) T：端口复位通知类型，域段长度为 1 bit；0：端口复位准备；1：端口复位完成；(2) Port\allowbreak{}\_idx：域段长度为 16 bits，进行复位操作的端口编号。
 
 \subsection{链路邻居通告}
 
@@ -1789,6 +1858,13 @@ Bus Instance 销毁请求消息 PDU 如上表所示，各域段定义如下：GU
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch10/p372_f0.png}
 \end{center}
+
+\begin{verbatim}
+Flit1.PARAMETER_EXCHANGE_DATA.Byte0-Byte3={GUID[31:0]}
+Flit2.PARAMETER_EXCHANGE_DATA.Byte0-Byte3={GUID[63:32]}
+Flit3.PARAMETER_EXCHANGE_DATA.Byte0-Byte3={GUID[95:64]}
+Flit4.PARAMETER_EXCHANGE_DATA.Byte0-Byte3={GUID[127:96]}
+\end{verbatim}
 
 \subsection{池化 Entity 管理}
 
@@ -1885,7 +1961,7 @@ UBFM 负责发现池化资源并纳入管理，包括配置网络地址和路由
 
 系统管理员可按需开启 UBPU 的远端内存注册的集中控制，应设置 UB Controller 的 Decoder MATT jurisdiction 寄存器为 UBFM 控制模式。UBFM 在查询到 Entity 的资源空间地址信息或获取到其它 UBPU
 
-的内存段地址信息后，将地址信息写入 UBPU a 的 Decoder 内存地址转换表，UBPU a 的处理器核即可使用 Load/Store 访问远端内存。
+的内存段地址信息后，将地址信息写入 UBPU a 的 Decoder 内存地址转换表，UBPU a 的处理器核即可使用 Load/\allowbreak{}Store 访问远端内存。
 
 \section{虚拟化}
 
@@ -2006,7 +2082,7 @@ UB 定义了一系列的错误检测、处理、记录和上报的机制，支�
 \item C 类：此类错误的特征是设备级或端口级的公共资源发生错误。例如 UB Fabric 的物理拓扑损坏，通常可以上报错误事件，由 UBFM 进行处理。C 类错误可以进一步分为可纠正错误（Correctable Error）和不可纠正错误(Uncorrectable Error)两类：(1) 发生可纠正错误后可以自恢复，业务不会受到影响。(2) 发生不可纠正错误后无法自恢复，需要软件介入处理。不可纠正错误可进一步细分为
 \end{enumerate}
 
-Non-Fatal Uncorrectable Error（NFUE）和 Fatal Uncorrectable Error（FUE），其中 FUE造成的影响更大。不可纠正错误中的部分错误（具体错误详见附录 D）可以通过配置寄存器设置为 NFUE 或 FUE。
+Non-\allowbreak{}Fatal Uncorrectable Error（NFUE）和 Fatal Uncorrectable Error（FUE），其中 FUE造成的影响更大。不可纠正错误中的部分错误（具体错误详见附录 D）可以通过配置寄存器设置为 NFUE 或 FUE。
 
 设备应提供自下而上的分层错误检测能力，并将检测到的错误对应到本规范定义的错误类别。
 
@@ -2035,9 +2111,9 @@ A.2.3 & Remote\newline{}Response\newline{}Length Error & Initiator 收到的Resp
 \hline
 A.2.4 & Local Data\newline{}Poison & 读取本端数据时发生内存Poison\newline{}错误或接收到的Poison 数据需要\newline{}写入本端内存。 & A 类：通过CQE 上报错误，Status 为\newline{}0x02，Sub-\allowbreak{}Status=\allowbreak{}0x4。 \\
 \hline
-A.3.1 & Remote\newline{}Unsupported\newline{}Request & Initiator 收到Target 返回远端操\newline{}作请求的检查错误。\newline{}TAACK.\allowbreak{}RSPST=\allowbreak{}Target\newline{}Error(0x3)，\newline{}RSPINFO=\allowbreak{}Unsupported\newline{}Request(\allowbreak{}0x1)。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-\allowbreak{}Status=\allowbreak{}0x1。 \\
+A.3.1 & Remote\newline{}Unsupported\newline{}Request & Initiator 收到Target 返回远端操\newline{}作请求的检查错误。\newline{}TAACK.\allowbreak{}RSPST=\allowbreak{}Target\newline{}Error(\allowbreak{}0x3)，\newline{}RSPINFO=\allowbreak{}Unsupported\newline{}Request(\allowbreak{}0x1)。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-\allowbreak{}Status=\allowbreak{}0x1。 \\
 \hline
-A.3.2 & Remote\newline{}Access Abort & Initiator 收到Target 返回远端操\newline{}作请求的执行错误。\newline{}TAACK.\allowbreak{}RSPST=\allowbreak{}Target\newline{}Error(0x3)，RSPINFO= Remote\newline{}Abort(0x2)。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-\allowbreak{}Status=\allowbreak{}0x2。 \\
+A.3.2 & Remote\newline{}Access Abort & Initiator 收到Target 返回远端操\newline{}作请求的执行错误。\newline{}TAACK.\allowbreak{}RSPST=\allowbreak{}Target\newline{}Error(\allowbreak{}0x3)，RSPINFO= Remote\newline{}Abort(\allowbreak{}0x2)。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-\allowbreak{}Status=\allowbreak{}0x2。 \\
 \hline
 A.3.3 & Remote Data\newline{}Poison & Initiator 在读取远端数据时，在\newline{}Target 发生Poison 错误。 & A 类：通过CQE 上报错误，Status 为\newline{}0x03，Sub-\allowbreak{}Status=\allowbreak{}0x4。 \\
 \hline
@@ -2052,21 +2128,21 @@ A.5 & Transaction\newline{}Ack Timeout & 事务应答超时。 & A 类：通过C
 \hline
 \textbf{错误编号} & \textbf{错误类型} & \textbf{错误含义} & \textbf{错误类别及行为} \\
 \hline
-\textcolor{ubc0}{A.6.1} & \textcolor{ubc0}{E\_BAD\_TEC}\newline{}\textcolor{ubc0}{T} & \textcolor{ubc0}{配置查找获取的TECTE 无效或}\newline{}\textcolor{ubc0}{有非法配置。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.1} & \textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TEC}\newline{}\textcolor{ubc0}{T} & \textcolor{ubc0}{配置查找获取的TECTE 无效或}\newline{}\textcolor{ubc0}{有非法配置。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.2} & \textcolor{ubc0}{E\_BAD\_TOK}\newline{}\textcolor{ubc0}{ENID} & \textcolor{ubc0}{满足下列任意情况则会上报该事}\newline{}\textcolor{ubc0}{件：}\newline{}\textcolor{ubc0}{1.Stage 1 未启用且当前内存访问}\newline{}\textcolor{ubc0}{请求携带TokenID；}\newline{}\textcolor{ubc0}{2.\allowbreak{}TECTE.\allowbreak{}TCT\allowbreak{}\_MAXNUM==1'b0}\newline{}\textcolor{ubc0}{；}\newline{}\textcolor{ubc0}{3.TokenID>=TECTE.\allowbreak{}TCT\allowbreak{}\_MAX}\newline{}\textcolor{ubc0}{NUM；}\newline{}\textcolor{ubc0}{4.两级TCT 中L1 TCTD 无效，或}\newline{}\textcolor{ubc0}{包含的L2TCT\_PTR 超过规定范}\newline{}\textcolor{ubc0}{围。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.2} & \textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOK}\newline{}\textcolor{ubc0}{ENID} & \textcolor{ubc0}{满足下列任意情况则会上报该事}\newline{}\textcolor{ubc0}{件：}\newline{}\textcolor{ubc0}{1.\allowbreak{}Stage 1 未启用且当前内存访问}\newline{}\textcolor{ubc0}{请求携带TokenID；}\newline{}\textcolor{ubc0}{2.\allowbreak{}TECTE.\allowbreak{}TCT\allowbreak{}\_MAXNUM==1'b0}\newline{}\textcolor{ubc0}{；}\newline{}\textcolor{ubc0}{3.\allowbreak{}TokenID>=TECTE.\allowbreak{}TCT\allowbreak{}\_MAX}\newline{}\textcolor{ubc0}{NUM；}\newline{}\textcolor{ubc0}{4.两级TCT 中L1 TCTD 无效，或}\newline{}\textcolor{ubc0}{包含的L2TCT\allowbreak{}\_PTR 超过规定范}\newline{}\textcolor{ubc0}{围。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.3} & \textcolor{ubc0}{E\_BAD\_TCT} & \textcolor{ubc0}{上下文查找获取的TCTE 无效或}\newline{}\textcolor{ubc0}{有非法配置。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.3} & \textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TCT} & \textcolor{ubc0}{上下文查找获取的TCTE 无效或}\newline{}\textcolor{ubc0}{有非法配置。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.4} & \textcolor{ubc0}{E\_A\_TRANSL}\newline{}\textcolor{ubc0}{ATION} & \textcolor{ubc0}{在地址转换时提供的地址超出}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}NS\allowbreak{}\_S2\allowbreak{}\_TSZ/}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}S\allowbreak{}\_S2\allowbreak{}\_TSZ/}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}NS\allowbreak{}\_S2\allowbreak{}\_SL/}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}S\allowbreak{}\_S2\allowbreak{}\_SL//TCTE.SZ 规}\newline{}\textcolor{ubc0}{定，或者对应表项无效。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.4} & \textcolor{ubc0}{E\allowbreak{}\_A\allowbreak{}\_TRANSL}\newline{}\textcolor{ubc0}{ATION} & \textcolor{ubc0}{在地址转换时提供的地址超出}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}NS\allowbreak{}\_S2\allowbreak{}\_TSZ/}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}S\allowbreak{}\_S2\allowbreak{}\_TSZ/}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}NS\allowbreak{}\_S2\allowbreak{}\_SL/}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}S\allowbreak{}\_S2\allowbreak{}\_SL//TCTE.\allowbreak{}SZ 规}\newline{}\textcolor{ubc0}{定，或者对应表项无效。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.5} & \textcolor{ubc0}{E\_A\_ADDR\_}\newline{}\textcolor{ubc0}{SIZE} & \textcolor{ubc0}{地址转换获得的地址超出}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}S2\allowbreak{}\_PAS 和TCTE.GPAS}\newline{}\textcolor{ubc0}{规定地址范围。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.5} & \textcolor{ubc0}{E\allowbreak{}\_A\allowbreak{}\_ADDR\_}\newline{}\textcolor{ubc0}{SIZE} & \textcolor{ubc0}{地址转换获得的地址超出}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}S2\allowbreak{}\_PAS 和TCTE.\allowbreak{}GPAS}\newline{}\textcolor{ubc0}{规定地址范围。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.6} & \textcolor{ubc0}{E\_P\_CFG\_E}\newline{}\textcolor{ubc0}{RROR} & \textcolor{ubc0}{权限查找过程中，相关数据结配}\newline{}\textcolor{ubc0}{置异常。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.6} & \textcolor{ubc0}{E\allowbreak{}\_P\allowbreak{}\_CFG\allowbreak{}\_E}\newline{}\textcolor{ubc0}{RROR} & \textcolor{ubc0}{权限查找过程中，相关数据结配}\newline{}\textcolor{ubc0}{置异常。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.7} & \textcolor{ubc0}{E\_P\_PERMIS}\newline{}\textcolor{ubc0}{SION} & \textcolor{ubc0}{权限校验未通过。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.7} & \textcolor{ubc0}{E\allowbreak{}\_P\allowbreak{}\_PERMIS}\newline{}\textcolor{ubc0}{SION} & \textcolor{ubc0}{权限校验未通过。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.8} & \textcolor{ubc0}{E\_EBIT\_DEN}\newline{}\textcolor{ubc0}{Y} & \textcolor{ubc0}{排他性校验未通过。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.8} & \textcolor{ubc0}{E\allowbreak{}\_EBIT\allowbreak{}\_DEN}\newline{}\textcolor{ubc0}{Y} & \textcolor{ubc0}{排他性校验未通过。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
 \end{tabular}
 \end{center}
@@ -2153,7 +2229,7 @@ C.8 & Link width\newline{}reduce Error & 出现非预期的降Lane 事件。 & �
 \hline
 C.9 & Equalization\newline{}Coarsetune\newline{}Timeout & Equalization 粗调阶段超时。 & 默认上报CE 错误，通过Error\newline{}Message 上报Port 级错误。 \\
 \hline
-C.10 & Equalization\newline{}Finetune\newline{}Timeout & EQ.Passive状态或EQ.Active状态\newline{}超时 & 默认上报CE 错误，通过Error\newline{}Message 上报Port 级错误。 \\
+C.10 & Equalization\newline{}Finetune\newline{}Timeout & EQ.\allowbreak{}Passive状态或EQ.\allowbreak{}Active状态\newline{}超时 & 默认上报CE 错误，通过Error\newline{}Message 上报Port 级错误。 \\
 \hline
 C.11 & Link width\newline{}negotiation\newline{}Timeout & Link width 协商超时。 & 默认上报CE 错误，通过Error\newline{}Message 上报Port 级错误。 \\
 \hline
@@ -2190,7 +2266,7 @@ C.22 & DL Retry Error & DL 层重传状态机进入Error 状态。 & 默认上�
 \hline
 C.23 & RSVD & Reserved & - \\
 \hline
-C.24 & Packet Length\newline{}Error & 数据包的长度检查出错：\newline{}1. 接收端收到超长包，即数据包总\newline{}长（包含Header+Payload）超\newline{}过协议定义的最大值，或数据包\newline{}的Payload 长度超过传输层\newline{}MTU。\newline{}2. 接收端接收到超短包，即数据包\newline{}总长（包含Header+Payload）\newline{}小于协议理论的最小值。 & 默认上报NFUE 错误，可通过Error\newline{}Message 上报Port 级错误。 \\
+C.24 & Packet Length\newline{}Error & 数据包的长度检查出错：\newline{}1. 接收端收到超长包，即数据包总\newline{}长（包含Header+\allowbreak{}Payload）超\newline{}过协议定义的最大值，或数据包\newline{}的Payload 长度超过传输层\newline{}MTU。\newline{}2. 接收端接收到超短包，即数据包\newline{}总长（包含Header+\allowbreak{}Payload）\newline{}小于协议理论的最小值。 & 默认上报NFUE 错误，可通过Error\newline{}Message 上报Port 级错误。 \\
 \hline
 C.25 & RSVD & Reserved & - \\
 \hline
@@ -2260,7 +2336,7 @@ C 类错误通过 Error Message 上报时，通常先上报给本地 Firmware �
 
 \paragraph{错误现场记录}
 
-错误现场记录用于存储错误产生的第一现场的错误信息，详细的错误现场记录寄存器请参照配置空间的 CFG0\_CAP 和 CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP 中的 ERR\_RECORD 寄存器组（见附录 D）。
+错误现场记录用于存储错误产生的第一现场的错误信息，详细的错误现场记录寄存器请参照配置空间的 CFG0\allowbreak{}\_CAP 和 CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP 中的 ERR\allowbreak{}\_RECORD 寄存器组（见附录 D）。
 
 \paragraph{错误消息队列}
 
