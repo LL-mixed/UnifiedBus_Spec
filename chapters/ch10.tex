@@ -203,8 +203,6 @@ Interrupt Enable
 \includegraphics[width=125pt]{figures/ch10/p337_f1.png}
 \end{center}
 
-\begin{center}Interrupt Pending\end{center}
-
 CFG1\allowbreak{}\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 1 中断，若支持则 CFG1 应实现上表所示的 Type 1 中断配置寄存器组，详见 D.4.3 节，各寄存器说明如下：
 
 \begin{enumerate}[label=\arabic*.]
@@ -247,8 +245,6 @@ Max Index of Interrupt Address
 \vspace{2pt}
 \includegraphics[width=186pt]{figures/ch10/p339_f1.png}
 \end{center}
-
-\begin{center}Interrupt Enable\end{center}
 
 CFG1\allowbreak{}\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 2 中断，若支持则 CFG1 应实现上表所示的 Type 2 中断能力寄存器组，详见 D.4.4 节，各寄存器说明如下：
 
@@ -1579,8 +1575,6 @@ D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\allowbreak{}\_num} & \mul
 \includegraphics[width=0.95\textwidth]{figures/ch10/p366_f0.png}
 \end{center}
 
-\begin{center}Port\allowbreak{}\_info TLVs\end{center}
-
 \begin{center}\small 图10-46 链路邻居查询响应消息 PDU 格式\end{center}
 
 链路邻居查询响应消息 PDU 如上表所示，各域段定义如下：Port\allowbreak{}\_info TLVs：响应消息返回的一个或多个 TLV，格式定义见 10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}2 节拓扑查询。
@@ -1854,10 +1848,7 @@ Bus Instance 销毁请求消息 PDU 如上表所示，各域段定义如下：GU
 
 链路邻居通告使用的 Param\allowbreak{}\_Exchg Block 包含 Flit0\textasciitilde{}Flit4 共 5 个 Flit，格式如下：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p372_f0.png}
-\end{center}
+Flit0.\allowbreak{}PARAMETER\allowbreak{}\_EXCHANGE\allowbreak{}\_DATA.\allowbreak{}Byte0-\allowbreak{}Byte3=\{RSVD[\allowbreak{}15:0],port\allowbreak{}\_idx[\allowbreak{}15:0]\}
 
 \begin{verbatim}
 Flit1.PARAMETER_EXCHANGE_DATA.Byte0-Byte3={GUID[31:0]}

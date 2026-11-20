@@ -168,7 +168,7 @@ IP notify 的 PDU 格式如下：
 
 \subsection{UB 链路发现协议}
 
-\textcolor{ubc0}{ULDP（UB Link Discovery Protocol）是 UB 链路链路层发现协议，可以将本端设备的管理标识信息}\textcolor{ubc0}{组织起来，并发布给自己的邻居设备。ULDP 基于链路层发现协议（IEEE Std802.\allowbreak{}1ABTM - 2016），将}\textcolor{ubc0}{LLDPDU（Link Layer Discovery Protocol Data Unit）基于 UB 链路承载，封装格式如下：}
+\textcolor{ubc0}{ULDP（UB Link Discovery Protocol）是 UB 链路链路层发现协议，可以将本端设备的管理标识信息}\textcolor{ubc0}{组织起来，并发布给自己的邻居设备。ULDP 基于链路层发现协议（IEEE Std802.\allowbreak{}1AB\ensuremath{^{TM}} - 2016），将}\textcolor{ubc0}{LLDPDU（Link Layer Discovery Protocol Data Unit）基于 UB 链路承载，封装格式如下：}
 
 \begin{center}
 \vspace{2pt}
@@ -189,7 +189,10 @@ IP notify 的 PDU 格式如下：
 
 ULAP(\allowbreak{}UB Link Aggregation Protocol)是 UB 链路动态聚合与解聚合的协议，使得网络设备能够根据自身配置自动形成聚合链路并使用聚合链路收发数据。ULAP 基于 LACP 协议（IEEE 802.\allowbreak{}1AX），将 LACP PDU 基于 UB 链路承载，封装格式如下：
 
-\begin{center}LPH Protocol <SGUID, DGUID> SGUID LACP PDU\end{center}
+\begin{center}
+\vspace{2pt}
+\includegraphics[width=283pt]{figures/appF/p559_f2.png}
+\end{center}
 
 \begin{center}\small 图F-9 ULAP 封装格式\end{center}
 

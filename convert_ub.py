@@ -55,7 +55,9 @@ def _allowbreak_long(s):
         return g
     return _RUN_RE.sub(fix, s)
 
-def esc(t):
+_SCRIPT_RE = re.compile(r"(\^\{[^{}]*\}|_\{[^{}]*\})")
+
+def _esc_basic(t):
     t = t.replace("\\", r"\textbackslash{}")
     for a, b in [("&", r"\&"), ("%", r"\%"), ("$", r"\$"), ("#", r"\#"),
                  ("_", r"\_"), ("{", r"\{"), ("}", r"\}"),
@@ -75,7 +77,74 @@ def esc(t):
                  ("\u03c0", r"\ensuremath{\pi}"), ("\u03c3", r"\ensuremath{\sigma}"),
                  ("\u2192", r"\ensuremath{\rightarrow}"), ("\u2190", r"\ensuremath{\leftarrow}")]:
         t = t.replace(a, b)
-    return _allowbreak_long(t)
+    return t
+
+def esc(t):
+    # ^{...}/_{...} groups are produced by script_flat(): keep them as real
+    # superscripts/subscripts instead of escaping ^ and _
+    parts = _SCRIPT_RE.split(t)
+    if len(parts) > 1:
+        out = []
+        for p in parts:
+            if len(p) > 3 and p[0] in "^_" and p[1] == "{" and p[-1] == "}":
+                out.append("\\ensuremath{%s}" % p)
+            else:
+                out.append(_esc_basic(p))
+        return _allowbreak_long("".join(out))
+    return _allowbreak_long(_esc_basic(t))
+
+_SCRIPT_RATIO = 0.82
+
+def _is_dash_span(t):
+    # lone dash spans are bullet markers, not subscripts
+    t = t.strip()
+    return bool(t) and all(c in "\u2212\u2013\u2014-" for c in t)
+
+def _base_size(L):
+    # modal font size weighted by visible text length (max() would let a
+    # single oversized glyph turn whole prose runs into "superscripts")
+    import collections
+    w = collections.defaultdict(float)
+    for s in L.get("spans") or []:
+        if s["text"].strip():
+            w[round(s["size"], 1)] += len(s["text"].strip())
+    if not w:
+        return 0.0
+    return max(w.items(), key=lambda kv: (kv[1], kv[0]))[0]
+
+def _has_scripts(L):
+    spans = L.get("spans") or []
+    if len(spans) < 2:
+        return False
+    base = _base_size(L)
+    return base > 0 and any(s["size"] < _SCRIPT_RATIO * base for s in spans)
+
+def script_flat(L):
+    # rebuild superscripts/subscripts that plain text flattening loses:
+    # spans set markedly smaller than the line's base size and shifted off
+    # its baseline become ^{..} / _{..} (esc keeps them as real scripts)
+    spans = L.get("spans") or []
+    if len(spans) < 2:
+        return pua_map(L["text"])
+    base = _base_size(L)
+    if base <= 0:
+        return pua_map(L["text"])
+    bases = [s for s in spans if s["size"] >= _SCRIPT_RATIO * base]
+    if not bases or len(bases) == len(spans):
+        return pua_map(L["text"])
+    b_y0 = min(_sb(s)[1] for s in bases)
+    b_y1 = max(_sb(s)[3] for s in bases)
+    parts = []
+    for s in sorted(spans, key=lambda s: (_sb(s)[0], _sb(s)[1])):
+        txt = pua_map(s["text"])
+        small = s["size"] < _SCRIPT_RATIO * base and not _is_dash_span(txt)
+        if small and _sb(s)[3] < b_y1 - 1.2:
+            parts.append("^{%s}" % txt.strip())
+        elif small and _sb(s)[1] > b_y0 + 1.2:
+            parts.append("_{%s}" % txt.strip())
+        else:
+            parts.append(txt)
+    return "".join(parts)
 
 def pua_map(t):
     return "".join(PUA.get(ord(c), c) for c in t)
@@ -369,10 +438,38 @@ def _code_line(L, prev=None):
             return False
     return True
 
+def _script_spans(L):
+    # transform spans into text where superscript/subscript spans are
+    # marked ^{..} / _{..} (esc renders them as real scripts); None when
+    # the line has no marked-small spans
+    spans = L.get("spans") or []
+    if len(spans) < 2 or not _has_scripts(L):
+        return None
+    base = _base_size(L)
+    bases = [s for s in spans if s["size"] >= _SCRIPT_RATIO * base]
+    b_y0 = min(_sb(s)[1] for s in bases)
+    b_y1 = max(_sb(s)[3] for s in bases)
+    out = []
+    for s in spans:
+        t = s["text"]
+        small = s["size"] < _SCRIPT_RATIO * base and not _is_dash_span(t)
+        if small and _sb(s)[3] < b_y1 - 1.2:
+            t = "^{%s}" % t.strip()
+        elif small and _sb(s)[1] > b_y0 + 1.2:
+            t = "_{%s}" % t.strip()
+        out.append(dict(s, text=t))
+    # drop whitespace-only spans directly followed by a script span
+    # ("x 8" -> "x^{8}" instead of "x ^{8}")
+    return [s for k, s in enumerate(out)
+            if s["text"].strip()
+            or k + 1 >= len(out)
+            or out[k + 1]["text"][:2] not in ("^{", "_{")]
+
 def line_runs(L):
     runs = []
     prev = None
-    for s in L["spans"]:
+    sp2 = _script_spans(L)
+    for s in sp2 if sp2 is not None else L["spans"]:
         if not s["text"]:
             continue
         gap = ""
@@ -380,6 +477,7 @@ def line_runs(L):
             g = s["x0"] - prev["x1"]
             pb = prev["text"][-1] if prev["text"] else ""
             if (g > 0.5 and pb and pb != " "
+                    and s["text"][:2] not in ("^{", "_{")
                     and (not is_cjk(pb) or not is_cjk(s["text"][0]))):
                 gap = " "
         if runs and runs[-1][1] == s["color"] and runs[-1][2] == s["bold"]:
@@ -471,6 +569,34 @@ def _is_labelrow(L, lines, draws):
         if d[1] >= L["y1"] - 1 and d[0] <= L["y0"] + 1 and d[3] - d[2] > 200:
             return True
     return False
+
+def _sb(s):
+    # span rect: page_visual_lines spans carry x0/y0/x1/y1
+    if "bbox" in s:
+        return s["bbox"]
+    return [s["x0"], s["y0"], s["x1"], s["y1"]]
+
+def _ink_clean(page, L, pad=4):
+    # true when the pixels under this line are its own glyphs: any other
+    # ink (box lines, shading) means the line sits inside a figure
+    import numpy as np
+    rect = pymupdf.Rect(L["x0"] - pad, L["y0"] - pad,
+                        L["x1"] + pad, L["y1"] + pad)
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=rect)
+    if pix.alpha or pix.colorspace is None \
+            or pix.colorspace.name not in ("DeviceRGB", "rgb"):
+        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+    arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(
+        pix.height, pix.width, pix.n)[..., :3]
+    ink = arr.mean(axis=2) < 240
+    for s in L.get("spans") or []:
+        b = _sb(s)
+        x0 = max(0, int((b[0] - rect.x0) * 2) - 2)
+        x1 = min(pix.width, int((b[2] - rect.x0) * 2) + 2)
+        y0 = max(0, int((b[1] - rect.y0) * 2) - 2)
+        y1 = min(pix.height, int((b[3] - rect.y0) * 2) + 2)
+        ink[y0:y1, x0:x1] = False
+    return ink.sum() <= 0.005 * ink.size
 
 def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
     lines = page_visual_lines(page)
@@ -601,16 +727,47 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
                 and not _is_tabhdr_text(t) and not _math_glyphs(pua_map(t)):
             nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
             continue
-        # an isolated clean ASCII display line (formula, protocol chain,
-        # annotation) is text, not a figure: no table/drawing/caption or
-        # other non-prose content within its neighbourhood
-        tt = pua_map(t).strip()
-        if tt and sum(1 for c in tt if is_cjk(c)) == 0 and not _math_glyphs(tt) \
-                and "=" not in tt and 12 <= len(tt) <= 90 \
-                and (" " in tt or "->" in tt) and not _in_drawing_box(L, draws):
+        # an isolated clean display line (formula, protocol chain, field
+        # label, annotation) is text, not a figure: its neighbourhood must
+        # be free of tables/drawings/captions, and the pixels under it must
+        # be its own glyphs only (any other ink = diagram -> keep the crop)
+        flat = script_flat(L) if _has_scripts(L) else None
+        tt = (flat if flat is not None else pua_map(t)).strip()
+        mxs = max((s["size"] for s in L["spans"]), default=10.0)
+        # vertical figure labels ("Check_En" rotated 90deg) are tall
+        # relative to their font size; boxed-cell labels sit between
+        # horizontal rules of the surrounding diagram
+        near_rule = (L["y1"] - L["y0"]) > 2.6 * mxs or any(
+            (d[1] - d[0]) < 2 and (d[3] - d[2]) > 20
+            and not any(tr.x0 - 3 <= (d[2] + d[3]) / 2 <= tr.x1 + 3
+                        and tr.y0 - 3 <= d[0] <= tr.y1 + 3
+                        for tr in tabrects)
+            and L["y0"] - 20 < d[0] < L["y1"] + 20
+            for d in draws)
+        if tt and not near_rule \
+                and sum(1 for c in tt if is_cjk(c)) == 0 \
+                and not _math_glyphs(pua_map(t)) and 8 <= len(tt) <= 90 \
+                and not _in_drawing_box(L, draws) and _ink_clean(page, L):
             ylo, yhi = L["y0"] - 8, L["y0"] + 42
             ok = not any(d[4] >= 400 and d[0] <= yhi and d[1] >= ylo
                          for d in draws)
+            # field-row ladder: L sits directly below another clean ASCII
+            # label line (SEID[127:96]..[31:0] rows of a bit-field figure);
+            # the ladder's last row may face the figure caption, which must
+            # not veto it - the ladder IS the figure's text
+            ladder = False
+            if tt and all(c.isascii() for c in tt):
+                for Q in lines:
+                    if Q is L:
+                        continue
+                    if 15 <= L["y0"] - Q["y0"] <= 35:
+                        qt2 = pua_map(Q["text"]).strip()
+                        if (qt2 and all(c.isascii() for c in qt2)
+                                and not _math_glyphs(qt2)
+                                and not _in_drawing_box(Q, draws)
+                                and _ink_clean(page, Q)):
+                            ladder = True
+                        break
             if ok:
                 for Q in lines:
                     if Q is L or not (ylo <= Q["y0"] <= yhi):
@@ -623,8 +780,14 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
                     if classify_heading(Q, is_app):
                         continue
                     qt = pua_map(Q["text"])
-                    if RE_FIGCAP.match(qt) or RE_TABCAP.match(qt) \
-                            or not is_prose(Q):
+                    if RE_FIGCAP.match(qt) or RE_TABCAP.match(qt):
+                        if not ladder:
+                            ok = False
+                            break
+                        continue
+                    # a non-prose neighbour only vetoes when it carries
+                    # graphics ink; clean sibling labels convert together
+                    if not is_prose(Q) and not _ink_clean(page, Q):
                         ok = False
                         break
             if ok:
@@ -652,7 +815,54 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
                 continue
         merged.append(e)
         i += 1
-    return merged
+    # inline script-formula splice: clean single-line mat fragments holding
+    # only the superscript tail of a sentence that flows around them
+    # ("...项式为：x" + mats("^{30} + x^{28} + ... + 1。")) rejoin the
+    # paragraph instead of becoming a figure crop
+    out = []
+    i = 0
+    while i < len(merged):
+        e = merged[i]
+        if e.kind == "mat" and e.L is not None and i > 0 \
+                and merged[i - 1].kind == "para":
+            j = i
+            mats = []
+            while j < len(merged) and merged[j].kind == "mat" \
+                    and merged[j].L is not None:
+                mats.append(merged[j])
+                j += 1
+            if j < len(merged) and 1 <= len(mats) <= 30 \
+                    and merged[j].kind == "para" \
+                    and not _math_glyphs("".join(m.L["text"] for m in mats)):
+                nxt = merged[j]
+                mats.sort(key=lambda m: m.x)
+                mx0 = mats[0].x
+                mx1 = max(m.L["x1"] for m in mats)
+                my0 = min(m.y for m in mats)
+                my1 = max(m.y1 for m in mats)
+                pt = pua_map(merged[i - 1].L["text"])
+                nt = pua_map(nxt.L["text"])
+                if (pt and nt and my1 - my0 <= 40
+                        and pt.rstrip()[-1:] not in ("", "。", "；", "：", "！", "？")
+                        and nxt.y >= my0 - 2 and nxt.y1 <= my1 + 2
+                        and nxt.x < mx0 - 10 and mx0 - nxt.L["x1"] < 12
+                        and len(nt.strip()) <= 24):
+                    flat = "".join(script_flat(m.L) for m in mats).strip()
+                    prev = merged[i - 1]
+                    spans = list(prev.L["spans"]) + list(nxt.L["spans"])
+                    spans.append(dict(text=flat, color=0, bold=False, font="",
+                                      size=10.0, x0=mx0, y0=my0, x1=mx1, y1=my1))
+                    comb = dict(x0=prev.L["x0"], y0=prev.L["y0"],
+                                x1=max(prev.L["x1"], mx1, nxt.L["x1"]),
+                                y1=my1, spans=spans,
+                                text=join_para(join_para(prev.L["text"],
+                                                         nxt.L["text"]), flat))
+                    out[-1] = Elem(prev.y, prev.x, "para", L=comb, y1=my1)
+                    i = j + 1
+                    continue
+        out.append(e)
+        i += 1
+    return out
 
 def group_flow(nodes):
     flow = []

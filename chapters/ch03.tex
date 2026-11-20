@@ -104,9 +104,9 @@ RS FEC 编码器工作在有限域，其中 m 为每个 RS FEC 符号中含有�
 
 为适配不同的链路误码率场景及支持误码率与时延平衡要求，本规范支持多种码族的 FEC 模式。
 
-码族一：RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)，RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)，GF(28)，分别具有纠正 4 个符号和 2 个符号的能力。
+码族一：RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)，RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)，GF(2\ensuremath{^{8}})，分别具有纠正 4 个符号和 2 个符号的能力。
 
-\textcolor{ubc0}{码族二：RS(\allowbreak{}256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8)，GF(28)，具有纠正 8 个符号的能力。}
+\textcolor{ubc0}{码族二：RS(\allowbreak{}256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8)，GF(2\ensuremath{^{8}})，具有纠正 8 个符号的能力。}
 
 \textcolor{ubc0}{如果使能了 FEC，任何时候发送端和对应的接收端均应使用相同的 FEC 模式。}
 
@@ -149,7 +149,7 @@ RS\textcolor{ubc0}{(128,\allowbreak{}120)} FEC 码字的生成多项式 g ( x ) 
 \includegraphics[width=348pt]{figures/ch03/p026_f1.png}
 \end{center}
 
-其中，\ensuremath{\cdot}为 GF 2m 的本原多项式的根。对于 GF 28 有限域，其本原多项式为\ensuremath{\cdot}=x 8 +x 4 +x 3 +x 2 +1\textcolor{ubc0}{。：}
+其中，\ensuremath{\cdot}为 GF 2\ensuremath{^{m}} 的本原多项式的根。对于 GF 2\ensuremath{^{8}} 有限域，其本原多项式为\ensuremath{\cdot}=x\ensuremath{^{8}} +x\ensuremath{^{4}} +x\ensuremath{^{3}} +x\ensuremath{^{2}} +1\textcolor{ubc0}{。：}
 
 \begin{center}
 \vspace{2pt}
@@ -172,11 +172,11 @@ RS\textcolor{ubc0}{(128,\allowbreak{}120)} FEC 码字的生成多项式 g ( x ) 
 \captionof{figure}{图3-4 RS FEC 编码电路}
 \end{center}
 
-RS FEC 编码后的符号从先到后依次是：mK-\allowbreak{}1,\allowbreak{}mK-\allowbreak{}2,\ldots{},m0,p\textcolor{ubc0}{2TN-K}-1,\ldots{},p0。
+RS FEC 编码后的符号从先到后依次是：m\ensuremath{_{K-1}},m\ensuremath{_{K-2}},\ldots{},m\ensuremath{_{0}},p\textcolor{ubc0}{\ensuremath{_{2TN-K}}}\ensuremath{_{-1}},\ldots{},p\ensuremath{_{0}}。
 
-\textcolor{ubc0}{对于 RS(\allowbreak{}128,\allowbreak{}120)，其编码后的符号从先到后依次是：m119,\allowbreak{}m118,\ldots{},m0,p7,\ldots{},p0。}
+\textcolor{ubc0}{对于 RS(\allowbreak{}128,\allowbreak{}120)，其编码后的符号从先到后依次是：m\ensuremath{_{119}},m\ensuremath{_{118}},\ldots{},m\ensuremath{_{0}},p\ensuremath{_{7}},\ldots{},p\ensuremath{_{0}}。}
 
-\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240)，一个码字由一个 RS(\allowbreak{}255,\allowbreak{}240)码字和一个全局校验符号组成，其编码后的符号从}\textcolor{ubc0}{先到后依次是：m239,\allowbreak{}m238,\ldots{},m0,p14,\ldots{},p0,p+。}
+\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240)，一个码字由一个 RS(\allowbreak{}255,\allowbreak{}240)码字和一个全局校验符号组成，其编码后的符号从}\textcolor{ubc0}{先到后依次是：m\ensuremath{_{239}},m\ensuremath{_{238}},\ldots{},m\ensuremath{_{0}},p\ensuremath{_{14}},\ldots{},p\ensuremath{_{0}},p\ensuremath{_{+}}。}
 
 \textcolor{ubc0}{RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}FEC} 编码器生成多项式系数表如下：
 
@@ -210,7 +210,7 @@ gi & 24 & 200 & 173 & 239 & 54 & 81 & 11 & 255 & 1 \\
 \end{tabular}
 \end{center}
 
-\textcolor{ubc0}{UB 支持的 FEC 工作在有限域 GF(28)，根据纠错能力的不同分为 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)和 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)}\textcolor{ubc0}{两种模式，分别具有纠正 4 个符号和 2 个符号的能力。}
+\textcolor{ubc0}{UB 支持的 FEC 工作在有限域 GF(2\ensuremath{^{8}})，根据纠错能力的不同分为 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)和 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)}\textcolor{ubc0}{两种模式，分别具有纠正 4 个符号和 2 个符号的能力。}
 
 \textcolor{ubc0}{编码时 RS(\allowbreak{}128,\allowbreak{}120, T=2)模式下的 8 个校验符号与 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)模式下的 8 个校验符号的生成方}\textcolor{ubc0}{法和数值相同。}
 
@@ -236,14 +236,14 @@ gi & 24 & 200 & 173 & 239 & 54 & 81 & 11 & 255 & 1 \\
 
 \subsubsection{Pre-\allowbreak{}FEC 分发}
 
-Pre-\allowbreak{}FEC 分发规则如下所示，其中 mA、mB 表示不同的 FEC 编码器的消息符号，每个 FEC 编码器包含 K 个消息符号，i =（0 : K-1）表示 RS FEC 消息符号的索引，每个 FEC 符号包含 m 比特。对于 RS\textcolor{ubc0}{（(}128,\allowbreak{}120\textcolor{ubc0}{）)}，K=120，m=8\textcolor{ubc0}{；对于 RS（(256,\allowbreak{}240）)，K=240，m=8}。
+Pre-\allowbreak{}FEC 分发规则如下所示，其中 m\ensuremath{_{A}}、m\ensuremath{_{B}} 表示不同的 FEC 编码器的消息符号，每个 FEC 编码器包含 K 个消息符号，i =（0 : K-1）表示 RS FEC 消息符号的索引，每个 FEC 符号包含 m 比特。对于 RS\textcolor{ubc0}{（(}128,\allowbreak{}120\textcolor{ubc0}{）)}，K=120，m=8\textcolor{ubc0}{；对于 RS（(256,\allowbreak{}240）)，K=240，m=8}。
 
 PCS 支持一个编码器（FEC 非交织模式）或者两个编码器（FEC 交织模式）。
 
 从数据链路层来的数据视为一个串行数据流（tx\allowbreak{}\_data），当 PCS 支持两个 FEC 编码器时数据流以RS FEC 符号粒度交织分发到两个编码器。如下公式中 CodecNum 表示编码器数量。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 当CodecNum=\allowbreak{}1 时（FEC 非交织模式）：mA<\allowbreak{}K-\allowbreak{}1-\allowbreak{}i> = tx\allowbreak{}\_data<(m*\allowbreak{}i+\allowbreak{}m-\allowbreak{}1) : (m*i)>
+\item 当CodecNum=\allowbreak{}1 时（FEC 非交织模式）：m\ensuremath{_{A}}<K-1-i> = tx\allowbreak{}\_data<(m*\allowbreak{}i+\allowbreak{}m-\allowbreak{}1) : (m*i)>
 \item 当CodecNum=\allowbreak{}2 时（FEC 交织模式）：
 \end{itemize}
 
@@ -254,7 +254,7 @@ mB<K-1-i> = tx_data<(2m*i+2m-1) : (2m*i+m)>
 
 \subsubsection{Post-\allowbreak{}FEC 分发}
 
-CA、CB 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 N 个 FEC 符号（对 RS(\allowbreak{}128,\allowbreak{}120）,N=128\textcolor{ubc0}{；}\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240)，N=256)）}，Lane<\allowbreak{}j,\allowbreak{}i>代表编码器分发到 Lanej 上的第 i 个符号，LaneNum 表示 TX包括的 Lane 数量。
+C\ensuremath{_{A}}、C\ensuremath{_{B}} 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 N 个 FEC 符号（对 RS(\allowbreak{}128,\allowbreak{}120）,N=128\textcolor{ubc0}{；}\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240)，N=256)）}，Lane<\allowbreak{}j,\allowbreak{}i>代表编码器分发到 Lanej 上的第 i 个符号，LaneNum 表示 TX包括的 Lane 数量。
 
 FEC 符号分发规则如下：
 
@@ -289,7 +289,7 @@ for j=0 to (LaneNum -1)
         Lane<j*2+1,i> = CA<(N-1)-i*(LaneNum/2)-j>
 \end{verbatim}
 
-\textcolor{ubc0}{以}RS\textcolor{ubc0}{(（}128,\allowbreak{}120\textcolor{ubc0}{)）为例，的}Post-\allowbreak{}FEC 符号分发示意图如\textcolor{ubc0}{图 3-5 和图 3-6 图 3-5 和图 3-6} 所示。CA、CB 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 128 个符号，由 120 个消息符号 m119\textasciitilde{}m0和 8 个校验符号 p7\textasciitilde{}p0 组成。
+\textcolor{ubc0}{以}RS\textcolor{ubc0}{(（}128,\allowbreak{}120\textcolor{ubc0}{)）为例，的}Post-\allowbreak{}FEC 符号分发示意图如\textcolor{ubc0}{图 3-5 和图 3-6 图 3-5 和图 3-6} 所示。C\ensuremath{_{A}}、C\ensuremath{_{B}} 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 128 个符号，由 120 个消息符号 m\ensuremath{_{119}}\textasciitilde{}m\ensuremath{_{0}}和 8 个校验符号 p\ensuremath{_{7}}\textasciitilde{}p\ensuremath{_{0}} 组成。
 
 下图以 x8 链路示例\textcolor{ubc0}{RS(\allowbreak{}128,\allowbreak{}120)}FEC 非交织时的符号分发：
 
@@ -423,7 +423,7 @@ eBCH-\allowbreak{}16 编码具有检错和纠错能力，每个 eBCH-\allowbreak
 \includegraphics[width=176pt]{figures/ch03/p034_f0.png}
 \end{center}
 
-15 比特，eBCH 编码的生成多项式表示为 BCH (15,5每个 eBCH-\allowbreak{}16 码字包含 16 比特，分为 Byte\_A 和 Byte\_B，其格式如下图所示。
+15 比特，eBCH 编码的生成多项式表示为\ensuremath{_{BCH}} (\ensuremath{_{15,5}}每个 eBCH-\allowbreak{}16 码字包含 16 比特，分为 Byte\_A 和 Byte\_B，其格式如下图所示。
 
 \begin{center}
 \vspace{2pt}
@@ -1044,7 +1044,7 @@ FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 N
 
 \paragraph{FEC 交织模式下 Symbol 分发}
 
-\textcolor{ubc0}{以 RS(\allowbreak{}128,\allowbreak{}120)为例，}从数据链路层来的数据以及 Null Block 以 8 比特为粒度从 S0 开始顺序分发到各 FEC 编码器，FEC 编码器附加校验符号 p7\textasciitilde{}p0（p7 是 MSB）后，各编码器将本 FEC 帧符号交织发送到各 Lane 上。
+\textcolor{ubc0}{以 RS(\allowbreak{}128,\allowbreak{}120)为例，}从数据链路层来的数据以及 Null Block 以 8 比特为粒度从 S0 开始顺序分发到各 FEC 编码器，FEC 编码器附加校验符号 p\ensuremath{_{7}}\textasciitilde{}p\ensuremath{_{0}}（p\ensuremath{_{7}} 是 MSB）后，各编码器将本 FEC 帧符号交织发送到各 Lane 上。
 
 每个符号在 Lane 上的比特传输顺序见 3.\allowbreak{}2.\allowbreak{}5.\allowbreak{}1 节。
 
@@ -1054,7 +1054,7 @@ FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 N
 \captionof{figure}{图3-17 RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}FEC 模式下 Flit Symbol 示意图}
 \end{center}
 
-以 x8 为例分发示意图如下，其中 mA119\textasciitilde{}mA0、mB119\textasciitilde{}mB0 是消息符号；pA7\textasciitilde{}pA0 、pB7\textasciitilde{}pB0 是 FEC 的校验符号。
+以 x8 为例分发示意图如下，其中 m\ensuremath{^{A119}}\textasciitilde{}m\ensuremath{^{A0}}、m\ensuremath{^{B119}}\textasciitilde{}m\ensuremath{^{B0}} 是消息符号；p\ensuremath{^{A7}}\textasciitilde{}p\ensuremath{^{A0}} 、p\ensuremath{^{B7}}\textasciitilde{}p\ensuremath{^{B0}} 是 FEC 的校验符号。
 
 \begin{center}
 \vspace{2pt}
@@ -1081,7 +1081,7 @@ FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 N
 \captionof{figure}{图3-20 RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}FEC 非交织分发示意图}
 \end{center}
 
-mA119\textasciitilde{}mA0 是消息符号；pA7\textasciitilde{}pA0 是 FEC 的校验符号。
+m\ensuremath{^{A119}}\textasciitilde{}m\ensuremath{^{A0}} 是消息符号；p\ensuremath{^{A7}}\textasciitilde{}p\ensuremath{^{A0}} 是 FEC 的校验符号。
 
 \subsection{数据通路低功耗机制}
 
@@ -2430,7 +2430,7 @@ Post-\allowbreak{}Cursor 值。
 
 当前速率下的寄存器 State 1 的 Equalization Coarsetune Phase Complete ， Equalization Complete 比特置为 1。
 
-在完成 EQ.\allowbreak{}Coarsetune\allowbreak{}\_Confirm 阶段之后，Primary Port 和 Secondary Port 的 BER 都应该小于 10-4。
+在完成 EQ.\allowbreak{}Coarsetune\allowbreak{}\_Confirm 阶段之后，Primary Port 和 Secondary Port 的 BER 都应该小于 10\ensuremath{^{-4}}。
 
 \paragraph{EQ.\allowbreak{}Passive}
 

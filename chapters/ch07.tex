@@ -42,13 +42,20 @@ BTAH 是所有事务请求必须包含的事务层包头。BTAH 包括完整格�
 \includegraphics[width=0.95\textwidth]{figures/ch07/p228_f0.png}
 \end{center}
 
+TAOpcode
+
+INI\allowbreak{}\_TASSN
+
 No\allowbreak{}\_TAACK INI\allowbreak{}\_RC\allowbreak{}\_Type
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=175pt]{figures/ch07/p228_f1.png}
-\captionof{figure}{图7-2 完整 BTAH 格式}
+\includegraphics[width=148pt]{figures/ch07/p228_f1.png}
 \end{center}
+
+INI\allowbreak{}\_RC\allowbreak{}\_ID
+
+\begin{center}\small 图7-2 完整 BTAH 格式\end{center}
 
 \textcolor{ubc0}{CFG=9 时的}精简 BTAH 格式如下：
 
@@ -370,8 +377,6 @@ MAETAH 携带内存访问中 Target 内存段（见8.2.1 节）的地址信息�
 \includegraphics[width=0.95\textwidth]{figures/ch07/p239_f1.png}
 \end{center}
 
-\begin{center}Address[\allowbreak{}31:6] SO\end{center}
-
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=300pt]{figures/ch07/p239_f2.png}
@@ -384,6 +389,8 @@ MAETAH 携带内存访问中 Target 内存段（见8.2.1 节）的地址信息�
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch07/p240_f0.png}
 \end{center}
+
+\begin{center}Address[\allowbreak{}31:6]\end{center}
 
 \begin{center}
 \vspace{2pt}

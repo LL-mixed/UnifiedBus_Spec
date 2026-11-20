@@ -1859,16 +1859,11 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 \subsection{CRC 校验}
 
-在 CRC30 模式下，发送端计算 DLLDB 的 CRC，CRC 计算的结果携带在 BCRC 域段中。接收端计算接收到的 DLLDB 的 CRC，并与 Block 中携带的 BCRC.\allowbreak{}CRC30 域段进行对比校验。该模式下，BCRC由 2 bits 信息位（bit[31]：Reserved，bit[30]： ERROR\allowbreak{}\_FLAG，用于标错）+ 30 bits 的 CRC30 构成，CRC 多
+在 CRC30 模式下，发送端计算 DLLDB 的 CRC，CRC 计算的结果携带在 BCRC 域段中。接收端计算接收到的 DLLDB 的 CRC，并与 Block 中携带的 BCRC.\allowbreak{}CRC30 域段进行对比校验。该模式下，BCRC由 2 bits 信息位（bit[31]：Reserved，bit[30]： ERROR\allowbreak{}\_FLAG，用于标错）+ 30 bits 的 CRC30 构成，CRC 多项式为：x30 + x28 + x26 + x24 + x23 + x21 + x19 + x16 + x14 + x11 + x9 + x7 + x6 + x4 + x2 + 1。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=362pt]{figures/ch04/p144_f0.png}
-\end{center}
+在 CRC62 模式下，CRC 是由 CRC30 和 CRC32 组合而成，CRC30 和 CRC32 单独计算，计算方式与校验方式与 CRC30 模式一致。该模式下，BCRC 由 2 bits 信息位（bit[63]：Reserved，bit[62]：ERROR\allowbreak{}\_FLAG，用于标错）+ 30 bits 的 CRC30+ 32bits 的 CRC32 构成，CRC30 多项式与 CRC30 模式下多项式一致，CRC32
 
-项式为：x在 CRC62 模式下，CRC 是由 CRC30 和 CRC32 组合而成，CRC30 和 CRC32 单独计算，计算方式与校验方式与 CRC30 模式一致。该模式下，BCRC 由 2 bits 信息位（bit[63]：Reserved，bit[62]：ERROR\allowbreak{}\_FLAG，用于标错）+ 30 bits 的 CRC30+ 32bits 的 CRC32 构成，CRC30 多项式与 CRC30 模式下多项式一致，CRC32
-
-多项式为：x32 + x29+ x28 + x25+ x23 + x22 + x10 + x9 + x7 +x4 + x3+ 1。该模式下，CRC30 和 CRC32 均校验通过，才能证明数据完整无误。
+多项式为：x\ensuremath{^{32}} + x\ensuremath{^{29}}+ x\ensuremath{^{28}} + x\ensuremath{^{25}}+ x\ensuremath{^{23}} + x\ensuremath{^{22}} + x\ensuremath{^{10}} + x\ensuremath{^{9}} + x\ensuremath{^{7}} +x\ensuremath{^{4}} + x\ensuremath{^{3}}+ 1。该模式下，CRC30 和 CRC32 均校验通过，才能证明数据完整无误。
 
 其中：
 
@@ -1882,7 +1877,7 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=118pt]{figures/ch04/p144_f1.png}
+\includegraphics[width=118pt]{figures/ch04/p144_f0.png}
 \captionof{figure}{图4-41 CRC 计算位序}
 \end{center}
 
