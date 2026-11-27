@@ -327,7 +327,7 @@ LBH（Link Block Header）用于存储 DLLDB 的描述和控制信息，包括�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=107pt]{figures/ch04/p108_f0.png}
+\includegraphics[width=107pt]{figures/ch04/p108_f0.pdf}
 \captionof{figure}{图4-10 Middle Block 和 Last Block 的第一个 Flit 格式}
 \end{center}
 
@@ -384,13 +384,13 @@ BCRC 存储了 DLLDB 的 CRC 校验信息，同时包含 Reserved 和 ERROR\allo
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p109_f0.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p109_f0.pdf}
 \captionof{figure}{图4-11 CRC30 模式 DLLDB 的最后一个 Flit 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p109_f1.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p109_f1.pdf}
 \captionof{figure}{图4-12 CRC62 模式 DLLDB 的最后一个 Flit 格式}
 \end{center}
 
@@ -884,14 +884,14 @@ Retry\allowbreak{}\_Req Block 用于发出重传请求，长度为 1Flit。
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p118_f0.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p118_f0.pdf}
 \end{center}
 
 b01' CFG CTRL SUB\allowbreak{}\_CTRL Reserved CLENGTH 6’b100000
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p118_f1.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p118_f1.pdf}
 \captionof{figure}{图4-20 CRC 模式 Retry\allowbreak{}\_Req Block 格式}
 \end{center}
 
@@ -957,20 +957,20 @@ Crd\allowbreak{}\_Ack Block 长度为 2 Flits，格式如下图 4-22 和图 4-23
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p119_f0.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p119_f0.pdf}
 \end{center}
 
 b01' CLENGTH 6’b100000 CFG CTRL SUB\allowbreak{}\_CTRL SD Reserved T
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=333pt]{figures/ch04/p119_f1.png}
+\includegraphics[width=333pt]{figures/ch04/p119_f1.pdf}
 \captionof{figure}{图4-22 CRC 模式 Crd\allowbreak{}\_Ack Block Flit0 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p119_f2.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p119_f2.pdf}
 \captionof{figure}{图4-23 CRC 模式 Crd\allowbreak{}\_Ack Block Flit1 格式}
 \end{center}
 
@@ -1099,7 +1099,7 @@ UB 物理层支持动态升降 Lane 功能：本端物理层向本端数据链�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p122_f0.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p122_f0.pdf}
 \captionof{figure}{图4-27 CRC 模式 Lane\allowbreak{}\_Manage Block 格式}
 \end{center}
 
@@ -1225,14 +1225,14 @@ UB 支持数据链路层封装模式切换功能，可以在 CRC30、CR\textcolo
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p124_f0.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p124_f0.pdf}
 \end{center}
 
 1'b0 CLENGTH 6’b100000 CFG CTRL SUB\allowbreak{}\_CTRL Reserved TYPE
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p124_f1.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p124_f1.pdf}
 \captionof{figure}{图4-28 CRC 模式 Block\allowbreak{}\_Mode\allowbreak{}\_Chg Block 格式}
 \end{center}
 
@@ -1288,71 +1288,71 @@ Init Block 的长度 N 可变，N 可以为\textcolor{ubc0}{56}\textasciitilde{}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f0.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f0.pdf}
 \end{center}
 
 1'b0 CFG CTRL SUB\allowbreak{}\_CTRL Reserved CLENGTH 6’b100000
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f1.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f1.pdf}
 \end{center}
 
 FEATURE\allowbreak{}\_ID[\allowbreak{}7:0] Reserved R DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_ CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f2.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f2.pdf}
 \end{center}
 
 FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f3.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f3.pdf}
 \captionof{figure}{图4-30 CRC 模式 Init Block Flit0 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f4.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f4.pdf}
 \captionof{figure}{图4-31 CRC 模式 Init Block Flit1 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f5.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f5.pdf}
 \captionof{figure}{图4-32 CRC 模式 Init Block Flit2 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f0.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f0.pdf}
 \captionof{figure}{图4-33 CRC 模式 Init Block Flit3 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f1.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f1.pdf}
 \end{center}
 
 \textcolor{ubc0}{P}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f2.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f2.pdf}
 \captionof{figure}{图4-34 CRC 模式 Init Block Flit4 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f3.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f3.pdf}
 \captionof{figure}{图4-35 CRC 模式 Init Block Flit54\textasciitilde{}Flit(\allowbreak{}N-\allowbreak{}2)格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f4.png}
+\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f4.pdf}
 \captionof{figure}{图4-36 CRC 模式 Init Block Flit(\allowbreak{}N-\allowbreak{}1)格式}
 \end{center}
 

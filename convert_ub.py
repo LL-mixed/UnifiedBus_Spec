@@ -1166,42 +1166,59 @@ def render_table(t, chars, cap):
         return "\n".join(out)
 
 # --------------------------------------------------------------- figures
+# vector working copy of the source: fig crops are emitted as vector PDF
+# fragments (show_pdf_page + clip) so they stay sharp at any zoom;
+# redactions (lines re-emitted as text) are applied here for real
+_vdoc = None
+_vredact_done = set()
+
+def _vpage(pno, redact=()):
+    global _vdoc, _vredact_done
+    if _vdoc is None:
+        _vdoc = pymupdf.open(SRC)
+    vpage = _vdoc[pno]
+    if redact and pno not in _vredact_done:
+        for Q in redact:
+            vpage.add_redact_annot(pymupdf.Rect(
+                Q["x0"] - 2, Q["y0"] - 1, Q["x1"] + 2, Q["y1"] + 1))
+        # images=0: never blank embedded bitmaps under a re-emitted line;
+        # graphics default removes only art fully inside the line box
+        vpage.apply_redactions(images=0)
+        _vredact_done.add(pno)
+    return vpage
+
 def save_region(page, key, pno, n, rect, stats, redact=()):
     os.makedirs(os.path.join(FIGDIR, key), exist_ok=True)
-    pix = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=rect)
+    vpage = _vpage(pno, redact)
     eff_w = None
     if redact:
-        # lines already emitted as text but lying inside the crop band
-        # would render twice: white them out of the image
+        # probe-render the redacted region to trim blank borders left by
+        # the removed text lines, so the fragment hugs its remaining ink
         import numpy as np
+        pix = vpage.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=rect)
         if pix.alpha or pix.colorspace is None \
                 or pix.colorspace.name not in ("DeviceRGB", "rgb"):
             pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
         w, h = pix.width, pix.height
         arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(
-            h, w, pix.n).copy()
-        for Q in redact:
-            x0 = max(0, int((Q["x0"] - rect.x0) * 2) - 4)
-            x1 = min(w, int((Q["x1"] - rect.x0) * 2) + 4)
-            y0 = max(0, int((Q["y0"] - rect.y0) * 2) - 2)
-            y1 = min(h, int((Q["y1"] - rect.y0) * 2) + 2)
-            arr[y0:y1, x0:x1, :3] = 255
-        # trim borders left blank by the white-out so the figure hugs
-        # its remaining ink; report the effective printed width
-        ink = arr[..., :3].mean(axis=2) < 250
+            h, w, pix.n)[..., :3]
+        ink = arr.mean(axis=2) < 250
         rows = np.nonzero(ink.any(axis=1))[0]
         cols = np.nonzero(ink.any(axis=0))[0]
         if len(rows) and len(cols):
             m = 4
             r0, r1 = max(0, rows[0] - m), min(h, rows[-1] + 1 + m)
             c0, c1 = max(0, cols[0] - m), min(w, cols[-1] + 1 + m)
-            arr = arr[r0:r1, c0:c1]
-            eff_w = (c1 - c0) / 2.0
-        pix = pymupdf.Pixmap(pymupdf.csRGB, arr.shape[1], arr.shape[0],
-                             arr.tobytes(), False)
-    fn = "p%03d_f%d.png" % (pno + 1, n)
-    with open(os.path.join(FIGDIR, key, fn), "wb") as f:
-        f.write(pix.tobytes("png"))
+            rect = pymupdf.Rect(rect.x0 + c0 / 2.0, rect.y0 + r0 / 2.0,
+                                rect.x0 + c1 / 2.0, rect.y0 + r1 / 2.0)
+            eff_w = rect.width
+    frag = pymupdf.open()
+    fpage = frag.new_page(width=rect.width, height=rect.height)
+    fpage.show_pdf_page(fpage.rect, _vdoc, pno, clip=rect)
+    fn = "p%03d_f%d.pdf" % (pno + 1, n)
+    frag.subset_fonts()
+    frag.save(os.path.join(FIGDIR, key, fn), garbage=4, deflate=True)
+    frag.close()
     stats["fig_crop"] += 1
     return os.path.join("figures", key, fn), eff_w
 
