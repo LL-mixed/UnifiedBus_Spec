@@ -55,7 +55,8 @@ def parse_dimen(t):
 
 def render_clip(pdf, w_bp, h_bp, zoom):
     doc = pymupdf.open(pdf)
-    pix = doc[0].get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=pymupdf.Rect(0, 0, w_bp, h_bp), alpha=False)
+    page = next((p for p in doc if p.get_drawings() or p.get_text().strip()), doc[0])   # the first page with content
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=pymupdf.Rect(0, 0, w_bp, h_bp), alpha=False)
     a = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, 3).copy()
     doc.close()
     return a
@@ -628,6 +629,9 @@ def _probe(fig, work, FONTS, cells, tag):
     return boxes, ink
 
 
+SPELL_FIX = True                      # False: the texts are taken as given (a table has already settled them by glyph consensus)
+
+
 def calibrate_text(fig, work):
     """text / font family / weight / size / position of every label, chosen by probe renders compared with
     the original glyphs (family+weight+spelling by the ink overlap, size by the ink height/width, position by
@@ -836,7 +840,7 @@ def calibrate_text(fig, work):
                 or _unknown_tokens(best[(i, fbest)]["text"])]         # not a word of the document: try to correct it
 
     # stage 2: labels that do not match well -> trimmed / re-spaced / re-read spellings
-    weak = weak_labels(0.9)
+    weak = weak_labels(0.9) if SPELL_FIX else []
     if weak:
         cells2 = []
         for i in weak:
@@ -854,7 +858,7 @@ def calibrate_text(fig, work):
             fams2.append(fbest)
     # stage 3: OCR-confused characters (O/0, B/R ...) and vocabulary corrections on top of the best spellings so
     # far (the few best per label: the right correction may sit on the NFKC variant, not on the OCR text itself)
-    weak = weak_labels(0.9)
+    weak = weak_labels(0.9) if SPELL_FIX else []
     if weak:
         cells3 = []
         ranked = {}

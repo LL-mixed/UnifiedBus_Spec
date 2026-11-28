@@ -1,26 +1,45 @@
-# 位图插图 → TikZ 重绘工具（实验性）
+# 位图插图 → 矢量重绘工具（实验性）
 
 源 PDF 里有一部分插图本身是内嵌的 JPEG 位图（`figures/<章>/pNNN_fM.png`，没有矢量数据可提取）。
-本目录的脚本把这类位图**重绘为 TikZ**：线条、箭头、虚线、填充块还原为矢量路径，图内文字还原为真文本，
-并与源位图逐像素核对。`convert_ub.py` 只做一件事：如果 `figures/tikz/<章>/pNNN_fM.tex` 存在，
-该位图就用这个 TikZ 图源（`\input`），不再写 PNG。**本目录的脚本不参与文档构建。**
+本目录的脚本把这类位图重绘成可编辑的 LaTeX 源，并与源位图逐像素核对：
 
-TikZ 图源是普通文本，可直接编辑：坐标 = 源位图像素（x 向右，y 取负向下），单位在 `tikzpicture`
-选项里（1 px = N pt，N = 该图在源 PDF 中的放置尺寸 ÷ 像素宽）。文件头的注释记录来源与核对数字。
+- **线条图**（波形图、框图、状态图）→ **TikZ**：线条、箭头、虚线、填充块还原为矢量路径，图内文字还原为真文本；
+- **带完整格线的表格式位图**（位域表、包格式表）→ **普通的 LaTeX 表格**（`tabular` + `\cellcolor`）：
+  列宽、行高、格线、底色按源位图还原，单元格内容就是可以直接修改的文字。
+
+`convert_ub.py` 只做一件事：如果 `figures/tikz/<章>/pNNN_fM.tex` 存在，该位图就用这个图源（`\input`），
+不再写 PNG。**本目录的脚本不参与文档构建。**
+
+两种图源都是普通文本，可直接编辑。文件头的注释记录来源、坐标约定和核对数字；表格文件头的
+`%% texts:` 行列出全部文字，供拼写审计使用。
 
 ## 流程
 
 | 步骤 | 命令 | 说明 |
 |---|---|---|
-| 重绘并核对 | `python tikzbuild.py [-q] <png...>` | 分解图形 + 文字标定（用系统字体的渲染探针做字形匹配，OCR 文本按字形和文档词汇修正错字/空格）+ XeLaTeX 编译 + 与源位图比较，给出 `RESULT: OK/REVIEW` |
-| 批处理 | `python pbatch.py <out> <进程数> <png...>` | 并行跑上一步（`-q` 式每图一行摘要） |
-| 入库 | `python install_tikz.py <repo> <章>/<name>...` | 只在核对通过（`OK`）时把图源写入 `figures/tikz/` |
-| 重新入库 | `python reinstall.py <repo> <清单> [进程数]` | 对清单（每行 `章/name`）逐张重跑：PNG 不在工作树时先从 git 取回；未通过的图删除其 TikZ 源（该图保留 PNG） |
-| 拼写审计 | `python label_audit.py <repo>` | 汇总所有已入库图源里的文字，列出既不是文档词汇、也不是英文词/十六进制数的词（`unusual words` 需要人工看一眼） |
-| 对照册 | `python make_compare.py <repo> <out.pdf> <章>/<name>...` | 生成“源位图 vs TikZ”对照 PDF（同尺寸并排 + 3 倍局部） |
-| 构建后核对 | `python tikz_check.py <new main.pdf> <old main.pdf> <repo>` | 核对 main.pdf 中每张 TikZ 图：位置和尺寸与原位图一致、文字可检索、渲染与独立渲染一致、字体已嵌入 |
+| 表格：重绘并核对 | `python gridtab.py [-q] <png...>` | 检测格线与合并单元格 → 单元格取字（OCR + 字形模板匹配 + 图内同形字符共识）→ 字体标定 → 生成 `tabular` → XeLaTeX 编译 → 与源位图比较，给出 `RESULT: OK / REVIEW / UNSUPPORTED / FAILED` |
+| 表格：批处理 | `python gpbatch.py <out> <进程数> <png...>` | 并行跑上一步（每图一行摘要） |
+| 表格：入库 | `python gridtab.py --install <repo> <章>/<name>...` | 只在核对通过（`OK`）时把表格源写入 `figures/tikz/`（会重新跑一遍核对） |
+| 线条图：重绘并核对 | `python tikzbuild.py [-q] <png...>` | 分解图形 + 文字标定（用系统字体的渲染探针做字形匹配，OCR 文本按字形和文档词汇修正错字/空格）+ XeLaTeX 编译 + 与源位图比较，给出 `RESULT: OK/REVIEW` |
+| 线条图：批处理 | `python pbatch.py <out> <进程数> <png...>` | 并行跑上一步（`-q` 式每图一行摘要） |
+| 线条图：入库 | `python install_tikz.py <repo> <章>/<name>...` | 只在核对通过（`OK`）时把图源写入 `figures/tikz/` |
+| 重新入库 | `python reinstall.py <repo> <清单> [进程数]` | 对清单（每行 `章/name`）逐张重跑 `install_tikz.py`：PNG 不在工作树时先从 git 取回；未通过的图删除其 TikZ 源（该图保留 PNG） |
+| 拼写审计 | `python label_audit.py <repo>` | 汇总所有已入库图源里的文字（表格读 `%% texts:` 行），列出既不是文档词汇、也不是英文词/十六进制数的词（`unusual words` 需要人工看一眼） |
+| 对照册 | `python make_compare.py <repo> <out.pdf> <章>/<name>...` | 生成“源位图 vs 重绘结果”对照 PDF（同尺寸并排 + 3 倍局部；源位图从 git 取） |
+| 构建后核对 | `python tikz_check.py <new main.pdf> <old main.pdf> <repo>` | 核对 main.pdf 中每张重绘图（TikZ 与表格）：位置和尺寸与原位图一致、文字可检索、渲染与独立渲染一致、字体已嵌入。`old main.pdf` 必须是这些图还是位图的那一版 |
 
-## 核对判据（`tikzbuild.py`）
+## 核对判据
+
+**表格（`gridtab.py`）**
+
+- 格线：源图的每条格线在渲染结果中都有对应（位置差 ≤ 3.5 px、覆盖 ≥ 85%），且没有多余的格线；
+- 底色：每个合并单元格的底色与源一致（色差 ≤ 24）；
+- 文字：每处标签在渲染结果中的墨迹框与源比较，中心偏差 ≤ max(3 px, 宽的 6% / 高的 10%)，
+  高度比在 [0.85, 1.18]、宽度比在 [0.80, 1.25]；并且把渲染结果再做一次 OCR，读出的文字与源一致；
+- 拼写：长词（> 3 个字符、不是“字母 + 1–2 位数字”的字段名）须是文档词汇、英文词或十六进制数；
+- 整体墨迹（1 像素容差）IoU ≥ 0.80。
+
+**线条图（`tikzbuild.py`）**
 
 - 图形：全色墨迹（排除文字区域）与源位图的 1 像素容差 IoU ≥ 0.98；模糊后的颜色误差面积 ≤ 2.5%；
   填充层（厚度 > 3.5 px）IoU ≥ 0.85。
@@ -28,15 +47,31 @@ TikZ 图源是普通文本，可直接编辑：坐标 = 源位图像素（x 向�
   且高度比在 [0.85, 1.18]、宽度比在 [0.80, 1.25]、墨量比在 [0.70, 1.30]。
 - 拼写：标签文字由文档自身的词汇（`chapters/*.tex`）、英文词、十六进制数或“已知词 + 1–2 位索引数字”构成；
   出现其它词且存在词汇修正时判 `REVIEW`（`misspelled`），没有候选修正的列为 `unusual words`。
-- 任一项不满足即 `REVIEW`，不入库（该图保留 PNG）。
+
+任一项不满足即 `REVIEW`，不入库（该图保留 PNG）。
+
+## 表格源文件的写法
+
+由 `gridtab.py` 生成（坐标 = 源位图像素，1 px = N pt，N = 该图在源 PDF 中的放置尺寸 ÷ 像素宽），人工修改时：
+
+- 每行前面的 `\gridrow{h}{d}`：文字基线在行顶下方 h pt，行高 h + d；
+- 列是固定宽度、居中的 `p{..}` 列；跨列单元格是 `\multicolumn{k}{|…p{Wpt}|}{..}`，底色用 `\cellcolor{gtN}`；
+- 格线不占行内空间：`\gridcline{x}{l}` 是从网格左缘 x pt 开始、长 l pt 的横线，竖线是导言里的 `|`；
+- 与基准字号不同的标签包在 `\gtsizea{..}` 这类宏里（宏在文件头定义）；
+- 整张表包在一个与源位图同宽的盒子里，所以它在正文里的占位与原位图相同。
+
+文件里只使用局部定义，可以在同一文档里多次 `\input`，不影响文档里其它表格的格式。
 
 ## 依赖与已知限制
 
-- Python 3：PyMuPDF、numpy、opencv-python-headless、scipy、fontTools；XeLaTeX + `tikz`；
+- Python 3：PyMuPDF、numpy、opencv-python-headless、scipy、fontTools；XeLaTeX + `tikz`、`array`、`colortbl`；
   macOS（Vision OCR，`swiftc ocr.swift -o ocr` 编译；图内文字使用系统字体 Arial / Helvetica 等，
   字体缺失时图源会回退到文档的无衬线字体族）。
 - 脚本中的工作目录（`/tmp/svgpilot/...`）与 OCR 可执行文件路径是写死的常量，移植时需要修改。
-- 源位图里字体与可用系统字体不一致时，文字的逐像素 IoU 天然偏低（常见 0.6–0.8），
+- 源位图里字体与可用系统字体不一致时，线条图文字的逐像素 IoU 天然偏低（常见 0.6–0.8），
   这类图目前无法通过核对而保留 PNG；源图文字本身已退化（被拉伸/阈值化的低分辨率点阵）的图同样如此。
+- 表格工具目前只处理**有完整格线、文字都在格内或在网格左右两侧**的位图。以下类别会判 `UNSUPPORTED`
+  而保留 PNG：多个寄存器各自的位域段拼成的大图（格线只跨自己那一段、带竖排字段名）、分层图/架构图
+  （网格上下方有文字）、非矩形的合并单元格、字高只有 9 px 左右的低分辨率小表（OCR 不可靠，文字无法保证正确）。
 - 每张图的工作文件在共享的 `/tmp/svgpilot/fkwork/<name>/` 里：**不要同时对同一张图跑两个管线进程**；
   从 git 取回 PNG 用一次 `git checkout`（并行取回会撞 `.git/index.lock`）。

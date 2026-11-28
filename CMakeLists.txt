@@ -15,7 +15,12 @@ set(TARGET ${CMAKE_SOURCE_DIR}/main.pdf)
 
 file(GLOB CHAPTER_SOURCES ${CMAKE_SOURCE_DIR}/chapters/*.tex)
 file(GLOB FRONT_SOURCES ${CMAKE_SOURCE_DIR}/front/*.tex)
-file(GLOB_RECURSE FIGURE_SOURCES ${CMAKE_SOURCE_DIR}/figures/*.png)
+# bitmaps, vector fragments (figures/<chapter>/pNNN_fM.pdf) and redrawn figures (figures/tikz/<chapter>/*.tex)
+file(GLOB_RECURSE FIGURE_SOURCES
+  ${CMAKE_SOURCE_DIR}/figures/*.png
+  ${CMAKE_SOURCE_DIR}/figures/*.pdf
+  ${CMAKE_SOURCE_DIR}/figures/*.tex
+)
 
 add_custom_command(
   OUTPUT ${TARGET}

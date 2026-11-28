@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # the tools live next to this file
+import common as C       # noqa: E402
 import tikzbuild as T       # noqa: E402
 
 WORK = "/tmp/svgpilot/fkwork"
@@ -43,6 +44,12 @@ def caption_of(repo, ch, name):
     return ""
 
 
+def is_table(repo, ch, name):
+    """the file is a LaTeX table (gridtab.py), not a TikZ picture"""
+    with open(os.path.join(repo, "figures", "tikz", ch, name + ".tex"), encoding="utf-8") as f:
+        return "table redrawn" in f.readline()
+
+
 def header_metrics(repo, ch, name):
     with open(os.path.join(repo, "figures", "tikz", ch, name + ".tex"), encoding="utf-8") as f:
         for _ in range(4):
@@ -50,6 +57,10 @@ def header_metrics(repo, ch, name):
             m = re.search(r"IoU ([0-9.]+); 文字 (\d+) 处, 最小 IoU ([0-9.]+); 字体 (.*?)。", line)
             if m:
                 return m.groups()
+            m = re.search(r"整体墨迹 IoU ([0-9.]+); 文字 (\d+) 处 \((.*?)\); 字体 (.*?)。", line)
+            if m:
+                ink, n, how, fams = m.groups()              # tables: "位置 64/64, 重读 64/64" instead of one minimum
+                return ink, n, how, fams
     return ("?", "?", "?", "?")
 
 
@@ -71,7 +82,9 @@ def main():
 \usepackage[a4paper,left=40pt,right=40pt,top=45pt,bottom=45pt,headheight=14pt]{geometry}
 \usepackage{tikz}
 \usepackage{graphicx}
-\usepackage{xcolor}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -81,10 +94,11 @@ def main():
 \newcommand{\hdr}[2]{{\small\textbf{#1}\hfill {\ttfamily\footnotesize #2}\par}}
 \newcommand{\sub}[1]{{\footnotesize\colorbox{black!8}{#1}\par}}
 \begin{document}
-\section*{原图（PNG 位图）与 TikZ 重绘对照}
+\section*{原图（PNG 位图）与矢量重绘对照}
 每页一张图：上排两种版本按同一尺寸并排，下排是同一区域按自然尺寸 3 倍放大（取文字最多处）。
-左列是源 PDF 里的内嵌位图，右列是由 convert 流程之外的工具重绘的矢量图（\verb|figures/tikz/<章>/<名>.tex|），
-图内文字是真正的文本。每张图的右上角列出它与源位图逐像素核对的结果。
+左列是源 PDF 里的内嵌位图，右列是由 convert 流程之外的工具重绘的矢量图（\verb|figures/tikz/<章>/<名>.tex|）：
+线条图是 TikZ，网格表是普通的 LaTeX 表格（\verb|tabular|），图内文字都是真正的文本。
+每张图的右上角列出它与源位图逐像素核对的结果。
 \clearpage
 """]
     for nm in names:
@@ -92,7 +106,7 @@ def main():
         orig = os.path.join(CMP, "orig", "%s__%s.png" % (ch, name))
         if not os.path.exists(orig):
             with open(orig, "wb") as f:
-                subprocess.run(GIT + ["-C", repo, "show", "HEAD:figures/%s/%s.png" % (ch, name)], stdout=f, check=True)
+                subprocess.run(GIT + ["-C", repo, "show", "HEAD:figures/%s/%s.png" % (ch, name)], stdout=f, check=True, env=C.git_env())
         fig = T.F.Fig(orig, unit_pt=unit_of_source(repo, ch, name))
         natw, nath = fig.W * fig.unit, fig.H * fig.unit          # pt
         u = fig.unit
@@ -114,11 +128,20 @@ def main():
         fsrc = os.path.join(repo, "figures/tikz/%s/%s.tex") % (ch, name)
         scale = (HALF - 6.0) / natw
         parts.append(r"\hdr{%s}{%s}" % (cap.replace("#", r"\#"), ("figures/tikz/%s/%s.tex" % (ch, name)).replace("_", r"\_")))
-        parts.append(r"\noindent 核对: 图形墨迹 IoU %s; 文字 %s 处, 最小 IoU %s; 字体 %s\par" % (ink, nl, ml, fams))
+        parts.append(r"\noindent 核对: 图形墨迹 IoU %s; 文字 %s 处, %s; 字体 %s\par" % (ink, nl, ml, fams))
         parts.append(r"\vspace{2pt}")
+        # a table file holds \par and \noindent: it goes in a \vbox wherever a box is wanted
+        table = is_table(repo, ch, name)
+        kind = "LaTeX 表格" if table else "TikZ 重绘"
+
+        def body(mag):
+            inner = r"\input{%s}" % fsrc
+            if table:                                   # the table source holds \par and \noindent: it goes in a \vbox
+                return r"\resizebox{%.2fpt}{!}{\vbox{\hsize=%.3fpt\relax%s\par}}" % (natw * mag, natw, inner)
+            return r"\resizebox{%.2fpt}{!}{%s}" % (natw * mag, inner)
         parts.append(r"\noindent\begin{minipage}[t]{%.1fpt}\centering\sub{源位图 (PNG, %d×%d px)}\includegraphics[width=%.1fpt]{%s}\end{minipage}\hfill"
                      % (HALF, fig.W, fig.H, natw * scale, orig))
-        parts.append(r"\begin{minipage}[t]{%.1fpt}\centering\sub{TikZ 重绘 (矢量, 文字为真文本)}\resizebox{%.1fpt}{!}{\input{%s}}\end{minipage}\par" % (HALF, natw * scale, fsrc))
+        parts.append(r"\begin{minipage}[t]{%.1fpt}\centering\sub{%s (矢量, 文字为真文本)}%s\end{minipage}\par" % (HALF, kind, body(scale)))
         parts.append(r"\vspace{10pt}")
         # zoomed crops (same region, 3x natural size)
         bw, bh = (x1 - x0) * z * u, (y1 - y0) * z * u
@@ -132,8 +155,8 @@ def main():
                     r"\end{scope}\end{pgfinterruptboundingbox}\useasboundingbox (0,-%.2fpt) rectangle (%.2fpt,0);\end{tikzpicture}" % (bh, bw)]
         parts.append(r"\noindent\begin{minipage}[t]{%.1fpt}\centering\sub{源位图局部 3×}" % HALF)
         parts.append("\n".join(crop(None, r"\includegraphics[width=%.2fpt]{%s}" % (natw * z, orig))) + r"\end{minipage}\hfill")
-        parts.append(r"\begin{minipage}[t]{%.1fpt}\centering\sub{TikZ 局部 3×}" % HALF)
-        parts.append("\n".join(crop(None, r"\resizebox{%.2fpt}{!}{\input{%s}}" % (natw * z, fsrc))) + r"\end{minipage}\par")
+        parts.append(r"\begin{minipage}[t]{%.1fpt}\centering\sub{%s 局部 3×}" % (HALF, kind))
+        parts.append("\n".join(crop(None, body(z))) + r"\end{minipage}\par")
         parts.append(r"\clearpage")
     parts.append(r"\end{document}" + "\n")
     doc = os.path.join(CMP, "compare.tex")

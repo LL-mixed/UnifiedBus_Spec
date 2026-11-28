@@ -77,3 +77,16 @@ def art(gray, x0, x1, y0, y1, cw=1.0, ch=2.0, lo=96, hi=235):
 def print_art(a, step=1):
     for r in a[::step]:
         print(r)
+
+
+def git_env():
+    """The environment for git in a subprocess.  Some sessions export GIT_CONFIG_VALUE_n without the matching
+    GIT_CONFIG_KEY_n, which makes every git call fail with "missing config key"; such a broken set is dropped."""
+    env = dict(os.environ)
+    n = 0
+    while "GIT_CONFIG_VALUE_%d" % n in env:
+        n += 1
+    if n and any("GIT_CONFIG_KEY_%d" % i not in env for i in range(n)):
+        for k in [k for k in env if k.startswith("GIT_CONFIG")]:
+            env.pop(k)
+    return env

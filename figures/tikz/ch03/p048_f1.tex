@@ -1,0 +1,50 @@
+% LaTeX table redrawn from p048_f1.png (3212 x 734 px); column widths and row heights are in pt, 1 px = 0.13106 pt%
+% 与源位图逐像素核对: 表格线 42/42, 底色 56/56, 文字 61 处 (位置 61/61, 重读 61/61), 整体墨迹 IoU 0.881; 字体 Arial/Verdana。
+%% text is real text; the font families below are system fonts (sans family fallback)%
+% grid: 32 columns x 7 rows.  Column types are centred columns of a fixed width; \gridrow{h}{d} before a row puts%
+%% the text baseline h pt below the row top and gives the row the height h + d; \cellat{dx}{..} shifts a label;%
+%% \gridcline{x}{l} is a rule l pt wide starting x pt right of the left edge of the grid%
+%% texts: Byte+0 | Byte+1 | Byte+2 | Byte+3 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Byte0 | Px.F0.S0 | Px.F0.S1 | Px.F0.S2 | Px.F0.S3 | Byte4 | Px.F0.S4 | Px.F0.S5 | Px.F0.S6 | Px.F0.S7 | Byte8 | Px.F0.S8 | Px.F0.S9 | Px.F0.S10 | Px.F0.S11 | Byte12 | Px.F0.S12 | Px.F0.S13 | Px.F0.S14 | Px.F0.S15 | Byte16 | Px.F0.S16 | Px.F0.S17 | Px.F0.S18 | Px.F0.S19%
+\ifdefined\figfontHc\else\IfFontExistsTF{Arial}{\newfontfamily\figfontHc[BoldFont={Arial Bold}]{Arial}}{\def\figfontHc{\sffamily}}\fi%
+\ifdefined\figfontHh\else\IfFontExistsTF{Verdana}{\newfontfamily\figfontHh[BoldFont={Verdana Bold}]{Verdana}}{\def\figfontHh{\sffamily}}\fi%
+\begingroup%
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{0}%
+\setlength{\arrayrulewidth}{0.524pt}%
+\sffamily\figfontHc\fontsize{5.25pt}{6.30pt}\selectfont%
+\def\gtsizea#1{{\fontsize{5.75pt}{6.90pt}\selectfont #1}}%
+\definecolor{gt0}{HTML}{9E9E9E}%
+\arrayrulecolor{gt0}%
+\def\gridrow#1#2{\noalign{\global\setbox\csname @arstrutbox\endcsname\hbox{\vrule height#1pt depth#2pt width0pt}}}%
+\def\cellat#1#2{\makebox[\linewidth][c]{\hspace*{#1pt}#2\hspace*{-#1pt}}}%
+\setbox2\hbox{Byte12}\edef\gridgap{3.277pt}\edef\gridleft{\the\dimexpr\wd2+\gridgap\relax}%
+\def\gridcline#1#2{\noalign{\hbox to\dimexpr\gridleft+#1pt+#2pt\relax{\hskip\gridleft\hskip#1pt{\color{gt0}\leaders\hrule height0.524pt\hskip#2pt}}}}%
+\par\setbox0\hbox{%%
+\begin{tabular}{@{}r@{\hskip\gridgap}|>{\centering\arraybackslash}p{11.80pt}|>{\centering\arraybackslash}p{11.66pt}*{2}{|>{\centering\arraybackslash}p{11.80pt}}|>{\centering\arraybackslash}p{11.60pt}|>{\centering\arraybackslash}p{11.86pt}|>{\centering\arraybackslash}p{11.80pt}|>{\centering\arraybackslash}p{11.86pt}|>{\centering\arraybackslash}p{11.73pt}|>{\centering\arraybackslash}p{11.66pt}|>{\centering\arraybackslash}p{11.80pt}|>{\centering\arraybackslash}p{12.10pt}|>{\centering\arraybackslash}p{11.49pt}|>{\centering\arraybackslash}p{11.66pt}|>{\centering\arraybackslash}p{11.80pt}|>{\centering\arraybackslash}p{11.60pt}|>{\centering\arraybackslash}p{11.99pt}|>{\centering\arraybackslash}p{11.80pt}|>{\centering\arraybackslash}p{11.66pt}|>{\centering\arraybackslash}p{11.96pt}|>{\centering\arraybackslash}p{11.63pt}|>{\centering\arraybackslash}p{11.80pt}|>{\centering\arraybackslash}p{11.66pt}|>{\centering\arraybackslash}p{11.60pt}|>{\centering\arraybackslash}p{11.99pt}|>{\centering\arraybackslash}p{11.80pt}|>{\centering\arraybackslash}p{11.66pt}*{3}{|>{\centering\arraybackslash}p{11.80pt}}|>{\centering\arraybackslash}p{11.66pt}|>{\centering\arraybackslash}p{11.60pt}|@{\hskip0.328pt}}
+\gridcline{0.00}{393.52}
+\gridrow{8.52}{4.52}
+ & \multicolumn{8}{|>{\centering\arraybackslash}p{97.31pt}|}{\gtsizea{Byte+0}} & \multicolumn{8}{|>{\centering\arraybackslash}p{96.99pt}|}{\gtsizea{Byte+1}} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Byte+2} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Byte+3} \\
+\gridcline{0.00}{393.52}
+\gridrow{8.58}{4.72}
+ & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\gridcline{0.00}{393.52}
+\gridrow{8.78}{4.33}
+\leavevmode\raise0.66pt\hbox{Byte0} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.31pt}|}{Px.F0.S0} & \multicolumn{8}{|>{\centering\arraybackslash}p{96.99pt}|}{\cellat{-0.46}{Px.F0.S1}} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Px.F0.S2} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Px.F0.S3} \\
+\gridcline{0.00}{393.52}
+\gridrow{8.65}{4.46}
+Byte4 & \multicolumn{8}{|>{\centering\arraybackslash}p{97.31pt}|}{Px.F0.S4} & \multicolumn{8}{|>{\centering\arraybackslash}p{96.99pt}|}{Px.F0.S5} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Px.F0.S6} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Px.F0.S7} \\
+\gridcline{0.00}{393.52}
+\gridrow{8.65}{4.33}
+Byte8 & \multicolumn{8}{|>{\centering\arraybackslash}p{97.31pt}|}{Px.F0.S8} & \multicolumn{8}{|>{\centering\arraybackslash}p{96.99pt}|}{Px.F0.S9} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Px.F0.S10} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Px.F0.S11} \\
+\gridcline{0.00}{393.52}
+\gridrow{8.52}{4.59}
+Byte12 & \multicolumn{8}{|>{\centering\arraybackslash}p{97.31pt}|}{Px.F0.S12} & \multicolumn{8}{|>{\centering\arraybackslash}p{96.99pt}|}{Px.F0.S13} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Px.F0.S14} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Px.F0.S15} \\
+\gridcline{0.00}{393.52}
+\gridrow{8.65}{4.33}
+Byte16 & \multicolumn{8}{|>{\centering\arraybackslash}p{97.31pt}|}{Px.F0.S16} & \multicolumn{8}{|>{\centering\arraybackslash}p{96.99pt}|}{Px.F0.S17} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Px.F0.S18} & \multicolumn{8}{|>{\centering\arraybackslash}p{97.25pt}|}{Px.F0.S19} \\
+\gridcline{0.00}{393.52}
+\end{tabular}%%
+}%
+\typeout{GRIDTAB ht=\the\ht0 dp=\the\dp0 wd=\the\wd0}%
+\noindent\hbox to420.973pt{\hskip\dimexpr27.130pt-\gridleft\relax\vrule width0pt height96.200pt depth0pt\raise\dimexpr96.069pt-\ht0\relax\box0\hss}%
+\expandafter\global\expandafter\let\csname CT@arc@\endcsname\relax%
+\endgroup%

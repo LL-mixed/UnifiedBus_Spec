@@ -1,6 +1,6 @@
-"""tikz_check.py <new main.pdf> <old main.pdf> <repo> : build-level check of the TikZ figures.
+"""tikz_check.py <new main.pdf> <old main.pdf> <repo> : build-level check of the TikZ figures and tables.
 
-For every figures/tikz/<ch>/<name>.tex referenced by the chapters:
+For every figures/tikz/<ch>/<name>.tex (TikZ figure or tabular) referenced by the chapters:
   * locate the figure in the new PDF (its vector paths must re-appear, same size, at one translation);
   * the placement rectangle must coincide with the bitmap's rectangle in the old PDF (<= 1.5 pt);
   * the region must render like the standalone render of the figure (ink IoU >= 0.97);
@@ -42,10 +42,21 @@ def figures(repo):
     return out
 
 
+def thin(r):
+    """collapse the thin dimension of a rule to its centre line: an unscaled rule is a zero-height stroke, the same
+    rule inside a resizebox comes out as a rectangle a little less than 1 pt high"""
+    x0, y0, x1, y1 = r
+    if y1 - y0 < 1.5:
+        y0 = y1 = (y0 + y1) / 2.0
+    if x1 - x0 < 1.5:
+        x0 = x1 = (x0 + x1) / 2.0
+    return (x0, y0, x1, y1)
+
+
 def standalone(name):
     doc = pymupdf.open(os.path.join(WORK, name, name + "_doc.pdf"))
     p = doc[0]
-    paths = [tuple(d["rect"]) for d in p.get_drawings()]
+    paths = [thin(d["rect"]) for d in p.get_drawings()]
     words = [(w[4], (w[0] + w[2]) / 2.0, (w[1] + w[3]) / 2.0) for w in p.get_text("words")]
     doc.close()
     return paths, words
@@ -55,8 +66,14 @@ def locate(dr, paths, scales):
     """find (ox, oy, s) such that the standalone paths re-appear in the page drawings dr"""
     if not paths:
         return None
-    # 1) seed = the largest standalone path: page paths of the same size give the origin candidates
+    # 1) seed = the largest standalone path: page paths of the same size give the origin candidates.
+    #    The scale of a figure resized to 0.95\textwidth is also estimated from the page drawings themselves
+    #    (the width of \textwidth is the document's, not a constant of this script).
     big = max(paths, key=lambda r: (r[2] - r[0]) * (r[3] - r[1]))
+    bw, bh = big[2] - big[0], big[3] - big[1]
+    est = [d for d in dr if 0.3 * bw < d[2] - d[0] <= 1.0005 * bw and abs((d[3] - d[1]) - bh * (d[2] - d[0]) / bw) < 0.6]
+    est = sorted({round((d[2] - d[0]) / bw, 4) for d in est}, reverse=True)[:6]
+    scales = list(scales) + [s for s in est if all(abs(s - q) > 0.001 for q in scales)]
     for s in scales:
         for d in dr:
             if abs((d[2] - d[0]) - s * (big[2] - big[0])) < 0.25 and abs((d[3] - d[1]) - s * (big[3] - big[1])) < 0.25:
@@ -162,7 +179,7 @@ def main():
     results, bad = [], 0
     for ch, name, rel, cap in figures(repo):
         tex = open(os.path.join(repo, rel), encoding="utf-8").read()
-        m = re.search(r"\((\d+) x (\d+) px\); coordinates are source pixels, 1 px = ([0-9.]+) pt", tex)
+        m = re.search(r"\((\d+) x (\d+) px\); .*?1 px = ([0-9.]+) pt", tex)
         W, H, unit = int(m.group(1)), int(m.group(2)), float(m.group(3))
         ubp = unit * 72.0 / 72.27
         paths, words = standalone(name)
@@ -176,7 +193,7 @@ def main():
         found = None
         for pno in pages:
             page = new[pno]
-            found = locate([tuple(d["rect"]) for d in page.get_drawings()], paths, (1.0, 0.95 * 483.5 / (W * unit)))
+            found = locate([thin(d["rect"]) for d in page.get_drawings()], paths, (1.0, 0.95 * 483.5 / (W * unit)))
             if found:
                 break
         if found is None:
@@ -206,7 +223,7 @@ def main():
                 # the bitmap was shown at `width=<N>pt` with N the placement width in bp (a hair smaller than
                 # the source); the TikZ figure has the exact source size -> compare against the bitmap
                 # rectangle scaled about its centre by 72.27/72 (figures resized to \textwidth: unchanged)
-                k = 1.0 if abs(s * W * unit - 0.95 * 483.5) < 1.0 else 72.27 / 72.0
+                k = 72.27 / 72.0 if abs(s - 1.0) < 0.005 else 1.0
                 cx, cy = (rect_old.x0 + rect_old.x1) / 2.0, (rect_old.y0 + rect_old.y1) / 2.0
                 rect_old = pymupdf.Rect(cx - rect_old.width * k / 2, cy - rect_old.height * k / 2, cx + rect_old.width * k / 2, cy + rect_old.height * k / 2)
                 rect_old_final = (best[2], k, rect_old)

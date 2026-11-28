@@ -7,6 +7,9 @@ import os
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # the tools live next to this file
+from common import git_env     # noqa: E402
+
 REPO = "/Volumes/repos/docs/ub_spec2.1"
 LIST = sys.argv[2] if len(sys.argv) > 2 else "ok_list.txt"
 WORKERS = int(sys.argv[3]) if len(sys.argv) > 3 else 4
@@ -19,7 +22,8 @@ def one(name):
     tex = os.path.join(REPO, "figures", "tikz", ch, base + ".tex")
     if not os.path.exists(png):
         r = subprocess.run(["git", "-C", REPO, "checkout", "HEAD", "--", "figures/" + name + ".png"],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True,
+                           env=dict(git_env(), GIT_CONFIG_VALUE_0="safe.directory=" + REPO, GIT_CONFIG_KEY_0="safe.directory"))
         if r.returncode != 0:
             return name, "RESTORE_FAILED", r.stderr.strip()[-200:]
     r = subprocess.run([PY, os.path.join(os.path.dirname(os.path.abspath(__file__)), "install_tikz.py"), REPO, name], capture_output=True, text=True,

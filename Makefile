@@ -7,7 +7,9 @@ all: pdf
 
 pdf: main.pdf
 
-main.pdf: main.tex $(wildcard chapters/*.tex) $(wildcard front/*.tex) $(wildcard figures/*/*.png)
+FIGURES  = $(wildcard figures/*/*.png) $(wildcard figures/*/*.pdf) $(wildcard figures/tikz/*/*.tex)
+
+main.pdf: main.tex $(wildcard chapters/*.tex) $(wildcard front/*.tex) $(FIGURES)
 	$(XELATEX) $(TEXFLAGS) main.tex
 	$(XELATEX) $(TEXFLAGS) main.tex
 	$(XELATEX) $(TEXFLAGS) main.tex
