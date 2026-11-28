@@ -1817,11 +1817,6 @@ cmdq\allowbreak{}\_wr\allowbreak{}\_idx & 10:0 & CQ 写索引\newline{}Command q
 \end{tabular}
 \end{center}
 
-\begin{verbatim}
-wrap flag;
-wr_idx[QS-1:0] is write index;
-\end{verbatim}
-
 \subsubsection{DECODER\allowbreak{}\_CMDQ\allowbreak{}\_CONS}
 
 \begin{center}\small 表D-84 DECODER\allowbreak{}\_CMDQ\allowbreak{}\_CONS 寄存器\end{center}%
@@ -1852,11 +1847,6 @@ cmdq\allowbreak{}\_rd\allowbreak{}\_i\newline{}dx & 10:0 & CMDQ 读索引\newlin
 \hline
 \end{tabular}
 \end{center}
-
-\begin{verbatim}
-rd_idx[QS] is read index wrap flag;
-rd_idx[QS-1:0] is read index;
-\end{verbatim}
 
 \subsubsection{DECODER\allowbreak{}\_CMDQ\allowbreak{}\_BASE\allowbreak{}\_ADDR}
 
@@ -1916,11 +1906,6 @@ eventq\_\newline{}wr\_idx & 10:0 & Event queue write index\newline{}wr\allowbrea
 \hline
 \end{tabular}
 \end{center}
-
-\begin{verbatim}
-wr_idx[QS] is write index wrap flag;
-wr_idx[QS-1:0] is write index;
-\end{verbatim}
 
 \subsubsection{DECODER\allowbreak{}\_EVENTQ\allowbreak{}\_CONS}
 
@@ -2438,16 +2423,6 @@ CTRL\allowbreak{}\_CREDIT\_\newline{}GRAIN\allowbreak{}\_SIZE\allowbreak{}\_pro\
 \hline
 \end{longtable}
 
-\begin{verbatim}
-credit 返还粒度{VL3,VL2,
-VL1,VL0}
-\end{verbatim}
-
-\begin{verbatim}
-credit 返还粒度{VL7,VL6,
-VL5,VL4}
-\end{verbatim}
-
 \begin{longtable}{|@{}>{\raggedright\arraybackslash}p{74pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{134pt}|c|>{\centering\arraybackslash}p{64pt}|>{\centering\arraybackslash}p{41pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
@@ -2689,21 +2664,6 @@ CTRL\allowbreak{}\_CREDI\newline{}T\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline
 \hline
 \end{longtable}
 
-\begin{verbatim}
-credit 返还粒度{VL3,VL2,
-VL1,VL0}
-\end{verbatim}
-
-\begin{verbatim}
-credit 返还粒度{VL7,VL6,
-VL5,VL4}
-\end{verbatim}
-
-\begin{verbatim}
-credit 返还粒度{VL11,VL10,
-VL9,VL8}
-\end{verbatim}
-
 \begin{longtable}{|@{}>{\raggedright\arraybackslash}p{61pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{143pt}|c|>{\centering\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{42pt}@{}|}
 \hline
 \textbf{\textbf{Field Name}} & \textbf{\textbf{Bit}}\newline{}\textbf{\textbf{Location}} & \textbf{\textbf{Description}} & \textbf{\textbf{Attribute}} & \textbf{\textbf{Start Offset}}\newline{}\textbf{\textbf{Address}} & \textbf{\textbf{Default}}\newline{}\textbf{\textbf{Value}} \\
@@ -2725,26 +2685,6 @@ DATA\allowbreak{}\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline
 DATA\allowbreak{}\_CRED\newline{}IT\allowbreak{}\_GRAIN\allowbreak{}\_SI\newline{}ZE\allowbreak{}\_cfg\allowbreak{}\_3 & 31:0 & 业务包Link Packet\newline{}Header/\allowbreak{}Link Block Header 中\newline{}支持VL12\textasciitilde{}VL15 的credit 返 & RW\allowbreak{}\_DE0\allowbreak{}\_EO & 0x48 & 0x0404\newline{}0404 \\
 \hline
 \end{longtable}
-
-\begin{verbatim}
-credit 返还粒度{VL15,VL14,
-VL13,VL12}
-\end{verbatim}
-
-\begin{verbatim}
-credit 返还粒度{VL3,VL2,
-VL1,VL0}
-\end{verbatim}
-
-\begin{verbatim}
-credit 返还粒度{VL7,VL6,
-VL5,VL4}
-\end{verbatim}
-
-\begin{verbatim}
-credit 返还粒度{VL11,VL10,
-VL9,VL8}
-\end{verbatim}
 
 \begin{longtable}{|@{}>{\raggedright\arraybackslash}p{58pt}|>{\centering\arraybackslash}p{48pt}|>{\raggedright\arraybackslash}p{143pt}|c|>{\centering\arraybackslash}p{69pt}|>{\centering\arraybackslash}p{42pt}@{}|}
 \hline
@@ -2787,11 +2727,6 @@ FEATURE\allowbreak{}\_ID\newline{}\_cfg & 15:0 & NA & RW\allowbreak{}\_DE0\allow
 \textcolor{ubc0}{PACKET\allowbreak{}\_BU}\newline{}\textcolor{ubc0}{RST\allowbreak{}\_SIZE} & \textcolor{ubc0}{15:0} & \textcolor{ubc0}{本端RX 支持的突发的Flit 个}\newline{}\textcolor{ubc0}{数} & \textcolor{ubc0}{RW\allowbreak{}\_DE0\allowbreak{}\_EO} & \textcolor{ubc0}{0x4d} & \textcolor{ubc0}{NA} \\
 \hline
 \end{longtable}
-
-\begin{verbatim}
-credit 返还粒度{VL15,VL14,
-VL13,VL12}
-\end{verbatim}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -3329,16 +3264,6 @@ CTRL\allowbreak{}\_CREDIT\newline{}\_GRAIN\allowbreak{}\_SIZE\_\newline{}pro\all
 DATA\allowbreak{}\_CREDIT\newline{}\_GRAIN\allowbreak{}\_SIZE\_ & 31:0 & 业务包Link Packet & RO\allowbreak{}\_DE0\allowbreak{}\_EO & 0xa6 & NA \\
 \hline
 \end{longtable}
-
-\begin{verbatim}
-credit 返还粒度{VL3,VL2,
-VL1,VL0}
-\end{verbatim}
-
-\begin{verbatim}
-credit 返还粒度{VL7,VL6,
-VL5,VL4}
-\end{verbatim}
 
 \begin{longtable}{|@{}>{\raggedright\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{46pt}|>{\raggedright\arraybackslash}p{138pt}|c|>{\centering\arraybackslash}p{67pt}|>{\centering\arraybackslash}p{42pt}@{}|}
 \hline

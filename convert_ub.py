@@ -554,6 +554,45 @@ def _is_tabhdr_text(t):
         return True
     return t.startswith("域段名称") and "位宽" in t and "描述" in t and len(t) < 30
 
+_RULES = {}
+
+def stroke_rules(page):
+    """(H, V): the page's horizontal and vertical rule segments as
+    (pos, lo, hi).  Unlike the area-filtered `get_draws` list this includes
+    zero-area strokes, i.e. the 0.5pt grid lines of bit-field diagrams."""
+    k = (id(page.parent), page.number)
+    if k not in _RULES:
+        H, V = [], []
+        for dr in page.get_drawings():
+            for it in dr["items"]:
+                if it[0] == "l":
+                    a, b = it[1], it[2]
+                    if abs(a.y - b.y) < 1.5 and abs(a.x - b.x) > 15:
+                        H.append(((a.y + b.y) / 2, min(a.x, b.x), max(a.x, b.x)))
+                    elif abs(a.x - b.x) < 1.5 and abs(a.y - b.y) > 15:
+                        V.append(((a.x + b.x) / 2, min(a.y, b.y), max(a.y, b.y)))
+                elif it[0] == "re":
+                    r = it[1]
+                    if r.height < 2.5 and r.width > 15:
+                        H.append(((r.y0 + r.y1) / 2, r.x0, r.x1))
+                    elif r.width < 2.5 and r.height > 15:
+                        V.append(((r.x0 + r.x1) / 2, r.y0, r.y1))
+        _RULES[k] = (H, V)
+    return _RULES[k]
+
+def framed_cell(L, rules, pad=3.0):
+    """The ruled cell enclosing line L - a rule above, below, left and
+    right of it, each spanning the line's box - or None."""
+    H, V = rules
+    x0, y0, x1, y1 = L["x0"], L["y0"], L["x1"], L["y1"]
+    top = [h for (h, a, b) in H if h <= y0 + 1 and a <= x0 + pad and b >= x1 - pad]
+    bot = [h for (h, a, b) in H if h >= y1 - 1 and a <= x0 + pad and b >= x1 - pad]
+    lef = [v for (v, a, b) in V if v <= x0 + 1 and a <= y0 + pad and b >= y1 - pad]
+    rig = [v for (v, a, b) in V if v >= x1 - 1 and a <= y0 + pad and b >= y1 - pad]
+    if not (top and bot and lef and rig):
+        return None
+    return pymupdf.Rect(max(lef), max(top), min(rig), min(bot))
+
 def _is_labelrow(L, lines, draws):
     if not (96 <= L["x0"] <= 104 or 135 <= L["x0"] <= 146):
         return False
@@ -602,6 +641,32 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
     lines = page_visual_lines(page)
     draws = draws or []
     nodes = []
+    # A bit-field diagram's field labels ("TAOpcode", "Address[31:6]" ...)
+    # are text lines enclosed in ruled cells.  Their cell lines are
+    # zero-area strokes, invisible to `draws`, so nothing distinguished
+    # them from body text: they were emitted as text and at the same time
+    # rendered inside the figure crop above them (duplicated), while the
+    # rest of their row was blanked out of the crop.  Such labels stay in
+    # the figure: `cell` is the ruled cell they sit in.
+    rules = []
+    def diagram_label(L):
+        if not rules:
+            rules.append(stroke_rules(page))
+        cell = framed_cell(L, rules[0])
+        if cell is None or cell.height < 45 or cell.width > 400:
+            return None
+        for n in reversed(nodes):          # nearest caption above decides
+            if L["y0"] - n.y1 > 300:
+                break
+            if n.kind in ("figcap", "tabcap"):
+                if n.kind == "tabcap":
+                    return None
+                break
+        for tr in tabrects:                # row of a detected table
+            if tr.x1 > cell.x0 and tr.x0 < cell.x1 and (
+                    abs(cell.y0 - tr.y1) <= 3 or abs(tr.y0 - cell.y1) <= 3):
+                return None
+        return cell
     # pseudocode blocks: keep the whole listing as one figure instead of
     # emitting its brace/semicolon lines as tiny image slivers
     # Rows whose left fragment is body prose: page_visual_lines keeps
@@ -645,6 +710,11 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
         while j < len(lines) and _code_line(lines[j], lines[j - 1]):
             j += 1
         run = lines[i:j]
+        if all(any(tr.x0 - 2 <= (R["x0"] + R["x1"]) / 2 <= tr.x1 + 2
+                   and tr.y0 - 2 <= (R["y0"] + R["y1"]) / 2 <= tr.y1 + 2
+                   for tr in tabrects) for R in run):
+            i = j                   # text of a detected table's cell: the
+            continue                # table renders it, no separate listing
         n_code = sum(1 for R in run
                      if re.search(r"[{};]", R["text"]) or _CODE_KW.match(R["text"].strip())
                      or re.match(r"[A-Za-z][A-Za-z0-9_]*(<[^<>]{0,40}>)?\s*=[^=]", R["text"].strip()))
@@ -706,6 +776,7 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
                 nodes.append(Elem(L["y0"], L["x0"], "tabcap", num=m.group(1),
                                   title=m.group(2).strip(), y1=L["y1"], L=L))
                 continue
+        dcell = diagram_label(L)
         bx = (50 <= L["x0"] <= 62) or (74 <= L["x0"] <= 82) or \
              (96 <= L["x0"] <= 104) or (135 <= L["x0"] <= 146)
         if bx and not RE_LABELS.match(t) and not _is_labelrow(L, lines, draws) \
@@ -716,7 +787,8 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
             # short plain ASCII lines are still body text; long unbreakable
             # identifier/formula runs become figures (they cannot be typeset
             # as flowing text without overfull lines)
-            if not is_mathy(L) and not _LONG_TOKEN.search(t):
+            if not is_mathy(L) and not _LONG_TOKEN.search(t) \
+                    and dcell is None:
                 nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
                 continue
         if L["x0"] < 170 and is_prose(L) and not _in_drawing_box(L, draws) \
@@ -744,7 +816,7 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
                         for tr in tabrects)
             and L["y0"] - 20 < d[0] < L["y1"] + 20
             for d in draws)
-        if tt and not near_rule \
+        if tt and dcell is None and not near_rule \
                 and sum(1 for c in tt if is_cjk(c)) == 0 \
                 and not _math_glyphs(pua_map(t)) and 8 <= len(tt) <= 90 \
                 and not _in_drawing_box(L, draws) and _ink_clean(page, L):
@@ -795,7 +867,7 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
                                   y1=L["y1"], L=L))
                 continue
         nodes.append(Elem(L["y0"], L["x0"], "mat", L=L, y1=L["y1"],
-                          hdr=_is_tabhdr_text(t)))
+                          hdr=_is_tabhdr_text(t), cell=dcell))
     for t in tabs:
         nodes.append(Elem(t.bbox[1], t.bbox[0], "table", t=t, y1=t.bbox[3]))
     for im in imgs:
@@ -1167,54 +1239,127 @@ def render_table(t, chars, cap):
 
 # --------------------------------------------------------------- figures
 # vector working copy of the source: fig crops are emitted as vector PDF
-# fragments (show_pdf_page + clip) so they stay sharp at any zoom;
-# redactions (lines re-emitted as text) are applied here for real
+# fragments (show_pdf_page) so they stay sharp at any zoom
 _vdoc = None
-_vredact_done = set()
 
-def _vpage(pno, redact=()):
-    global _vdoc, _vredact_done
+
+def _src_doc():
+    global _vdoc
     if _vdoc is None:
         _vdoc = pymupdf.open(SRC)
-    vpage = _vdoc[pno]
-    if redact and pno not in _vredact_done:
-        for Q in redact:
-            vpage.add_redact_annot(pymupdf.Rect(
-                Q["x0"] - 2, Q["y0"] - 1, Q["x1"] + 2, Q["y1"] + 1))
-        # images=0: never blank embedded bitmaps under a re-emitted line;
-        # graphics default removes only art fully inside the line box
-        vpage.apply_redactions(images=0)
-        _vredact_done.add(pno)
-    return vpage
+    return _vdoc
+
+
+def hole_boxes(rect, redact):
+    """Padded boxes of the re-emitted text lines, clipped to `rect`.
+
+    A line that is emitted again as body text must vanish from the
+    fragment.  It is NOT redacted: MuPDF drops every glyph whose bbox
+    merely touches the redaction box, which beheads the tall scalable
+    glyphs of a formula beside the line.  Each fragment instead clips
+    the source page to (rect - these boxes), the exact vector
+    counterpart of painting the boxes white in the old raster crops.
+    Nothing is ever removed from the page, so fragments of the same
+    source page cannot affect each other either.
+    """
+    holes = []
+    for Q in redact:
+        H = pymupdf.Rect(Q["x0"] - 2, Q["y0"] - 1,
+                         Q["x1"] + 2, Q["y1"] + 1) & rect
+        if not H.is_empty and H.width > 0.01 and H.height > 0.01:
+            holes.append(pymupdf.Rect(H))
+    return holes
+
+
+def rect_minus(rect, holes):
+    """Disjoint sub-rectangles covering `rect` minus the union of `holes`."""
+    parts = [pymupdf.Rect(rect)]
+    for H in holes:
+        nxt = []
+        for P in parts:
+            I = P & H
+            if I.is_empty or I.width <= 0.01 or I.height <= 0.01:
+                nxt.append(P)
+                continue
+            if I.x0 - P.x0 > 0.01:
+                nxt.append(pymupdf.Rect(P.x0, P.y0, I.x0, P.y1))
+            if P.x1 - I.x1 > 0.01:
+                nxt.append(pymupdf.Rect(I.x1, P.y0, P.x1, P.y1))
+            if I.y0 - P.y0 > 0.01:
+                nxt.append(pymupdf.Rect(I.x0, P.y0, I.x1, I.y0))
+            if P.y1 - I.y1 > 0.01:
+                nxt.append(pymupdf.Rect(I.x0, I.y1, I.x1, P.y1))
+        parts = nxt
+    return parts
+
+
+def _remaining_ink_rect(page, rect, holes, zoom=2, margin_px=4):
+    """`rect` shrunk to the ink that survives once `holes` are blanked
+    (probe render of the untouched source page), or None when nothing
+    survives."""
+    import numpy as np
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=rect)
+    if pix.alpha or pix.colorspace is None \
+            or pix.colorspace.name not in ("DeviceRGB", "rgb"):
+        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+    w, h = pix.width, pix.height
+    arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(
+        h, w, pix.n)[..., :3].copy()
+    for H in holes:
+        x0 = max(0, min(w, int(np.floor((H.x0 - rect.x0) * zoom))))
+        x1 = max(0, min(w, int(np.ceil((H.x1 - rect.x0) * zoom))))
+        y0 = max(0, min(h, int(np.floor((H.y0 - rect.y0) * zoom))))
+        y1 = max(0, min(h, int(np.ceil((H.y1 - rect.y0) * zoom))))
+        arr[y0:y1, x0:x1] = 255
+    ink = arr.mean(axis=2) < 250
+    rows = np.nonzero(ink.any(axis=1))[0]
+    cols = np.nonzero(ink.any(axis=0))[0]
+    if not len(rows) or not len(cols):
+        return None
+    r0, r1 = max(0, rows[0] - margin_px), min(h, rows[-1] + 1 + margin_px)
+    c0, c1 = max(0, cols[0] - margin_px), min(w, cols[-1] + 1 + margin_px)
+    return pymupdf.Rect(rect.x0 + c0 / float(zoom),
+                        rect.y0 + r0 / float(zoom),
+                        rect.x0 + c1 / float(zoom),
+                        rect.y0 + r1 / float(zoom))
+
+
+def _clip_out_holes(frag, fpage, rect, holes):
+    """Wrap the fragment's page stream in a clip path equal to the page
+    minus `holes` (given in source coordinates): the grafted source page
+    is then drawn only where it must remain visible."""
+    local = [pymupdf.Rect(h.x0 - rect.x0, h.y0 - rect.y0,
+                          h.x1 - rect.x0, h.y1 - rect.y0) for h in holes]
+    subs = rect_minus(pymupdf.Rect(0, 0, rect.width, rect.height), local)
+    bottom = fpage.rect.height          # PDF user space has y pointing up
+    ops = " ".join("%.3f %.3f %.3f %.3f re" % (
+        P.x0, bottom - P.y1, P.width, P.height) for P in subs)
+    original = fpage.read_contents().decode("latin-1")
+    stream = "q %s W n\n%s\nQ\n" % (ops, original)
+    xref = frag.get_new_xref()
+    frag.update_object(xref, "<<>>")
+    frag.update_stream(xref, stream.encode("latin-1"))
+    fpage.set_contents(xref)
+
 
 def save_region(page, key, pno, n, rect, stats, redact=()):
     os.makedirs(os.path.join(FIGDIR, key), exist_ok=True)
-    vpage = _vpage(pno, redact)
     eff_w = None
-    if redact:
-        # probe-render the redacted region to trim blank borders left by
-        # the removed text lines, so the fragment hugs its remaining ink
-        import numpy as np
-        pix = vpage.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=rect)
-        if pix.alpha or pix.colorspace is None \
-                or pix.colorspace.name not in ("DeviceRGB", "rgb"):
-            pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
-        w, h = pix.width, pix.height
-        arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(
-            h, w, pix.n)[..., :3]
-        ink = arr.mean(axis=2) < 250
-        rows = np.nonzero(ink.any(axis=1))[0]
-        cols = np.nonzero(ink.any(axis=0))[0]
-        if len(rows) and len(cols):
-            m = 4
-            r0, r1 = max(0, rows[0] - m), min(h, rows[-1] + 1 + m)
-            c0, c1 = max(0, cols[0] - m), min(w, cols[-1] + 1 + m)
-            rect = pymupdf.Rect(rect.x0 + c0 / 2.0, rect.y0 + r0 / 2.0,
-                                rect.x0 + c1 / 2.0, rect.y0 + r1 / 2.0)
-            eff_w = rect.width
+    holes = hole_boxes(rect, redact)
+    if holes:
+        # trim the borders left blank by the clipped-out lines so the
+        # fragment hugs its remaining ink
+        trimmed = _remaining_ink_rect(page, rect, holes)
+        if trimmed is None or trimmed.is_empty:
+            return None             # the clipped-out lines were all there was
+        rect = trimmed
+        eff_w = rect.width
+        holes = hole_boxes(rect, redact)
     frag = pymupdf.open()
     fpage = frag.new_page(width=rect.width, height=rect.height)
-    fpage.show_pdf_page(fpage.rect, _vdoc, pno, clip=rect)
+    fpage.show_pdf_page(fpage.rect, _src_doc(), pno, clip=rect)
+    if holes:
+        _clip_out_holes(frag, fpage, rect, holes)
     fn = "p%03d_f%d.pdf" % (pno + 1, n)
     frag.subset_fonts()
     frag.save(os.path.join(FIGDIR, key, fn), garbage=4, deflate=True)
@@ -1429,9 +1574,25 @@ def render_page(page, doc, key, pno, stats):
                 [(e.kind, round(e.y, 1)) for e in rnodes],
                 [(round(d[0], 1), round(d[1], 1), round(d[2], 1), round(d[3], 1), round(d[4], 1)) for d in dsel]),
                 flush=True)
+        def same_grid(e, cl):
+            # field labels of one bit-field diagram: cells side by side or
+            # in directly adjacent rows belong to one figure
+            c1 = getattr(e, "cell", None)
+            if c1 is None:
+                return False
+            for q in cl:
+                c0 = getattr(q, "cell", None)
+                if c0 is None:
+                    continue
+                ox = min(c0.x1, c1.x1) - max(c0.x0, c1.x0)
+                gap = max(c0.y0, c1.y0) - min(c0.y1, c1.y1)
+                if ox >= 0.5 * min(c0.width, c1.width) and gap <= 20:
+                    return True
+            return False
         clusters = []
         for e in rnodes:
-            if clusters and e.y - clusters[-1][-1].y <= 35:
+            if clusters and (e.y - clusters[-1][-1].y <= 35
+                             or same_grid(e, clusters[-1])):
                 clusters[-1].append(e)
             else:
                 clusters.append([e])
@@ -1480,11 +1641,31 @@ def render_page(page, doc, key, pno, stats):
                 rect = pymupdf.Rect(50, max(55, y0c), 545, min(788, y1c))
             else:
                 rect = pymupdf.Rect(max(50, minx - 5), miny - 4, min(545, maxx + 5), maxy + 4)
+            cells = [e.cell for e in cl if getattr(e, "cell", None) is not None]
+            if cells:
+                # the frame of the diagram the field labels belong to
+                rect = pymupdf.Rect(
+                    max(50, min(rect.x0, min(c.x0 for c in cells) - 0.5)),
+                    max(55, min(rect.y0, min(c.y0 for c in cells) - 0.5)),
+                    min(545, max(rect.x1, max(c.x1 for c in cells) + 0.5)),
+                    min(788, max(rect.y1, max(c.y1 for c in cells) + 0.5)))
             if rect.height < 8:
                 continue
+            # text that this crop would render a second time (never
+            # clipped out of it): reported, it means a misclassified label
+            for e in nodes:
+                Q = getattr(e, "L", None)
+                if e.kind in ("disp", "minicap", "code") and Q is not None:
+                    if min(Q["x1"], rect.x1) - max(Q["x0"], rect.x0) > 2 and \
+                            min(Q["y1"], rect.y1) - max(Q["y0"], rect.y0) > 2:
+                        stats.setdefault("text_in_fig", []).append(
+                            [pno + 1, e.kind, Q["text"][:24],
+                             [round(v, 1) for v in rect]])
             figcounter[0] += 1
             path, eff_w = save_region(page, key, pno, figcounter[0] - 1,
                                       rect, stats, redact=redact_lines(rect))
+            if path is None:
+                continue        # nothing left once the body lines are clipped out
             cap = cap_tex(cap_el) if want_cap else None
             if want_cap:
                 cap_el = None
@@ -1499,6 +1680,8 @@ def render_page(page, doc, key, pno, stats):
             figcounter[0] += 1
             path, eff_w = save_region(page, key, pno, figcounter[0] - 1,
                                       rect, stats, redact=redact_lines(rect))
+            if path is None:
+                continue
             cap = cap_tex(cap_el) if cap_el is not None else None
             if cap_el is not None:
                 cap_el = None

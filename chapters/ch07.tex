@@ -40,22 +40,8 @@ BTAH 是所有事务请求必须包含的事务层包头。BTAH 包括完整格�
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch07/p228_f0.pdf}
+\captionof{figure}{图7-2 完整 BTAH 格式}
 \end{center}
-
-TAOpcode
-
-INI\allowbreak{}\_TASSN
-
-No\allowbreak{}\_TAACK INI\allowbreak{}\_RC\allowbreak{}\_Type
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=118pt]{figures/ch07/p228_f1.pdf}
-\end{center}
-
-INI\allowbreak{}\_RC\allowbreak{}\_ID
-
-\begin{center}\small 图7-2 完整 BTAH 格式\end{center}
 
 \textcolor{ubc0}{CFG=9 时的}精简 BTAH 格式如下：
 
@@ -389,8 +375,6 @@ MAETAH 携带内存访问中 Target 内存段（见8.2.1 节）的地址信息�
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch07/p240_f0.pdf}
 \end{center}
-
-\begin{center}Address[\allowbreak{}31:6]\end{center}
 
 \begin{center}
 \vspace{2pt}
@@ -1669,7 +1653,7 @@ Initiator 收到 Atomic Response 后，事务操作结束。若返回的 Atomic 
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=147pt]{figures/ch07/p274_f1.pdf}
+\includegraphics[width=144pt]{figures/ch07/p274_f1.pdf}
 \end{center}
 
 \textcolor{ubc0}{其中，}\textcolor{ubc0}{− ATAH.\allowbreak{}TAOpcode：应设置为 0x13；}\textcolor{ubc0}{− ATAH.\allowbreak{}INI\allowbreak{}\_TASSN：应与 Atomic\allowbreak{}\_sync 请求包中的 BTAH.\allowbreak{}INI\allowbreak{}\_TASSNH 保持一致；}\textcolor{ubc0}{− ATAH.\allowbreak{}Status：应设置为 Target 侧执行状态，仅在精简包格式中有效。}\textcolor{ubc0}{− 当使用完整包格式时，包头中应包含如下信息：}

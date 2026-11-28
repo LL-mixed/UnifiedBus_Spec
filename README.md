@@ -15,10 +15,15 @@ front/              前置部分
   copyright.tex       版权页
   revision.tex        修订历史（longtable）
   colors.tex          标记色定义（\textcolor{ubcN}）
-figures/<chapter>/  从 PDF 裁剪/提取的图片（pNNN_fM.png，2 倍采样）
+figures/<chapter>/  从 PDF 裁剪/提取的图片
+  pNNN_fM.pdf           矢量片段（源第 NNN 页的区域，缩放不失真）
+  pNNN_fM.png           源 PDF 内嵌的位图（原始分辨率）
+convert_ub.py       转换脚本（PyMuPDF）：源 PDF → chapters/*.tex + figures/
 Makefile            make 构建（xelatex ×3）
 CMakeLists.txt      cmake 构建（pdf 目标）
 ```
+
+重新生成章节与插图：`python convert_ub.py`（可用 `python convert_ub.py ch07` 只转一章）。
 
 ## 构建
 
@@ -52,11 +57,13 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
   图注、标记色）。转换后的 PDF 为自然排版，**页码、分页位置、个别行断行
   与原始 PDF 不完全一致**，章节/附录内部无强制分页。
 - **表格**：还原为 `tabular`/`longtable`，单元格内换行以 `\\` 表示。
-  复杂矢量图（信号框图、寄存器位段图、PDU 格式图等）以 2 倍采样图片形式
-  裁剪嵌入 `figures/`。
+- **插图**：复杂矢量图（信号框图、寄存器位段图、PDU 格式图等）从源 PDF
+  裁剪为**矢量 PDF 片段**嵌入 `figures/`（缩放不失真）；只有源 PDF 本身
+  以位图存储的图才以 PNG 嵌入。
 - **标记色**：原 PDF 中的彩色修订标记（青色系）保留为
   `\textcolor{ubcN}{...}`，颜色定义见 `front/colors.tex`。
-- **公式**：源文档中的数学符号行以图片形式嵌入（保证与原文一致）。
+- **公式**：源文档中的数学符号行以矢量片段形式嵌入（保证与原文一致）；
+  文本层干净的内联数学、伪代码等已转为正文/`verbatim`。
 
 ## 章节与页码对照（源 PDF 1-based 页码）
 
@@ -83,5 +90,5 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
 | appH | URPC 消息格式 | 567–572 |
 | appI | 应用示例 | 573–583 |
 
-源 PDF 第 3–10 页（目录）由 `\tableofcontents` 生成；第 584 页之后
-（图目录、表目录）未转换。
+源 PDF 第 3–10 页（目录）由 `\tableofcontents` 生成；第 584 页之后的图目录、
+表目录由 LaTeX 从图表题注自动生成（排在附录 I 之后）。
