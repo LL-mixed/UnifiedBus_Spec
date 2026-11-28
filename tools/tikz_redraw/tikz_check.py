@@ -1,0 +1,243 @@
+"""tikz_check.py <new main.pdf> <old main.pdf> <repo> : build-level check of the TikZ figures.
+
+For every figures/tikz/<ch>/<name>.tex referenced by the chapters:
+  * locate the figure in the new PDF (its vector paths must re-appear, same size, at one translation);
+  * the placement rectangle must coincide with the bitmap's rectangle in the old PDF (<= 1.5 pt);
+  * the region must render like the standalone render of the figure (ink IoU >= 0.97);
+  * every text label of the figure must be present as text; all fonts must be embedded."""
+import json
+import os
+import re
+import sys
+
+import cv2
+import numpy as np
+import pymupdf
+
+WORK = "/tmp/svgpilot/fkwork"
+PLACEMENT_TOL = 1.5
+
+
+def plain(s):
+    for _ in range(6):
+        s2 = re.sub(r"\\(?:textcolor|textbf|textit|ensuremath|textrm)\{([^{}]*)\}", r"\1", s)
+        if s2 == s:
+            break
+        s = s2
+    s = re.sub(r"\\allowbreak\{\}", "", s)
+    s = re.sub(r"\\[a-zA-Z]+\s*", "", s)
+    return " ".join(s.replace("{", "").replace("}", "").replace(r"\_", "_").split())
+
+
+def figures(repo):
+    out = []
+    for fn in sorted(os.listdir(os.path.join(repo, "chapters"))):
+        if not fn.endswith(".tex"):
+            continue
+        tex = open(os.path.join(repo, "chapters", fn), encoding="utf-8").read()
+        for m in re.finditer(r"\\input\{(figures/tikz/[^}]+)\}", tex):
+            c = re.search(r"\\captionof\{figure\}\{(.*)", tex[m.end():m.end() + 600])
+            cap = plain(c.group(1).split("\n")[0]) if c else ""
+            out.append((fn[:-4], os.path.basename(m.group(1))[:-4], m.group(1), cap))
+    return out
+
+
+def standalone(name):
+    doc = pymupdf.open(os.path.join(WORK, name, name + "_doc.pdf"))
+    p = doc[0]
+    paths = [tuple(d["rect"]) for d in p.get_drawings()]
+    words = [(w[4], (w[0] + w[2]) / 2.0, (w[1] + w[3]) / 2.0) for w in p.get_text("words")]
+    doc.close()
+    return paths, words
+
+
+def locate(dr, paths, scales):
+    """find (ox, oy, s) such that the standalone paths re-appear in the page drawings dr"""
+    if not paths:
+        return None
+    # 1) seed = the largest standalone path: page paths of the same size give the origin candidates
+    big = max(paths, key=lambda r: (r[2] - r[0]) * (r[3] - r[1]))
+    for s in scales:
+        for d in dr:
+            if abs((d[2] - d[0]) - s * (big[2] - big[0])) < 0.25 and abs((d[3] - d[1]) - s * (big[3] - big[1])) < 0.25:
+                f = _hits(dr, paths, d[0] - s * big[0], d[1] - s * big[1], s)
+                if f[3] >= 0.9 * len(paths):
+                    return f
+    # 2) fallback: vote on all size-matched paths
+    best = None
+    for s in scales:
+        votes = {}
+        for q in paths:
+            qs = ((q[2] - q[0]) * s, (q[3] - q[1]) * s)
+            for d in dr:
+                if abs((d[2] - d[0]) - qs[0]) < 0.05 and abs((d[3] - d[1]) - qs[1]) < 0.05:
+                    k = (round((d[0] - s * q[0]) * 2.0) / 2.0, round((d[1] - s * q[1]) * 2.0) / 2.0)
+                    votes.setdefault(k, []).append((d[0] - s * q[0], d[1] - s * q[1]))
+        for k, offs in sorted(votes.items(), key=lambda kv: -len(kv[1]))[:3]:
+            f = _hits(dr, paths, float(np.median([o[0] for o in offs])), float(np.median([o[1] for o in offs])), s)
+            if f[3] >= 0.9 * len(paths) and (best is None or f[3] > best[3]):
+                best = f
+    return best
+
+
+def _hits(dr, paths, ox, oy, s):
+    hit = 0
+    for q in paths:
+        e = (ox + s * q[0], oy + s * q[1], ox + s * q[2], oy + s * q[3])
+        if any(abs(f[0] - e[0]) < 0.2 and abs(f[1] - e[1]) < 0.2 and abs(f[2] - e[2]) < 0.2 and abs(f[3] - e[3]) < 0.2 for f in dr):
+            hit += 1
+    return (ox, oy, s, hit)
+
+
+def tol_iou(A, B, r=1):
+    k = np.ones((2 * r + 1, 2 * r + 1), np.uint8)
+    if not A.any() and not B.any():
+        return 1.0
+    return min((A & (cv2.dilate(B.astype(np.uint8), k) > 0)).sum() / max(1, A.sum()),
+               (B & (cv2.dilate(A.astype(np.uint8), k) > 0)).sum() / max(1, B.sum()))
+
+
+def register(page, name, ox, oy, s, W, H, ubp):
+    """sub-pixel placement of the figure on the page: correlate the page region (4x, with a margin) with the
+    standalone document; returns (dx, dy) = offset of the true origin from (ox, oy) in pt, and the ink IoUs."""
+    Z = 4.0 / ubp                                   # page zoom: 4/s px per scaled source pixel
+    mg = 3.0 * ubp * s                              # margin around the figure: 3 source pixels
+    clip = pymupdf.Rect(ox - mg, oy - mg, ox + s * W * ubp + mg, oy + s * H * ubp + mg)
+    pm = page.get_pixmap(matrix=pymupdf.Matrix(Z, Z), clip=clip, colorspace=pymupdf.csGRAY)       # Z = 4/s px per scaled source px
+    A = np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width) < 160
+    doc = pymupdf.open(os.path.join(WORK, name, name + "_doc.pdf"))
+    ps = doc[0].get_pixmap(matrix=pymupdf.Matrix(Z * s, Z * s), clip=pymupdf.Rect(0, 0, W * ubp, H * ubp), colorspace=pymupdf.csGRAY)   # same scale as on the page
+    doc.close()
+    B = np.frombuffer(ps.samples, np.uint8).reshape(ps.height, ps.width) < 160
+    if A.shape[0] < B.shape[0] or A.shape[1] < B.shape[1]:      # rounding: pad with background
+        A = np.pad(A, ((0, max(0, B.shape[0] - A.shape[0])), (0, max(0, B.shape[1] - A.shape[1]))))
+    res = cv2.matchTemplate(A.astype(np.float32), B.astype(np.float32), cv2.TM_CCORR)
+    _, _, _, loc = cv2.minMaxLoc(res)
+    x, y = loc
+    Ac = A[y:y + B.shape[0], x:x + B.shape[1]]
+    dx, dy = x / Z - mg, y / Z - mg
+    return dx, dy, tol_iou(Ac, B, 4), tol_iou(Ac, B, 2)
+
+
+def _ref(v):
+    m = re.search(r"(\d+) 0 R", v)
+    return m.group(1) if m else "0"
+
+
+def fonts_not_embedded(doc):
+    bad = set()
+    for pno in range(len(doc)):
+        for f in doc.get_page_fonts(pno):
+            xref = f[0]
+            if xref in bad:
+                continue
+            try:
+                fd = doc.xref_get_key(xref, "FontDescriptor")
+                if fd[0] == "xref":
+                    pass
+                elif doc.xref_get_key(xref, "Subtype")[1] == "/Type0":
+                    d = doc.xref_get_key(xref, "DescendantFonts")
+                    if d[0] == "array":
+                        dx = int(_ref(d[1]))
+                        fd = doc.xref_get_key(dx, "FontDescriptor")
+                if fd[0] != "xref":
+                    bad.add(xref)                       # no font program at all
+                    continue
+                fx = int(_ref(fd[1]))
+                if not any(doc.xref_get_key(fx, k)[0] != "null" for k in ("FontFile", "FontFile2", "FontFile3")):
+                    bad.add(xref)
+            except Exception:
+                bad.add(xref)
+    return sorted(bad)
+
+
+def main():
+    new = pymupdf.open(sys.argv[1])
+    old = pymupdf.open(sys.argv[2])
+    repo = sys.argv[3]
+    nf = fonts_not_embedded(new)
+    for xref in nf:
+        print("FONT NOT EMBEDDED: xref %d %s %s" % (xref, new.xref_get_key(xref, "BaseFont")[1], new.xref_get_key(xref, "Subtype")[1]))
+    ptext = ["".join(p.get_text().split()) for p in new]
+    results, bad = [], 0
+    for ch, name, rel, cap in figures(repo):
+        tex = open(os.path.join(repo, rel), encoding="utf-8").read()
+        m = re.search(r"\((\d+) x (\d+) px\); coordinates are source pixels, 1 px = ([0-9.]+) pt", tex)
+        W, H, unit = int(m.group(1)), int(m.group(2)), float(m.group(3))
+        ubp = unit * 72.0 / 72.27
+        paths, words = standalone(name)
+        line = "%s/%s" % (ch, name)
+        problem = None
+        rect_new = rect_old = None
+        cands = [pno for pno in range(len(new)) if cap and "".join(cap.split())[:14] in ptext[pno]]
+        pages = sorted(set(pno + d for pno in cands for d in (-1, 0, 1) if 0 <= pno + d < len(new)))
+        if not pages:                                   # no caption found: scan everything
+            pages = list(range(len(new)))
+        found = None
+        for pno in pages:
+            page = new[pno]
+            found = locate([tuple(d["rect"]) for d in page.get_drawings()], paths, (1.0, 0.95 * 483.5 / (W * unit)))
+            if found:
+                break
+        if found is None:
+            problem = "figure paths not located in the PDF"
+        else:
+            ox, oy, s, hit = found
+            rect_new = pymupdf.Rect(ox, oy, ox + s * W * ubp, oy + s * H * ubp)
+            line += "  page %d  paths %d/%d  scale %.4f  rect %s" % (pno + 1, hit, len(paths), s, tuple(round(v, 1) for v in rect_new))
+            # ---- labels present as text inside the rectangle
+            pw = page.get_text("words")
+            missing = []
+            for t, cx, cy in words:
+                e = (ox + s * cx, oy + s * cy)
+                if not any(t == q[4] and abs((q[0] + q[2]) / 2 - e[0]) < 3 and abs((q[1] + q[3]) / 2 - e[1]) < 3 for q in pw):
+                    missing.append(t)
+            # ---- old placement (bitmap): the same-size image nearest to the new rectangle
+            best = None
+            for po in range(max(0, pno - 3), min(len(old), pno + 4)):
+                for info in old[po].get_image_info():
+                    if info["width"] == W and info["height"] == H:
+                        r = pymupdf.Rect(info["bbox"])
+                        d = abs(r.y0 - rect_new.y0) + (abs(po - pno) * 1000.0)
+                        if best is None or d < best[0]:
+                            best = (d, r, po)
+            if best is not None:
+                rect_old = best[1]
+                # the bitmap was shown at `width=<N>pt` with N the placement width in bp (a hair smaller than
+                # the source); the TikZ figure has the exact source size -> compare against the bitmap
+                # rectangle scaled about its centre by 72.27/72 (figures resized to \textwidth: unchanged)
+                k = 1.0 if abs(s * W * unit - 0.95 * 483.5) < 1.0 else 72.27 / 72.0
+                cx, cy = (rect_old.x0 + rect_old.x1) / 2.0, (rect_old.y0 + rect_old.y1) / 2.0
+                rect_old = pymupdf.Rect(cx - rect_old.width * k / 2, cy - rect_old.height * k / 2, cx + rect_old.width * k / 2, cy + rect_old.height * k / 2)
+                rect_old_final = (best[2], k, rect_old)
+            else:
+                line += "  (old bitmap placement not found)"
+            # ---- render of the placed region vs the standalone document, registered to sub-pixel precision
+            # (thin 1 px lines change their antialiasing with any sub-pixel shift of the box on the page)
+            dx, dy, iou1, iouh = register(page, name, ox, oy, s, W, H, ubp)
+            ox, oy = ox + dx, oy + dy
+            line += "  labels %d/%d  render IoU %.3f (1px tol) %.3f (0.5px tol), registered %+.2f %+.2f pt" % (len(words) - len(missing), len(words), iou1, iouh, dx, dy)
+            if missing:
+                problem = problem or "labels missing as text: %s" % missing[:5]
+            if iou1 < 0.97:
+                problem = problem or "render differs from the standalone render (IoU %.3f)" % iou1
+            if rect_old is not None:                     # placement vs the bitmap it replaces (registered origin)
+                po, k, ro = rect_old_final
+                rect_new = pymupdf.Rect(ox, oy, ox + s * W * ubp, oy + s * H * ubp)
+                dmax = max(abs(rect_new.x0 - ro.x0), abs(rect_new.y0 - ro.y0), abs(rect_new.x1 - ro.x1), abs(rect_new.y1 - ro.y1))
+                line += "  old rect (page %d, scaled %.5f) %s  dmax %.2f pt" % (po + 1, k, tuple(round(v, 1) for v in ro), dmax)
+                if dmax > PLACEMENT_TOL:
+                    problem = problem or "placement differs by %.2f pt" % dmax
+        if problem:
+            bad += 1
+        print(("FAIL " if problem else "ok   ") + line + ("   <- " + problem if problem else ""))
+        results.append(dict(name="%s/%s" % (ch, name), ok=not problem, problem=problem,
+                            rect=list(rect_new) if rect_new else None, rect_old=list(rect_old) if rect_old else None))
+    json.dump(results, open("/tmp/svgpilot/tikz_check.json", "w"), indent=1)
+    if nf:
+        bad += 1
+    print("TIKZ_CHECK figures=%d bad=%d fonts_not_embedded=%d" % (len(results), bad, len(nf)))
+
+
+if __name__ == "__main__":
+    main()

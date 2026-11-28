@@ -2054,6 +2054,13 @@ def save_raster(doc, im, key, pno, n, stats):
     stats["fig_raster"] += 1
     return os.path.join("figures", key, fn)
 
+def tikz_source(key, pno, n):
+    """Hand-redrawn TikZ version of an embedded bitmap (figures/tikz/<chapter>/<name>.tex, same
+    name as the PNG would have, natural size = the placement in the source).  When it exists the
+    figure is taken from there and no PNG is written."""
+    rel = os.path.join("figures", "tikz", key, "p%03d_f%d.tex" % (pno + 1, n))
+    return rel if os.path.exists(os.path.join(OUT, rel)) else None
+
 def save_heading_rule():
     """Chapter-heading ornament strip (very wide, thin image placed under
     every chapter title in the source) -> figures/heading_rule.png."""
@@ -2247,6 +2254,17 @@ def render_page(page, doc, key, pno, stats):
             if len(imgs_in) == 1 and not mats_in and imgs_in[0].im["r"].height >= 40:
                 im = imgs_in[0].im
                 figcounter[0] += 1
+                tikz = tikz_source(key, pno, figcounter[0] - 1)
+                if tikz:
+                    stats["fig_tikz"] = stats.get("fig_tikz", 0) + 1
+                    body = "\\input{%s}" % tikz
+                    if im["r"].width > 470:
+                        body = "\\resizebox{0.95\\textwidth}{!}{%s}" % body
+                    cap = cap_tex(cap_el) if want_cap else None
+                    if want_cap:
+                        cap_el = None
+                    out.append((imgs_in[0].y, fig_wrap([body], cap)))
+                    continue
                 path = save_raster(doc, im, key, pno, figcounter[0] - 1, stats)
                 if path is None:
                     continue
@@ -2532,6 +2550,39 @@ def convert_front():
     with open(os.path.join(OUT, "front", "revision.tex"), "w") as f:
         f.write("\n".join(out) + "\n")
 
+FIG_REF = re.compile(r"(?:\\includegraphics(?:\[[^\]]*\])?|\\input)\{(figures/[^}\s]+)\}")
+
+def clean_orphans():
+    """Remove figure files that no chapter / front-matter file references any more (a figure that
+    became text, or whose bitmap was replaced by figures/tikz/...).  The redrawn figures under
+    figures/tikz/ themselves are kept whatever the chapters say."""
+    refs = set()
+    for sub in ("chapters", "front"):
+        d = os.path.join(OUT, sub)
+        for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            if fn.endswith(".tex"):
+                with open(os.path.join(d, fn), encoding="utf-8") as f:
+                    refs.update(FIG_REF.findall(f.read()))
+    with open(os.path.join(OUT, "main.tex"), encoding="utf-8") as f:
+        refs.update(FIG_REF.findall(f.read()))
+    removed = []
+    for ch in sorted(os.listdir(FIGDIR)):
+        if ch == "tikz":                   # redrawn figures are hand-made sources: never removed automatically
+            continue
+        d = os.path.join(FIGDIR, ch)
+        if not os.path.isdir(d):
+            continue
+        for root, _, files in os.walk(d):
+            for fn in files:
+                if fn.startswith("."):
+                    continue
+                p = os.path.join(root, fn)
+                rel = os.path.relpath(p, OUT)
+                if rel not in refs:
+                    os.remove(p)
+                    removed.append(rel)
+    return sorted(removed)
+
 def main():
     global doc
     doc = pymupdf.open(SRC)
@@ -2557,6 +2608,10 @@ def main():
     os.makedirs(os.path.join(OUT, "front"), exist_ok=True)
     with open(os.path.join(OUT, "front", "colors.tex"), "w") as f:
         f.write(color_preamble() + "\n")
+    orphans = clean_orphans()
+    report["orphans_removed"] = orphans
+    for rel in orphans:
+        print("  removed orphan %s" % rel)
     json.dump(report, open("/tmp/convert_report.json", "w"), ensure_ascii=False, indent=1)
     print("DONE")
 

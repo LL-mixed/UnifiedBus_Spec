@@ -18,16 +18,22 @@ front/              前置部分
 figures/<chapter>/  从 PDF 裁剪/提取的图片
   pNNN_fM.pdf           矢量片段（源第 NNN 页的区域，缩放不失真）
   pNNN_fM.png           源 PDF 内嵌的位图（原始分辨率）
+figures/tikz/<chapter>/
+  pNNN_fM.tex           由上述位图重绘的 TikZ 图源（矢量，文字为真文本，可直接编辑）
 convert_ub.py       转换脚本（PyMuPDF）：源 PDF → chapters/*.tex + figures/
+tools/tikz_redraw/  位图 → TikZ 的重绘与核对脚本（不参与构建，见其 README）
 Makefile            make 构建（xelatex ×3）
 CMakeLists.txt      cmake 构建（pdf 目标）
 ```
 
 重新生成章节与插图：`python convert_ub.py`（可用 `python convert_ub.py ch07` 只转一章）。
+若 `figures/tikz/<chapter>/` 里有与某张位图同名的 `.tex`，转换时该图改用 `\input` 这个 TikZ 图源。
 
 ## 构建
 
-要求 TeX Live（ctex、longtable、colortbl、enumitem、fancyhdr 等包）。
+要求 TeX Live（ctex、tikz、longtable、colortbl、enumitem、fancyhdr 等包），以及中文 TeX 文档
+所需的系统字体（macOS：Songti / PingFang）。TikZ 重绘的图内文字使用 macOS 系统字体
+（Arial、Helvetica 等），字体缺失时自动回退为文档的无衬线字体。
 
 ### 方式一：make
 
@@ -57,9 +63,14 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
   图注、标记色）。转换后的 PDF 为自然排版，**页码、分页位置、个别行断行
   与原始 PDF 不完全一致**，章节/附录内部无强制分页。
 - **表格**：还原为 `tabular`/`longtable`，单元格内换行以 `\\` 表示。
-- **插图**：复杂矢量图（信号框图、寄存器位段图、PDU 格式图等）从源 PDF
-  裁剪为**矢量 PDF 片段**嵌入 `figures/`（缩放不失真）；只有源 PDF 本身
-  以位图存储的图才以 PNG 嵌入。
+- **插图**：共三种来源。
+  1. 源 PDF 里的矢量图（信号框图、寄存器位段图、PDU 格式图等）裁剪为**矢量 PDF 片段**
+     嵌入 `figures/`（缩放不失真）。
+  2. 源 PDF 本身以位图存储的图（JPEG），其中一部分已重绘为 **TikZ**（`figures/tikz/`，
+     矢量、文字可搜索可编辑；每张都与源位图逐像素核对后才入库，数字记在文件头注释里）。
+     图内字体取最接近源图的系统字体，字形与原图略有差异。
+  3. 其余位图以 PNG 嵌入（原始分辨率）；其中多数是彩色框图/流程图，文字逐像素相似度
+     达不到入库标准，暂未重绘。
 - **标记色**：原 PDF 中的彩色修订标记（青色系）保留为
   `\textcolor{ubcN}{...}`，颜色定义见 `front/colors.tex`。
 - **公式**：源文档第 3 章（RS FEC / eBCH 编码）的排版公式由 `convert_ub.py`

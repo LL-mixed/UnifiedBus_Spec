@@ -18,7 +18,7 @@ UB 定义了一套错误处理和事件通知机制，一个设备在运行过�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=462pt]{figures/ch10/p330_f0.png}
+\input{figures/tikz/ch10/p330_f0.tex}
 \end{center}
 
 \begin{center}\small 图10-1 UB Domain 示意图\end{center}
@@ -116,7 +116,7 @@ MUE 为其所属 UBPU 内的其它 Entity 提供 TP Channel 等共享资源，�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=167pt]{figures/ch10/p334_f0.png}
+\input{figures/tikz/ch10/p334_f0.tex}
 \captionof{figure}{图10-5 EID 示意图}
 \end{center}
 
@@ -158,7 +158,7 @@ UB Partition 是一组 Entity 的集合，一个 Entity 属于且仅属于一个
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=379pt]{figures/ch10/p335_f1.png}
+\input{figures/tikz/ch10/p335_f1.tex}
 \end{center}
 
 \begin{center}\small 图10-8 基于 MMIO 的功能调用示意图\end{center}
@@ -167,7 +167,7 @@ UB Partition 是一组 Entity 的集合，一个 Entity 属于且仅属于一个
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=294pt]{figures/ch10/p336_f0.png}
+\input{figures/tikz/ch10/p336_f0.tex}
 \captionof{figure}{图10-9 基于 Message 的功能调用示意图}
 \end{center}
 
@@ -383,7 +383,7 @@ Interrupt Data：标识上报的中断向量编号，Entity 发送 USI 消息时
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=221pt]{figures/ch10/p342_f0.png}
+\input{figures/tikz/ch10/p342_f0.tex}
 \captionof{figure}{图10-13 本地事件通知机制}
 \end{center}
 
@@ -405,7 +405,7 @@ Interrupt Data：标识上报的中断向量编号，Entity 发送 USI 消息时
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=429pt]{figures/ch10/p344_f0.png}
+\input{figures/tikz/ch10/p344_f0.tex}
 \captionof{figure}{图10-15 远端事件通知流程示意图}
 \end{center}
 
@@ -463,7 +463,7 @@ UPI 时，具有读写权限。管理消息的 UPI 与 Entity 的 UPI 不匹配�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p345_f1.png}
+\resizebox{0.95\textwidth}{!}{\input{figures/tikz/ch10/p345_f1.tex}}
 \captionof{figure}{图10-17 配置空间 Slice 结构示意图}
 \end{center}
 
@@ -675,7 +675,7 @@ RW1CS & Sticky-\allowbreak{}Write-\allowbreak{}1-\allowbreak{}to-\allowbreak{}cl
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch10/p349_f0.png}
+\resizebox{0.95\textwidth}{!}{\input{figures/tikz/ch10/p349_f0.tex}}
 \captionof{figure}{图10-18 资源空间整体布局}
 \end{center}
 
@@ -1882,7 +1882,7 @@ UBFM 负责发现池化资源并纳入管理，包括配置网络地址和路由
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=417pt]{figures/ch10/p373_f1.png}
+\input{figures/tikz/ch10/p373_f1.tex}
 \captionof{figure}{图10-56 注册流程示意图}
 \end{center}
 
@@ -1911,7 +1911,7 @@ UBFM 负责发现池化资源并纳入管理，包括配置网络地址和路由
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=427pt]{figures/ch10/p374_f0.png}
+\input{figures/tikz/ch10/p374_f0.tex}
 \captionof{figure}{图10-57 注销流程示意图}
 \end{center}
 
@@ -1970,7 +1970,7 @@ Hypervisor 虚拟化软件栈在拉起虚机时，应先为虚机创建独立的
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=219pt]{figures/ch10/p377_f0.png}
+\input{figures/tikz/ch10/p377_f0.tex}
 \captionof{figure}{图10-61 虚拟化机制}
 \end{center}
 
@@ -2321,7 +2321,7 @@ C 类错误通过 Error Message 上报时，通常先上报给本地 Firmware �
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=191pt]{figures/ch10/p385_f0.png}
+\input{figures/tikz/ch10/p385_f0.tex}
 \captionof{figure}{图10-62 错误记录}
 \end{center}
 

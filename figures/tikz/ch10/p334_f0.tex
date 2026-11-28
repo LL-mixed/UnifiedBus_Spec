@@ -1,0 +1,30 @@
+% 图 ch10/p334_f0 的 TikZ 重绘。坐标 = 源位图像素 (x 向右, y 经 -y 向下), 单位见 tikzpicture 选项。
+% 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 4 处, 最小 IoU 0.96; 字体 Arial。
+% TikZ figure redrawn from p334_f0.png (559 x 256 px); coordinates are source pixels, 1 px = 0.30016 pt
+%% text labels are real text; the font families below are system fonts (sans family fallback)
+\ifdefined\figfontHc\else\IfFontExistsTF{Arial}{\newfontfamily\figfontHc[BoldFont={Arial Bold}]{Arial}}{\def\figfontHc{\sffamily}}\fi%
+\begingroup%
+\definecolor{fc0}{HTML}{585858}%
+\definecolor{fc1}{HTML}{020202}%
+\begin{tikzpicture}[x=0.30016pt, y=0.30016pt, baseline={(current bounding box.south)}]
+\path[use as bounding box] (0,0) rectangle (559,-256);
+\fill[fc0] (14.46,-146.22) -- (26.00,-151.84) -- (26.00,-140.33) -- cycle;
+\fill[fc0] (541.56,-146.13) -- (530.00,-140.35) -- (530.00,-151.85) -- cycle;
+\fill[fc0] (371.49,-236.18) -- (383.00,-241.82) -- (383.00,-230.34) -- cycle;
+\fill[fc0] (543.96,-236.07) -- (532.00,-230.24) -- (532.00,-242.10) -- cycle;
+\draw[fc0,line width=0.900pt] (16.00,-146.50) -- (541.00,-146.50);
+\draw[fc0,line width=0.900pt] (373.00,-236.50) -- (543.00,-236.50);
+\draw[fc0,line width=0.900pt] (5.50,-93.48) -- (5.50,-180.20);
+\draw[fc0,line width=0.900pt] (358.50,-180.52) -- (358.50,-254.00);
+\draw[fc0,line width=0.900pt] (549.50,-95.46) -- (549.50,-254.00);
+\draw[fc1,line width=0.602pt] (3.00,-1.00) -- (549.00,-1.00);
+\draw[fc1,line width=0.602pt] (2.00,-83.00) -- (550.00,-83.00);
+\draw[fc1,line width=0.600pt] (3.00,-1.00) -- (3.00,-83.00);
+\draw[fc1,line width=0.607pt] (288.00,-0.00) -- (288.00,-84.00);
+\draw[fc1,line width=0.600pt] (549.00,-0.00) -- (549.00,-84.00);
+\node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHc\fontsize{8.52}{10.22}\selectfont] at (146.33,-40.71) {Prefix};
+\node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHc\fontsize{8.52}{10.23}\selectfont] at (281.61,-119.29) {128-bit EID};
+\node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHc\fontsize{8.54}{10.25}\selectfont] at (418.12,-40.69) {Sub ID};
+\node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHc\fontsize{8.52}{10.22}\selectfont] at (449.41,-205.28) {20-bit EID};
+\end{tikzpicture}%
+\endgroup

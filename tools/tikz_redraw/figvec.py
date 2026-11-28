@@ -1,0 +1,1343 @@
+"""figvec -- structural vectoriser: flat-colour / line-art diagram bitmap -> TikZ.
+
+Pipeline: palette -> text glyph extraction (Vision OCR boxes) -> per colour:
+solid shapes (opening) -> H/V strokes (run grouping) -> residual (skeleton paths /
+contour shapes) -> TikZ; text calibrated from a probe render; verify vs original.
+Coordinates: source pixels (x right, y down -> emitted as -y).
+"""
+import json, math, os, re, shutil, subprocess, sys
+import numpy as np
+import cv2
+from scipy import ndimage
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import load_png, ocr, art, print_art
+
+XELATEX = os.path.expanduser("~/texlive/bin/universal-darwin/xelatex")
+REPO = "/Volumes/repos/docs/ub_spec2.1"
+TMPDIR = "/tmp/svgpilot/fkwork"
+PT_PER_BP = 72.27 / 72.0
+
+
+def hexc(c):
+    return "%02X%02X%02X" % tuple(int(round(min(255, max(0, v)))) for v in c)
+
+
+# ------------------------------------------------------------------ palette
+def thick_pct(mask, q):
+    """q-th percentile (over ink pixels) of the local thickness estimate used by max_thickness."""
+    m = np.pad(mask, 1, constant_values=False)
+    d = 2.0 * ndimage.distance_transform_edt(m)[1:-1, 1:-1]
+    return float(np.percentile(d[mask], q)) if mask.any() else 0.0
+
+
+_CONF_SETS = [
+    ("B", "R", "P"), ("D", "O", "0", "Q", "U"), ("G", "C", "6", "E"), ("S", "5"), ("Z", "2"), ("I", "l", "1", "|", "t"),
+    ("U", "V", "Y"), ("N", "M", "W"), ("K", "X"), ("A", "4"), ("E", "F"), ("T", "Y", "F"), ("J", "U"), ("b", "h", "k"),
+    ("n", "m", "r"), ("c", "e", "o"), ("a", "o", "e"), ("u", "v", "y"), ("x", "z"), ("3", "8", "9"), ("5", "6"),
+]
+
+
+def _dashed_rule(mask):
+    """True for a component made of >= 3 equal short bars stacked across it with empty gaps:
+    a piece of a dotted / dashed rule (a letter never has three unconnected bars)."""
+    for m in (mask, mask.T):
+        h, w = m.shape
+        if h < 10 or w < 6:
+            continue
+        full = m.sum(axis=1) >= 0.8 * w
+        blocks = []
+        r = 0
+        while r < h:
+            if full[r]:
+                e = r
+                while e + 1 < h and full[e + 1]:
+                    e += 1
+                blocks.append((r, e + 1))
+                r = e + 1
+            else:
+                r += 1
+        if len(blocks) >= 3 and max(e - b for b, e in blocks) <= 5:
+            if not any(m[e1:b2].any() for (b1, e1), (b2, e2) in zip(blocks, blocks[1:])):
+                return True
+    return False
+
+
+def _glyph_groups(comps, text, masks=None):
+    """comps: [(x, y, w, h, area)] ink components of one OCR box (any common frame);
+    masks: the components' own pixel masks (same order) or None.
+    Drops rule / border fragments caught by the box and splits a row of widely spaced digits into
+    its numbers.  Returns (comps, groups) with groups = None, or the group index of every returned
+    component when the row was split."""
+    big = [c for c in comps if c[3] >= 8 and c[2] >= 3]
+    if not big:
+        return comps, None
+
+    def solid(c):
+        x, y, w, h, a = c
+        return max(w, h) > 6 and a >= 0.85 * w * h     # a filled rectangle: a rule piece, or a plain stem
+
+    flats = [c for c in comps if solid(c) and c[2] >= 2.5 * c[3]]
+    bars = [c for c in comps if solid(c) and c[3] >= 1.6 * c[2]]
+    rest = [c for c in big if c not in flats and c not in bars]
+    if rest:
+        top = min(c[1] for c in rest)
+        bot = max(c[1] + c[3] for c in rest)           # text band without the rule pieces
+    else:
+        top = min(c[1] for c in big)
+        bot = max(c[1] + c[3] for c in big)
+    hb = float(bot - top)
+    drop = set()
+    for k, c in enumerate(comps):
+        if masks is not None and _dashed_rule(masks[k]):
+            drop.add(c)                                # a dotted / dashed rule piece
+    for c in flats:
+        if c[2] >= 0.6 * hb:                           # wider than any dash of this text: a rule piece
+            drop.add(c)
+    # a stem the OCR left out of the text (the dropped first 'I' of "Interrupt") is not a border: it is
+    # as high as the text band and sits a glyph gap away from the text, with no further glyph beyond it
+    hs = sorted(c[3] for c in rest) or sorted(c[3] for c in big)
+    tall = hs[int(0.75 * (len(hs) - 1))]
+    em = tall / (0.72 if re.search("[A-Z0-9bdfhkl|([]", text or "") else 0.52)
+
+    def beside(c, side):
+        x, y, w, h, a = c
+        near = [b for b in rest if (b[0] >= x + w if side == 0 else b[0] + b[2] <= x)]
+        if not near:
+            return False
+        gap = (min(b[0] for b in near) - (x + w)) if side == 0 else (x - max(b[0] + b[2] for b in near))
+        ov = min(y + h, max(b[1] + b[3] for b in near)) - max(y, min(b[1] for b in near))
+        return -1 <= gap <= 0.30 * em and ov >= 0.7 * h
+
+    nb = sum((text or "").count(ch) for ch in "Il1|ij!")   # plain stems the text itself may have
+    for c in sorted(bars, key=lambda c: -c[3]):
+        if len([b for b in bars if b not in drop]) <= nb:
+            break
+        if 0.70 * hb <= c[3] <= 1.25 * hb and c[2] <= 0.30 * c[3] and (beside(c, 0) or beside(c, 1)):
+            continue                                   # a stem glyph: part of the text
+        drop.add(c)                                    # more stems than letters: a border piece
+    kept = []
+    for c in comps:
+        x, y, w, h, a = c
+        if c in drop:
+            continue
+        if len(big) >= 2 and ((w >= 2.5 * hb and h <= 4) or (h >= 1.45 * hb and w <= 4)):
+            continue                                   # a rule or border inside the box
+        thin = h <= 3 or w <= 3
+        cy = y + h / 2.0
+        if thin and (cy < top - 0.10 * hb or cy > bot + 0.10 * hb):
+            stacked = any(b is not c and min(x + w, b[0] + b[2]) - max(x, b[0]) >= 0.5 * min(w, b[2])
+                          for b in big)                # the dot of an i / j above (below) its stem
+            if max(w, h) >= 0.5 * hb or not stacked:
+                continue                               # a dash / border away from the text band
+        kept.append(c)
+    kbig = [c for c in kept if c[3] >= 8 and c[2] >= 3]
+    if not kbig or not (text or "").strip():
+        return kept, None
+    if not re.fullmatch(r"[0-9OoIl|,\s]+", text.strip()):
+        return kept, None                              # words are never split by gaps
+    kept.sort(key=lambda c: c[0])
+    groups, gid, prev = [], -1, None
+    for c in kept:
+        if prev is None or c[0] - prev >= 0.33 * em:
+            gid += 1
+        groups.append(gid)
+        prev = c[0] + c[2] if prev is None else max(prev, c[0] + c[2])
+    if gid < 1:
+        return kept, None
+    return kept, groups
+
+
+def max_thickness(mask):
+    if not mask.any():
+        return 0.0
+    # 2 x distance to the nearest background pixel (inside a zero border) ~ line thickness + 1 px;
+    # cv2 5.1 distanceTransform returns garbage on this machine, hence scipy
+    return 2.0 * float(ndimage.distance_transform_edt(np.pad(mask, 1, constant_values=False)).max())
+
+
+def thick_map(mask):
+    """local ink thickness of every pixel of a mask: 2 x the distance to the nearest background pixel
+    (inside a zero border), ~ line thickness + 1 px; 0 where there is no ink."""
+    if not mask.any():
+        return np.zeros(mask.shape, np.float32)
+    return 2.0 * ndimage.distance_transform_edt(np.pad(mask, 1, constant_values=False))[1:-1, 1:-1]
+
+
+def assign(img, cen):
+    flat = img.reshape(-1, 3).astype(np.float32)
+    white = flat.min(axis=1) >= 236
+    if len(cen) == 0:
+        return np.full(img.shape[:2], -1, np.int16)
+    d = ((flat[:, None, :] - cen[None, :, :]) ** 2).sum(axis=2)
+    lab = d.argmin(axis=1).astype(np.int16)
+    far = np.sqrt(d.min(axis=1)) > 110          # nearer to white than to any palette colour
+    lab[white | far] = -1
+    return lab.reshape(img.shape[:2])
+
+
+def palette(img, kmax=12, maxdist=40.0, seed=1):
+    """k-means on non-white pixels, then drop thin fringe clusters that lie between
+    two larger colours (or white): antialiasing blends, not real colours."""
+    H, W = img.shape[:2]
+    flat = img.reshape(-1, 3).astype(np.float32)
+    ink = flat[(flat.min(axis=1) < 236)]
+    if len(ink) == 0:
+        return np.zeros((0, 3), np.float32), np.full((H, W), -1, np.int16)
+    rng = np.random.default_rng(seed)
+    samp = ink[rng.choice(len(ink), min(len(ink), 120000), replace=False)]
+    cen = None
+    cv2.setRNGSeed(int(seed))                     # reproducible clustering
+    for k in range(1, kmax + 1):
+        crit = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 40, 0.5)
+        _, lab, cen = cv2.kmeans(samp, k, None, crit, 4, cv2.KMEANS_PP_CENTERS)
+        d = np.sqrt(((samp - cen[lab.ravel()]) ** 2).sum(axis=1))
+        if np.percentile(d, 95) <= maxdist:
+            break
+    cen = cen.astype(np.float32)
+    lab = assign(img, cen)
+    for _ in range(12):
+        cnt = np.bincount(lab[lab >= 0] + 1, minlength=cen.shape[0] + 1)[1:]
+        share = cnt / float(H * W)
+        if cen.shape[0] <= 1:
+            break
+        order = list(np.argsort(-share))
+        dropped = False
+        for pos in range(len(order) - 1, 0, -1):
+            i = order[pos]
+            if share[i] >= 0.02:                       # candidates: clusters below 2 % of the image
+                continue
+            mi = (lab == i)
+            if not mi.any() or thick_pct(mi, 97) > 3.5:      # fringe pixels are 1-2 px thick almost everywhere
+                continue
+            pts = img[mi].astype(np.float32)
+            ends = [cen[a] for a in order[:pos]] + [np.full(3, 255.0, np.float32)]
+            drop = False
+            for ia in range(len(ends)):
+                for ib in range(ia + 1, len(ends)):
+                    a, b = ends[ia], ends[ib]
+                    ab = b - a; L2 = float((ab ** 2).sum())
+                    if L2 < 400:
+                        continue
+                    t = ((pts - a) @ ab) / L2
+                    if t.mean() <= 0.04 or t.mean() >= 0.96:
+                        continue
+                    perp = np.sqrt(np.maximum(0, ((pts - a) ** 2).sum(axis=1) - (t * t) * L2))
+                    if np.median(perp) >= 24:
+                        continue
+                    # a fringe of blends spreads along the segment; a real thin light line has one colour
+                    spread = float(np.percentile(t, 75) - np.percentile(t, 25))
+                    if share[i] < 0.006 or (share[i] < 0.02 and spread > 0.06 and np.median(perp) < 10):
+                        drop = True; break
+                if drop:
+                    break
+            if drop:
+                cen = np.delete(cen, i, axis=0)
+                lab = assign(img, cen)
+                dropped = True
+                break
+        if not dropped:
+            break
+    return cen, lab
+
+
+# ------------------------------------------------------------------ strokes
+def runs_of(row, lmin):
+    idx = np.flatnonzero(np.diff(np.concatenate(([0], row.astype(np.int8), [0]))))
+    starts, ends = idx[0::2], idx[1::2]
+    return [(int(a), int(b - 1)) for a, b in zip(starts, ends) if b - a >= lmin]
+
+
+def strokes(M, lmin=6, axis=0):
+    """runs grouped along the scan direction. axis=0: horizontal strokes (scan rows).
+    A run joins an active group when it overlaps the group's core (most common extent);
+    groups whose extent grows/shrinks steadily (arrowheads, wedges) are discarded.
+    returns list of dict(x0,x1,y0,y1) in image coords."""
+    if axis == 1:
+        M = M.T
+    active, groups = [], []
+    for y in range(M.shape[0]):
+        rr = runs_of(M[y], lmin)
+        used = [False] * len(rr)
+        nxt = []
+        for g in active:
+            best = None
+            cx0, cx1 = g["core"]
+            for i, (a, b) in enumerate(rr):
+                if used[i]:
+                    continue
+                ov = min(b, cx1) - max(a, cx0) + 1
+                if ov < 0.6 * min(b - a + 1, cx1 - cx0 + 1) or ov < 0.4 * max(b - a + 1, cx1 - cx0 + 1):
+                    continue
+                if best is None or ov > best[1]:
+                    best = (i, ov)
+            if best is not None:
+                used[best[0]] = True
+                e = rr[best[0]]
+                g["mem"].append(e)
+                g["y1"] = y
+                if g["mem"].count(e) > g["mem"].count(g["core"]):
+                    g["core"] = e
+                nxt.append(g)
+            else:
+                groups.append(g)
+        for i, e in enumerate(rr):
+            if not used[i]:
+                nxt.append(dict(core=e, mem=[e], y0=y, y1=y))
+        active = nxt
+    out = []
+    for g in groups + active:
+        lens = [b - a for a, b in g["mem"]]
+        tapered = len(lens) >= 4 and abs(lens[0] - lens[-1]) >= max(4.0, 0.3 * max(lens)) and (all(lens[i + 1] >= lens[i] for i in range(len(lens) - 1)) or all(lens[i + 1] <= lens[i] for i in range(len(lens) - 1)))
+        if tapered:
+            continue
+        x0, x1 = g["core"]
+        d = dict(x0=x0, x1=x1, y0=g["y0"], y1=g["y1"])
+        if axis == 1:
+            d = dict(x0=d["y0"], x1=d["y1"], y0=d["x0"], y1=d["x1"])
+        out.append(d)
+    return out
+
+
+def cov(img, c, bg=None):
+    c = np.asarray(c, np.float32)
+    bg = np.full(3, 255.0, np.float32) if bg is None else np.asarray(bg, np.float32)
+    ab = c - bg; L2 = float((ab ** 2).sum())
+    if L2 < 1:
+        return np.zeros(img.shape[:2], np.float32)
+    return np.clip(((img.astype(np.float32) - bg) @ ab) / L2, 0.0, 1.0)
+
+
+# ------------------------------------------------------------------ skeleton
+def skeleton(mask):
+    img = (mask.astype(np.uint8))
+    changed = True
+    while changed:
+        changed = False
+        for step in (0, 1):
+            P = np.pad(img, 1)
+            p2 = P[:-2, 1:-1]; p3 = P[:-2, 2:]; p4 = P[1:-1, 2:]; p5 = P[2:, 2:]
+            p6 = P[2:, 1:-1]; p7 = P[2:, :-2]; p8 = P[1:-1, :-2]; p9 = P[:-2, :-2]
+            seq = [p2, p3, p4, p5, p6, p7, p8, p9, p2]
+            B = sum(s.astype(np.uint8) for s in seq[:8])
+            A = sum(((seq[k] == 0) & (seq[k + 1] == 1)).astype(np.uint8) for k in range(8))
+            if step == 0:
+                c1 = ((p2 & p4 & p6) == 0) & ((p4 & p6 & p8) == 0)
+            else:
+                c1 = ((p2 & p4 & p8) == 0) & ((p2 & p6 & p8) == 0)
+            rem = (img == 1) & (B >= 2) & (B <= 6) & (A == 1) & c1
+            if rem.any():
+                img[rem] = 0; changed = True
+    return img.astype(bool)
+
+
+NB8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+
+
+def thin1(sk):
+    """Zhang-Suen leaves even-width strokes two pixels thick; drop pixels whose
+    neighbours form one connected arc, so the result is 8-connected and 1 px wide."""
+    P = np.pad(sk.astype(bool), 1)
+    ring = [(-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1)]
+    ys, xs = np.nonzero(P[1:-1, 1:-1])
+    for it in range(40):
+        removed = 0
+        order = range(len(ys)) if it % 2 == 0 else range(len(ys) - 1, -1, -1)
+        for i in order:
+            y, x = ys[i], xs[i]
+            if not P[y + 1, x + 1]:
+                continue
+            nb = [bool(P[y + 1 + dy, x + 1 + dx]) for dy, dx in ring]
+            k = sum(nb)
+            if k < 2 or k > 6:
+                continue
+            if sum(1 for j in range(8) if nb[j] and not nb[j - 1]) == 1:
+                P[y + 1, x + 1] = False
+                removed += 1
+        if removed == 0:
+            break
+    return P[1:-1, 1:-1]
+
+
+def trace_paths(sk):
+    """skeleton (bool) -> list of paths [(x,y), ...] between nodes (endpoints/junctions)."""
+    H, W = sk.shape
+    pts = set(zip(np.nonzero(sk)[0].tolist(), np.nonzero(sk)[1].tolist()))
+    deg = {}
+    for (y, x) in pts:
+        deg[(y, x)] = sum(1 for dy, dx in NB8 if (y + dy, x + dx) in pts)
+    nodepx = {p for p in pts if deg[p] != 2}
+    # union node pixels that touch (junction blobs)
+    parent = {p: p for p in nodepx}
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]; a = parent[a]
+        return a
+    for (y, x) in nodepx:
+        for dy, dx in NB8:
+            q = (y + dy, x + dx)
+            if q in nodepx:
+                ra, rb = find((y, x)), find(q)
+                if ra != rb:
+                    parent[rb] = ra
+    node_of = {p: find(p) for p in nodepx}
+    edges = {}
+    for p in nodepx:
+        for dy, dx in NB8:
+            q = (p[0] + dy, p[1] + dx)
+            if q in pts and deg[q] == 2:
+                path = [p, q]; prev = p; cur = q
+                while True:
+                    nxts = [(cur[0] + dy2, cur[1] + dx2) for dy2, dx2 in NB8]
+                    nxts = [r for r in nxts if r in pts and r != prev and not (deg[r] == 2 and r in path)]
+                    if not nxts:
+                        break
+                    nxt = nxts[0] if len(nxts) == 1 else min(nxts)
+                    path.append(nxt)
+                    if deg[nxt] != 2:
+                        break
+                    prev, cur = cur, nxt
+                a = node_of[p]; b = node_of.get(path[-1], None)
+                if b is None:
+                    continue
+                key = (a, b) if a <= b else (b, a)
+                if key[0] == key[1] and len(path) <= 3:
+                    continue
+                edges.setdefault(key, []).append(path if a <= b else path[::-1])
+    paths = []
+    for key, lst in edges.items():
+        lst.sort(key=len, reverse=True)
+        paths.append((key[0], key[1], lst[0]))
+        for extra in lst[1:]:
+            if len(extra) > 12:
+                paths.append((key[0], key[1], extra))
+    # isolated cycles (all deg 2)
+    used = set()
+    for _, _, p in paths:
+        used.update(p)
+    rest = [p for p in pts if p not in used]
+    restset = set(rest)
+    while rest:
+        start = rest[0]; path = [start]; cur = start; prev = None
+        while True:
+            nxts = [(cur[0] + dy, cur[1] + dx) for dy, dx in NB8]
+            nxts = [r for r in nxts if r in restset and r != prev]
+            if not nxts:
+                break
+            nxt = nxts[0] if len(nxts) == 1 else min(nxts)
+            if nxt == start:
+                break
+            path.append(nxt); prev, cur = cur, nxt
+            if nxt in path[:-1]:
+                break
+        for p in path:
+            restset.discard(p)
+        rest = [p for p in rest if p in restset]
+        if len(path) > 3:
+            paths.append((start, start, path))
+    return paths
+
+
+def prune(paths, minlen):
+    """remove short spurs at junctions (paths with a junction end and short length)."""
+    changed = True
+    paths = list(paths)
+    while changed:
+        changed = False
+        cnt = {}
+        for a, b, p in paths:
+            cnt[a] = cnt.get(a, 0) + 1; cnt[b] = cnt.get(b, 0) + 1
+        keep = []
+        for a, b, p in paths:
+            if a != b and len(p) < minlen and (cnt.get(a, 0) > 1 or cnt.get(b, 0) > 1):
+                changed = True
+                continue
+            keep.append((a, b, p))
+        paths = keep
+    return paths
+
+
+def extend_ends(pts, e):
+    """prolong an open polyline by e px at both ends (skeleton ends stop half a stroke width short)."""
+    if len(pts) < 2 or e <= 0:
+        return list(pts)
+    out = [tuple(map(float, p)) for p in pts]
+    (x0, y0), (x1, y1) = out[0], out[1]
+    L = math.hypot(x1 - x0, y1 - y0)
+    if L > 0:
+        out[0] = (x0 - e * (x1 - x0) / L, y0 - e * (y1 - y0) / L)
+    (x0, y0), (x1, y1) = out[-1], out[-2]
+    L = math.hypot(x1 - x0, y1 - y0)
+    if L > 0:
+        out[-1] = (x0 - e * (x1 - x0) / L, y0 - e * (y1 - y0) / L)
+    return out
+
+
+def path_polylines(mask, prune_px=5.0):
+    sk = thin1(skeleton(mask))
+    paths = trace_paths(sk)
+    paths = prune(paths, prune_px)
+    dt = cv2.distanceTransform(mask.astype(np.uint8), cv2.DIST_L2, 3)
+    out = []
+    for a, b, p in paths:
+        arr = np.array([[x, y] for y, x in p], np.int32).reshape(-1, 1, 2)
+        ap = cv2.approxPolyDP(arr, 1.0, False).reshape(-1, 2)
+        w = float(np.median([2 * dt[y, x] for y, x in p])) if len(p) else 2.0
+        if len(p) < 3 and len(ap) < 2:
+            continue
+        closed = (a == b)
+        out.append(dict(pts=[(int(x), int(y)) for x, y in ap], width=max(0.8, w), closed=closed, n=len(p)))
+    return out
+
+
+# ------------------------------------------------------------------ shapes
+def model_mask(kind, params, shape, ss=4):
+    H, W = shape
+    big = np.zeros((H * ss, W * ss), np.uint8)
+    if kind == "poly":
+        cv2.fillPoly(big, [np.round((np.asarray(params, np.float64) + 0.5) * ss).astype(np.int32)], 1)
+    elif kind == "ellipse":
+        cx, cy, rx, ry = params
+        cv2.ellipse(big, (int(round((cx + 0.5) * ss)), int(round((cy + 0.5) * ss))),
+                    (int(round(rx * ss)), int(round(ry * ss))), 0, 0, 360, 1, -1)
+    return big.reshape(H, ss, W, ss).mean(axis=(1, 3))
+
+
+def soft_iou(m, model):
+    m = m.astype(np.float64)
+    return float(np.minimum(m, model).sum() / max(1e-9, np.maximum(m, model).sum()))
+
+
+def rrect_poly(x0, y0, x1, y1, r):
+    pts = []
+    for (cx, cy, a0) in ((x1 - r, y0 + r, -90), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90), (x0 + r, y0 + r, 180)):
+        for a in range(a0, a0 + 91, 15):
+            pts.append((cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))))
+    return pts
+
+
+def axis_aligned(poly, tol=2.5):
+    n = len(poly)
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        if abs(a[0] - b[0]) > tol and abs(a[1] - b[1]) > tol:
+            return False
+    return True
+
+
+def subpix_rect(img, col, x0, y0, x1, y1, bgfun=None):
+    """refine an axis-aligned rectangle (x1,y1 exclusive) to sub-pixel edges using coverage."""
+    x0, y0, x1, y1 = int(x0), int(y0), int(x1), int(y1)
+    H, W = img.shape[:2]
+    t = cov(img, col)
+    fr = slice(int(y0 + 0.2 * (y1 - y0)), int(y0 + 0.8 * (y1 - y0)))
+    fc = slice(int(x0 + 0.2 * (x1 - x0)), int(x0 + 0.8 * (x1 - x0)))
+    L = x0 - float(t[fr, x0 - 1].mean()) if x0 >= 1 else x0
+    R = x1 + float(t[fr, x1].mean()) if x1 < W else x1
+    T = y0 - float(t[y0 - 1, fc].mean()) if y0 >= 1 else y0
+    B = y1 + float(t[y1, fc].mean()) if y1 < H else y1
+    return L, T, R, B
+
+
+def outline(mask, delta=0.5, ss=8, eps=1.0):
+    """outlines of a mask, pushed `delta` px outward, in mask pixel coords (pixel p spans [p,p+1)).
+    returns (list_of_outer_contours, holes_per_outer) with float (x,y) vertices."""
+    big = cv2.resize(mask.astype(np.uint8), (mask.shape[1] * ss, mask.shape[0] * ss), interpolation=cv2.INTER_NEAREST)
+    k = int(round(delta * ss))
+    if k > 0:
+        big = cv2.dilate(big, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1)))
+    cnts, hier = cv2.findContours(big, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+    if len(cnts) == 0:
+        return [], []
+    hier = hier[0]
+    def tr(c):
+        c = cv2.approxPolyDP(c, eps * ss, True).reshape(-1, 2).astype(np.float64)
+        return [((p[0] + 0.5) / ss, (p[1] + 0.5) / ss) for p in c]
+    n = len(cnts)
+    holes = [[] for _ in range(n)]
+    for i in range(n):
+        j = hier[i][3]
+        if j >= 0:
+            holes[j].append(tr(cnts[i]))
+    outers = [(i, tr(cnts[i])) for i in range(n) if hier[i][3] < 0]
+    return outers, holes
+
+
+def poly_area(pts):
+    n = len(pts)
+    return abs(0.5 * sum(pts[i - 1][0] * pts[i][1] - pts[i][0] * pts[i - 1][1] for i in range(n)))
+
+
+def is_convex(pts):
+    n = len(pts)
+    if n < 3:
+        return False
+    sg = 0
+    for i in range(n):
+        ax, ay = pts[i]; bx, by = pts[(i + 1) % n]; cx, cy = pts[(i + 2) % n]
+        cr = (bx - ax) * (cy - by) - (by - ay) * (cx - bx)
+        if abs(cr) > 1e-6:
+            sg = sg + (1 if cr > 0 else -1) if sg >= 0 else sg - (1 if cr < 0 else -1)
+            if (sg > 0 and cr < 0) or (sg < 0 and cr > 0):
+                return False
+    return True
+
+
+def classify_shape(comp, ox, oy, img, col):
+    """comp: uint8 mask (canvas starting at ox,oy). returns dict(kind=..., col-less) or None.
+    Coordinates are absolute image pixels (pixel p spans [p,p+1)); polygons run along the
+    50%-coverage outline pushed half a pixel outward."""
+    (outers, holes), = [outline(comp, 0.5)]
+    if not outers:
+        return None
+    oi, outer = max(outers, key=lambda t: poly_area(t[1]))
+    holes = holes[oi]
+    xs, ys = [p[0] for p in outer], [p[1] for p in outer]
+    x0, y0, x1, y1 = min(xs) - 0.5, min(ys) - 0.5, max(xs) + 0.5, max(ys) + 0.5
+    w, h = x1 - x0, y1 - y0
+    fill = comp.sum() / max(1.0, w * h)
+    res = dict(kind=None, bbox=(x0 + ox, y0 + oy, x1 + ox, y1 + oy))
+    dp = cv2.approxPolyDP(np.array(outer, np.float32).reshape(-1, 1, 2), 1.5, True).reshape(-1, 2)
+    npts = [p for p in outer]
+    # plain rectangle
+    if len(dp) == 4 and axis_aligned(dp.tolist()) and not holes and fill > 0.97:
+        L, T, R, B = subpix_rect(img, col, int(math.floor(x0)) + ox, int(math.floor(y0)) + oy, int(math.ceil(x1)) + ox, int(math.ceil(y1)) + oy)
+        res.update(kind="rect", rect=(L, T, R, B))
+        return res
+    # rounded rectangle
+    if not holes and w >= 12 and h >= 12 and fill > 0.90:
+        rs = []
+        for (cx, cy, sx, sy) in ((0, 0, 1, 1), (w - 1, 0, -1, 1), (0, h - 1, 1, -1), (w - 1, h - 1, -1, -1)):
+            cx, cy = int(cx), int(cy)
+            jy = next((j for j in range(int(min(w, h) // 2 + 1)) if comp[cy + sy * j, cx]), None)
+            jx = next((j for j in range(int(min(w, h) // 2 + 1)) if comp[cy, cx + sx * j]), None)
+            if jx is None or jy is None:
+                rs = []; break
+            rs.append((jx + jy) / 2.0)
+        if rs:
+            r = float(np.median(rs))
+            if 2.0 <= r <= min(w, h) / 2:
+                m = model_mask("poly", rrect_poly(x0, y0, x1, y1, r), comp.shape)
+                if soft_iou(comp, m) >= 0.975:
+                    res.update(kind="rrect", rect=(x0 + ox, y0 + oy, x1 + ox, y1 + oy), r=r)
+                    return res
+    # ellipse
+    if not holes and w >= 8 and h >= 8 and 0.68 <= fill <= 0.86:
+        m = model_mask("ellipse", (x0 + w / 2.0, y0 + h / 2.0, w / 2.0, h / 2.0), comp.shape)
+        if soft_iou(comp, m) >= 0.975:
+            res.update(kind="ellipse", c=(x0 + w / 2.0 + ox, y0 + h / 2.0 + oy), rx=w / 2.0, ry=h / 2.0)
+            return res
+    # simple polygon (triangle, parallelogram, ...)
+    for eps in (2.5, 1.8):
+        dp2 = cv2.approxPolyDP(np.array(outer, np.float32).reshape(-1, 1, 2), eps, True).reshape(-1, 2).astype(np.float64)
+        if 3 <= len(dp2) <= 14 and not holes:
+            m = model_mask("poly", dp2 + 0.5, comp.shape)
+            if soft_iou(comp, m) >= 0.975:
+                res.update(kind="poly", pts=[(float(p[0] + ox), float(p[1] + oy)) for p in dp2], convex=bool(is_convex(dp2.tolist())))
+                return res
+    # rectangle ring (thick border)
+    if len(dp) == 4 and axis_aligned(dp.tolist()) and len(holes) == 1:
+        hp = cv2.approxPolyDP(np.array(holes[0], np.float32).reshape(-1, 1, 2), 1.5, True).reshape(-1, 2)
+        if len(hp) == 4 and axis_aligned(hp.tolist()):
+            hx0, hy0, hx1, hy1 = hp[:, 0].min(), hp[:, 1].min(), hp[:, 0].max(), hp[:, 1].max()
+            sides = [hx0 - x0, hy0 - y0, x1 - hx1, y1 - hy1]
+            if max(sides) - min(sides) <= 2.5:
+                wd = float(np.mean(sides))
+                res.update(kind="restring", rect=(x0 + wd / 2 + ox, y0 + wd / 2 + oy, x1 - wd / 2 + ox, y1 - wd / 2 + oy), width=wd)
+                return res
+    # general filled path
+    res.update(kind="fill", outer=[(float(p[0] + ox), float(p[1] + oy)) for p in outer],
+               holes=[[(float(p[0] + ox), float(p[1] + oy)) for p in hh] for hh in holes])
+    return res
+
+
+def stroke_refine(img, col, g):
+    """sub-pixel geometry of an H/V stroke group (dict x0,x1,y0,y1 inclusive indices)."""
+    H, W = img.shape[:2]
+    t = cov(img, col)
+    x0, x1, y0, y1 = g["x0"], g["x1"], g["y0"], g["y1"]
+
+    def fringe(v):
+        v = float(v)
+        return v if 0.0 < v <= 0.6 else 0.0
+
+    xa = int(x0 + 0.1 * (x1 - x0 + 1)); xb = int(x0 + 0.9 * (x1 - x0 + 1)) + 1
+    ya = int(y0 + 0.1 * (y1 - y0 + 1)); yb = int(y0 + 0.9 * (y1 - y0 + 1)) + 1
+    left = x0 - (fringe(t[ya:yb, x0 - 1].mean()) if x0 >= 1 else 0.0)
+    right = x1 + 1 + (fringe(t[ya:yb, x1 + 1].mean()) if x1 + 1 < W else 0.0)
+    above = y0 - (fringe(t[y0 - 1, xa:xb].mean()) if y0 >= 1 else 0.0)
+    below = y1 + 1 + (fringe(t[y1 + 1, xa:xb].mean()) if y1 + 1 < H else 0.0)
+    return dict(a=left, b=right, top=above, bot=below)
+
+
+# ------------------------------------------------------------------ figure
+def _cw(ch):
+    o = ord(ch)
+    if ch == " ":
+        return 0.30
+    if o >= 0x2E80 or ch in "“”‘’—…·":
+        return 1.0
+    if ch in ".,:;'|!ilI":
+        return 0.30
+    if ch in "mwMW@%":
+        return 0.85
+    if ch == "1":
+        return 0.36
+    if ch.isdigit() or ch.isupper():
+        return 0.62
+    if ch.islower():
+        return 0.53
+    return 0.45
+
+
+def fix_label_text(text, w, h):
+    """Drop OCR artefacts glued to a label: compare the ink box with the width expected
+    for the characters (em estimated from CJK height or cap height)."""
+    cjk = any(ord(c) >= 0x2E80 for c in text)
+    em = h / (0.95 if cjk else 0.74)
+    exp = sum(_cw(c) for c in text) * em
+    ratio = w / max(1.0, exp)
+    if 0.78 <= ratio <= 1.28:
+        return text, None
+    best = (abs(math.log(ratio)), text, None)
+    for k in range(1, min(4, len(text))):
+        for cand, what in ((text[:-k], "trim tail"), (text[k:], "trim head")):
+            if not cand.strip():
+                continue
+            r = w / max(1.0, sum(_cw(c) for c in cand) * em)
+            if 0.78 <= r <= 1.28 and abs(math.log(r)) < best[0]:
+                best = (abs(math.log(r)), cand, what)
+    return best[1], best[2] if best[2] else ("width ratio %.2f unexplained" % ratio)
+
+
+
+# ---------------------------------------------------------------- arrow heads (solid triangles)
+def _run_at(row, lo, hi):
+    """maximal True run in a 1-D boolean row overlapping [lo, hi] (inclusive); None if empty"""
+    lo, hi = max(0, lo), min(len(row) - 1, hi)
+    if hi < lo or not row[lo:hi + 1].any():
+        return None
+    c = lo + int(np.flatnonzero(row[lo:hi + 1])[0])
+    a = c
+    while a > 0 and row[a - 1]:
+        a -= 1
+    b = c
+    while b < len(row) - 1 and row[b + 1]:
+        b += 1
+    return a, b
+
+
+def _profile(M, r0, lo, hi, step, limit):
+    """list of (row, start, end) walking from row r0 in direction step while the run stays connected"""
+    out, r = [], r0
+    while 0 <= r < M.shape[0] and abs(r - r0) <= limit:
+        run = _run_at(M[r], lo - 1, hi + 1)
+        if run is None:
+            break
+        out.append((r, run[0], run[1]))
+        lo, hi = run
+        r += step
+    return out
+
+
+def _edge_x(covr, s, e, left=True):
+    """sub-pixel x of the 50% edge of run [s, e] in a coverage row"""
+    if left:
+        if s <= 0:
+            return float(s)
+        c1, c2 = float(covr[s - 1]), float(covr[s])
+        return (s - 0.5) + (0.5 - c1) / (c2 - c1) if c2 > c1 + 1e-6 else float(s)
+    if e >= len(covr) - 1:
+        return float(e + 1)
+    c1, c2 = float(covr[e + 1]), float(covr[e])
+    return (e + 0.5) - (0.5 - c1) / (c2 - c1) if c2 > c1 + 1e-6 else float(e + 1)
+
+
+def _triangle_up(M, cv_, rc0, rc1):
+    """try to read a solid triangle in an upright patch: taper towards -y, base towards +y.
+    rc0/rc1 = row range of the thick core. Returns ((tip), (base left), (base right), (base row, s, e)) in (row, col)."""
+    H, W = M.shape
+    tip = _profile(M, rc0 - 1, 0, W - 1, -1, 60)
+    base = _profile(M, rc1 + 1, 0, W - 1, 1, 60)
+    top = _run_at(M[rc0], 0, W - 1)
+    if top is None or not tip:
+        return None
+    rows = []
+    for r in range(rc0, rc1 + 1):
+        run = _run_at(M[r], 0, W - 1)
+        if run:
+            rows.append((r, run[0], run[1]))
+    chain = list(reversed(tip)) + rows + base
+    chain = [q for q in chain if top[0] - 1 <= (q[1] + q[2]) / 2.0 <= top[1] + 1]
+    if len(chain) < 5:
+        return None
+    wid = [q[2] - q[1] + 1 for q in chain]
+    if wid[0] > 2 or min(wid) > 2:
+        return None
+    n_tip = len(tip)
+    for i in range(1, min(n_tip, len(wid))):           # taper: widths non-increasing towards the tip (1px noise)
+        if wid[i] > wid[i - 1] + 2:
+            return None
+    imax = len(wid) - 1 - int(np.argmax(wid[::-1]))   # last row of the maximum width
+    wmax = wid[imax]
+    if wmax < 8:
+        return None
+    if imax < len(chain) - 1 and wid[imax + 1] >= 0.8 * wmax:
+        return None                                  # stays wide: a bar, not a triangle
+    chain, wid = chain[:imax + 1], wid[:imax + 1]
+    r_base, s_b, e_b = chain[-1]
+    rr, xl, xr = [], [], []
+    for (r, s, e), w in zip(chain, wid):
+        if 4 <= w <= wmax - 1:
+            rr.append(r + 0.5)
+            xl.append(_edge_x(cv_[r], s, e, True))
+            xr.append(_edge_x(cv_[r], s, e, False))
+    if len(rr) < 3:
+        return None
+    pl = np.polyfit(rr, xl, 1)
+    pr = np.polyfit(rr, xr, 1)
+    if not (pl[0] < -0.12 and pr[0] > 0.12):       # taper towards -y: left edge moves right, right edge moves left
+        return None
+    y_tip = (pr[1] - pl[1]) / (pl[0] - pr[0])
+    if not (chain[0][0] - 3 <= y_tip <= chain[0][0] + 2.5):
+        return None
+    rb = r_base + 1
+    if rb >= H:
+        return None
+    xs = [c for c in range(W) if M[r_base, c] and not M[rb, c]]
+    cb = float(np.median(cv_[rb, xs])) if xs else 0.0
+    y_base = (r_base + 0.5) + (0.5 - cb)
+    return (y_tip, pl[0] * y_tip + pl[1]), (y_base, pl[0] * y_base + pl[1]), (y_base, pr[0] * y_base + pr[1]), (r_base, s_b, e_b)
+
+
+def tapered_lines(M, cv_, min_len=12, max_th=18.0):
+    """thin monotone components whose thickness changes along their length (kite-tailed arrows,
+    wedge tails): one filled polygon between the sub-pixel top and bottom profiles."""
+    H, W = M.shape
+    out = []
+    n, cc, st, _ = cv2.connectedComponentsWithStats(M.astype(np.uint8), connectivity=8)
+    for k in range(1, n):
+        x, y, w, h, a = [int(v) for v in st[k]]
+        for axis in (0, 1):                                    # 0: runs along x, 1: along y
+            L, T_ = (w, h) if axis == 0 else (h, w)
+            if L < min_len or L < 2.5 * T_ or T_ > max_th:
+                continue
+            sub = (cc[y:y + h, x:x + w] == k)
+            covs = np.pad(cv_[y:y + h, x:x + w], 1, mode="constant")      # covs[i+1, j+1] <-> sub[i, j]
+            if axis == 1:
+                sub, covs = sub.T, covs.T
+            oy, ox = (y, x) if axis == 0 else (x, y)
+            prof = sub.sum(axis=0)
+            starts = (sub[1:] & ~sub[:-1]).sum(axis=0) + sub[0]
+            if (starts != 1).any() or (prof < 1).any():
+                continue                                       # not a single run per column
+            third = max(1, L // 3)
+            med = float(np.median(prof))
+            if max(prof[:third].max(), prof[-third:].max()) < 1.6 * med or med < 1.0:
+                continue                                       # uniform thickness: plain stroke
+            top, bot = [], []
+            for j in range(L):
+                rows = np.flatnonzero(sub[:, j])
+                f0, f1 = int(rows[0]), int(rows[-1])
+                tot = float(covs[f0:f1 + 3, j + 1].sum())         # rows f0-1 .. f1+1
+                t0 = f0 - min(1.0, max(0.0, float(covs[f0, j + 1])))
+                top.append(t0)
+                bot.append(t0 + max(1.0, min(float(f1 - f0 + 2), tot)))
+            xx = np.arange(L, dtype=np.float64)
+            poly = np.concatenate([np.stack([xx, np.array(top)], axis=1), np.stack([xx[::-1], np.array(bot)[::-1]], axis=1)])
+            dp = cv2.approxPolyDP(poly.astype(np.float32).reshape(-1, 1, 2), 0.6, True).reshape(-1, 2).astype(np.float64)
+            pts = [(float(px + ox), float(py + oy)) for px, py in dp]
+            if axis == 1:
+                pts = [(py_, px_) for (px_, py_) in pts]
+            mask = np.zeros((H, W), bool)
+            mask[y:y + h, x:x + w] = (cc[y:y + h, x:x + w] == k)
+            out.append(dict(t="poly", pts=pts, convex=False, mask=mask))
+            break
+    return out
+
+
+def _unrot(res, rot, Hp, Wp):
+    """map (row, col) points of a rot90(patch, rot) frame back to the patch frame"""
+    def mp(pt):
+        r, c = pt
+        if rot == 0:
+            return (r, c)
+        if rot == 1:
+            return (c, Wp - 1 - r)
+        if rot == 2:
+            return (Hp - 1 - r, Wp - 1 - c)
+        return (Hp - 1 - c, r)            # rot90(patch, 3): B[r, c] = A[Hp-1-c, r]
+    tip, p1, p2, (rb, sb, eb) = res
+    return mp(tip), mp(p1), mp(p2), (mp((rb, sb)), mp((rb, eb)))
+
+
+def find_heads(M, cv_, max_box=60):
+    """solid triangular blobs (arrow heads). Returns list of dict(tip, p1, p2, tri, stem):
+    tip/p1/p2 = (x, y) floats in image pixels; tri / stem = full-size boolean masks (stem = the line
+    continuing under the head)."""
+    H, W = M.shape
+    core = cv2.morphologyEx(M.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))).astype(bool)
+    n, cc, st, _ = cv2.connectedComponentsWithStats(core.astype(np.uint8), connectivity=8)
+    found = []
+    for k in range(1, n):
+        x, y, w, h, a = [int(v) for v in st[k]]
+        if a < 14 or w > max_box or h > max_box:
+            continue
+        pad = 48
+        x0, y0, x1, y1 = max(0, x - pad), max(0, y - pad), min(W, x + w + pad), min(H, y + h + pad)
+        Mp = M[y0:y1, x0:x1].copy()
+        Cp = (cc[y0:y1, x0:x1] == k)
+        for rot in range(4):
+            Mr, Cr = np.rot90(Mp, rot), np.rot90(Cp, rot)
+            Cv = np.rot90(cv_[y0:y1, x0:x1], rot)
+            rws = np.flatnonzero(Cr.any(axis=1))
+            res = _triangle_up(Mr, Cv, int(rws.min()), int(rws.max()))
+            if res is None:
+                continue
+            Hp, Wp = Mp.shape
+            tip, p1, p2, (bs, be) = _unrot(res, rot, Hp, Wp)
+            rb, sb, eb = res[3]
+            tri = np.zeros(Mr.shape, np.uint8)
+            for r in range(int(math.floor(res[0][0])), rb + 1):
+                run = _run_at(Mr[r], sb - 1, eb + 1)
+                if run:
+                    lo = max(run[0], int(math.floor(res[0][1])) - 1) if r < int(math.floor(res[0][0])) + 2 else run[0]
+                    tri[r, lo:run[1] + 1] = 1
+            stem = np.zeros(Mr.shape, np.uint8)
+            run = _run_at(Mr[min(Hp - 1, rb + 1)], sb - 1, eb + 1)
+            ss, se = run if run else (sb, eb)
+            stem[:rb + 2, ss:se + 1] = 1
+            back = (4 - rot) % 4
+            full_t = np.zeros((H, W), bool)
+            full_s = np.zeros((H, W), bool)
+            full_t[y0:y1, x0:x1] = np.rot90(tri, back).astype(bool)
+            full_s[y0:y1, x0:x1] = np.rot90(stem, back).astype(bool)
+            found.append(dict(t="head", tip=(tip[1] + x0, tip[0] + y0), p1=(p1[1] + x0, p1[0] + y0),
+                              p2=(p2[1] + x0, p2[0] + y0), tri=full_t, stem=full_s))
+            break
+    return found
+
+
+class Fig:
+    def __init__(self, path, unit_pt=0.21601):
+        self.path = path
+        self.name = os.path.splitext(os.path.basename(path))[0]
+        self.img = load_png(path)
+        self.H, self.W = self.img.shape[:2]
+        self.unit = unit_pt            # TeX pt per source pixel
+        self.cen, self.lab = palette(self.img)
+        self.ocr = ocr(path)
+        self.warn = []
+        self.T, self.labels = self.text_glyphs()
+        self.prims = []
+        self.stats = {}
+        self.extra_cols = []
+
+    def col_name(self, c):
+        """TikZ colour name for an RGB value: nearest palette entry, or a registered extra colour."""
+        d = ((self.cen - np.asarray(c, np.float32)) ** 2).sum(axis=1)
+        i = int(d.argmin()) if len(d) else -1
+        if i >= 0 and d[i] <= 40.0 ** 2:
+            return "fc%d" % i
+        for j, e in enumerate(self.extra_cols):
+            if e["rgb"] == tuple(int(round(v)) for v in c):
+                return "ft%d" % j
+        self.extra_cols.append(dict(rgb=tuple(int(round(v)) for v in c), col=np.asarray(c, np.float32)))
+        return "ft%d" % (len(self.extra_cols) - 1)
+
+    def nearest_col(self, c):
+        d = ((self.cen - np.asarray(c, np.float32)) ** 2).sum(axis=1)
+        return int(d.argmin())
+
+    # ---------------- text
+    def _vertical_boxes(self, o):
+        """A tall OCR box is a label set in vertical type.  OCR is run again on both 90 degree rotations
+        of its neighbourhood; the lines it reads there are mapped back to image-frame boxes.
+        Vision reads the text in either orientation, so the orientation is NOT decided here: the label
+        gets rots = the rotations on which OCR read something and the glyph match picks one later.
+        Returns [(box dict with rot, rots)] or [] if none."""
+        x0, y0 = int(max(0, o["x0"] - 8)), int(max(0, o["y0"] - 8))
+        x1, y1 = int(min(self.W, o["x1"] + 8)), int(min(self.H, o["y1"] + 8))
+        if x1 - x0 < 8 or y1 - y0 < 8:
+            return []
+        crop = self.img[y0:y1, x0:x1]
+        h, w = crop.shape[:2]
+        res = {}
+        for k in (1, 3):
+            B = np.ascontiguousarray(np.rot90(crop, k))
+            tmp = os.path.join(TMPDIR, "_ocr_rot%d_%d.png" % (k, os.getpid()))
+            cv2.imwrite(tmp, cv2.cvtColor(B, cv2.COLOR_RGB2BGR))
+            rows = [r for r in ocr(tmp) if r["text"]]
+            sc = sum(r["conf"] * len(r["text"]) for r in rows)
+            if sc <= 0:
+                continue
+            out = []
+            for r in rows:
+                if k == 1:      # B[r', c'] = C[c', w-1-r']
+                    bx = (x0 + (w - 1 - r["y1"]), x0 + (w - 1 - r["y0"]))
+                    by = (y0 + r["x0"], y0 + r["x1"])
+                else:           # B[r', c'] = C[h-1-c', r']
+                    bx = (x0 + r["y0"], x0 + r["y1"])
+                    by = (y0 + (h - 1 - r["x1"]), y0 + (h - 1 - r["x0"]))
+                out.append(dict(x0=bx[0], x1=bx[1], y0=by[0], y1=by[1], conf=r["conf"], text=r["text"], rot=k))
+            res[k] = (sc, out)
+        if not res:
+            return []
+        rots = sorted(res)
+        kbest = max(res, key=lambda k: (res[k][0], -k))
+        for b in res[kbest][1]:
+            b["rots"] = list(rots)
+        return res[kbest][1]
+
+    def _ocr_extra(self, boxes):
+        """text the first OCR pass missed: the source is enlarged 2x and 3x and read again; boxes that do
+        not overlap a first-pass box are returned (image coordinates), in reading order."""
+        out = []
+        for k in (2, 3):
+            fn = os.path.join(TMPDIR, "_ocr_up%d_%d.png" % (k, os.getpid()))
+            big = cv2.resize(self.img, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+            cv2.imwrite(fn, big[:, :, ::-1])
+            for r in ocr(fn):
+                out.append(dict(r, x0=r["x0"] / k, x1=r["x1"] / k, y0=r["y0"] / k, y1=r["y1"] / k, rot=0, extra=True))
+        try:
+            os.remove(fn)
+        except OSError:
+            pass
+
+        def overlap(a, b):
+            ix = min(a["x1"], b["x1"]) - max(a["x0"], b["x0"])
+            iy = min(a["y1"], b["y1"]) - max(a["y0"], b["y0"])
+            return max(0.0, ix) * max(0.0, iy)
+
+        keep = []
+        for e in sorted(out, key=lambda r: (round(r["y0"] / 8.0), r["x0"])):
+            if not re.search(r"[A-Za-z0-9\u4e00-\u9fff]", e["text"]):
+                continue          # arrows, dashes ... read as symbols are graphics, not a missed label
+            ae = max(1.0, (e["x1"] - e["x0"]) * (e["y1"] - e["y0"]))
+            if any(overlap(e, b) / ae > 0.30 for b in boxes) or any(overlap(e, b) / ae > 0.30 for b in keep):
+                continue
+            keep.append(e)
+        return keep
+
+    def text_glyphs(self):
+        H, W = self.H, self.W
+        T = np.zeros((H, W), bool)
+        infos = []
+        boxes = []
+        for o in self.ocr:
+            tall = (o["y1"] - o["y0"]) >= 1.5 * (o["x1"] - o["x0"]) and (o["y1"] - o["y0"]) >= 24
+            sub = self._vertical_boxes(o) if tall else []
+            boxes.extend(sub if sub else [dict(o, rot=0)])
+        boxes += self._ocr_extra(boxes)          # text the first pass missed (read again, enlarged)
+        bi = 0
+        while bi < len(boxes):
+            o = boxes[bi]
+            bi += 1
+            bx0, by0, bx1, by1 = o["x0"], o["y0"], o["x1"], o["y1"]
+            wx0, wy0 = int(max(0, np.floor(bx0) - 8)), int(max(0, np.floor(by0) - 8))
+            wx1, wy1 = int(min(W - 1, np.ceil(bx1) + 8)), int(min(H - 1, np.ceil(by1) + 8))
+            if wx1 - wx0 < 3 or wy1 - wy0 < 3:
+                continue
+            R = (slice(wy0, wy1 + 1), slice(wx0, wx1 + 1))
+            sub = self.lab[R]
+            vals, cnt = np.unique(sub, return_counts=True)
+            bg = int(vals[cnt.argmax()])
+            bgc = np.full(3, 255.0, np.float32) if bg < 0 else self.cen[bg]
+            dist = np.sqrt(((self.img[R].astype(np.float32) - bgc) ** 2).sum(axis=2))
+            I = (dist > 70).astype(np.uint8)
+            n, cc, stats, _ = cv2.connectedComponentsWithStats(I, connectivity=8)
+            comps = []
+            for ci in range(1, n):
+                x, y, w, h, a = (int(v) for v in stats[ci])
+                ax, ay = x + wx0, y + wy0
+                inside = ax >= bx0 - 3 and ay >= by0 - 3 and ax + w - 1 <= bx1 + 3 and ay + h - 1 <= by1 + 3
+                if inside and a >= 4 and w >= 2 and h >= 2:
+                    comps.append((ax, ay, w, h, a, ci))
+            comps = [c for c in comps if T[c[1]:c[1] + c[3], c[0]:c[0] + c[2]].sum() < 0.5 * c[4]]   # not taken by an earlier box
+            if o.get("extra"):
+                if sum(c[4] for c in comps) < 40:
+                    continue
+                toks = o["text"].split()
+                if len(toks) > 1:                 # keep the words whose share of the box holds the missed glyphs
+                    xs0 = min(c[0] for c in comps)
+                    xs1 = max(c[0] + c[2] for c in comps)
+                    slot = (bx1 - bx0) / len(toks)
+                    sel = [t for i, t in enumerate(toks) if min(bx0 + (i + 1) * slot, xs1) - max(bx0 + i * slot, xs0) > 0]
+                    if sel:
+                        o = dict(o, text=" ".join(sel))
+            if not o.get("rot") and comps:
+                masks = [cc[y:y + h, x:x + w] == ci for x, y, w, h, a, ci in
+                         [(c[0] - wx0, c[1] - wy0) + c[2:] for c in comps]]
+                kept, groups = _glyph_groups([c[:5] for c in comps], o["text"], masks)
+                if groups is not None:                # widely spaced tokens: one label per token
+                    ng = max(groups) + 1
+                    gx = [(min(c[0] for c, g in zip(kept, groups) if g == k), max(c[0] + c[2] for c, g in zip(kept, groups) if g == k))
+                          for k in range(ng)]
+                    gy = (min(c[1] for c in kept), max(c[1] + c[3] for c in kept))
+                    texts = self._token_texts(gx, gy, o["text"])
+                    for k in range(ng):
+                        boxes.append(dict(o, x0=float(gx[k][0] - 3), x1=float(gx[k][1] + 3), y0=float(gy[0] - 3), y1=float(gy[1] + 3),
+                                          text=texts[k][0], alt=texts[k][1], conf=min(o["conf"], 0.5), split=True))
+                    self.warn.append("label %r split into %d tokens" % (o["text"], ng))
+                    continue
+                if len(kept) != len(comps):
+                    comps = [c for c in comps if c[:5] in kept]
+            keep = np.zeros(n, bool)
+            for c in comps:
+                keep[c[5]] = True
+            m = keep[cc]
+            if not m.any():
+                self.warn.append("OCR label with no glyphs: %r at (%d,%d)" % (o["text"], bx0, by0))
+                continue
+            ys, xs = np.nonzero(m)
+            tight = (float(wx0 + xs.min()), float(wy0 + ys.min()), float(wx0 + xs.max() + 1), float(wy0 + ys.max() + 1))
+            if (tight[3] - tight[1]) < 6 or (tight[2] - tight[0]) < 3:
+                continue                     # not text: dashes / rule fragments the OCR took for a label
+            far = dist[m] >= np.percentile(dist[m], 50)
+            if not far.any():
+                far = np.ones(int(m.sum()), bool)
+            col = self.cen[self.nearest_col(np.median(self.img[R][m][far], axis=0))].copy()
+            T[R] |= m
+            nglyph = sum(1 for c in comps if c[3] >= 6 and c[2] >= 2)     # glyphs: the components of a letter's size
+            infos.append(dict(text=o["text"], conf=o["conf"], bg=bg, bgc=bgc, col=col, ink=int(m.sum()), tight=tight, nglyph=nglyph,
+                              obox=(bx0, by0, bx1, by1), rot=int(o.get("rot", 0)),
+                              rots=[int(r) for r in o.get("rots", [o.get("rot", 0)])], alt=o.get("alt", ""),
+                              extra=bool(o.get("extra"))))
+        return T, infos
+
+    def reread(self, L):
+        """the label re-read by the OCR from its tight box (upscaled x3 and x5): further spellings."""
+        out = []
+        x0, y0, x1, y1 = (int(round(v)) for v in L["tight"])
+        cx0, cy0 = max(0, x0 - 6), max(0, y0 - 6)
+        cx1, cy1 = min(self.W, x1 + 6), min(self.H, y1 + 6)
+        crop = self.img[cy0:cy1, cx0:cx1]
+        if crop.shape[0] < 4 or crop.shape[1] < 4:
+            return out
+        if L.get("rot"):
+            crop = np.rot90(crop, int(L["rot"]))
+        for fx in (3.0, 5.0):
+            big = cv2.resize(crop, None, fx=fx, fy=fx, interpolation=cv2.INTER_CUBIC)
+            tmp = os.path.join(TMPDIR, "_ocr_reread_%d.png" % os.getpid())
+            cv2.imwrite(tmp, cv2.cvtColor(big, cv2.COLOR_RGB2BGR))
+            rows = [r for r in ocr(tmp) if r["text"].strip()]
+            if rows:
+                out.append(max(rows, key=lambda r: r["conf"])["text"].strip())
+        return list(dict.fromkeys(out))
+
+    def _token_texts(self, gx, gy, text):
+        """[(text, alt)] of every token of a split label: the token's neighbourhood re-read by the OCR
+        upscaled (text), and the whole label's OCR text sliced per token (alt) when they differ."""
+        n = len(gx)
+        reread = []
+        for (x0, x1) in gx:
+            cx0, cx1 = int(max(0, x0 - 6)), int(min(self.W, x1 + 7))
+            cy0, cy1 = int(max(0, gy[0] - 6)), int(min(self.H, gy[1] + 7))
+            crop = cv2.resize(self.img[cy0:cy1, cx0:cx1], None, fx=3.0, fy=3.0, interpolation=cv2.INTER_CUBIC)
+            tmp = os.path.join(TMPDIR, "_ocr_tok.png")
+            cv2.imwrite(tmp, cv2.cvtColor(crop, cv2.COLOR_RGB2BGR))
+            rows = [r for r in ocr(tmp) if r["text"].strip()]
+            reread.append(max(rows, key=lambda r: r["conf"])["text"].strip() if rows else "")
+        toks = text.split()
+        if len(toks) == n:
+            sliced = toks
+        else:                                               # slice by width
+            s = text.replace(" ", "")
+            tot = max(1.0, sum(b - a for a, b in gx))
+            pos, acc, sliced = 0, 0.0, []
+            for (a, b) in gx:
+                acc += b - a
+                end = int(round(len(s) * acc / tot))
+                sliced.append(s[pos:end])
+                pos = end
+        out = []
+        for k in range(n):
+            t = reread[k] or sliced[k]
+            out.append((t, "" if sliced[k] == t else sliced[k]))
+        return out
+
+    # ---------------- graphics
+    def decompose(self):
+        """Per colour: straight H/V strokes first (with sub-pixel refinement), dashed lines
+        merged from stroke chains, then the remaining components as shapes / polylines."""
+        H, W = self.H, self.W
+        prims = self.prims
+        for ci in range(len(self.cen)):
+            col = self.cen[ci]
+            M = ((self.lab == ci) & ~self.T)
+            if M.sum() < 6:
+                continue
+            n, cc, stats, _ = cv2.connectedComponentsWithStats(M.astype(np.uint8), connectivity=8)
+            small = stats[:, 4] < 3
+            small[0] = False
+            M = M & ~small[cc]
+            ni, hci, sti, _ = cv2.connectedComponentsWithStats((~M).astype(np.uint8), connectivity=4)
+            hole = (sti[:, 4] == 1)
+            hole[0] = False
+            for k in np.flatnonzero(hole):
+                hy, hx = divmod(int(np.flatnonzero(hci.ravel() == k)[0]), W)
+                if 0 < hx < W - 1 and 0 < hy < H - 1:
+                    M[hy, hx] = True                      # isolated missing pixel inside a stroke
+            cv_pre = cov(self.img, col)
+            head_used = np.zeros((H, W), bool)
+            for hd in find_heads(M, cv_pre):
+                tri, stem = hd["tri"], hd["stem"]
+                M = (M & ~tri) | (tri & stem)
+                head_used |= tri
+                hd["col"] = ci
+                prims.append(hd)
+            for tp in tapered_lines(M, cv_pre):
+                M &= ~tp.pop("mask")
+                tp["col"] = ci
+                prims.append(tp)
+            hg, vg = strokes(M, axis=0), strokes(M, axis=1)
+
+            def tkH(g):
+                return g["y1"] - g["y0"] + 1
+
+            def tkV(g):
+                return g["x1"] - g["x0"] + 1
+
+            cons = np.zeros((H, W), bool)
+            for g in hg:
+                if 2 <= tkH(g) <= 7:
+                    cons[g["y0"]:g["y1"] + 1, g["x0"]:g["x1"] + 1] = True
+            for g in vg:
+                if 2 <= tkV(g) <= 7:
+                    cons[g["y0"]:g["y1"] + 1, g["x0"]:g["x1"] + 1] = True
+            free = M & ~cons
+            hs = [g for g in hg if 2 <= tkH(g) <= 7]
+            vs = [g for g in vg if 2 <= tkV(g) <= 7]
+            for g in hg:
+                L = g["x1"] - g["x0"] + 1
+                if tkH(g) == 1 and L >= 12:
+                    nb = free[max(0, g["y0"] - 1):g["y0"] + 2, g["x0"]:g["x1"] + 1].sum() - free[g["y0"], g["x0"]:g["x1"] + 1].sum()
+                    if nb <= 0.25 * L:
+                        hs.append(g)
+            for g in vg:
+                L = g["y1"] - g["y0"] + 1
+                if tkV(g) == 1 and L >= 12:
+                    nb = free[g["y0"]:g["y1"] + 1, max(0, g["x0"] - 1):g["x0"] + 2].sum() - free[g["y0"]:g["y1"] + 1, g["x0"]].sum()
+                    if nb <= 0.25 * L:
+                        vs.append(g)
+            used = head_used.copy()
+            S = []
+            for g in hs:
+                r = stroke_refine(self.img, col, g)
+                S.append(dict(t="stroke", col=ci, horiz=True, a=r["a"], b=r["b"], c=(r["top"] + r["bot"]) / 2, w=r["bot"] - r["top"]))
+                used[g["y0"]:g["y1"] + 1, g["x0"]:g["x1"] + 1] = True
+            for g in vs:
+                box = used[g["y0"]:g["y1"] + 1, g["x0"]:g["x1"] + 1]
+                if box.mean() > 0.5:
+                    continue
+                r = stroke_refine(self.img, col, g)
+                S.append(dict(t="stroke", col=ci, horiz=False, a=r["top"], b=r["bot"], c=(r["a"] + r["b"]) / 2, w=r["b"] - r["a"]))
+                used[g["y0"]:g["y1"] + 1, g["x0"]:g["x1"] + 1] = True
+            S = self.merge_dashes(S)
+            prims.extend(S)
+            rem = M
+            rem3 = rem & ~used
+            usedD = cv2.dilate(used.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+            cv_ = cov(self.img, col)
+            n, cc, st, cen_ = cv2.connectedComponentsWithStats(rem3.astype(np.uint8), connectivity=8)
+            for k in range(1, n):
+                x, y, w, h, a = st[k]
+                if a < 3:
+                    continue
+                sub = cc[y:y + h, x:x + w] == k
+                if used[y:y + h, x:x + w][sub].mean() >= 0.7:
+                    continue                         # already covered by strokes drawn above
+                x0, y0 = max(0, x - 2), max(0, y - 2)
+                x1, y1 = min(W, x + w + 2), min(H, y + h + 2)
+                comp = (cc[y0:y1, x0:x1] == k).astype(np.uint8)
+                if cv_[y0:y1, x0:x1][comp > 0].mean() < 0.5 and usedD[y0:y1, x0:x1][comp > 0].any():
+                    continue                         # antialias fringe of a stroke
+                lab = next((L for L in self.labels if L["tight"][0] - 3 <= x and x + w <= L["tight"][2] + 3 and L["tight"][1] - 3 <= y and y + h <= L["tight"][3] + 3), None)
+                if lab is not None and w <= 30 and h <= 30:
+                    self.warn.append("small leftover inside label %r at (%d,%d) %dx%d" % (lab["text"], x, y, w, h))
+                    continue
+                thin = max_thickness(comp) <= 8.0
+                sh = classify_shape(comp, x0, y0, self.img, col)
+                simple = sh is not None and sh["kind"] == "poly" and len(sh.get("pts", [])) <= 6 and sh.get("convex")
+                if thin and not simple:
+                    pls = path_polylines(comp.astype(bool), prune_px=max(4.0, max_thickness(comp) * 0.8))
+                    length = sum(p["n"] for p in pls)
+                    if pls and length >= 3:
+                        wid = max(0.8, float(cv_[y0:y1, x0:x1][comp > 0].sum()) / float(length))
+                        for p in pls:
+                            pts = [(px + x0 + 0.5, py + y0 + 0.5) for px, py in p["pts"]]
+                            prims.append(dict(t="line", col=ci, pts=extend_ends(pts, max(0.0, wid / 2 - 0.5)) if not p["closed"] else pts, w=wid, closed=p["closed"]))
+                        continue
+                if sh is None:
+                    self.warn.append("unclassified leftover col%d at (%d,%d) %dx%d area %d" % (ci, x, y, w, h, a))
+                    continue
+                sh["col"] = ci
+                if w <= 7 and h <= 7 and a >= 3:
+                    sh = dict(t="dot", col=ci, c=(x + w / 2.0, y + h / 2.0), r=math.sqrt(a / math.pi) * 0.95)
+                prims.append(sh)
+
+    def merge_dashes(self, S):
+        out, used = [], [False] * len(S)
+        for horiz in (True, False):
+            idx = [i for i, s in enumerate(S) if s["horiz"] == horiz]
+            groups = []
+            for i in idx:
+                s = S[i]
+                for g in groups:
+                    if abs(g[0]["c"] - s["c"]) <= 1.5 and abs(g[0]["w"] - s["w"]) <= 0.8:
+                        g.append(s); break
+                else:
+                    groups.append([s])
+            for g in groups:
+                g.sort(key=lambda s: s["a"])
+                chains, cur = [], []
+                for s in g:
+                    if cur:
+                        gap = s["a"] - cur[-1]["b"]
+                        ref = np.median([cur[j + 1]["a"] - cur[j]["b"] for j in range(len(cur) - 1)]) if len(cur) > 1 else gap
+                        ln = np.median([q["b"] - q["a"] for q in cur])
+                        if abs(gap - ref) <= max(1.5, 0.2 * ref) and abs((s["b"] - s["a"]) - ln) <= 2.0 and gap > 1.0:
+                            cur.append(s); continue
+                    if len(cur) >= 4:
+                        chains.append(cur)
+                    cur = [s]
+                if len(cur) >= 4:
+                    chains.append(cur)
+                for ch in chains:
+                    for s in ch:
+                        used[S.index(s)] = True
+                    out.append(dict(t="dash", col=ch[0]["col"], horiz=horiz, a=ch[0]["a"], b=ch[-1]["b"], c=ch[0]["c"], w=ch[0]["w"],
+                                    on=float(np.median([q["b"] - q["a"] for q in ch])), off=float(np.median([ch[j + 1]["a"] - ch[j]["b"] for j in range(len(ch) - 1)]))))
+        out.extend(s for i, s in enumerate(S) if not used[i])
+        return out
+
+
+if __name__ == "__main__":
+    f = Fig(sys.argv[1])
+    f.decompose()
+    print("size", f.W, f.H, "colours", ["#" + hexc(c) for c in f.cen], [round(100.0 * (f.lab == i).sum() / (f.W * f.H), 3) for i in range(len(f.cen))])
+    for L in f.labels:
+        print("label %-16r conf %.2f tight %s bg %d col #%s ink %d" % (L["text"], L["conf"], tuple(round(v, 1) for v in L["tight"]), L["bg"], hexc(L["col"]), L["ink"]))
+    kinds = {}
+    for p in f.prims:
+        kinds[p.get("t", p.get("kind"))] = kinds.get(p.get("t", p.get("kind")), 0) + 1
+    print("primitives:", kinds)
+    for p in f.prims:
+        k = p.get("t", p.get("kind"))
+        if k == "stroke":
+            print("  stroke col%d %s a=%.1f b=%.1f c=%.1f w=%.2f" % (p["col"], "H" if p["horiz"] else "V", p["a"], p["b"], p["c"], p["w"]))
+        elif k == "dash":
+            print("  dash   col%d %s a=%.1f b=%.1f c=%.1f w=%.2f on=%.2f off=%.2f" % (p["col"], "H" if p["horiz"] else "V", p["a"], p["b"], p["c"], p["w"], p["on"], p["off"]))
+        elif k == "line":
+            print("  line   col%d n=%d w=%.2f closed=%s pts=%s" % (p["col"], len(p["pts"]), p["w"], p["closed"], [(round(x, 1), round(y, 1)) for x, y in p["pts"][:8]]))
+        elif k in ("rect", "rrect", "restring"):
+            print("  %-7s col%d rect=%s %s" % (k, p["col"], tuple(round(v, 2) for v in p["rect"]), ("w=%.2f" % p["width"]) if k == "restring" else ("r=%.1f" % p["r"]) if k == "rrect" else ""))
+        elif k == "poly":
+            print("  poly   col%d n=%d pts=%s" % (p["col"], len(p["pts"]), [(round(x, 1), round(y, 1)) for x, y in p["pts"]]))
+        elif k == "fill":
+            print("  fill   col%d outer n=%d holes=%s" % (p["col"], len(p["outer"]), [len(h) for h in p["holes"]]))
+        elif k == "dot":
+            print("  dot    col%d c=(%.1f,%.1f) r=%.2f" % (p["col"], p["c"][0], p["c"][1], p["r"]))
+        else:
+            print("  ", k, p.get("col"), tuple(round(v, 1) for v in p.get("bbox", ())))
+    for w in f.warn:
+        print("WARN", w)

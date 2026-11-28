@@ -1,0 +1,149 @@
+"""make_compare.py <repo> <out.pdf> <ch>/<name>... : side-by-side "original bitmap vs TikZ" PDF.
+
+The original bitmap is taken from git HEAD (the conversion deletes the PNG it replaces).  Every
+figure gets a page: caption + file, the two versions at the same size, and a zoomed crop of the
+same region around the longest text label, so crispness and text quality can be judged."""
+import json
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # the tools live next to this file
+import tikzbuild as T       # noqa: E402
+
+WORK = "/tmp/svgpilot/fkwork"
+CMP = "/tmp/svgpilot/cmp"
+GIT = ["git"]
+HALF = 236.0          # pt, width of each half (minipage)
+ZOOMH = 200.0         # pt, max height of the zoom crop
+PAGE_HALF = 236.0
+
+
+def plain(s):
+    for _ in range(6):
+        s2 = re.sub(r"\\(?:textcolor|textbf|textit|ensuremath|textrm)\{([^{}]*)\}", r"\1", s)
+        if s2 == s:
+            break
+        s = s2
+    s = re.sub(r"\\allowbreak\{\}", "", s)
+    s = s.replace(r"\%", "%").replace(r"\&", "&").replace(r"\$", "$")
+    s = re.sub(r"\\[a-zA-Z]+\s*", "", s)
+    s = s.replace("{", "").replace("}", "")
+    return " ".join(s.split())
+
+
+def caption_of(repo, ch, name):
+    tex = open(os.path.join(repo, "chapters", ch + ".tex"), encoding="utf-8").read()
+    for m in re.finditer(r"figures/(?:tikz/)?%s/%s\.(?:tex|png)" % (ch, name), tex):
+        tail = tex[m.end():m.end() + 600]
+        c = re.search(r"\\captionof\{figure\}\{(.*)", tail)
+        if c:
+            return plain(c.group(1).split("\n")[0])
+    return ""
+
+
+def header_metrics(repo, ch, name):
+    with open(os.path.join(repo, "figures", "tikz", ch, name + ".tex"), encoding="utf-8") as f:
+        for _ in range(4):
+            line = f.readline()
+            m = re.search(r"IoU ([0-9.]+); 文字 (\d+) 处, 最小 IoU ([0-9.]+); 字体 (.*?)。", line)
+            if m:
+                return m.groups()
+    return ("?", "?", "?", "?")
+
+
+def unit_of_source(repo, ch, name):
+    """TeX pt per source pixel, from the header line of the installed TikZ source"""
+    with open(os.path.join(repo, "figures", "tikz", ch, name + ".tex"), encoding="utf-8") as f:
+        for line in f:
+            m = re.search(r"1 px = ([0-9.]+) pt", line)
+            if m:
+                return float(m.group(1))
+    raise SystemExit("no unit header in figures/tikz/%s/%s.tex" % (ch, name))
+
+
+def main():
+    repo, out = sys.argv[1], sys.argv[2]
+    names = sys.argv[3:]
+    os.makedirs(os.path.join(CMP, "orig"), exist_ok=True)
+    parts = [r"""\documentclass[oneside,a4paper]{ctexbook}
+\usepackage[a4paper,left=40pt,right=40pt,top=45pt,bottom=45pt,headheight=14pt]{geometry}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+\newsavebox{\figboxa}
+\newcommand{\hdr}[2]{{\small\textbf{#1}\hfill {\ttfamily\footnotesize #2}\par}}
+\newcommand{\sub}[1]{{\footnotesize\colorbox{black!8}{#1}\par}}
+\begin{document}
+\section*{原图（PNG 位图）与 TikZ 重绘对照}
+每页一张图：上排两种版本按同一尺寸并排，下排是同一区域按自然尺寸 3 倍放大（取文字最多处）。
+左列是源 PDF 里的内嵌位图，右列是由 convert 流程之外的工具重绘的矢量图（\verb|figures/tikz/<章>/<名>.tex|），
+图内文字是真正的文本。每张图的右上角列出它与源位图逐像素核对的结果。
+\clearpage
+"""]
+    for nm in names:
+        ch, name = nm.split("/")
+        orig = os.path.join(CMP, "orig", "%s__%s.png" % (ch, name))
+        if not os.path.exists(orig):
+            with open(orig, "wb") as f:
+                subprocess.run(GIT + ["-C", repo, "show", "HEAD:figures/%s/%s.png" % (ch, name)], stdout=f, check=True)
+        fig = T.F.Fig(orig, unit_pt=unit_of_source(repo, ch, name))
+        natw, nath = fig.W * fig.unit, fig.H * fig.unit          # pt
+        u = fig.unit
+        # crop region around the longest label
+        lab = max(fig.labels, key=lambda L: len(L["text"])) if fig.labels else None
+        z = 3.0
+        cw = min(fig.W, (HALF - 6.0) / (z * u * 72 / 72.27))
+        chh = min(fig.H, ZOOMH / (z * u * 72 / 72.27))
+        if lab:
+            cx = (lab["tight"][0] + lab["tight"][2]) / 2.0
+            cy = (lab["tight"][1] + lab["tight"][3]) / 2.0
+        else:
+            cx, cy = fig.W / 2.0, fig.H / 2.0
+        x0 = max(0.0, min(fig.W - cw, cx - cw / 2.0))
+        y0 = max(0.0, min(fig.H - chh, cy - chh / 2.0))
+        x1, y1 = x0 + cw, y0 + chh
+        cap = caption_of(repo, ch, name)
+        ink, nl, ml, fams = header_metrics(repo, ch, name)
+        fsrc = os.path.join(repo, "figures/tikz/%s/%s.tex") % (ch, name)
+        scale = (HALF - 6.0) / natw
+        parts.append(r"\hdr{%s}{%s}" % (cap.replace("#", r"\#"), ("figures/tikz/%s/%s.tex" % (ch, name)).replace("_", r"\_")))
+        parts.append(r"\noindent 核对: 图形墨迹 IoU %s; 文字 %s 处, 最小 IoU %s; 字体 %s\par" % (ink, nl, ml, fams))
+        parts.append(r"\vspace{2pt}")
+        parts.append(r"\noindent\begin{minipage}[t]{%.1fpt}\centering\sub{源位图 (PNG, %d×%d px)}\includegraphics[width=%.1fpt]{%s}\end{minipage}\hfill"
+                     % (HALF, fig.W, fig.H, natw * scale, orig))
+        parts.append(r"\begin{minipage}[t]{%.1fpt}\centering\sub{TikZ 重绘 (矢量, 文字为真文本)}\resizebox{%.1fpt}{!}{\input{%s}}\end{minipage}\par" % (HALF, natw * scale, fsrc))
+        parts.append(r"\vspace{10pt}")
+        # zoomed crops (same region, 3x natural size)
+        bw, bh = (x1 - x0) * z * u, (y1 - y0) * z * u
+        # zoomed crops (same region, 3x natural size); the picture box is fixed to the crop so nothing moves
+        bw, bh = (x1 - x0) * z * u, (y1 - y0) * z * u
+        def crop(box, text):
+            return [r"\begin{tikzpicture}[x=1pt,y=1pt]\begin{pgfinterruptboundingbox}\begin{scope}"
+                    r"\clip (0,-%.2fpt) rectangle (%.2fpt,0);" % (bh, bw),
+                    r"\node[anchor=north west,inner sep=0pt,outer sep=0pt] at ({-%.2fpt},{%.2fpt}) {%s};"
+                    % (x0 * z * u, y0 * z * u, text),
+                    r"\end{scope}\end{pgfinterruptboundingbox}\useasboundingbox (0,-%.2fpt) rectangle (%.2fpt,0);\end{tikzpicture}" % (bh, bw)]
+        parts.append(r"\noindent\begin{minipage}[t]{%.1fpt}\centering\sub{源位图局部 3×}" % HALF)
+        parts.append("\n".join(crop(None, r"\includegraphics[width=%.2fpt]{%s}" % (natw * z, orig))) + r"\end{minipage}\hfill")
+        parts.append(r"\begin{minipage}[t]{%.1fpt}\centering\sub{TikZ 局部 3×}" % HALF)
+        parts.append("\n".join(crop(None, r"\resizebox{%.2fpt}{!}{\input{%s}}" % (natw * z, fsrc))) + r"\end{minipage}\par")
+        parts.append(r"\clearpage")
+    parts.append(r"\end{document}" + "\n")
+    doc = os.path.join(CMP, "compare.tex")
+    open(doc, "w", encoding="utf-8").write("\n".join(parts))
+    T.run_xelatex(doc, passes=1)
+    pdf = os.path.join(CMP, "compare.pdf")
+    subprocess.run(["cp", pdf, out], check=True)
+    d = T.pymupdf.open(out)
+    print("written %s: %d pages (expected %d)" % (out, len(d), len(names) + 1))
+
+
+if __name__ == "__main__":
+    main()

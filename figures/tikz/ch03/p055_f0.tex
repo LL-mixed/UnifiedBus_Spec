@@ -1,0 +1,38 @@
+% 图 ch03/p055_f0 的 TikZ 重绘。坐标 = 源位图像素 (x 向右, y 经 -y 向下), 单位见 tikzpicture 选项。
+% 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 5 处, 最小 IoU 0.93; 字体 Arial。
+% TikZ figure redrawn from p055_f0.png (775 x 638 px); coordinates are source pixels, 1 px = 0.16552 pt
+%% text labels are real text; the font families below are system fonts (sans family fallback)
+\ifdefined\figfontHc\else\IfFontExistsTF{Arial}{\newfontfamily\figfontHc[BoldFont={Arial Bold}]{Arial}}{\def\figfontHc{\sffamily}}\fi%
+\begingroup%
+\definecolor{fc0}{HTML}{111111}%
+\definecolor{fc1}{HTML}{333333}%
+\begin{tikzpicture}[x=0.16552pt, y=0.16552pt, baseline={(current bounding box.south)}]
+\path[use as bounding box] (0,0) rectangle (775,-638);
+\fill[fc0] (609.00,-121.37) -- (595.92,-147.44) -- (622.06,-147.44) -- cycle;
+\fill[fc0] (165.00,-223.64) -- (178.04,-197.58) -- (151.94,-197.58) -- cycle;
+\fill[fc0] (609.00,-430.37) -- (595.92,-456.44) -- (622.06,-456.44) -- cycle;
+\fill[fc0] (165.00,-533.64) -- (178.04,-507.58) -- (151.94,-507.58) -- cycle;
+\draw[fc0,line width=0.828pt] (165.50,-121.47) -- (165.50,-224.00);
+\draw[fc0,line width=0.828pt] (165.50,-430.00) -- (165.50,-533.43);
+\draw[fc0,line width=0.763pt] (608.98,-39.00) -- (608.98,-52.00);
+\draw[fc0,line width=0.828pt] (609.50,-122.57) -- (609.50,-225.00);
+\draw[fc0,line width=0.828pt] (609.50,-431.00) -- (609.50,-534.53);
+\draw[fc1,line width=0.331pt] (3.00,-224.00) -- (164.00,-224.00);
+\draw[fc1,line width=0.331pt] (613.00,-224.00) -- (773.00,-224.00);
+\draw[fc1,line width=0.497pt] (167.00,-224.50) -- (606.00,-224.50);
+\draw[fc1,line width=0.499pt] (2.00,-430.51) -- (774.00,-430.51);
+\draw[fc1,line width=0.331pt] (2.00,-431.00) -- (163.00,-431.00);
+\draw[fc1,line width=0.331pt] (610.00,-431.00) -- (774.00,-431.00);
+\draw[fc1,line width=0.497pt] (3.50,-223.00) -- (3.50,-432.00);
+\draw[fc1,line width=0.497pt] (772.50,-223.00) -- (772.50,-432.00);
+\draw[fc1,line width=0.132pt,line cap=butt,line join=round] (5.50,-225.50) -- (166.50,-225.50);
+\draw[fc1,line width=0.132pt,line cap=butt,line join=round] (5.50,-225.50) -- (166.50,-225.50);
+\draw[fc1,line width=0.132pt,line cap=butt,line join=round] (606.50,-225.50) -- (770.50,-225.50);
+\draw[fc1,line width=0.132pt,line cap=butt,line join=round] (606.50,-225.50) -- (770.50,-225.50);
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.31}{9.97}\selectfont] at (166.35,-56.65) {Pn};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.08}{9.70}\selectfont] at (163.63,-578.72) {Tn};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\bfseries\fontsize{10.90}{13.08}\selectfont] at (387.99,-331.30) {Precoding};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.23}{9.88}\selectfont] at (605.15,-56.63) {P'n};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.12}{9.75}\selectfont] at (609.62,-578.62) {Rn};
+\end{tikzpicture}%
+\endgroup
