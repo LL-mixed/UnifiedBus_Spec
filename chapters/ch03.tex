@@ -93,12 +93,7 @@ UB 物理层支持的电气特征如下：
 
 PCS 使用 RS（Reed-\allowbreak{}Solomon）码字进行编码。RS 码字工作在有限域空间。编码器对接收到的 K个 FEC 消息符号进行编码，生成 N-K 个校验符号，组成 N 个 RS FEC 符号，得到 RS(\allowbreak{}N,\allowbreak{}K,\allowbreak{}T)的 RS FEC码字\textcolor{ubc0}{，其中 T 是该码字能够纠正的最大错误符号数目}。
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=42pt]{figures/ch03/p025_f1.pdf}
-\end{center}
-
-RS FEC 编码器工作在有限域，其中 m 为每个 RS FEC 符号中含有的比特数。
+RS FEC 编码器工作在有限域 $\mathrm{GF}(2^{m})$，其中 m 为每个 RS FEC 符号中含有的比特数。
 
 \paragraph{FEC 模式}
 
@@ -133,42 +128,65 @@ RS FEC 编码器工作在有限域，其中 m 为每个 RS FEC 符号中含有�
 
 \paragraph{RS FEC 编码}
 
-RS\textcolor{ubc0}{(128,\allowbreak{}120)} FEC 码字的生成多项式 g ( x ) 如下所示：
+RS\textcolor{ubc0}{(128,\allowbreak{}120)} FEC 码字的生成多项式 $g(x)$ 如下所示：
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=278pt]{figures/ch03/p026_f0.pdf}
-\end{center}
+\begin{equation*}
+g(x) = \prod_{j=0}^{2T-1} (x - \alpha^{j}) = g_{2T}x^{2T} + g_{2T-1}x^{2T-1} + \cdots + g_{1}x + g_{0}
+\end{equation*}
 
 \textcolor{ubc0}{对于 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)及 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)，上式中 T 均取值为 4，即编码时 RS(\allowbreak{}128,\allowbreak{}120, T=2)模式}\textcolor{ubc0}{下的 8 个校验符号与 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)模式下的 8 个校验符号的生成方法和数值相同。}
 
 \textcolor{ubc0}{RS(\allowbreak{}256,\allowbreak{}240) FEC 码字是扩展码字，它是在 RS(\allowbreak{}255,\allowbreak{}240) FEC 码字的基础上增加一个全局校验符号}\textcolor{ubc0}{得到。}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=351pt]{figures/ch03/p026_f1.pdf}
-\end{center}
+\textcolor{ubc0}{RS(\allowbreak{}255,\allowbreak{}240)\allowbreak{}FEC 码字的生成多项式如下所示：}
 
-其中，\ensuremath{\cdot}为 GF 2\ensuremath{^{m}} 的本原多项式的根。对于 GF 2\ensuremath{^{8}} 有限域，其本原多项式为\ensuremath{\cdot}=x\ensuremath{^{8}} +x\ensuremath{^{4}} +x\ensuremath{^{3}} +x\ensuremath{^{2}} +1\textcolor{ubc0}{。：}
+\begin{equation*}
+\color{ubc0}
+g(x) = \prod_{j=1}^{15} (x - \alpha^{j}) = g_{15}x^{15} + g_{14}x^{14} + \cdots + g_{1}x + g_{0}
+\end{equation*}
 
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p026_f2.pdf}
-\end{center}
+其中，$\alpha$为 $\mathrm{GF}(2^{m})$ 的本原多项式的根。对于 $\mathrm{GF}(2^{8})$ 有限域，其本原多项式为$\alpha = x^{8} + x^{4} + x^{3} + x^{2} + 1$\textcolor{ubc0}{。：}
+
+\begin{equation*}
+\color{ubc0}
+q(x) = x^{8} + x^{4} + x^{3} + x^{2} + 1
+\end{equation*}
+
+RS FEC 的消息多项式用 $m(x)$ 表示，其表达式如下：
+
+\begin{equation*}
+m(x) = m_{K-1}x^{N-1} + m_{K-2}x^{N-2} + \cdots + m_{1}x^{2TN-K+1} + m_{0}x^{2TN-K}
+\end{equation*}
+
+其中第 i 个消息符号$m_{i} = m_{i,7}\alpha^{7} + m_{i,6}\alpha^{6} + \cdots + m_{i,1}\alpha + m_{i,0}$，消息符号输入到 RS FEC 编码的顺序为$m_{K-1}, m_{K-2}, \ldots, m_{1}, m_{0}$。
+
+RS FEC 校验多项式 $p(x)$ 的表达式如下，系数由$p_{2TN-K-1}, p_{2TN-K-2}, \ldots, p_{0}$组成：
+
+\begin{equation*}
+p(x) = p_{2TN-K-1}x^{2TN-K-1} + p_{2TN-K-2}x^{2TN-K-2} + \cdots + p_{1}x + p_{0}
+\end{equation*}
+
+校验多项式由消息多项式$m(x)$\textcolor{ubc0}{乘以}\textcolor{ubc0}{$x^{N-K}$后}除以生成多项式$g(x)$取余得到\textcolor{ubc0}{。：}
+
+\begin{equation*}
+\color{ubc0}
+p(x) = (m(x) \cdot x^{N-K}) \bmod g(x)
+\end{equation*}
+
+\textcolor{ubc0}{RS(\allowbreak{}256,\allowbreak{}240)码字的全局校验符号记作 p\ensuremath{_{+}}，其获得方式为：}
+
+\begin{equation*}
+\color{ubc0}
+p_{+} = \sum_{i=0}^{239} m_{i} + \sum_{i=0}^{14} p_{i}
+\end{equation*}
+
+\textcolor{ubc0}{上式中的加法为有限域}\textcolor{ubc0}{ $\mathrm{GF}(2^{m})$上的加法。}
+
+RS FEC 编码器电路如下图所示\textcolor{ubc0}{，图中的加法和乘法均为有限域}\textcolor{ubc0}{ $\mathrm{GF}(2^{m})$上的加法和乘法}:
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/ch03/p027_f0.pdf}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p027_f1.pdf}
-\end{center}
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch03/p027_f2.pdf}
 \captionof{figure}{图3-4 RS FEC 编码电路}
 \end{center}
 
@@ -416,18 +434,13 @@ eBCH-\allowbreak{}16 编码具有检错和纠错能力，每个 eBCH-\allowbreak
 \item 纠错能力，可纠正任意3 比特随机错误及部分4 比特随机错误。
 \end{itemize}
 
-每个 eBCH-\allowbreak{}16 码字由 BCH(\allowbreak{}15,\allowbreak{}5)和 1 比特偶校验构成，其中 BCH(\allowbreak{}15,\allowbreak{}5)的净荷部分为 5 比特，码长
+每个 eBCH-\allowbreak{}16 码字由 BCH(\allowbreak{}15,\allowbreak{}5)和 1 比特偶校验构成，其中 BCH(\allowbreak{}15,\allowbreak{}5)的净荷部分为 5 比特，码长15 比特，eBCH 编码的生成多项式表示为 $g_{BCH(15,5)}(x) = x^{10} + x^{8} + x^{5} + x^{4} + x^{2} + x + 1$。
+
+每个 eBCH-\allowbreak{}16 码字包含 16 比特，分为 Byte\_A 和 Byte\_B，其格式如下图所示。
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=172pt]{figures/ch03/p034_f0.pdf}
-\end{center}
-
-15 比特，eBCH 编码的生成多项式表示为\ensuremath{_{BCH}} (\ensuremath{_{15,5}}每个 eBCH-\allowbreak{}16 码字包含 16 比特，分为 Byte\_A 和 Byte\_B，其格式如下图所示。
-
-\begin{center}
-\vspace{2pt}
-\includegraphics[width=318pt]{figures/ch03/p034_f1.png}
+\includegraphics[width=318pt]{figures/ch03/p034_f0.png}
 \captionof{figure}{图3-7 eBCH-\allowbreak{}16 码字格式}
 \end{center}
 

@@ -62,8 +62,12 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
   以位图存储的图才以 PNG 嵌入。
 - **标记色**：原 PDF 中的彩色修订标记（青色系）保留为
   `\textcolor{ubcN}{...}`，颜色定义见 `front/colors.tex`。
-- **公式**：源文档中的数学符号行以矢量片段形式嵌入（保证与原文一致）；
-  文本层干净的内联数学、伪代码等已转为正文/`verbatim`。
+- **公式**：源文档第 3 章（RS FEC / eBCH 编码）的排版公式由 `convert_ub.py`
+  从字形与基线位置还原为真正的 LaTeX 数学（`amsmath`）：独立公式排为
+  `equation*`，行内公式排为 `$...$`，可搜索、可复制、缩放不失真；
+  修订过的公式与正文一样保持标记色。数学字体为 TeX 默认字体（Latin Modern /
+  Computer Modern），与原 PDF 的 Cambria Math 外观略有不同。
+- **伪代码**：文本层干净的伪代码转为 `verbatim`。
 
 ## 章节与页码对照（源 PDF 1-based 页码）
 

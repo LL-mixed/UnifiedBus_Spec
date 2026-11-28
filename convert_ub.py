@@ -4,13 +4,13 @@
 
 Usage: python3 convert_ub.py [ch01 ch02 ... appA ... front]
 """
-import pymupdf, re, os, sys, json
+import pymupdf, re, os, sys, json, collections
 
 SRC = "/Volumes/repos/docs/UB-Base-Specification-2.1.0-zh-marked.pdf"
 OUT = "/Volumes/repos/docs/ub_spec2.1"
 FIGDIR = os.path.join(OUT, "figures")
 
-PUA = {0xF028: "(", 0xF029: ")", 0xF02B: "+", 0xF03D: "=", 0xF061: "\u00b7"}
+PUA = {0xF028: "(", 0xF029: ")", 0xF02B: "+", 0xF03D: "=", 0xF061: "\u03b1"}
 BUL0, BUL1 = "\uf06c", "\uf0a7"
 
 CH = [
@@ -79,7 +79,14 @@ def _esc_basic(t):
         t = t.replace(a, b)
     return t
 
+_RAW_RE = re.compile("\x01(.*?)\x01")
+
 def esc(t):
+    # \x01...\x01 wraps TeX that is built elsewhere (inline math): keep it
+    # verbatim instead of escaping it
+    parts = _RAW_RE.split(t)
+    if len(parts) > 1:
+        return "".join(p if k % 2 else esc(p) for k, p in enumerate(parts))
     # ^{...}/_{...} groups are produced by script_flat(): keep them as real
     # superscripts/subscripts instead of escaping ^ and _
     parts = _SCRIPT_RE.split(t)
@@ -185,6 +192,10 @@ def color_macro(c):
         COLOR_DEFS[c] = ("ubc%d" % len(COLOR_DEFS), r, g, b)
     return "\\textcolor{%s}{" % COLOR_DEFS[c][0]
 
+def color_name(c):
+    color_macro(c)
+    return COLOR_DEFS[c][0]
+
 def color_preamble():
     return "\n".join("\\definecolor{%s}{rgb}{%.3f,%.3f,%.3f}" % (n, r / 255.0, g / 255.0, b / 255.0)
                      for n, r, g, b in [tuple(v) for v in COLOR_DEFS.values()])
@@ -205,26 +216,81 @@ def tex_runs(runs):
     return "".join(out)
 
 # --------------------------------------------------------------- extraction
+def _join_spans(spans):
+    t = ""
+    prev = None
+    for s in spans:
+        if not s["text"]:
+            continue
+        if prev is not None:
+            g = s["x0"] - prev["x1"]
+            pb = prev["text"][-1] if prev["text"] else ""
+            if (g > 0.5 and pb and pb != " "
+                    and (not is_cjk(pb) or not is_cjk(s["text"][0]))):
+                t += " "
+        t += s["text"]
+        prev = s
+    return t.strip()
+
+def _finish_line(L):
+    L["spans"].sort(key=lambda s: (s["x0"], s["y0"]))
+    L["text"] = _join_spans(L["spans"])
+    L["bold"] = any(s["bold"] for s in L["spans"])
+    L["size"] = max(s["size"] for s in L["spans"])
+    return L
+
+def _eff_size(s):
+    # PyMuPDF reports Symbol spans 1.27x their font size (font metrics)
+    return s["size"] * (0.785 if _font_base(s["font"]) == "SymbolMT" else 1.0)
+
+def _math_font_span(s):
+    return _font_base(s["font"]).startswith(MATH_FONTS)
+
 def page_visual_lines(page):
-    raw = []
     d = page.get_text("dict")
+    units = []
+    has_math = False
+    real_math = page_has_math(page)
     for b in d["blocks"]:
         if b["type"] != 0:
             continue
         for ln in b["lines"]:
             spans = []
             for s in ln["spans"]:
-                spans.append(dict(text=pua_map(s["text"]), color=s["color"],
-                                  size=s["size"], bold=bool(s["flags"] & 16),
-                                  font=s["font"], x0=s["bbox"][0], y0=s["bbox"][1],
-                                  x1=s["bbox"][2], y1=s["bbox"][3]))
-            if not spans:
-                continue
-            raw.append(dict(x0=min(s["x0"] for s in spans),
-                            y0=min(s["y0"] for s in spans),
-                            x1=max(s["x1"] for s in spans),
-                            y1=max(s["y1"] for s in spans),
-                            spans=spans))
+                sp = dict(text=pua_map(s["text"]), color=s["color"],
+                          size=s["size"], bold=bool(s["flags"] & 16),
+                          font=s["font"], x0=s["bbox"][0], y0=s["bbox"][1],
+                          x1=s["bbox"][2], y1=s["bbox"][3],
+                          oy=s["origin"][1])
+                spans.append(sp)
+            if real_math and any(_math_span(s) for s in spans):
+                # the embedded math subsets report glyph boxes up to 4x
+                # the font size (40pt tall for a 10pt letter): box their
+                # glyphs from the baseline instead
+                has_math = True
+                for sp in spans:
+                    if _math_font_span(sp):
+                        sp["math"] = _math_span(sp)
+                        sp["y0"] = sp["oy"] - sp["size"]
+                        sp["y1"] = sp["oy"] + 0.3 * sp["size"]
+            if spans:
+                units.append(spans)
+
+    def box(spans):
+        return dict(x0=min(s["x0"] for s in spans),
+                    y0=min(s["y0"] for s in spans),
+                    x1=max(s["x1"] for s in spans),
+                    y1=max(s["y1"] for s in spans),
+                    spans=spans)
+
+    if has_math:
+        gl = page_math_glyphs(page)
+        lines = []
+        for L in math_page_rows(units):
+            _mathify(_finish_line(L), gl)
+            lines.append(L)
+        return lines
+    raw = [box(spans) for spans in units]
     raw.sort(key=lambda L: (L["y0"], L["x0"]))
     vis = []
     band_y0 = None
@@ -239,27 +305,7 @@ def page_visual_lines(page):
         else:
             vis.append(L)
             band_y0 = L["y0"]
-    def join_spans(spans):
-        t = ""
-        prev = None
-        for s in spans:
-            if not s["text"]:
-                continue
-            if prev is not None:
-                g = s["x0"] - prev["x1"]
-                pb = prev["text"][-1] if prev["text"] else ""
-                if (g > 0.5 and pb and pb != " "
-                        and (not is_cjk(pb) or not is_cjk(s["text"][0]))):
-                    t += " "
-            t += s["text"]
-            prev = s
-        return t.strip()
-    for L in vis:
-        L["spans"].sort(key=lambda s: (s["x0"], s["y0"]))
-        L["text"] = join_spans(L["spans"])
-        L["bold"] = any(s["bold"] for s in L["spans"])
-        L["size"] = max(s["size"] for s in L["spans"])
-    return vis
+    return [_finish_line(L) for L in vis]
 
 def page_chars(page):
     chars = []
@@ -423,6 +469,8 @@ def _code_line(L, prev=None):
     keyword lines with a leading dash bullet (``- if LaneNum=1:``); line
     pitch up to 21pt covers the 20pt-lead pseudocode blocks.
     """
+    if L.get("mdisp") or L.get("mcont"):
+        return False                # typeset formula, never a code line
     t = L["text"].strip()
     if not t or len(t) > 60:
         return False
@@ -458,6 +506,9 @@ def _script_spans(L):
         elif small and _sb(s)[1] > b_y0 + 1.2:
             t = "_{%s}" % t.strip()
         out.append(dict(s, text=t))
+    return out                 # aligned with L["spans"] (index-wise)
+
+def _drop_gap_spans(out):
     # drop whitespace-only spans directly followed by a script span
     # ("x 8" -> "x^{8}" instead of "x ^{8}")
     return [s for k, s in enumerate(out)
@@ -465,11 +516,10 @@ def _script_spans(L):
             or k + 1 >= len(out)
             or out[k + 1]["text"][:2] not in ("^{", "_{")]
 
-def line_runs(L):
-    runs = []
-    prev = None
-    sp2 = _script_spans(L)
-    for s in sp2 if sp2 is not None else L["spans"]:
+def _runs_from(spans, runs, prev, plain=None):
+    # append text spans to `runs` ((text, color, bold) with the same merge
+    # rules as before); returns the last span used (gap reference)
+    for s in spans:
         if not s["text"]:
             continue
         gap = ""
@@ -480,11 +530,22 @@ def line_runs(L):
                     and s["text"][:2] not in ("^{", "_{")
                     and (not is_cjk(pb) or not is_cjk(s["text"][0]))):
                 gap = " "
+        if plain is not None:
+            plain.append(gap + s["text"])
         if runs and runs[-1][1] == s["color"] and runs[-1][2] == s["bold"]:
             runs[-1] = (runs[-1][0] + gap + s["text"], s["color"], s["bold"])
         else:
             runs.append((s["text"], s["color"], s["bold"]))
         prev = s
+    return prev
+
+def line_runs(L):
+    if L.get("mruns") is not None:
+        return L["mruns"]          # line with typeset math: mixed text/math
+    sp2 = _script_spans(L)
+    runs = []
+    _runs_from(_drop_gap_spans(sp2) if sp2 is not None else L["spans"],
+               runs, None)
     return runs
 
 def render_line(L):
@@ -637,10 +698,568 @@ def _ink_clean(page, L, pad=4):
         ink[y0:y1, x0:x1] = False
     return ink.sum() <= 0.005 * ink.size
 
+# ---------------------------------------------------------- typeset formulas
+# Formulas typeset with Word's equation editor (Cambria Math, with Symbol
+# and Times italic for simple inline math) become real TeX math.  The
+# embedded font subsets are Identity-H fonts without a cmap, so a math
+# italic letter reaches the text layer as U+FFFD or a lone surrogate: it
+# is identified by its glyph id instead.  Roles follow the baselines:
+# glyphs on the formula's baseline are its atoms, smaller glyphs above or
+# below are scripts of the atom to their left, and scripts far from the
+# baseline over a product/sum sign are its limits.
+MATH_FONTS = ("CambriaMath", "SymbolMT", "TimesNewRomanPS-ItalicMT")
+MATH_ROMAN = "TimesNewRomanPSMT"     # upright Times touching a formula
+_CAM_GID = {9: "F", 10: "G", 481: ",", 484: ".", 1710: "\u22ef",
+            2009: "\u03b1", 3397: "+", 3398: "\u2212", 3404: "=",
+            3533: "\u2211", 3537: "\u220f", 4666: "(", 4667: ")"}
+# Cambria Math files its mathematical italic letters in alphabet order,
+# A-Z at 1827-1852 and a-z at 1853-1878 (K/N/T and g/i/m/o/p/x verified
+# against their use in the formulas and against the rendered glyphs)
+for _k in range(26):
+    _CAM_GID[1827 + _k] = chr(65 + _k)
+    _CAM_GID[1853 + _k] = chr(97 + _k)
+_CAM_GID.update({882 + k: str(k) for k in range(10)})
+_PAREN_FONT = "(paren)"               # pseudo-font of drawn brackets
+_SYM_GID = {11: "(", 12: ")", 14: "+", 32: "=", 68: "\u03b1"}
+_TEXCH = {                            # glyph -> (TeX, plain text)
+    "\u2212": ("-", "\u2212"), "\u03b1": ("\\alpha", "\u03b1"),
+    "\u220f": ("\\prod", "\u220f"), "\u2211": ("\\sum", "\u2211"),
+    "\u22ef": ("\\cdots", "\u22ef")}
+_WORDS = (("GF", "\\mathrm{GF}"), ("mod", "\\bmod"))
+_SPACED = ("+", "-", "=", "\\cdot", "\\bmod", "\\prod", "\\sum",
+           "\\ldots", "\\cdots")
+_CJK_PUNCT = "。，；：、（）"
+_CJK_CLOSE = "，。；：、！？）》」』】”’"   # never preceded by a space
+
+def _font_base(name):
+    return name.split("+", 1)[-1]
+
+def _math_span(s):
+    # span set in a formula font; a lone centered-dots glyph in running
+    # text is ordinary punctuation
+    if not _font_base(s["font"]).startswith(MATH_FONTS):
+        return False
+    t = s["text"].strip()
+    return bool(t) and t != "\u22ef"
+
+_MG_CACHE = {}
+
+def page_has_math(page):
+    """the page carries typeset formula glyphs (math-italic letters,
+    operators, Symbol brackets) rather than only plain words set in Cambria
+    Math or a lone centered-dots glyph"""
+    for g in page_math_glyphs(page):
+        f = g["font"]
+        if (f.startswith("CambriaMath") and g["gid"] >= 1800) \
+                or f == "SymbolMT" or f == "TimesNewRomanPS-ItalicMT":
+            return True
+    return False
+
+def _glyph_char(base, gid, u):
+    if base.startswith("CambriaMath") and gid in _CAM_GID:
+        return _CAM_GID[gid]
+    if base == "SymbolMT" and gid in _SYM_GID:
+        return _SYM_GID[gid]
+    if u is None or u < 32 or 0xD800 <= u <= 0xDFFF or u == 0xFFFD \
+            or 0xE000 <= u <= 0xF8FF:
+        return None
+    return chr(u)
+
+def page_math_glyphs(page):
+    """glyphs of the formula fonts on a page, in drawing order"""
+    key = (id(page.parent), page.number)
+    if key not in _MG_CACHE:
+        gl = []
+        for s in page.get_texttrace():
+            base = _font_base(s["font"])
+            if not (base.startswith(MATH_FONTS) or base == MATH_ROMAN):
+                continue
+            for u, gid, org, bb in s["chars"]:
+                gl.append(dict(font=base, size=s["size"], ox=org[0],
+                               oy=org[1], bx0=bb[0], bx1=bb[2], gid=gid,
+                               ch=_glyph_char(base, gid, u)))
+        gl.extend(_paren_glyphs(page))
+        _MG_CACHE[key] = gl
+    return _MG_CACHE[key]
+
+def _paren_glyphs(page):
+    """brackets drawn as filled pen paths instead of glyphs (the revised
+    pages of the source carry hand-drawn brackets around m(x), g(x), ...)"""
+    out = []
+    for d in page.get_drawings():
+        r = d["rect"]
+        if d["type"] != "f" or not (4.5 <= r.height <= 14.0
+                                    and 2.5 <= r.width <= 4.5):
+            continue
+        pts = [q for it in d["items"] for q in it[1:]]
+        if len(pts) < 20:
+            continue
+        band = [(q.x, (q.y - r.y0) / r.height) for q in pts]
+        top = [x for x, f in band if f < 1 / 3]
+        mid = [x for x, f in band if 1 / 3 <= f <= 2 / 3]
+        bot = [x for x, f in band if f > 2 / 3]
+        if not (top and mid and bot):
+            continue
+        mt, mm, mb = (sum(v) / len(v) for v in (top, mid, bot))
+        if abs(mt - mb) > 0.6 or not 0.7 <= abs(mm - mt) <= 2.5:
+            continue
+        size = r.height / 0.933
+        out.append(dict(font=_PAREN_FONT, size=size, ox=r.x0,
+                        oy=r.y1 - 0.18 * size, bx0=r.x0, bx1=r.x1,
+                        ch="(" if mm < mt else ")"))
+    return out
+
+def _parens_near(gl, x0, x1, oy):
+    """drawn brackets lying in a formula's x-range on its baseline"""
+    return [g for g in gl if g["font"] == _PAREN_FONT
+            and x0 - 8 <= g["ox"] <= x1 + 8 and abs(g["oy"] - oy) <= 6]
+
+def _line_glyphs(L, gl):
+    """formula glyphs printed by the math/Times spans of line L"""
+    spans = [s for s in L["spans"]
+             if _math_font_span(s)
+             or _font_base(s["font"]) == MATH_ROMAN]
+    if not spans:
+        return []
+    x0 = min(s["x0"] for s in spans) - 1.5
+    x1 = max(s["x1"] for s in spans) + 1.5
+    out = [g for g in gl if x0 <= g["ox"] <= x1
+           and any(_same_font_span(g, s) for s in spans)]
+    if out:
+        oys = collections.Counter(round(g["oy"], 1) for g in out
+                                  if g["font"] != _PAREN_FONT)
+        oy = max(oys.items(), key=lambda kv: (kv[1], kv[0]))[0]
+        out.extend(_parens_near(gl, x0, x1, oy))
+    return out
+
+def _same_font_span(g, s):
+    """glyph g is printed by span s (same font and baseline, inside it)"""
+    return (_font_base(s["font"]) == g["font"]
+            and abs(s["oy"] - g["oy"]) <= 2.0
+            and s["x0"] - 1.5 <= g["ox"] <= s["x1"] + 1.5)
+
+def _seq(gs):
+    """TeX and plain text of glyphs sharing one role"""
+    t = p = ""
+    for g in sorted(gs, key=lambda g: g["ox"]):
+        if g["ch"].strip():
+            a, b = _TEXCH.get(g["ch"], (g["ch"], g["ch"]))
+            t += a
+            p += b
+    return t, p
+
+def _tok(t):
+    m = re.match(r"\\[A-Za-z]+|.", t)
+    return m.group(0) if m else t
+
+def _touch(a, b):
+    """letters of one word: no visible gap between them"""
+    return b["g"][0]["bx0"] - a["g"][-1]["bx1"] < 1.5
+
+def math_tex(glyphs):
+    """(TeX, plain text) of a formula given its glyphs, or None when a
+    glyph cannot be identified"""
+    if not glyphs or any(g["ch"] is None for g in glyphs):
+        return None
+    gs = sorted((g for g in glyphs if g["ch"].strip()),
+                key=lambda g: (g["ox"], g["oy"]))
+    if not gs:
+        return None
+    mx = max(g["size"] for g in gs)
+    n = collections.Counter(round(g["oy"], 1) for g in gs
+                            if g["size"] >= 0.9 * mx)
+    oy0 = max(n.items(), key=lambda kv: (kv[1], kv[0]))[0]
+    near = [g["oy"] for g in gs if abs(g["oy"] - oy0) <= 1.5]
+    base_oy = sum(near) / len(near)
+    def is_script(g):
+        # sub/superscripts of the math fonts sit only 2pt off the baseline,
+        # while Symbol brackets hang 1.7pt below it; drawn brackets are
+        # hand-placed and always belong to the baseline
+        if g["font"] == _PAREN_FONT:
+            return False
+        d = abs(g["oy"] - base_oy)
+        return d > 1.85 or (d > 1.2 and g["size"] < 0.85 * mx)
+    base = [g for g in gs if not is_script(g)]
+    scr = [g for g in gs if is_script(g)]
+    if not base:
+        return None
+    atoms = []                         # a glyph, or a run of digits
+    for g in base:
+        if g["ch"].isdigit() and atoms and atoms[-1]["ch"].isdigit():
+            atoms[-1]["g"].append(g)
+            atoms[-1]["ch"] += g["ch"]
+        else:
+            atoms.append(dict(g=[g], ch=g["ch"]))
+    lim = {}                           # limits over/under a big operator
+    for a in atoms:
+        op = a["g"][0]
+        if op["ch"] in "\u220f\u2211":
+            for s in scr:
+                if abs(s["oy"] - base_oy) >= 0.6 * mx and \
+                        op["bx0"] - 3 <= (s["bx0"] + s["bx1"]) / 2 <= op["bx1"] + 3:
+                    lim.setdefault(id(a), []).append(s)
+    used = {id(s) for v in lim.values() for s in v}
+    asc = {}                           # scripts of the atom on their left
+    for s in scr:
+        if id(s) in used:
+            continue
+        idx = None
+        for k, a in enumerate(atoms):
+            if a["g"][0]["ox"] <= s["ox"] + 0.5:
+                idx = k
+            else:
+                break
+        asc.setdefault(idx, {}).setdefault(
+            "sup" if s["oy"] < base_oy else "sub", []).append(s)
+    items = []
+    k = 0
+    while k < len(atoms):
+        a = atoms[k]
+        hit = None
+        for word, tex in _WORDS:       # upright "GF", the operator "mod"
+            w = atoms[k:k + len(word)]
+            if len(w) == len(word) and "".join(x["ch"] for x in w) == word \
+                    and not any(asc.get(k + q) for q in range(len(word))) \
+                    and all(_touch(w[q], w[q + 1]) for q in range(len(w) - 1)):
+                hit = (w, tex, word)
+        if hit:
+            items.append(dict(atoms=hit[0], tex=hit[1], plain=hit[2],
+                              i0=k, i1=k + len(hit[0])))
+            k += len(hit[0])
+            continue
+        if a["ch"] in ".\u22ef":       # dots: one item
+            j = k + 1
+            while j < len(atoms) and atoms[j]["ch"] in ".\u22ef" \
+                    and not asc.get(j):
+                j += 1
+            items.append(dict(atoms=atoms[k:j], tex=None, plain=None,
+                              i0=k, i1=j))
+            k = j
+            continue
+        items.append(dict(atoms=[a], tex=None, plain=None, i0=k, i1=k + 1))
+        k += 1
+    pairs = []
+    for it in items:
+        subs = [s for q in range(it["i0"], it["i1"])
+                for s in asc.get(q, {}).get("sub", [])]
+        sups = [s for q in range(it["i0"], it["i1"])
+                for s in asc.get(q, {}).get("sup", [])]
+        if it["tex"] is not None:
+            t, p = it["tex"], it["plain"]
+        else:
+            chs = "".join(a["ch"] for a in it["atoms"])
+            if set(chs) <= set(".\u22ef"):
+                # one baseline dot is \cdot, runs of dots an ellipsis
+                # (centred between operators, on the baseline in lists)
+                if len(it["atoms"]) == 1 and chs == ".":
+                    t, p = "\\cdot", "\u00b7"
+                else:
+                    prev_tok = _tok(pairs[-1][0]) if pairs else None
+                    t = "\\cdots" if prev_tok in _SPACED else "\\ldots"
+                    p = "\u22ef"
+            else:
+                t = p = ""
+                for a in it["atoms"]:
+                    x, y = _TEXCH.get(a["ch"], (a["ch"], a["ch"]))
+                    t += x
+                    p += y
+        lm = lim.get(id(it["atoms"][0]))
+        if lm:
+            lo = [s for s in lm if s["oy"] > base_oy]
+            hi = [s for s in lm if s["oy"] <= base_oy]
+            if lo:
+                t += "_{%s}" % _seq(lo)[0]
+                p += "_{%s}" % _seq(lo)[1]
+            if hi:
+                t += "^{%s}" % _seq(hi)[0]
+                p += "^{%s}" % _seq(hi)[1]
+        if subs:
+            t += "_{%s}" % _seq(subs)[0]
+            p += "_{%s}" % _seq(subs)[1]
+        if sups:
+            t += "^{%s}" % _seq(sups)[0]
+            p += "^{%s}" % _seq(sups)[1]
+        pairs.append((t, p))
+    pre = asc.get(None)                # scripts before the first atom
+    if pre:
+        t = p = "{}"
+        if pre.get("sub"):
+            t += "_{%s}" % _seq(pre["sub"])[0]
+            p += "_{%s}" % _seq(pre["sub"])[1]
+        if pre.get("sup"):
+            t += "^{%s}" % _seq(pre["sup"])[0]
+            p += "^{%s}" % _seq(pre["sup"])[1]
+        pairs.insert(0, (t, p))
+    tex = plain = ""
+    for i, (t, p) in enumerate(pairs):
+        if i:
+            a, b = _tok(pairs[i - 1][0]), _tok(t)
+            if b != "," and (a in _SPACED or b in _SPACED or a == ","):
+                tex += " "
+                plain += " "
+        tex += t
+        plain += p
+    return tex, plain
+
+def _pure_math(L):
+    """line holding nothing but a formula (plus closing punctuation)"""
+    for s in L["spans"]:
+        t = s["text"].strip()
+        if not t or s.get("math") or _font_base(s["font"]).startswith(MATH_FONTS):
+            continue
+        if _font_base(s["font"]) == MATH_ROMAN:
+            continue
+        if all(c in _CJK_PUNCT for c in t):
+            continue
+        return False
+    return any(s.get("math") for s in L["spans"])
+
+def _mathify(L, gl):
+    """replace the formula spans of line L by inline TeX math"""
+    Lsp = L["spans"]
+    if not any(s.get("math") for s in Lsp):
+        return
+    lg = _line_glyphs(L, gl)
+    # spans of the formula fonts and of upright Times form runs; a run
+    # holding at least one formula span is one inline formula (operators,
+    # exponents and trailing digits of simple formulas are upright Times)
+    kinds = ["f" if not s["text"].strip() or _math_font_span(s)
+             or _font_base(s["font"]) == MATH_ROMAN else "t" for s in Lsp]
+    inz = [False] * len(Lsp)
+    k = 0
+    while k < len(Lsp):
+        if kinds[k] == "t":
+            k += 1
+            continue
+        j = k
+        while j < len(Lsp) and kinds[j] == "f":
+            j += 1
+        if any(Lsp[q].get("math") for q in range(k, j)):
+            for q in range(k, j):
+                inz[q] = True
+        k = j
+    sp2 = _script_spans(L)
+    if sp2 is not None:                # the sentence punctuation of a
+        for s, t2 in zip(Lsp, sp2):    # formula line is no superscript
+            if t2["text"][:2] in ("^{", "_{") and \
+                    not any(c.isalnum() for c in s["text"]):
+                t2["text"] = s["text"]
+    runs, plain = [], []
+    prev = None
+    k = 0
+    while k < len(Lsp):
+        j = k
+        while j < len(Lsp) and inz[j] == inz[k]:
+            j += 1
+        seg = Lsp[k:j]
+        if inz[k]:
+            zone = [s for s in seg if s["text"].strip()]
+            zg = [g for g in lg if any(_same_font_span(g, s) for s in seg)]
+            if zg:
+                oys = collections.Counter(round(g["oy"], 1) for g in zg)
+                zg.extend(_parens_near(gl, seg[0]["x0"], seg[-1]["x1"],
+                                       max(oys.items(), key=lambda kv: (kv[1], kv[0]))[0]))
+            res = math_tex(zg)
+            if res is None:
+                return              # unidentified glyph: keep the figure
+            gap = ""
+            if prev is not None:
+                g = zone[0]["x0"] - prev["x1"]
+                pb = prev["text"][-1] if prev["text"] else ""
+                nt = seg[[q for q in range(len(seg))
+                          if seg[q]["text"].strip()][0]]["text"][0]
+                if g > 0.5 and pb and pb != " " and not is_cjk(nt) \
+                        and nt not in _CJK_CLOSE and \
+                        prev["text"][:2] not in ("^{", "_{"):
+                    gap = " "
+            runs.append((gap + "\x01$%s$\x01" % res[0],
+                         zone[-1]["color"], zone[-1]["bold"]))
+            plain.append(gap + res[1])
+            prev = dict(zone[-1], text=res[1])
+        else:
+            if prev is not None and seg[0]["text"][:1] in _CJK_CLOSE \
+                    and prev["text"] and prev["text"][-1] != " ":
+                # closing punctuation sticks to the formula before it
+                prev = dict(prev, x1=max(prev["x1"], seg[0]["x0"]))
+            prev = _runs_from([dict(s, text=t2["text"]) for s, t2 in
+                               zip(seg, (sp2 if sp2 is not None else Lsp)[k:j])],
+                              runs, prev, plain)
+        k = j
+    L["mruns"], L["text"] = runs, "".join(plain).strip()
+    L["pure"] = _pure_math(L)
+
+def math_page_rows(units):
+    """visual lines of a page with typeset formulas, grouped by baseline.
+
+    The 40pt glyph boxes of the math fonts also grouped prose set beside a
+    formula into one text line (an inline formula and its sentence, or a
+    sentence and the display formula below it).  On such a page the spans
+    of those lines are placed by their baseline instead: spans sharing a
+    baseline (+-3pt) that follow each other within 40pt form a row, and a
+    smaller span 3..9.5pt off a row's baseline, inside its x-range, is
+    one of its sub/superscripts (the limits of a product sit 13pt away
+    and stay rows of their own).
+    """
+    items = []
+    for spans in units:
+        if len(spans) > 1 and any(s.get("math") for s in spans):
+            items.extend([s] for s in spans if s["text"].strip())
+        else:
+            items.append(spans)
+    info = []
+    for sp in items:
+        w = collections.defaultdict(float)
+        for s in sp:
+            if s["text"].strip():
+                w[round(s["oy"], 1)] += len(s["text"].strip())
+        base = max(w.items(), key=lambda kv: (kv[1], kv[0]))[0] if w \
+            else round(sp[0]["oy"], 1)
+        info.append(dict(spans=sp, base=base, n=sum(w.values()),
+                         size=max(_eff_size(s) for s in sp),
+                         x0=min(s["x0"] for s in sp),
+                         x1=max(s["x1"] for s in sp)))
+    def ref(R):
+        # baseline and font size of a row's full-size text (its
+        # sub/superscripts are smaller and sit off that baseline)
+        w, ws = collections.defaultdict(float), collections.defaultdict(float)
+        for it in R["items"]:
+            for s in it["spans"]:
+                if s["text"].strip():
+                    w[round(s["oy"], 1)] += len(s["text"].strip())
+                    ws[round(_eff_size(s), 1)] += len(s["text"].strip())
+        if not w:
+            return None, 0.0
+        big = max(ws.items(), key=lambda kv: (kv[1], kv[0]))[0]
+        w2 = collections.defaultdict(float)
+        for it in R["items"]:
+            for s in it["spans"]:
+                if s["text"].strip() and _eff_size(s) >= 0.85 * big:
+                    w2[round(s["oy"], 1)] += len(s["text"].strip())
+        return max(w2.items(), key=lambda kv: (kv[1], kv[0]))[0], big
+
+    info.sort(key=lambda it: (it["base"], it["x0"]))
+    rows = []
+    for it in info:
+        tgt = None
+        for R in rows:
+            if abs(R["base"] - it["base"]) <= 3.0 \
+                    and it["x0"] <= R["x1"] + 40 and it["x1"] >= R["x0"] - 40:
+                tgt = R
+                break
+        if tgt is None:
+            it["items"] = [it]
+            rows.append(it)
+            it["ref"], it["rsize"] = ref(it)
+        else:
+            n0, n1 = tgt["n"], it["n"]
+            if n0 + n1:
+                tgt["base"] = (tgt["base"] * n0 + it["base"] * n1) / (n0 + n1)
+            tgt["n"] = n0 + n1
+            tgt["items"].append(it)
+            tgt["x0"] = min(tgt["x0"], it["x0"])
+            tgt["x1"] = max(tgt["x1"], it["x1"])
+            tgt["ref"], tgt["rsize"] = ref(tgt)
+
+    while True:                         # a printed row whose spans were
+        hit = None                     # listed by increasing baseline
+        for a in range(len(rows)):
+            for b in range(a + 1, len(rows)):
+                A, B = rows[a], rows[b]
+                gap = max(A["x0"] - B["x1"], B["x0"] - A["x1"])
+                if abs(A["ref"] - B["ref"]) <= 3.0 and gap <= 40:
+                    hit = (a, b)
+                    break
+            if hit:
+                break
+        if not hit:
+            break
+        A, B = (rows[hit[0]], rows[hit[1]])
+        A["items"].extend(B["items"])
+        A["x0"], A["x1"] = min(A["x0"], B["x0"]), max(A["x1"], B["x1"])
+        A["ref"], A["rsize"] = ref(A)
+        del rows[hit[1]]
+
+    while True:                         # sub/superscripts: smaller spans
+        moved = False                   # 3..9.5pt off a row's baseline,
+        for R in rows:                  # beside its text
+            for it in list(R["items"]):
+                best = None
+                for B in rows:
+                    if B is R or not B["items"] or B["ref"] is None:
+                        continue
+                    d = abs(it["base"] - B["ref"])
+                    if 3.0 < d <= 9.5 and it["size"] < 0.87 * B["rsize"] \
+                            and it["x0"] <= B["x1"] + 6 \
+                            and it["x1"] >= B["x0"] - 6 \
+                            and (best is None or d < best[0]):
+                        best = (d, B)
+                if best:
+                    R["items"].remove(it)
+                    best[1]["items"].append(it)
+                    moved = True
+        if not moved:
+            break
+    out = []
+    for R in rows:
+        if not R["items"]:
+            continue
+        spans = [s for it in R["items"] for s in it["spans"]]
+        out.append(dict(x0=min(s["x0"] for s in spans),
+                        y0=min(s["y0"] for s in spans),
+                        x1=max(s["x1"] for s in spans),
+                        y1=max(s["y1"] for s in spans),
+                        spans=spans))
+    return out
+
 def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
     lines = page_visual_lines(page)
     draws = draws or []
     nodes = []
+    # typeset formulas: consecutive formula-only lines (the limits of a
+    # product sit on lines of their own) are one displayed equation; a
+    # formula-only line that continues an unfinished prose line is inline
+    # math of that paragraph (the sentence goes on after it)
+    gl = page_math_glyphs(page)
+    mdisp, mskip, mcont = {}, set(), set()
+    k = 0
+    while k < len(lines):
+        if not lines[k].get("pure"):
+            k += 1
+            continue
+        j = k + 1
+        while j < len(lines) and lines[j].get("pure") \
+                and 0 <= lines[j]["y0"] - lines[j - 1]["y0"] <= 24:
+            j += 1
+        blk = lines[k:j]
+        P = lines[k - 1] if k else None
+        if len(blk) == 1 and blk[0]["x0"] < 62 and P is not None \
+                and is_prose(P) and P["y0"] < blk[0]["y0"] \
+                and blk[0]["y0"] - P["y1"] <= 27 \
+                and pua_map(P["text"]).rstrip()[-1:] not in "\u3002\uff1b\uff1a\uff01\uff1f":
+            mcont.add(id(blk[0]))
+        else:
+            res = math_tex([g for Q in blk for g in _line_glyphs(Q, gl)])
+            if res is not None:
+                # revision colour of the equation: the colour most of
+                # its characters are printed in (0 = black)
+                wcol = {}
+                for Q in blk:
+                    for sp in Q["spans"]:
+                        n = len(sp["text"].strip())
+                        if n:
+                            wcol[sp["color"]] = wcol.get(sp["color"], 0) + n
+                tot = sum(wcol.values()) or 1
+                col = max(wcol, key=lambda c: wcol[c]) if wcol else 0
+                if wcol.get(col, 0) < 0.5 * tot:
+                    col = 0
+                mdisp[id(blk[0])] = (res[0], res[1], max(Q["y1"] for Q in blk), col)
+                mskip.update(id(Q) for Q in blk)
+        k = j
+    for L in lines:
+        if id(L) in mskip:
+            L["mdisp"] = True
+        if id(L) in mcont:
+            L["mcont"] = True
     # A bit-field diagram's field labels ("TAOpcode", "Address[31:6]" ...)
     # are text lines enclosed in ruled cells.  Their cell lines are
     # zero-area strokes, invisible to `draws`, so nothing distinguished
@@ -739,6 +1358,16 @@ def build_nodes(page, tabrects, tabs, imgs, is_app, draws=None):
         if not t:
             continue
         if t.strip() in ("\u2026", "\u2026\u2026", "\u22ef", "\u22ef\u22ef"):
+            continue
+        # typeset display formula (classified in the formula pass above)
+        if L.get("mdisp"):
+            if id(L) in mdisp:
+                tex, plain, yb, col = mdisp[id(L)]
+                nodes.append(Elem(L["y0"], L["x0"], "math", tex=tex,
+                                  plain=plain, y1=yb, L=L, color=col))
+            continue                # further lines of the same equation
+        if id(L) in mcont:
+            nodes.append(Elem(L["y0"], L["x0"], "para", L=L, y1=L["y1"]))
             continue
         h = classify_heading(L, is_app)
         if h:
@@ -1540,7 +2169,7 @@ def render_page(page, doc, key, pno, stats):
     # body-text lines that must not survive inside crop images (they are
     # already emitted as text and would otherwise render twice)
     para_lines = [e.L for e in nodes
-                  if e.kind in ("para", "liststart") and e.L]
+                  if e.kind in ("para", "liststart", "math") and e.L]
 
     def redact_lines(rect):
         return [Q for Q in para_lines
@@ -1734,6 +2363,17 @@ def render_page(page, doc, key, pno, stats):
             flush_region(payload.y, None)
             cur_para = [payload.L]
             cur_para_y1 = payload.y1
+            continue
+        if kind == "math":
+            flush_items()
+            flush_para()
+            flush_region(payload.y, None)
+            stats.setdefault("math", []).append([pno + 1, payload.plain])
+            body = payload.tex
+            if getattr(payload, "color", 0):
+                body = "\\color{%s}\n%s" % (color_name(payload.color), body)
+            out.append((payload.y, "\\begin{equation*}\n%s\n\\end{equation*}" % body))
+            region_top = payload.y1
             continue
         if kind == "minicap":
             flush_items()
