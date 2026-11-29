@@ -78,6 +78,30 @@ def _glyph_groups(comps, text, masks=None):
 
     flats = [c for c in comps if solid(c) and c[2] >= 2.5 * c[3]]
     bars = [c for c in comps if solid(c) and c[3] >= 1.6 * c[2]]
+    wide = [c for c in big if c[2] > 0.35 * c[3]]
+    stubs = []
+    if wide:                                          # a narrow piece sticking out of the band of the real glyphs:
+        wt, wb = min(c[1] for c in wide), max(c[1] + c[3] for c in wide)   # a rule end under a digit ('15' above
+        stubs = [c for c in big if c[2] <= max(4.0, 0.35 * c[3])           # a cell border), not a letter
+                 and (c[1] < wt - 3 or c[1] + c[3] > wb + 3)]
+    big = [c for c in big if c not in stubs]
+    # a rule running along the top (bottom) edge of a wide component, with the next row's type hanging under
+    # it ('T'-like letters have their bar grown to the stem, no empty row below it)
+    others = [c for c in big if c[2] < 1.5 * c[3]]
+    if masks is not None and others:
+        hh = max(c[3] for c in others)
+        more = []
+        for k, c in enumerate(comps):
+            if c not in big or c in stubs or c[2] < 1.5 * hh or c[2] <= 1.5 * c[3]:
+                continue
+            M = masks[k].astype(bool)
+            for edge in (M[:2], M[::-1][:2]):
+                if edge.mean(axis=1).max() >= 0.85 and M[2:5].mean() < 0.30:
+                    more.append(c)
+                    break
+        if more:
+            stubs = stubs + more
+            big = [c for c in big if c not in more]
     rest = [c for c in big if c not in flats and c not in bars]
     if rest:
         top = min(c[1] for c in rest)
@@ -86,7 +110,7 @@ def _glyph_groups(comps, text, masks=None):
         top = min(c[1] for c in big)
         bot = max(c[1] + c[3] for c in big)
     hb = float(bot - top)
-    drop = set()
+    drop = set(stubs)
     for k, c in enumerate(comps):
         if masks is not None and _dashed_rule(masks[k]):
             drop.add(c)                                # a dotted / dashed rule piece
@@ -122,11 +146,12 @@ def _glyph_groups(comps, text, masks=None):
             continue
         if len(big) >= 2 and ((w >= 2.5 * hb and h <= 4) or (h >= 1.45 * hb and w <= 4)):
             continue                                   # a rule or border inside the box
-        thin = h <= 3 or w <= 3
+        thin = h < 8 or w < 3                   # anything below glyph size (a dot, a dash, a speck)
         cy = y + h / 2.0
         if thin and (cy < top - 0.10 * hb or cy > bot + 0.10 * hb):
-            stacked = any(b is not c and min(x + w, b[0] + b[2]) - max(x, b[0]) >= 0.5 * min(w, b[2])
-                          for b in big)                # the dot of an i / j above (below) its stem
+            near_band = top - 0.25 * hb <= cy <= bot + 0.25 * hb    # an i / j dot sits close to its stem;
+            stacked = near_band and any(b is not c and min(x + w, b[0] + b[2]) - max(x, b[0]) >= 0.5 * min(w, b[2])
+                                        for b in big)                # a speck of the next row sits further off
             if max(w, h) >= 0.5 * hb or not stacked:
                 continue                               # a dash / border away from the text band
         kept.append(c)
@@ -1018,6 +1043,353 @@ class Fig:
             keep.append(e)
         return keep
 
+    def band_reads(self, u, reps=2, vmargin=8):
+        """the strip around a turned line, turned both ways and read (each way several times: the OCR of
+        turned type wavers); returns dicts x0, x1, y0, y1, conf, text, rot in image coordinates"""
+        x0, y0 = int(max(0, u["x0"] - self._band_side(u))), int(max(0, u["y0"] - vmargin))
+        x1, y1 = int(min(self.W, u["x1"] + self._band_side(u))), int(min(self.H, u["y1"] + vmargin))
+        crop = self.img[y0:y1, x0:x1]
+        h, w = crop.shape[:2]
+        out = []
+        for k in (1, 3) * int(reps):
+            B = np.ascontiguousarray(np.rot90(crop, k))
+            fn = os.path.join(TMPDIR, "_ocr_rotband%d_%d.png" % (k, os.getpid()))
+            cv2.imwrite(fn, cv2.cvtColor(cv2.resize(B, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC), cv2.COLOR_RGB2BGR))
+            try:
+                rows = [r for r in ocr(fn) if r["text"]]
+            finally:
+                try:
+                    os.remove(fn)
+                except OSError:
+                    pass
+            for r in rows:
+                if k == 1:
+                    bx = (x0 + (w - 1 - r["y1"] / 4.0), x0 + (w - 1 - r["y0"] / 4.0))
+                    by = (y0 + r["x0"] / 4.0, y0 + r["x1"] / 4.0)
+                else:
+                    bx = (x0 + r["y0"] / 4.0, x0 + r["y1"] / 4.0)
+                    by = (y0 + (h - 1 - r["x1"] / 4.0), y0 + (h - 1 - r["x0"] / 4.0))
+                out.append(dict(x0=bx[0], x1=bx[1], y0=by[0], y1=by[1], conf=r["conf"], text=r["text"], rot=k))
+        return out
+
+    @staticmethod
+    def _band_side(u):
+        return min(3 * min(u["y1"] - u["y0"], u["x1"] - u["x0"]), 120)     # room for the line to be read as a line
+
+    def _rot_pass(self, boxes):
+        """Vertical type that the first OCR pass cut into a stack of single characters: short boxes that sit
+        on top of each other in one column are read again from a band around them turned by 90 degrees,
+        both ways.  When the turned band yields a line through the stack, the stack is replaced by it."""
+        def inter(a, b):
+            return max(0.0, min(a["x1"], b["x1"]) - max(a["x0"], b["x0"])) * max(0.0, min(a["y1"], b["y1"]) - max(a["y0"], b["y0"]))
+
+        def nch(t):
+            return len(re.findall(r"[A-Za-z0-9\u4e00-\u9fff]", t))
+
+        weak = [i for i, b in enumerate(boxes)
+                if not b.get("rot") and 1 <= nch(b["text"]) <= 2 and not b.get("split")]
+        parent = list(range(len(boxes)))
+
+        def find(i):
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+
+        for a in range(len(weak)):
+            for c in range(a + 1, len(weak)):
+                A, B = boxes[weak[a]], boxes[weak[c]]
+                ox = min(A["x1"], B["x1"]) - max(A["x0"], B["x0"])
+                ha, hb = A["y1"] - A["y0"], B["y1"] - B["y0"]
+                gap = max(A["y0"], B["y0"]) - min(A["y1"], B["y1"])
+                if not (ox >= 0.6 * min(A["x1"] - A["x0"], B["x1"] - B["x0"]) and gap <= 1.5 * min(ha, hb) and abs(ha - hb) <= 0.6 * max(ha, hb)):
+                    continue
+                top, bot = (A, B) if A["y1"] <= B["y0"] else (B, A)
+                if gap > 0.6 * min(ha, hb):          # a wider gap joins only when no rule runs between the two
+                    cx0, cx1 = int(max(A["x0"], B["x0"])), int(min(A["x1"], B["x1"]))
+                    between = self.img[int(top["y1"]) + 1:int(bot["y0"]), cx0:cx1].min(axis=2) < 120
+                    if between.size and (between.mean(axis=1) > 0.6).any():
+                        continue
+                if True:
+                    ra, rc = find(weak[a]), find(weak[c])
+                    if ra != rc:
+                        parent[rc] = ra
+        tall = [i for i, b in enumerate(boxes)                        # one tall box over a whole vertical word
+                if not b.get("rot") and (b["y1"] - b["y0"]) > 2.2 * (b["x1"] - b["x0"]) and nch(b["text"]) >= 2]
+        groups = {}
+        for i in weak:
+            groups.setdefault(find(i), []).append(i)
+        for i in tall:
+            if i not in weak:
+                groups[("tall", i)] = [i]
+        drop, add = set(), []
+        for key, mem in groups.items():
+            if len(mem) < 2 and not isinstance(key, tuple):
+                continue
+            need = max(len(mem), nch(boxes[mem[0]]["text"])) if len(mem) == 1 else len(mem)
+            u = dict(x0=min(boxes[i]["x0"] for i in mem), x1=max(boxes[i]["x1"] for i in mem),
+                     y0=min(boxes[i]["y0"] for i in mem), y1=max(boxes[i]["y1"] for i in mem))
+            hgt = u["y1"] - u["y0"]
+            side = min(3 * hgt, 120)                      # room for the turned line to be read as a line
+            x0, y0 = int(max(0, u["x0"] - side)), int(max(0, u["y0"] - 8))
+            x1, y1 = int(min(self.W, u["x1"] + side)), int(min(self.H, u["y1"] + 8))
+            crop = self.img[y0:y1, x0:x1]
+            h, w = crop.shape[:2]
+            best = None
+            rots, reads = [], []
+            for k in (1, 3, 1, 3):                   # two readings each way: the OCR of turned type wavers
+                B = np.ascontiguousarray(np.rot90(crop, k))
+                fn = os.path.join(TMPDIR, "_ocr_rotstack%d_%d.png" % (k, os.getpid()))
+                cv2.imwrite(fn, cv2.cvtColor(cv2.resize(B, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC), cv2.COLOR_RGB2BGR))
+                try:
+                    rows = [r for r in ocr(fn) if r["text"]]
+                finally:
+                    try:
+                        os.remove(fn)
+                    except OSError:
+                        pass
+                for r in rows:
+                    if k == 1:      # B[r', c'] = C[c', w-1-r']
+                        bx = (x0 + (w - 1 - r["y1"] / 4.0), x0 + (w - 1 - r["y0"] / 4.0))
+                        by = (y0 + r["x0"] / 4.0, y0 + r["x1"] / 4.0)
+                    else:           # B[r', c'] = C[h-1-c', r']
+                        bx = (x0 + r["y0"] / 4.0, x0 + r["y1"] / 4.0)
+                        by = (y0 + (h - 1 - r["x1"] / 4.0), y0 + (h - 1 - r["x0"] / 4.0))
+                    b = dict(x0=bx[0], x1=bx[1], y0=by[0], y1=by[1], conf=r["conf"], text=r["text"], rot=k)
+                    au, ab = (u["x1"] - u["x0"]) * hgt, (b["x1"] - b["x0"]) * (b["y1"] - b["y0"])
+                    cov = inter(b, u) / max(1.0, au)          # how much of the stacked characters the line covers
+                    if nch(b["text"]) >= need and inter(b, u) / max(1.0, ab) >= 0.5 and cov >= 0.6:
+                        rots.append(k)
+                        if best is None or (cov, r["conf"] * nch(b["text"])) > (best["cov"], best["conf"] * nch(best["text"])):
+                            best = dict(b, cov=cov)
+                        reads.append(b["text"])
+            if best is not None:
+                best = dict(best, rots=[1, 3], rr_rot=list(reads))     # either way round: the glyph match decides
+                al = lambda t: re.sub(r"[^A-Za-z0-9]", "", t)          # noqa: E731
+                und = [t for t in reads if "_" in t and al(t) == al(best["text"])]
+                if und:                       # the same word with its underscore: E_Bit rather than E Bit
+                    best = dict(best, text=und[0])
+                add.append(best)
+                drop.update(mem)
+                drop.update(i for i, o in enumerate(boxes)              # other single characters lying on the line
+                            if not o.get("rot") and nch(o["text"]) <= 2 and not o.get("split")
+                            and inter(best, o) / max(1.0, (o["x1"] - o["x0"]) * (o["y1"] - o["y0"])) >= 0.6)
+        # a new box must not sit on a real horizontal label that is not part of a stack
+        keep_add = []
+        for b in add:
+            if any(i not in drop and inter(b, o) / max(1.0, (o["x1"] - o["x0"]) * (o["y1"] - o["y0"])) > 0.3 for i, o in enumerate(boxes)):
+                continue
+            keep_add.append(b)
+        out = [b for i, b in enumerate(boxes) if i not in drop]
+        for i in tall:                               # a tall box of the first pass that no reading replaced:
+            b = boxes[i]                             # vertical type read top to bottom; the turn is found by the glyphs
+            if i not in drop and (b["y1"] - b["y0"]) > 3.0 * (b["x1"] - b["x0"]) and " " not in b["text"].strip():
+                out[out.index(b)] = dict(b, rot=1, rots=[1, 3])
+        return out + keep_add
+
+    def _slant_labels(self, o, comps, cent, cc, R, dist, bg, bgc, wx0, wy0):
+        """type set along slanted lines (labels on diagonal arrows; two such lines inside one OCR box).
+        The glyphs are grouped by the slanted line they lie on; every group becomes a label of its own
+        with the line's angle and a reading of its own (its crop turned upright and enlarged).
+        Returns ([label records], mask of their ink in the window R, set of component ids taken), or None."""
+        def upright(src, ang, scale, bgc_):
+            h, w = src.shape[:2]
+            side = int(math.ceil(math.hypot(w, h))) + 4
+            D = int(scale * side)
+            M = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), ang, scale)
+            M[0, 2] += D / 2.0 - scale * w / 2.0
+            M[1, 2] += D / 2.0 - scale * h / 2.0
+            return cv2.warpAffine(src, M, (D, D), flags=cv2.INTER_CUBIC,
+                                  borderMode=cv2.BORDER_CONSTANT, borderValue=[float(c) for c in bgc_]), D
+
+        off = np.array([wx0, wy0], np.float64)
+        # glyphs, not the pieces of a thin diagonal line (an arrow) that runs along the label
+        gi = [j for j, c in enumerate(comps) if c[3] >= 6 and c[2] >= 2 and
+              float(max_thickness(cc[c[1] - wy0:c[1] - wy0 + c[3], c[0] - wx0:c[0] - wx0 + c[2]] == c[5])) >= 2.5]
+        if len(gi) < 4:
+            return None       # centroids are window coordinates, comps image coordinates
+        pts = np.array([cent[comps[j][5]] + off for j in gi], np.float64)
+        # the direction of the line of type: the steps from each glyph to its nearest right-hand neighbour. (The
+        # axis of all centroids is useless when an OCR box holds two parallel lines; so is one median when the
+        # two lines have different slopes, hence several candidate directions, tried in turn.)
+        ng = len(gi)
+        hs0 = sorted(comps[j][3] for j in gi)
+        GH = float(np.median(hs0[len(hs0) // 2:]))      # the pitch of the type: the taller half of the glyphs
+        steps = []
+        for a_ in range(ng):
+            dd = pts - pts[a_]
+            ok = (dd[:, 0] > 0.3 * GH) & (dd[:, 0] <= 2.6 * GH) & (np.abs(dd[:, 1]) <= 1.6 * GH)
+            if ok.any():
+                q = dd[ok][np.argmin((dd[ok] ** 2).sum(axis=1))]
+                steps.append(math.degrees(math.atan2(q[1], q[0])))
+        dbg = bool(os.environ.get("SLANT_DEBUG"))
+        if dbg:
+            print("slant? %r nglyph=%d phi=%.1f" % (o["text"], len(gi), float(np.median(steps)) if len(steps) >= 3 else 0.0))
+        dirs, run = [], []
+        for a_ in sorted(steps):
+            if run and a_ - run[-1] > 4.0:
+                dirs.append(run)
+                run = []
+            run.append(a_)
+        dirs.append(run)
+        cand_phi = [float(np.median(r)) for r in dirs if len(r) >= 3]
+        cand_phi.sort(key=lambda a_: -len([s for s in steps if abs(s - a_) <= 2.5]))
+        if not cand_phi:
+            cand_phi = [float(np.median(steps))] if len(steps) >= 3 else [0.0]
+        # labels: glyphs are joined while neighbours are no further apart than a letter's pitch; what is
+        # joined is one line of type (two parallel lines in one OCR box stay apart)
+        parts = []
+        for phi in cand_phi:
+            if not (4.0 <= abs(phi) <= 80.0):          # horizontal type, or a vertical label (handled above)
+                continue
+            d0 = np.array([math.cos(math.radians(phi)), math.sin(math.radians(phi))])
+            n0 = np.array([-d0[1], d0[0]])
+            D2 = ((pts[:, None, :] - pts[None, :, :]) ** 2).sum(axis=2)
+            adj = (D2 <= (1.6 * GH) ** 2) & (np.abs((pts[:, None, :] - pts[None, :, :]) @ n0) <= 0.9 * GH)
+            lab = np.arange(ng)
+            for _ in range(ng):
+                for a_ in range(ng):
+                    nb = np.nonzero(adj[a_])[0]
+                    if len(nb):
+                        lab[a_] = min(lab[a_], int(lab[nb].min()))
+                if all(lab[k] == lab[adj[k]].min() for k in range(ng) if adj[k].any()):
+                    break
+            groups = {}
+            for k in range(ng):
+                groups.setdefault(int(lab[k]), []).append(k)
+            parts = []
+            for key in sorted(groups):
+                g = groups[key]
+                if len(g) < 3:
+                    continue
+                q = pts[g]
+                lmean = q.mean(axis=0)
+                pp = (q - lmean) @ n0                 # offset from the line of type
+                order = sorted(range(len(g)), key=lambda k: pp[k])
+                cand, run = [], [order[0]]
+                for a_, b_ in zip(order, order[1:]):
+                    if pp[b_] - pp[a_] > 0.7 * GH:
+                        cand.append(run)
+                        run = []
+                    run.append(b_)
+                cand.append(run)
+                if len(cand) == 1 and len(cand[0]) >= 6:
+                    # one cluster, but maybe two lines nearer than 0.7 GH: try the widest gap
+                    seq = sorted(range(len(g)), key=lambda k: pp[k])
+                    gaps = sorted(range(len(seq) - 1), key=lambda j: pp[seq[j + 1]] - pp[seq[j]], reverse=True)[:3]
+                    extra = []
+                    for j in gaps:
+                        if pp[seq[j + 1]] - pp[seq[j]] < 0.25 * GH:
+                            continue
+                        for a_, b_ in ([seq[:j + 1], seq[j + 1:]], ):
+                            if len(a_) >= 3 and len(b_) >= 3:
+                                extra.append([g[k] for k in a_])
+                                extra.append([g[k] for k in b_])
+                    if extra:
+                        cand = extra
+                for run in cand:
+                    if len(run) < 3:
+                        continue
+                    q2 = pts[run]
+                    r2 = q2.mean(axis=0)
+                    _, _, v2 = np.linalg.svd(q2 - r2, full_matrices=False)
+                    e = v2[0].copy()
+                    if e[0] < 0:
+                        e = -e
+                    ang2 = math.degrees(math.atan2(e[1], e[0]))
+                    span2 = float(np.sqrt(((q2 - r2) ** 2).sum(axis=1).max()))
+                    res2 = float(np.abs((q2 - r2) @ np.array([-e[1], e[0]])).max())
+                    if dbg:
+                        print("   phi=%.1f grp n=%d ang=%.1f span=%.1f rise=%.1f (need %.1f) resid=%.1f (max %.1f) GH=%.1f" % (
+                            phi, len(run), ang2, span2, abs(math.sin(math.radians(ang2))) * 2.0 * span2, 0.7 * GH, res2, 0.5 * GH, GH))
+                    if 5.0 <= abs(ang2) <= 80.0 and abs(math.sin(math.radians(ang2))) * 2.0 * span2 > 0.7 * GH and res2 <= 0.5 * GH:
+                        parts.append(dict(g=[gi[k] for k in run], ang=ang2))
+            if parts:
+                break
+        if not parts:
+            return None
+        if not parts:
+            return None
+        # a line of type cut by the edge of the OCR box (the top of the next line) is not a label of its own:
+        # it is kept only when it is at least half the size of the largest group
+        big = max(len(pt["g"]) for pt in parts)
+        parts = [pt for pt in parts if len(pt["g"]) >= 0.5 * big]
+        # short components (the dots of i and j) go with the nearest glyph
+        for j, c in enumerate(comps):
+            if j in gi:
+                continue
+            qq = cent[c[5]] + off
+            best = min((((pts[gi.index(k)] - qq) ** 2).sum(), pi) for pi, pt in enumerate(parts) for k in pt["g"])
+            if best[0] <= (1.5 * GH) ** 2:
+                parts[best[1]].setdefault("more", []).append(j)
+        out, mask_all, taken = [], np.zeros(cc.shape, bool), set()
+        for pt in parts:
+            idx = list(pt["g"]) + list(pt.get("more", []))
+            cs = [comps[j] for j in idx]
+            x0, y0 = min(c[0] for c in cs), min(c[1] for c in cs)
+            x1, y1 = max(c[0] + c[2] for c in cs), max(c[1] + c[3] for c in cs)
+            if (y1 - y0) < 6 or (x1 - x0) < 3:
+                continue
+            kp = np.zeros(cc.max() + 1, bool)
+            for c in cs:
+                kp[c[5]] = True
+            m = kp[cc]
+            # the reading: the label's crop turned upright about its centre and enlarged
+            ix0, iy0 = max(0, x0 - 3), max(0, y0 - 3)
+            ix1, iy1 = min(self.W, x1 + 3), min(self.H, y1 + 3)
+            text, conf, turned = "", 0.0, []
+            try:
+                B, D = upright(self.img[iy0:iy1, ix0:ix1], pt["ang"], 3.0, bgc)
+                fn = os.path.join(TMPDIR, "_slant_%d.png" % os.getpid())
+                cv2.imwrite(fn, cv2.cvtColor(B, cv2.COLOR_RGB2BGR))
+                rows = []
+                for r in ocr(fn):
+                    cy = 0.5 * (r["y0"] + r["y1"])
+                    if abs(cy - D / 2.0) > 0.12 * D or r["conf"] < 0.3 or not r["text"].strip():
+                        continue                    # another line of type that came along in the corners
+                    rows.append(r)
+                os.remove(fn)
+                if rows and max(0.5 * (r["y0"] + r["y1"]) for r in rows) - min(0.5 * (r["y0"] + r["y1"]) for r in rows) > 1.5 * GH:
+                    continue                            # two lines of type joined into one group: not a label
+                if rows:
+                    rows.sort(key=lambda r: r["x0"])     # the line, as the OCR cut it into pieces
+                    text, conf = "", 0.5
+                    for r in rows:
+                        if text and not (text[-1].isspace() or r["text"][0].isspace()) and (
+                                not any("一" <= ch <= "鿿" for ch in text[-1] + r["text"][0])):
+                            text += " "
+                        text += r["text"]
+                    turned = [text]
+            except Exception:
+                text = ""
+            al = lambda t: "".join(ch for ch in t if ch.isalnum())
+            if not text and len(parts) > 1:
+                continue
+            # The first pass read the whole box with more context than the turned crop: with one line of type in
+            # the box its reading is the better one, unless it says much less than there are glyphs.
+            whole = al(o["text"])
+            if len(parts) == 1 and len(whole) >= 3 and 0.75 * len(pt["g"]) <= len(whole) <= 1.35 * len(pt["g"]) and (
+                    not text or len(whole) >= len(al(text))):
+                text, conf = o["text"], o["conf"]
+            elif not text:
+                text, conf = o["text"], min(o["conf"], 0.3)
+            far = dist[m] >= np.percentile(dist[m], 50)
+            if not far.any():
+                far = np.ones(int(m.sum()), bool)
+            med = np.median(self.img[R][m][far], axis=0)
+            col = self.cen[self.nearest_col(med)].copy()
+            if np.sqrt(((col - bgc) ** 2).sum()) < 20.0 and np.sqrt(((med - bgc) ** 2).sum()) > 50.0:
+                col = np.asarray(med, np.float64).copy()
+            tight = (float(x0), float(y0), float(x1), float(y1))
+            out.append(dict(text=text, conf=conf, bg=bg, bgc=bgc, col=col, ink=int(m.sum()), tight=tight, nglyph=len(pt["g"]),
+                            obox=(tight[0], tight[1], tight[2], tight[3]), rot=float(pt["ang"]), rots=[float(pt["ang"])],
+                            gmask=[tuple(int(v) for v in c[:4]) for c in cs], rr_slant=turned,
+                            alt="", rr_rot=[], extra=False))
+            mask_all |= m
+            taken.update(c[5] for c in cs)
+            self.warn.append("label %r set along a line at %.0f degrees" % (text, pt["ang"]))
+        return (out, mask_all, taken) if out else None
+
     def text_glyphs(self):
         H, W = self.H, self.W
         T = np.zeros((H, W), bool)
@@ -1028,6 +1400,7 @@ class Fig:
             sub = self._vertical_boxes(o) if tall else []
             boxes.extend(sub if sub else [dict(o, rot=0)])
         boxes += self._ocr_extra(boxes)          # text the first pass missed (read again, enlarged)
+        boxes = self._rot_pass(boxes)           # vertical type the first pass cut into single characters
         bi = 0
         while bi < len(boxes):
             o = boxes[bi]
@@ -1044,14 +1417,20 @@ class Fig:
             bgc = np.full(3, 255.0, np.float32) if bg < 0 else self.cen[bg]
             dist = np.sqrt(((self.img[R].astype(np.float32) - bgc) ** 2).sum(axis=2))
             I = (dist > 70).astype(np.uint8)
-            n, cc, stats, _ = cv2.connectedComponentsWithStats(I, connectivity=8)
+            n, cc, stats, cent = cv2.connectedComponentsWithStats(I, connectivity=8)
             comps = []
             for ci in range(1, n):
                 x, y, w, h, a = (int(v) for v in stats[ci])
                 ax, ay = x + wx0, y + wy0
-                inside = ax >= bx0 - 3 and ay >= by0 - 3 and ax + w - 1 <= bx1 + 3 and ay + h - 1 <= by1 + 3
+                # mostly inside the OCR box: the OCR's box is often a little too small for the word (white type
+                # on a dark fill especially), and a glyph of a font is never cut in two
+                iw = max(0, min(ax + w, bx1 + 3) - max(ax, bx0 - 3))
+                ih = max(0, min(ay + h, by1 + 3) - max(ay, by0 - 3))
+                inside = iw * ih >= 0.6 * max(1, w * h)
                 if inside and a >= 4 and w >= 2 and h >= 2:
                     comps.append((ax, ay, w, h, a, ci))
+            if o.get("rot"):                 # a rule running along the turned line is not one of its characters
+                comps = [c for c in comps if not ((c[3] > 0.6 * (by1 - by0) and c[2] <= 3) or (c[2] > 0.6 * (bx1 - bx0) and c[3] <= 3))]
             comps = [c for c in comps if T[c[1]:c[1] + c[3], c[0]:c[0] + c[2]].sum() < 0.5 * c[4]]   # not taken by an earlier box
             if o.get("extra"):
                 if sum(c[4] for c in comps) < 40:
@@ -1081,6 +1460,27 @@ class Fig:
                     continue
                 if len(kept) != len(comps):
                     comps = [c for c in comps if c[:5] in kept]
+            if not o.get("rot"):
+                slant = self._slant_labels(o, comps, cent, cc, R, dist, bg, bgc, wx0, wy0)
+                if slant:
+                    infos.extend(slant[0])
+                    T[R] |= slant[1]
+                    gone = set(slant[2])
+                    # the lines of type found take the box: what is left are pieces of them or the edge of a
+                    # neighbouring line, not a label of its own
+                    ngl = sum(1 for c in comps if c[3] >= 6 and c[2] >= 2)
+                    if ngl and sum(1 for c in comps if c[5] in gone and c[3] >= 6 and c[2] >= 2) >= 0.6 * ngl:
+                        continue
+                    comps = [c for c in comps if c[5] not in gone]
+                    if not comps:
+                        continue
+                    # what is left is the rest of a label read along the line (not a label of its own) when its
+                    # reading covers it
+                    left = "".join(ch for ch in o["text"] if ch.isalnum())
+                    if left and len(comps) < 3 and any(
+                            left in "".join(ch for ch in s_["text"] if ch.isalnum()) or
+                            "".join(ch for ch in s_["text"] if ch.isalnum()) in left for s_ in slant[0]):
+                        continue
             keep = np.zeros(n, bool)
             for c in comps:
                 keep[c[5]] = True
@@ -1092,15 +1492,29 @@ class Fig:
             tight = (float(wx0 + xs.min()), float(wy0 + ys.min()), float(wx0 + xs.max() + 1), float(wy0 + ys.max() + 1))
             if (tight[3] - tight[1]) < 6 or (tight[2] - tight[0]) < 3:
                 continue                     # not text: dashes / rule fragments the OCR took for a label
+            # plain thick strokes (hatching, slashes, an arrow's shaft) that the OCR took for letters: no glyph
+            # of a font is as thick as half of its height
+            solid = [c for c in comps if c[4] >= 30 and c[3] >= 6]
+            fat = 0
+            for c in solid:
+                if max_thickness(cc[c[1]:c[1] + c[3], c[0]:c[0] + c[2]] == c[5]) / c[3] > 0.5:
+                    fat += 1
+            if solid and fat == len(solid) and not any("\u4e00" <= ch <= "\u9fff" for ch in o["text"]):
+                self.warn.append("OCR label of plain strokes, not text: %r at (%d,%d)" % (o["text"], bx0, by0))
+                continue
             far = dist[m] >= np.percentile(dist[m], 50)
             if not far.any():
                 far = np.ones(int(m.sum()), bool)
-            col = self.cen[self.nearest_col(np.median(self.img[R][m][far], axis=0))].copy()
+            med = np.median(self.img[R][m][far], axis=0)
+            col = self.cen[self.nearest_col(med)].copy()
+            if np.sqrt(((col - bgc) ** 2).sum()) < 20.0 and np.sqrt(((med - bgc) ** 2).sum()) > 50.0:
+                col = np.asarray(med, np.float64).copy()    # a text colour the palette lacks: the real one, not the background's
             T[R] |= m
             nglyph = sum(1 for c in comps if c[3] >= 6 and c[2] >= 2)     # glyphs: the components of a letter's size
             infos.append(dict(text=o["text"], conf=o["conf"], bg=bg, bgc=bgc, col=col, ink=int(m.sum()), tight=tight, nglyph=nglyph,
                               obox=(bx0, by0, bx1, by1), rot=int(o.get("rot", 0)),
                               rots=[int(r) for r in o.get("rots", [o.get("rot", 0)])], alt=o.get("alt", ""),
+                              rr_rot=list(o.get("rr_rot") or []),
                               extra=bool(o.get("extra"))))
         return T, infos
 

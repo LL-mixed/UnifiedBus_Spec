@@ -19,15 +19,17 @@ figures/<chapter>/  从 PDF 裁剪/提取的图片
   pNNN_fM.pdf           矢量片段（源第 NNN 页的区域，缩放不失真）
   pNNN_fM.png           源 PDF 内嵌的位图（原始分辨率）
 figures/tikz/<chapter>/
-  pNNN_fM.tex           由上述位图重绘的 TikZ 图源（矢量，文字为真文本，可直接编辑）
+  pNNN_fM.tex           由上述位图重绘的图源，可直接编辑：TikZ 线条图（矢量，文字为真文本）
+                        或普通 LaTeX 表格（tabular，网格类的位域/寄存器表）
 convert_ub.py       转换脚本（PyMuPDF）：源 PDF → chapters/*.tex + figures/
-tools/tikz_redraw/  位图 → TikZ 的重绘与核对脚本（不参与构建，见其 README）
+tools/tikz_redraw/  位图 → TikZ/表格 的重绘与核对脚本（不参与构建，见其 README）
 Makefile            make 构建（xelatex ×3）
 CMakeLists.txt      cmake 构建（pdf 目标）
 ```
 
 重新生成章节与插图：`python convert_ub.py`（可用 `python convert_ub.py ch07` 只转一章）。
-若 `figures/tikz/<chapter>/` 里有与某张位图同名的 `.tex`，转换时该图改用 `\input` 这个 TikZ 图源。
+若 `figures/tikz/<chapter>/` 里有与某张位图同名的 `.tex`，转换时该图改用 `\input` 这个图源
+（过宽的图包在 `\resizebox{0.95\textwidth}{!}{…}` 里），原位图不再写出。
 
 ## 构建
 
@@ -66,11 +68,14 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
 - **插图**：共三种来源。
   1. 源 PDF 里的矢量图（信号框图、寄存器位段图、PDU 格式图等）裁剪为**矢量 PDF 片段**
      嵌入 `figures/`（缩放不失真）。
-  2. 源 PDF 本身以位图存储的图（JPEG），其中一部分已重绘为 **TikZ**（`figures/tikz/`，
-     矢量、文字可搜索可编辑；每张都与源位图逐像素核对后才入库，数字记在文件头注释里）。
-     图内字体取最接近源图的系统字体，字形与原图略有差异。
-  3. 其余位图以 PNG 嵌入（原始分辨率）；其中多数是彩色框图/流程图，文字逐像素相似度
-     达不到入库标准，暂未重绘。
+  2. 源 PDF 本身以位图存储的图（JPEG），其中一部分已重绘为 **TikZ 图**（线条图、框图、
+     位域图：矢量，文字可搜索可编辑）或**普通 LaTeX 表格**（有完整格线的位域/寄存器表），
+     都在 `figures/tikz/`。每张都与源位图核对后才入库：图形墨迹逐像素比对；文字按字形相似度
+     或文字证据（把源图该处放大重读、把渲染结果重读、文档词汇、逐字形模板匹配）确认内容，
+     数字与依据记在文件头注释里。图内字体取最接近源图的系统字体，字形与原图有差异；
+     靠文字证据入库的图，个别标签的位置/宽度与原图略有出入，需要人工过目。
+  3. 其余位图以 PNG 嵌入（原始分辨率）：时序图里沿斜线/竖排的小字、低分辨率小字（OCR 无法
+     可靠读出，文字内容无法保证）、图形本身无法矢量还原的图，暂未重绘。
 - **标记色**：原 PDF 中的彩色修订标记（青色系）保留为
   `\textcolor{ubcN}{...}`，颜色定义见 `front/colors.tex`。
 - **公式**：源文档第 3 章（RS FEC / eBCH 编码）的排版公式由 `convert_ub.py`

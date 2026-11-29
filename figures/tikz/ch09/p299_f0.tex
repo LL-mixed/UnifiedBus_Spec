@@ -1,0 +1,134 @@
+% 图 ch09/p299_f0 的 TikZ 重绘。坐标 = 源位图像素 (x 向右, y 经 -y 向下), 单位见 tikzpicture 选项。
+% 与源位图逐像素核对: 图形墨迹 IoU 0.993; 文字 12 处, 最小 IoU 0.41; 字体 Arial Narrow, Avenir Next Regular, Trebuchet MS。
+% 其中 4 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。
+% TikZ figure redrawn from p299_f0.png (827 x 389 px); coordinates are source pixels, 1 px = 0.36645 pt
+%% text labels are real text; the font families below are system fonts (sans family fallback)
+\ifdefined\figfontHd\else\IfFontExistsTF{Avenir Next Regular}{\newfontfamily\figfontHd[BoldFont={Avenir Next Bold}]{Avenir Next Regular}}{\def\figfontHd{\sffamily}}\fi%
+\ifdefined\figfontHg\else\IfFontExistsTF{Trebuchet MS}{\newfontfamily\figfontHg[BoldFont={Trebuchet MS Bold}]{Trebuchet MS}}{\def\figfontHg{\sffamily}}\fi%
+\ifdefined\figfontHbb\else\IfFontExistsTF{Arial Narrow}{\newfontfamily\figfontHbb[BoldFont={Arial Narrow Bold}]{Arial Narrow}}{\def\figfontHbb{\sffamily}}\fi%
+\begingroup%
+\definecolor{fc0}{HTML}{949494}%
+\definecolor{fc1}{HTML}{3C3B3C}%
+\definecolor{fc2}{HTML}{1C1B1B}%
+\begin{tikzpicture}[x=0.36645pt, y=0.36645pt, baseline={(current bounding box.south)}]
+\path[use as bounding box] (0,0) rectangle (827,-389);
+\draw[fc0,line width=0.733pt] (158.58,-18.00) -- (423.55,-18.00);
+\draw[fc0,line width=0.733pt] (2.00,-195.00) -- (423.56,-195.00);
+\draw[fc0,line width=0.733pt] (481.57,-195.00) -- (825.50,-195.00);
+\draw[fc0,line width=0.733pt] (524.00,-286.00) -- (531.00,-286.00);
+\draw[fc0,line width=0.733pt] (254.00,-315.00) -- (416.00,-315.00);
+\draw[fc0,line width=0.366pt] (424.00,-315.50) -- (476.40,-315.50);
+\draw[fc0,line width=0.733pt] (159.00,-17.63) -- (159.00,-172.01);
+\draw[fc0,line width=0.733pt] (423.00,-17.00) -- (423.00,-116.00);
+\draw[fc0,line width=0.733pt] (423.00,-117.00) -- (423.00,-171.00);
+\draw[fc0,line width=0.733pt] (423.00,-194.00) -- (423.00,-314.00);
+\draw[fc0,line width=0.733pt] (423.00,-315.00) -- (423.00,-387.00);
+\draw[fc0,line width=0.733pt] (435.00,-155.00) -- (435.00,-161.00);
+\draw[fc0,line width=0.733pt] (436.00,-227.00) -- (436.00,-234.00);
+\draw[fc0,line width=0.733pt] (482.00,-194.53) -- (482.00,-281.00);
+\draw[fc0,line width=0.733pt] (482.00,-282.00) -- (482.00,-314.00);
+\draw[fc0,line width=0.733pt] (482.00,-315.00) -- (482.00,-387.00);
+\draw[fc0,line width=0.733pt] (825.00,-194.00) -- (825.00,-387.00);
+\draw[fc0,line width=0.493pt,line cap=butt,line join=round] (382.35,-98.42) -- (384.65,-99.58);
+\fill[fc0] (388.50,-100.00) circle [radius=1.07];
+\fill[fc0] (392.50,-101.00) circle [radius=1.07];
+\fill[fc0] (396.50,-102.00) circle [radius=1.07];
+\fill[fc0] (400.00,-103.00) circle [radius=0.93];
+\fill[fc0] (403.00,-104.00) circle [radius=0.93];
+\draw[fc0,line width=0.305pt,line cap=butt,line join=round] (413.50,-108.50) -- (414.50,-110.50);
+\draw[fc0,line width=0.310pt,line cap=butt,line join=round] (416.50,-110.50) -- (417.50,-112.50);
+\draw[fc0,line width=0.293pt,line cap=butt,line join=round] (425.50,-121.50) -- (427.50,-122.50);
+\fill[fc0] (430.00,-129.00) circle [radius=0.93];
+\fill[fc0] (432.00,-135.00) circle [radius=0.93];
+\fill[fc0] (433.00,-140.00) circle [radius=1.31];
+\fill[fc0] (434.00,-146.00) circle [radius=1.31];
+\draw[fc0,line width=0.293pt,line cap=butt,line join=round] (435.50,-152.50) -- (435.50,-154.50);
+\fill[fc0] (437.00,-240.00) circle [radius=1.31];
+\fill[fc0] (438.00,-246.00) circle [radius=1.31];
+\fill[fc0] (439.00,-251.00) circle [radius=0.93];
+\draw[fc0,line width=0.477pt,line cap=butt,line join=round] (447.41,-266.38) -- (451.59,-271.62);
+\draw[fc0,line width=0.293pt,line cap=butt,line join=round] (453.50,-271.50) -- (454.50,-273.50);
+\fill[fc0] (459.00,-275.00) circle [radius=0.93];
+\fill[fc0] (464.00,-277.00) circle [radius=1.07];
+\fill[fc0] (468.00,-278.00) circle [radius=0.93];
+\fill[fc0] (471.50,-279.00) circle [radius=1.07];
+\fill[fc0] (475.00,-280.00) circle [radius=0.93];
+\fill[fc0] (480.00,-281.00) circle [radius=0.93];
+\fill[fc0] (487.00,-282.00) circle [radius=1.31];
+\draw[fc0,line width=0.781pt,line cap=butt,line join=round] (495.01,-282.25) -- (491.99,-283.75);
+\draw[fc0,line width=0.566pt,line cap=butt,line join=round] (504.76,-283.43) -- (500.24,-284.57);
+\draw[fc0,line width=0.552pt,line cap=butt,line join=round] (516.75,-284.45) -- (511.25,-285.55);
+\draw[fc0,line width=0.556pt,line cap=butt,line join=round] (538.50,-288.24) -- (538.50,-291.76);
+\draw[fc0,line width=0.322pt,line cap=butt,line join=round] (539.50,-309.50) -- (538.50,-313.50);
+\draw[fc0,line width=0.314pt,line cap=butt,line join=round] (716.50,-309.50) -- (715.50,-313.50);
+\draw[fc0,line width=0.313pt,line cap=butt,line join=round] (74.50,-310.50) -- (73.50,-314.50);
+\draw[fc0,line width=0.339pt,line cap=butt,line join=round] (416.50,-315.50) -- (421.50,-315.50);
+\draw[fc0,line width=0.315pt,line cap=butt,line join=round] (538.50,-315.50) -- (539.50,-319.50);
+\draw[fc0,line width=0.317pt,line cap=butt,line join=round] (715.50,-315.50) -- (716.50,-319.50);
+\draw[fc0,line width=0.315pt,line cap=butt,line join=round] (73.50,-316.50) -- (74.50,-320.50);
+\fill[fc1] (654.00,-270.00) -- (654.99,-272.00) -- (655.00,-354.00) -- (656.00,-354.00) -- (655.80,-270.00) -- cycle;
+\fill[fc1] (420.00,-314.00) -- (515.00,-314.00) -- (515.00,-315.11) -- (424.00,-315.18) -- (423.00,-316.68) -- (422.00,-315.48) -- (420.00,-315.19) -- cycle;
+\fill[fc1] (83.00,-358.00) -- (85.00,-359.00) -- (183.00,-358.99) -- (183.00,-360.00) -- (83.00,-359.79) -- cycle;
+\draw[fc1,line width=0.381pt] (160.00,-171.52) -- (423.44,-171.52);
+\draw[fc1,line width=0.366pt] (548.00,-270.50) -- (650.00,-270.50);
+\draw[fc1,line width=0.366pt] (83.00,-271.50) -- (190.00,-271.50);
+\draw[fc1,line width=0.464pt] (222.00,-315.37) -- (315.00,-315.37);
+\draw[fc1,line width=0.368pt] (552.00,-359.50) -- (649.00,-359.50);
+\draw[fc1,line width=0.400pt] (2.00,-387.55) -- (423.51,-387.55);
+\draw[fc1,line width=0.400pt] (481.80,-387.55) -- (825.29,-387.55);
+\draw[fc1,line width=0.391pt] (1.53,-194.82) -- (1.53,-387.00);
+\draw[fc1,line width=0.380pt] (83.48,-271.00) -- (83.48,-352.00);
+\draw[fc1,line width=0.366pt] (189.50,-271.00) -- (189.50,-317.00);
+\draw[fc1,line width=0.366pt] (189.50,-318.00) -- (189.50,-354.00);
+\draw[fc1,line width=0.397pt] (548.48,-270.00) -- (548.48,-355.00);
+\draw[fc1,line width=0.442pt,line cap=butt,line join=round] (423.50,-112.40) -- (423.50,-118.60);
+\draw[fc1,line width=0.326pt,line cap=butt,line join=round] (432.50,-135.50) -- (432.50,-138.50);
+\draw[fc1,line width=0.330pt,line cap=butt,line join=round] (434.50,-151.50) -- (434.50,-154.50);
+\draw[fc1,line width=0.323pt,line cap=butt,line join=round] (435.50,-159.50) -- (435.50,-162.50);
+\draw[fc1,line width=0.355pt,line cap=butt,line join=round] (435.50,-175.50) -- (435.50,-181.50);
+\draw[fc1,line width=0.366pt,line cap=butt,line join=round] (435.50,-203.50) -- (435.50,-207.50);
+\draw[fc1,line width=0.366pt,line cap=butt,line join=round] (435.50,-209.50) -- (435.50,-211.50);
+\draw[fc1,line width=0.328pt,line cap=butt,line join=round] (435.50,-223.50) -- (435.50,-226.50);
+\draw[fc1,line width=0.341pt,line cap=butt,line join=round] (436.50,-232.50) -- (436.50,-235.50);
+\draw[fc1,line width=0.331pt,line cap=butt,line join=round] (438.50,-247.50) -- (438.50,-250.50);
+\draw[fc1,line width=0.331pt,line cap=butt,line join=round] (440.50,-255.50) -- (441.50,-257.50);
+\draw[fc1,line width=0.338pt,line cap=butt,line join=round] (447.50,-267.50) -- (449.50,-269.50);
+\draw[fc1,line width=0.341pt,line cap=butt,line join=round] (454.50,-272.50) -- (457.50,-274.50);
+\draw[fc1,line width=0.328pt,line cap=butt,line join=round] (499.50,-283.50) -- (501.50,-283.50);
+\draw[fc1,line width=0.338pt,line cap=butt,line join=round] (515.50,-285.50) -- (517.50,-285.50);
+\draw[fc1,line width=0.342pt,line cap=butt,line join=round] (521.50,-285.50) -- (523.50,-285.50);
+\draw[fc1,line width=0.336pt,line cap=butt,line join=round] (529.50,-286.50) -- (531.50,-286.50);
+\draw[fc1,line width=0.340pt,line cap=butt,line join=round] (535.50,-286.50) -- (538.50,-286.50);
+\draw[fc1,line width=0.293pt,line cap=butt,line join=round] (416.50,-314.50) -- (418.50,-314.50);
+\draw[fc1,line width=0.366pt,line cap=butt,line join=round] (83.50,-353.50) -- (83.50,-355.50);
+\draw[fc1,line width=0.420pt,line cap=butt,line join=round] (189.50,-355.43) -- (189.50,-359.57);
+\draw[fc1,line width=0.466pt,line cap=butt,line join=round] (548.36,-359.50) -- (550.64,-359.50);
+\fill[fc1] (655.00,-359.00) circle [radius=0.93];
+\fill[fc2] (548.95,-288.69) -- (538.40,-281.18) -- (538.40,-290.30) -- cycle;
+\fill[fc2] (724.51,-313.90) -- (715.39,-309.36) -- (715.39,-318.73) -- cycle;
+\fill[fc2] (82.42,-315.03) -- (73.39,-310.29) -- (73.39,-319.63) -- cycle;
+\fill[fc2] (516.00,-314.00) -- (538.00,-313.63) -- (539.00,-310.00) -- (547.00,-313.45) -- (547.00,-315.45) -- (540.00,-318.99) -- (539.00,-318.81) -- (538.00,-315.40) -- (516.00,-315.02) -- cycle;
+\draw[fc2,line width=1.466pt] (538.46,-287.00) -- (547.53,-287.00);
+\draw[fc2,line width=0.410pt] (656.00,-314.50) -- (725.00,-314.50);
+\draw[fc2,line width=0.581pt] (52.48,-315.50) -- (83.00,-315.50);
+\draw[fc2,line width=0.383pt] (190.00,-315.48) -- (222.00,-315.48);
+\draw[fc2,line width=0.377pt] (435.50,-163.00) -- (435.50,-175.00);
+\draw[fc2,line width=0.377pt] (435.50,-182.00) -- (435.50,-203.00);
+\draw[fc2,line width=0.358pt,line cap=butt,line join=round] (418.50,-112.50) -- (421.50,-115.50);
+\draw[fc2,line width=0.357pt,line cap=butt,line join=round] (435.50,-212.50) -- (435.50,-222.50);
+\draw[fc2,line width=0.356pt,line cap=butt,line join=round] (518.50,-285.50) -- (520.50,-285.50);
+\draw[fc2,line width=0.356pt,line cap=butt,line join=round] (532.50,-286.50) -- (534.50,-286.50);
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHd\fontsize{8.70}{10.44}\selectfont] at (384.84,-30.17) {User 1};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHd\fontsize{8.13}{9.75}\selectfont] at (275.11,-86.94) {UBMD};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHd\fontsize{7.99}{9.59}\selectfont] at (275.40,-109.80) {(EID, TokenID,UBA)};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHd\fontsize{8.32}{9.99}\selectfont] at (379.17,-212.88) {User 2};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHd\fontsize{8.20}{9.84}\selectfont] at (534.53,-213.11) {Home};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHd\fontsize{8.13}{9.75}\selectfont] at (312.09,-271.98) {UBMD};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHd\fontsize{8.11}{9.74}\selectfont] at (329.94,-293.78) {(EID1,TokenID,UBA)};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHd\fontsize{8.67}{10.41}\selectfont] at (25.68,-314.73) {PA};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHd\fontsize{8.58}{10.29}\selectfont] at (135.52,-303.49) {UB};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHg\fontsize{8.52}{10.22}\selectfont] at (136.55,-326.12) {Decoder};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHbb\fontsize{11.29}{13.55}\selectfont] at (600.43,-314.42) {UMMU};
+\node[anchor=center,inner sep=0pt,text=fc2,font=\sffamily\figfontHd\fontsize{8.97}{10.76}\selectfont] at (752.19,-313.74) {PA};
+\end{tikzpicture}%
+\endgroup

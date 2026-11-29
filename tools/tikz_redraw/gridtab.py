@@ -42,7 +42,7 @@ class Unsupported(Exception):
 
 
 # ------------------------------------------------------------------ glyph templates
-CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz=-+/:;.,|!?()<>*"
 FONT_FILES = ["/System/Library/Fonts/Supplemental/Arial.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
               "/System/Library/Fonts/HelveticaNeue.ttc", "/Library/Fonts/Arial.ttf", "/Library/Fonts/Arial Bold.ttf"]
 _TPL = None
@@ -109,6 +109,42 @@ def look_alike(t):
     """a text with the letters that look like digits folded onto the digits: the OCR of the render may read
     the 0 of 'Byte0' as an O although the glyph consensus of the source has settled the digit"""
     return norm(t).translate(_ALIKE)
+
+
+def glyph_boxes(img, tight, col, bgc):
+    """The glyphs of a text: the connected components of its text-coloured ink inside its tight box (area >= 6 px,
+    height >= 5 px); parts that lie above each other (the dot of an i, the two dots of a colon) are one glyph; a
+    speck (< 6 % of the text's ink) is dropped.  Returns the boxes (x0, x1, y0, y1) sorted by x and their union box."""
+    H, W = img.shape[:2]
+    x0, y0, x1, y1 = [int(round(v)) for v in tight]
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+    if x1 <= x0 or y1 <= y0:
+        return [], None
+    m = (F.cov(img[y0:y1, x0:x1], col, bgc) > 0.5).astype(np.uint8)            # text colour only
+    n, _, st, _ = cv2.connectedComponentsWithStats(m)
+    cs = sorted((x0 + int(st[i, 0]), y0 + int(st[i, 1]), x0 + int(st[i, 0] + st[i, 2]), y0 + int(st[i, 1] + st[i, 3]), int(st[i, 4]))
+                for i in range(1, n) if st[i, 4] >= 6 and st[i, 3] >= 5)
+
+    def one_glyph(a, b):
+        return a[3] <= b[1] + 1 or b[3] <= a[1] + 1                           # one lies entirely above the other
+    groups = []
+    for c in cs:
+        g = None
+        for q in groups:
+            if any(one_glyph(p, c) or one_glyph(c, p) for p in q):
+                g = q
+                break
+        (g if g is not None else groups.append([]) or groups[-1]).append(c)
+    total = sum(sum(p[4] for p in r) for r in groups)
+    # a speck is small against the label's ink as a whole and against its ordinary glyphs (the median of the larger
+    # half), so that neither many specks nor many glyphs fool the rule
+    areas = sorted((sum(p[4] for p in r) for r in groups), reverse=True)
+    ref = float(np.median(areas[:(len(areas) + 1) // 2])) if areas else 0.0
+    boxes = [(min(p[0] for p in q), max(p[2] for p in q), min(p[1] for p in q), max(p[3] for p in q))
+             for q in groups if sum(p[4] for p in q) >= 0.06 * max(1, total) or sum(p[4] for p in q) >= 0.10 * ref]
+    boxes.sort()
+    union = (min(b[0] for b in boxes), max(b[1] for b in boxes), min(b[2] for b in boxes), max(b[3] for b in boxes)) if boxes else None
+    return boxes, union
 
 
 def ink_bbox(mask):
@@ -232,6 +268,15 @@ class Tab:
     def analyse(self):
         ink, W, H = self.ink, self.W, self.H
         hl, vl = lines_of(segments(ink, "h")), lines_of(segments(ink, "v"))
+        if getattr(self, "general", False):
+            xs, ys, th = self.arrangement(hl, vl)
+            x0, x1, y0, y1 = xs[0], xs[-1], ys[0], ys[-1]
+            n, m = len(xs) - 1, len(ys) - 1
+            if n * m > 2500:
+                raise Unsupported("grid too fine (%d x %d)" % (n, m))
+            self.xs, self.ys, self.th, self.box, self.n, self.m = xs, ys, th, (x0, y0, x1, y1), n, m
+            self.edges()
+            return
         hmax = max((L["len"] for L in hl), default=0.0)
         vmax = max((L["len"] for L in vl), default=0.0)
         if hmax < 0.3 * W or vmax < 0.15 * H:
@@ -268,7 +313,91 @@ class Tab:
         if n * m > 2500:
             raise Unsupported("grid too fine (%d x %d)" % (n, m))
         self.xs, self.ys, self.th, self.box, self.n, self.m = xs, ys, th, (x0, y0, x1, y1), n, m
-        half = th / 2.0
+        self.edges()
+
+    def arrangement(self, hl, vl):
+        """the grid lines of a table whose rules do not all run across the whole table (the rule between the
+        sub-rows of one register, bit separators of a header row): every rule longer than a letter stroke that
+        does not lie inside a text is a grid line; the edges between neighbouring grid lines are measured cell
+        by cell"""
+        W, H = self.W, self.H
+        boxes = [(o["x0"], o["y0"], o["x1"], o["y1"]) for o in self.fig.ocr]
+
+        def in_text(x0, y0, x1, y1):
+            return any(bx0 - 2 <= x0 and x1 <= bx1 + 2 and by0 - 3 <= y0 and y1 <= by1 + 3
+                       for bx0, by0, bx1, by1 in boxes)
+
+        hmin, vmin = max(60.0, 0.05 * W), max(20.0, 0.03 * H)
+        hy = sorted(L["c"] for L in hl if L["th"] <= 8 and any(b - a + 1 >= hmin for a, b in L["spans"]))
+        hpos, vpos, ths = [], [], []
+        for L in hl:
+            if L["th"] <= 8 and any(b - a + 1 >= hmin and not in_text(a, L["c"] - L["th"], b, L["c"] + L["th"])
+                                    for a, b in L["spans"]):
+                hpos.append(L["c"])
+                ths.append(L["th"])
+        for L in vl:
+            if L["th"] > 8:
+                continue
+            for a, b in L["spans"]:
+                long = b - a + 1 >= max(40.0, 0.06 * H)
+                touching = b - a + 1 >= vmin and (any(abs(a - y) <= 6 for y in hy) or any(abs(b - y) <= 6 for y in hy))
+                if (long or touching) and not in_text(L["c"] - L["th"], a, L["c"] + L["th"], b):
+                    vpos.append(L["c"])
+                    ths.append(L["th"])
+                    break
+        xs, ys = merge_pos(vpos), merge_pos(hpos)
+        if len(xs) < 2 or len(ys) < 2:
+            raise Unsupported("no ruled grid (%d vertical / %d horizontal grid lines)" % (len(xs), len(ys)))
+        return xs, ys, float(np.median(ths))
+
+    def coverage_ink(self):
+        """the ink that may count for a rule, in a table whose texts run up to the cell borders: without the
+        glyphs the OCR read (the 'S' of a 'RSVD' next to a border would otherwise close the border)"""
+        if getattr(self, "_cov", None) is not None:
+            return self._cov
+        n, cc, st, _ = cv2.connectedComponentsWithStats(self.ink.astype(np.uint8))
+        boxes = [(o["x0"], o["y0"], o["x1"], o["y1"]) for o in self.fig.ocr if o["text"].strip()]
+        drop = np.zeros(n, bool)
+        for i in range(1, n):
+            x, y, w, h, a = (int(v) for v in st[i])
+            straight = min(w, h) <= 3 and a >= 0.8 * max(w, h)        # a thin straight stroke
+            if straight and self.ys is not None:
+                lo, hi = (y, y + h) if h >= w else (x, x + w)         # ... that runs from one grid line to the next: a rule
+                grid = self.ys if h >= w else self.xs
+                if min(abs(lo - g) for g in grid) <= 4.5 and min(abs(hi - g) for g in grid) <= 4.5:
+                    continue                                     # (the stem of a letter stops short of them)
+            for bx0, by0, bx1, by1 in boxes:             # a component the size of a glyph, inside a text box
+                if x >= bx0 - 3 and y >= by0 - 3 and x + w <= bx1 + 3 and y + h <= by1 + 3 and max(w, h) <= 2.0 * (by1 - by0):
+                    drop[i] = True
+                    break
+        ink = self.ink.copy()
+        ink[drop[cc]] = False
+        self._cov = ink
+        return ink
+
+    def firm(self, ink, p, a, b, axis, cov):
+        """in a table whose texts run up to the cell borders an edge counts as a rule only when the ink reaches
+        both ends of the edge, or runs along most of it without a break (the stem of a letter does neither)"""
+        if cov < PRESENT - 0.15:
+            return cov
+        a, b = int(round(a)), int(round(b))
+        p = int(round(p))
+        band = ink[a:b + 1, max(0, p - 2):p + 3] if axis == "v" else ink[max(0, p - 2):p + 3, a:b + 1]
+        if not band.size:
+            return 0.0
+        on = band.any(axis=1 if axis == "v" else 0)
+        run = best = 0
+        for v in on:
+            run = run + 1 if v else 0
+            best = max(best, run)
+        return cov if (on[:5].any() and on[-5:].any()) or best >= 0.85 * len(on) else 0.0
+
+    def edges(self):
+        """which edges of the lattice carry a rule; the cells (rectangles of live lattice cells joined across the
+        edges without a rule; a lattice cell with neither ink nor rule is nothing)"""
+        ink = self.coverage_ink() if getattr(self, "general", False) else self.ink
+        half = self.th / 2.0
+        xs, ys, n, m = self.xs, self.ys, self.n, self.m
         covv = np.zeros((n + 1, m))
         covh = np.zeros((n, m + 1))
         for k in range(n + 1):
@@ -277,6 +406,13 @@ class Tab:
         for i in range(n):
             for k in range(m + 1):
                 covh[i, k] = edge(ink, ys[k], xs[i] + half, xs[i + 1] - half, "h")
+        if getattr(self, "general", False):
+            for k in range(n + 1):
+                for j in range(m):
+                    covv[k, j] = self.firm(ink, xs[k], ys[j] + half, ys[j + 1] - half, "v", covv[k, j])
+            for k in range(m + 1):
+                for i in range(n):
+                    covh[i, k] = self.firm(ink, ys[k], xs[i] + half, xs[i + 1] - half, "h", covh[i, k])
         self.covv, self.covh = covv, covh
         par = list(range(n * m))
 
@@ -285,6 +421,12 @@ class Tab:
                 par[a] = par[par[a]]
                 a = par[a]
             return a
+        live = np.zeros((n, m), bool)                  # ink inside, or at least one edge with a rule
+        for i in range(n):
+            for j in range(m):
+                x0, x1, y0, y1 = xs[i] + half, xs[i + 1] - half, ys[j] + half, ys[j + 1] - half
+                inside = self.ink[int(y0) + 3:int(y1) - 3, int(x0) + 3:int(x1) - 3].any() if x1 - x0 > 12 and y1 - y0 > 12 else False
+                live[i, j] = inside or max(covv[i, j], covv[i + 1, j], covh[i, j], covh[i, j + 1]) >= PRESENT
         for i in range(n):
             for j in range(m):
                 if i + 1 < n and covv[i + 1, j] < PRESENT:
@@ -294,7 +436,23 @@ class Tab:
         groups = {}
         for i in range(n):
             for j in range(m):
-                groups.setdefault(find(i * m + j), []).append((i, j))
+                if live[i, j]:
+                    groups.setdefault(find(i * m + j), set()).add((i, j))
+        grown = True                                       # a gap inside the frame of a cell is part of the cell
+        while grown:
+            grown = False
+            for cells in groups.values():
+                ii = [c[0] for c in cells]
+                jj = [c[1] for c in cells]
+                for i in range(min(ii), max(ii) + 1):
+                    for j in range(min(jj), max(jj) + 1):
+                        if (i, j) in cells or live[i, j]:
+                            continue
+                        nb = [(a, b) for a, b in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1))
+                              if 0 <= a < n and 0 <= b < m and live[a, b]]
+                        if nb and all(q in cells for q in nb):
+                            cells.add((i, j))
+                            grown = True
         comps = []
         for cells in groups.values():
             ii = [c[0] for c in cells]
@@ -325,21 +483,39 @@ class Tab:
 
     def item(self, box, bgc, comp=None, side=None, row=None):
         """one text: the OCR box tightened to the ink components that lie in it"""
-        n, lab, st, _ = cv2.connectedComponentsWithStats(self.ink.astype(np.uint8))
         bx0, by0, bx1, by1 = box
-        xs0, xs1 = int(max(0, bx0 - 3)), int(min(self.W, bx1 + 3))
-        ys0, ys1 = int(max(0, by0 - 3)), int(min(self.H, by1 + 3))
-        # a part belongs to the text when it meets the OCR box and its centre lies in it (a stem that the OCR box
-        # cut off still belongs; a rule that merely runs past the box does not)
-        sel = [i for i in range(1, n) if st[i, 0] < xs1 and st[i, 0] + st[i, 2] > xs0 and st[i, 1] < ys1
-               and st[i, 1] + st[i, 3] > ys0 and xs0 <= st[i, 0] + st[i, 2] / 2.0 <= xs1 and ys0 <= st[i, 1] + st[i, 3] / 2.0 <= ys1
-               and st[i, 4] >= 6 and st[i, 3] >= 5]
+        xs0, xs1 = int(max(0, bx0 - 8)), int(min(self.W, bx1 + 9))
+        ys0, ys1 = int(max(0, by0 - 8)), int(min(self.H, by1 + 9))
+        sx = 3.0 + 0.35 * (by1 - by0)             # the OCR now and then stops short of the last glyph of a word
+        # the components are taken from a window round the OCR box, not from the whole table: faint JPEG pixels
+        # often join a letter to the rule above it, and the text would then be part of the rule's component
+        win = self.ink[ys0:ys1, xs0:xs1].astype(np.uint8)
+        # the rules that cross the window are cut out (a bracket may sit right on the rule below it); only strokes
+        # that run across the whole window are rules, a glyph never does
+        lines = np.zeros_like(win)
+        for kern in (cv2.getStructuringElement(cv2.MORPH_RECT, (max(3, xs1 - xs0 - 1), 1)),
+                     cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(3, ys1 - ys0 - 1)))):
+            lines |= cv2.dilate(cv2.morphologyEx(win, cv2.MORPH_OPEN, kern), kern)
+        solid = ((self.img[ys0:ys1, xs0:xs1].min(axis=2) < 200) & (lines == 0)).astype(np.uint8)   # without the faint
+        n, lab, st, _ = cv2.connectedComponentsWithStats(solid)                   # pixels that join letter and rule
+        if n <= 1:                                                                # light-coloured text
+            n, lab, st, _ = cv2.connectedComponentsWithStats(win & (lines == 0))
+        # a part belongs to the text when it lies in the OCR box (3 px of slack); a rule that runs past the box
+        # runs to the edge of the window, so it does not
+        sel, bb = [], []
+        for i in range(1, n):
+            if st[i, 4] < 6 or st[i, 3] < 5:
+                continue
+            x0, y0, x1, y1 = st[i, 0] + xs0, st[i, 1] + ys0, st[i, 0] + st[i, 2] + xs0, st[i, 1] + st[i, 3] + ys0
+            if x0 >= bx0 - sx and x1 <= bx1 + sx and y0 >= by0 - 3 and y1 <= by1 + 4:
+                sel.append(i)
+                bb.append((x0, y0, x1, y1))
         if not sel:
             return None
-        tx0 = min(st[i, 0] for i in sel)
-        ty0 = min(st[i, 1] for i in sel)
-        tx1 = max(st[i, 0] + st[i, 2] for i in sel)
-        ty1 = max(st[i, 1] + st[i, 3] for i in sel)
+        tx0 = min(b[0] for b in bb)
+        ty0 = min(b[1] for b in bb)
+        tx1 = max(b[2] for b in bb)
+        ty1 = max(b[3] for b in bb)
         sub = self.img[ty0:ty1, tx0:tx1].reshape(-1, 3)
         dk = sub[sub.min(axis=1) < 110]
         col = np.median(dk, axis=0).astype(np.float32) if len(dk) else np.array([20, 20, 20], np.float32)
@@ -363,8 +539,8 @@ class Tab:
         for i in range(1, n):
             sx, sy, w, h, a = (int(v) for v in st[i])
             if a >= 8 and h >= 5 and sx >= x0 - 1 and sy >= y0 - 1 and sx + w - 1 <= x1 + 1 and sy + h - 1 <= y1 + 1 \
-                    and not any(it["tight"][0] - 3 <= sx and sx + w - 1 <= it["tight"][2] + 3
-                                and it["tight"][1] - 3 <= sy and sy + h - 1 <= it["tight"][3] + 3 for it in its):
+                    and not any(it["tight"][0] - 4 <= sx + w / 2.0 <= it["tight"][2] + 4
+                                and it["tight"][1] - 4 <= sy + h / 2.0 <= it["tight"][3] + 4 for it in its):   # its centre
                 rest.append((sx, sy, w, h))
         rest.sort()
         blocks, cur = [], []
@@ -449,8 +625,6 @@ class Tab:
         if self.nonrect:
             raise Unsupported("%d non-rectangular merged cell(s), e.g. columns %d-%d rows %d-%d" % (
                 len(self.nonrect), self.nonrect[0]["i0"], self.nonrect[0]["i1"], self.nonrect[0]["j0"], self.nonrect[0]["j1"]))
-        if sum(len(r) for r in self.rows) != len(self.comps):
-            raise Unsupported("vertically merged cells")
         self.fig.labels = items
 
     def resolve_unread(self):
@@ -498,28 +672,10 @@ class Tab:
         def one_glyph(a, b):
             return a[3] <= b[1] + 1 or b[3] <= a[1] + 1                # one lies entirely above the other
         for ii, it in enumerate(self.items):
-            x0, y0, x1, y1 = (int(round(v)) for v in it["tight"])
-            m = (F.cov(self.img[y0:y1, x0:x1], it["col"], it["bgc"]) > 0.5).astype(np.uint8)     # text colour only
-            n, _, st, _ = cv2.connectedComponentsWithStats(m)
-            cs = sorted((x0 + int(st[i, 0]), y0 + int(st[i, 1]), x0 + int(st[i, 0] + st[i, 2]), y0 + int(st[i, 1] + st[i, 3]), int(st[i, 4]))
-                        for i in range(1, n) if st[i, 4] >= 6 and st[i, 3] >= 5)
-            groups = []
-            for c in cs:
-                g = None
-                for q in groups:
-                    if any(one_glyph(p, c) or one_glyph(c, p) for p in q):
-                        g = q
-                        break
-                (g if g is not None else groups.append([]) or groups[-1]).append(c)
-            boxes = []
-            for q in groups:
-                if sum(p[4] for p in q) < 0.06 * max(1, sum(sum(p[4] for p in r) for r in groups)):
-                    continue                                             # a speck next to the text
-                boxes.append((min(p[0] for p in q), max(p[2] for p in q), min(p[1] for p in q), max(p[3] for p in q)))
-            boxes.sort()
+            boxes, uni = glyph_boxes(self.img, it["tight"], it["col"], it["bgc"])
             if boxes:                                   # faint JPEG speckle above a glyph is not part of the tight box
-                u0, u1 = min(b[0] for b in boxes), max(b[1] for b in boxes)
-                v0, v1 = min(b[2] for b in boxes), max(b[3] for b in boxes)
+                u0, u1, v0, v1 = uni
+                x0, y0, x1, y1 = (int(round(v)) for v in it["tight"])
                 if x0 <= u0 and u1 <= x1 and y0 <= v0 and v1 <= y1 and max(u0 - x0, x1 - u1, v0 - y0, y1 - v1) <= 8:
                     it["tight"] = (float(u0), float(v0), float(u1), float(v1))
             it["glyphs"] = len(boxes)
@@ -601,32 +757,41 @@ class Tab:
                 continue
             picks = []
             fb = []
+            tops = []
             for k, gi in enumerate(gs):
                 c = self.shape.get(gi)
                 p = prop.setdefault(roots[gi], {})
                 p[t[k]] = p.get(t[k], 0) + 1
+                ch = t[k]
                 if c is None:
-                    picks.append((t[k], True))
-                    fb.append(t[k])
+                    picks.append((ch, True))
+                    fb.append(ch)
+                    tops.append(None)
                 else:
-                    top, io = c[0][0], dict(c).get(t[k], 0.0)
+                    top, io = c[0][0], dict(c).get(ch, 0.0)
                     p[top] = p.get(top, 0) + 1
-                    # confident: the OCR character and the character the glyph looks like agree - or are look-alikes
-                    # (O against 0) and one of them fits the glyph clearly better than the other
-                    same = top.lower() == t[k].lower()
-                    clear = fam(top) == fam(t[k]) and abs(c[0][1] - io) >= 0.06
-                    picks.append((t[k] if same or io >= c[0][1] else top, same or clear))
-                    fb.append(t[k] if io >= c[0][1] - 0.06 else top)     # if the cluster cannot be trusted
+                    # the OCR's character keeps its ground unless the glyph is plainly another one: a small digit
+                    # the OCR misread (the templates read small digits better than the OCR), or a character the
+                    # OCR could not read at all.  A letter the glyph does not match well is no evidence against
+                    # the OCR: at 7 px the templates tell 'e' from '0' or 'q' from 'g' by a few hundredths
+                    supported = io >= c[0][1] - 0.15
+                    if ch.isdigit() and top.isdigit() and io < c[0][1] - 0.15 and c[0][1] >= 0.70:
+                        picks.append((top, True))
+                    else:
+                        picks.append((ch, supported))
+                    fb.append(ch if ch.isalnum() and io >= c[0][1] - 0.06 else top)   # if the cluster cannot be trusted
+                    tops.append(top)
                 g = glyphs[gi]
-                if xh and abs((g[3] - g[2]) - xh) <= 0.12 * xh and t[k].isalpha() and t[k].isupper():
-                    picks[-1] = (t[k].lower(), True)                       # an x-height glyph is a lower-case letter: 'Px'
-                    fb[-1] = t[k].lower()
+                if xh and abs((g[3] - g[2]) - xh) <= 0.12 * xh and ch.isalpha() and ch.isupper():
+                    picks[-1] = (ch.lower(), True)                       # an x-height glyph is a lower-case letter: 'Px'
+                    fb[-1] = ch.lower()
                 if picks[-1][1]:
                     v = votes.setdefault(roots[gi], {})
                     v[picks[-1][0]] = v.get(picks[-1][0], 0) + 1
             it["picks"] = "".join(q for q, _ in picks)
-            it["_strong"] = [s for _, s in picks]
+            it["_strong"] = [ok for _, ok in picks]
             it["_fb"] = fb
+            it["_top"] = tops
 
         def score(r, ch):                             # how much the glyphs of a cluster look like a character
             return sum(dict(self.shape[gi]).get(ch, 0.0) for gi in members[r] if gi in self.shape)
@@ -667,11 +832,23 @@ class Tab:
         for ii, it in enumerate(self.items):
             gs = pos[ii]
             if gs and len(it.get("picks", "")) == len(gs) and all(roots[gi] in char for gi in gs):
-                # the cluster character settles the uncertain glyphs; a character that the OCR read and that suits
-                # the glyph keeps its ground (clusters are single-linkage: 6 and 8 may hang together)
-                set_text(it, refill(it["text"], "".join(
-                    it["picks"][k] if it["_strong"][k] else
-                    (char[roots[gi]] if trust[roots[gi]] else it["_fb"][k]) for k, gi in enumerate(gs))))
+                # the cluster character settles a look-alike the OCR read (O against 0) when the other glyphs of
+                # that shape are sure of it; every other character stays as the OCR read it (clusters are
+                # single-linkage: 6 and 8, e and a may hang together)
+                t = norm(it["text"])
+                out = []
+                for k, gi in enumerate(gs):
+                    if it["_strong"][k]:
+                        out.append(it["picks"][k])
+                        continue
+                    cc = char.get(roots[gi])
+                    tp = it["_top"][k]
+                    if trust.get(roots[gi]) and cc is not None and tp is not None \
+                            and (fam(cc) == fam(t[k]) or fam(cc) == fam(tp)) and len(gs) > 1:
+                        out.append(cc)
+                    else:
+                        out.append(it["picks"][k])
+                set_text(it, refill(it["text"], "".join(out)))
         # texts that no OCR could read are read from the clusters (a cluster must have several glyphs, or the glyph
         # itself must match a template closely)
         for ii, it in enumerate(self.items):
@@ -820,6 +997,12 @@ class Tab:
         self.lw = max(0.0, (self.xs[0] - self.th / 2.0) * self.u)
         self.rw = max(0.0, (self.W - self.xs[-1] - self.th / 2.0) * self.u)
 
+    def base_row(self, nd):
+        """the grid row whose band holds the baseline of a label: a label of a cell that spans several rows
+        belongs to the row of its own baseline"""
+        j = int(np.searchsorted(self.ys, self.baseline_px(self.items[nd["i"]], nd), side="right")) - 1
+        return max(0, min(self.m - 1, j))
+
     def baseline_px(self, it, nd):
         """baseline of a text in source pixels.  No glyph ends above the baseline, so the baseline is the highest
         bottom edge that some glyphs share (rounded letters overshoot it by about a pixel: that still counts);
@@ -927,7 +1110,7 @@ class Tab:
         # a vertical rule goes into the preamble where at least half of the rows have it; the other rows say so cell by cell
         maj = []
         for b in range(self.n + 1):
-            js = [j for j in range(self.m) if any(c["i0"] == b or c["i1"] + 1 == b for c in self.rows[j])]
+            js = [j for j in range(self.m) if any(c["i0"] == b or c["i1"] + 1 == b for c in self.comps if c["j0"] <= j <= c["j1"])]
             on = sum(1 for j in js if self.covv[b, j] >= PRESENT)
             maj.append(bool(js) and 2 * on >= len(js))
 
@@ -941,7 +1124,8 @@ class Tab:
         # one weight per row, decided by the majority of the row's glyphs (a single label of nine pixels high is no
         # evidence of its own)
         for j in range(self.m):
-            nds = left[j] + right[j] + [nd for c in self.rows[j] for nd in by_comp.get(self.comps.index(c), [])]
+            nds = left[j] + right[j] + [nd for ci, c in enumerate(self.comps) if c["j0"] <= j <= c["j1"]
+                                       for nd in by_comp.get(ci, []) if self.base_row(nd) == j]
             w = sum(len(self.items[nd["i"]].get("_g") or [1]) * (1 if nd.get("bold") else -1) for nd in nds)
             for nd in nds:
                 nd["bold"] = w > 0
@@ -950,6 +1134,11 @@ class Tab:
         gr = min((lab_range(nds)[0] - xs[self.n] - half) * u for nds in right if nds) if has_r else 0.0
         gl, gr = float(np.clip(gl, 0.5, 12.0)), float(np.clip(gr, 0.5, 12.0))
 
+        cover = [[None] * self.n for _ in range(self.m)]      # the cell that stands on every lattice square
+        for ci, c in enumerate(self.comps):
+            for j in range(c["j0"], c["j1"] + 1):
+                for i in range(c["i0"], c["i1"] + 1):
+                    cover[j][i] = ci
         body, texts = [], []
         ruled = [any(self.covh[i, k] >= PRESENT for i in range(self.n)) for k in range(self.m + 1)]
         for j in range(self.m):
@@ -958,8 +1147,10 @@ class Tab:
             top = ys[j] + (half if ruled[j] else 0.0)
             bottom = ys[j + 1] - (half if ruled[j + 1] else 0.0)
             pitch = (bottom - top) * u
-            row = self.rows[j]
-            groups = [g for g in ([left[j]] if has_l else []) + [by_comp.get(self.comps.index(c), []) for c in row]
+            # the labels of the row: those of the cells that span rows belong to the row of their own baseline
+            here = {ci: [nd for nd in by_comp.get(ci, []) if self.base_row(nd) == j]
+                    for ci, c in enumerate(self.comps) if c["j0"] <= j <= c["j1"]}
+            groups = [g for g in ([left[j]] if has_l else []) + list(here.values())
                       + ([right[j]] if has_r else []) if g]
             bases = sorted(self.baseline_px(self.items[nd["i"]], nd) for g in groups for nd in g)
             row_base = max(bases, key=lambda b: sum(1 for q in bases if abs(q - b) <= 1.0)) if bases else (top + bottom) / 2.0
@@ -971,11 +1162,14 @@ class Tab:
                 lo, hi = lab_range(nds) if nds else (0.0, 1.0)
                 cells.append(self.cell_text(nds, lo, hi, row_base, para=False) if nds else "")
                 texts += [nd["text"] for nd in nds]
-            for c in row:
-                while cur < c["i0"]:                           # columns without a cell in this row stay empty
+            while cur < self.n:
+                ci = cover[j][cur]
+                if ci is None:                                # a lattice square without a cell
                     cells.append("")
                     cur += 1
-                nds = by_comp.get(self.comps.index(c), [])
+                    continue
+                c = self.comps[ci]
+                nds = here.get(ci, [])                       # empty in the rows a spanning cell has no label for
                 k = c["i1"] - c["i0"] + 1
                 content = self.cell_text(nds, xs[c["i0"]] + half, xs[c["i1"] + 1] - half, row_base)
                 texts += [nd["text"] for nd in nds]
@@ -993,9 +1187,6 @@ class Tab:
                 else:
                     cells.append(content)
                 cur = c["i1"] + 1
-            while cur < self.n:
-                cells.append("")
-                cur += 1
             if has_r:
                 nds = right[j]
                 lo, hi = lab_range(nds) if nds else (0.0, 1.0)
@@ -1294,7 +1485,15 @@ def process(path, repo=F.REPO, verbose=True):
     unit = T.unit_for(path, repo)
     t = Tab(path, unit)
     try:
-        t.run()
+        try:
+            t.run()
+        except Unsupported as e:
+            if not re.search(r"no ruled grid|no cells|ink spots|non-rectangular", str(e)):
+                raise
+            first = Tab(path, unit)
+            first.general = True                    # rules that do not all cross: every long rule is a grid line
+            t = first
+            t.run()
         return t, "OK" if t.ok and not t.problems else "REVIEW"
     except Unsupported as e:
         t.problems.append(str(e))

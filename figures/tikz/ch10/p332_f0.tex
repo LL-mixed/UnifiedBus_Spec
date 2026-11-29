@@ -1,0 +1,40 @@
+% 图 ch10/p332_f0 的 TikZ 重绘。坐标 = 源位图像素 (x 向右, y 经 -y 向下), 单位见 tikzpicture 选项。
+%% 首轮批处理按逐像素判据核对通过 (图形墨迹 IoU ≥ 0.98, 文字逐处 IoU ≥ 0.80); 核对记录未保留。
+% TikZ figure redrawn from p332_f0.png (756 x 553 px); coordinates are source pixels, 1 px = 0.21079 pt
+%% text labels are real text; the font families below are system fonts (sans family fallback)
+\ifdefined\figfontHc\else\IfFontExistsTF{Arial}{\newfontfamily\figfontHc[BoldFont={Arial Bold}]{Arial}}{\def\figfontHc{\sffamily}}\fi%
+\begingroup%
+\definecolor{fc0}{HTML}{000000}%
+\begin{tikzpicture}[x=0.21079pt, y=0.21079pt, baseline={(current bounding box.south)}]
+\path[use as bounding box] (0,0) rectangle (756,-553);
+\draw[fc0,line width=1.265pt] (0.00,-3.00) -- (756.00,-3.00);
+\draw[fc0,line width=1.054pt] (408.00,-56.50) -- (714.00,-56.50);
+\draw[fc0,line width=1.054pt] (41.00,-57.50) -- (346.00,-57.50);
+\draw[fc0,line width=1.054pt] (41.00,-449.50) -- (346.00,-449.50);
+\draw[fc0,line width=1.054pt] (408.00,-449.50) -- (714.00,-449.50);
+\draw[fc0,line width=1.054pt] (129.00,-484.50) -- (229.00,-484.50);
+\draw[fc0,line width=1.054pt] (531.00,-484.50) -- (631.00,-484.50);
+\draw[fc0,line width=1.272pt] (0.00,-536.98) -- (756.00,-536.98);
+\draw[fc0,line width=1.265pt] (3.00,-0.00) -- (3.00,-540.00);
+\draw[fc0,line width=1.054pt] (43.50,-55.00) -- (43.50,-452.00);
+\draw[fc0,line width=1.063pt] (131.50,-482.00) -- (131.50,-540.00);
+\draw[fc0,line width=1.063pt] (226.50,-482.00) -- (226.50,-540.00);
+\draw[fc0,line width=1.054pt] (343.50,-55.00) -- (343.50,-452.00);
+\draw[fc0,line width=1.054pt] (410.50,-54.00) -- (410.50,-452.00);
+\draw[fc0,line width=1.063pt] (533.50,-482.00) -- (533.50,-540.00);
+\draw[fc0,line width=1.063pt] (628.50,-482.00) -- (628.50,-540.00);
+\draw[fc0,line width=1.054pt] (711.50,-54.00) -- (711.50,-452.00);
+\draw[fc0,line width=1.265pt] (753.00,-0.00) -- (753.00,-540.00);
+\fill[fc0] (361.00,-273.00) circle [radius=2.14];
+\fill[fc0] (373.50,-273.00) circle [radius=2.40];
+\fill[fc0] (386.50,-273.00) circle [radius=2.40];
+\fill[fc0] (371.00,-517.00) circle [radius=2.14];
+\fill[fc0] (383.50,-517.00) circle [radius=2.40];
+\fill[fc0] (396.50,-517.00) circle [radius=2.40];
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.02}{9.63}\selectfont] at (194.09,-234.02) {Entity 0};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.09}{9.70}\selectfont] at (192.90,-278.17) {(Mandatory)};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.02}{9.62}\selectfont] at (177.08,-507.23) {Port};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.05}{9.66}\selectfont] at (560.87,-256.28) {Entity n};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.08}{9.70}\selectfont] at (579.33,-507.24) {Port};
+\end{tikzpicture}%
+\endgroup

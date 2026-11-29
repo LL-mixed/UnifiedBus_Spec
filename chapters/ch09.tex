@@ -24,7 +24,7 @@ Home-\allowbreak{}User 访问模型如图 9-1 所示：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=302pt]{figures/ch09/p299_f0.png}
+\input{figures/tikz/ch09/p299_f0.tex}
 \end{center}
 
 \begin{center}\small 图9-1 Home-\allowbreak{}User 访问模型\end{center}
@@ -60,7 +60,7 @@ UMMU 对内存访问的处理流程如图 9-3 所示：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=389pt]{figures/ch09/p301_f0.png}
+\input{figures/tikz/ch09/p301_f0.tex}
 \captionof{figure}{图9-3 访问处理流程示意}
 \end{center}
 
@@ -221,7 +221,7 @@ UMMU 经过配置查找获得 TECTE 后，通过其中的 ST\allowbreak{}\_MODE 
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=176pt]{figures/ch09/p308_f0.png}
+\input{figures/tikz/ch09/p308_f0.tex}
 \captionof{figure}{图9-6 线性 TCT 结构和查找流程示意}
 \end{center}
 
@@ -340,7 +340,7 @@ MATTR1 & 32 & Memory Attribute 1\newline{}Memory 属性1，指示查得页表的
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=261pt]{figures/ch09/p312_f0.png}
+\input{figures/tikz/ch09/p312_f0.tex}
 \captionof{figure}{图9-8 两级 TCT 结构和查找流程示意}
 \end{center}
 
@@ -390,7 +390,7 @@ UMMU 经过配置查找和上下文查找后，获得了 UBA 空间的上下文�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=330pt]{figures/ch09/p314_f0.png}
+\input{figures/tikz/ch09/p314_f0.tex}
 \captionof{figure}{图9-11 Stage 1 和 Stage 2 地址转换}
 \end{center}
 
@@ -439,7 +439,7 @@ MAPT 采用一个或多个连续内存块（MAPT Block）进行存放。TCTE 中
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=435pt]{figures/ch09/p316_f0.png}
+\input{figures/tikz/ch09/p316_f0.tex}
 \captionof{figure}{图9-14 仅使用 MAPT Base Block 时权限查找流程示意}
 \end{center}
 
@@ -499,7 +499,7 @@ MAPT 可由非特权级软件直接管理。为确保权限表的隔离性，MAP
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=273pt]{figures/ch09/p318_f0.png}
+\input{figures/tikz/ch09/p318_f0.tex}
 \captionof{figure}{图9-18 单表项 MAPT 权限查找流程示意}
 \end{center}
 
@@ -507,7 +507,7 @@ UMAPTE 数据结构格式如图 9-19 所示。
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch09/p318_f1.png}
+\resizebox{0.95\textwidth}{!}{\input{figures/tikz/ch09/p318_f1.tex}}
 \captionof{figure}{图9-19 唯一内存访问权限表表项}
 \end{center}
 
@@ -601,13 +601,13 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch09/p321_f1.png}
+\resizebox{0.95\textwidth}{!}{\input{figures/tikz/ch09/p321_f1.tex}}
 \captionof{figure}{图9-21 Level 0 内存访问权限表表项}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch09/p321_f2.png}
+\resizebox{0.95\textwidth}{!}{\input{figures/tikz/ch09/p321_f2.tex}}
 \captionof{figure}{图9-22 Level 1 内存访问权限表表项}
 \end{center}
 
@@ -816,14 +816,14 @@ L0 Page Table 中可能包含的表项类型有：
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=346pt]{figures/ch09/p328_f0.png}
+\input{figures/tikz/ch09/p328_f0.tex}
 \end{center}
 
 图\textbf{9-27} L0 Page Table 查找结果为 L0 PTE 时，UB Decoder 整体转换流程
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=359pt]{figures/ch09/p328_f1.png}
+\input{figures/tikz/ch09/p328_f1.tex}
 \end{center}
 
 图\textbf{9-28} L0 Page Table 查找结果为 L0 PTRE 时，UB Decoder 转换流程L0 PTE 和 L0 PTRE 均包含 L1 Page Table 的基地址。对于以下场景，UB Decoder 需要继续查找 L1 Page Table。

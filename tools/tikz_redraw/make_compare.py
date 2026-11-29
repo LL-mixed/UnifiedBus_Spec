@@ -12,9 +12,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # the tools live next to this file
 import common as C       # noqa: E402
 import tikzbuild as T       # noqa: E402
+import pymupdf       # noqa: E402
 
 WORK = "/tmp/svgpilot/fkwork"
 CMP = "/tmp/svgpilot/cmp"
+CROP = os.path.join(CMP, "crop")      # cut-outs for the zoomed crops
 GIT = ["git"]
 HALF = 236.0          # pt, width of each half (minipage)
 ZOOMH = 200.0         # pt, max height of the zoom crop
@@ -101,12 +103,20 @@ def main():
 每张图的右上角列出它与源位图逐像素核对的结果。
 \clearpage
 """]
+    os.makedirs(CROP, exist_ok=True)
     for nm in names:
         ch, name = nm.split("/")
         orig = os.path.join(CMP, "orig", "%s__%s.png" % (ch, name))
         if not os.path.exists(orig):
-            with open(orig, "wb") as f:
-                subprocess.run(GIT + ["-C", repo, "show", "HEAD:figures/%s/%s.png" % (ch, name)], stdout=f, check=True, env=C.git_env())
+            # the bitmap a figure replaces is deleted from the working tree; look for it in the current commit first,
+            # then in the commits that hold the earlier batches
+            for rev in ("HEAD", "7d889c4", "f11dc2c", "40c855d"):
+                with open(orig, "wb") as f:
+                    r = subprocess.run(GIT + ["-C", repo, "show", "%s:figures/%s/%s.png" % (rev, ch, name)], stdout=f, env=C.git_env())
+                if r.returncode == 0 and os.path.getsize(orig) > 0:
+                    break
+            if r.returncode != 0:
+                raise SystemExit("source bitmap of %s/%s not found in git" % (ch, name))
         fig = T.F.Fig(orig, unit_pt=unit_of_source(repo, ch, name))
         natw, nath = fig.W * fig.unit, fig.H * fig.unit          # pt
         u = fig.unit
@@ -143,20 +153,29 @@ def main():
                      % (HALF, fig.W, fig.H, natw * scale, orig))
         parts.append(r"\begin{minipage}[t]{%.1fpt}\centering\sub{%s (矢量, 文字为真文本)}%s\end{minipage}\par" % (HALF, kind, body(scale)))
         parts.append(r"\vspace{10pt}")
-        # zoomed crops (same region, 3x natural size)
+        # zoomed crops (same region, 3x natural size).  The crops are made outside TeX: a cut-out of the bitmap and
+        # a clipped vector copy of the standalone document, so that no TeX-level clipping of a nested picture is
+        # needed (a \clip around a tikzpicture placed in a node was not honoured: paths ran past the crop).
+        ubp = u * 72.0 / 72.27                       # bp per source pixel
         bw, bh = (x1 - x0) * z * u, (y1 - y0) * z * u
-        # zoomed crops (same region, 3x natural size); the picture box is fixed to the crop so nothing moves
-        bw, bh = (x1 - x0) * z * u, (y1 - y0) * z * u
-        def crop(box, text):
-            return [r"\begin{tikzpicture}[x=1pt,y=1pt]\begin{pgfinterruptboundingbox}\begin{scope}"
-                    r"\clip (0,-%.2fpt) rectangle (%.2fpt,0);" % (bh, bw),
-                    r"\node[anchor=north west,inner sep=0pt,outer sep=0pt] at ({-%.2fpt},{%.2fpt}) {%s};"
-                    % (x0 * z * u, y0 * z * u, text),
-                    r"\end{scope}\end{pgfinterruptboundingbox}\useasboundingbox (0,-%.2fpt) rectangle (%.2fpt,0);\end{tikzpicture}" % (bh, bw)]
+        ix0, iy0, ix1, iy1 = int(round(x0)), int(round(y0)), int(round(x1)), int(round(y1))
+        src_png = os.path.join(CROP, "%s__%s__src.png" % (ch, name))
+        tikz_pdf = os.path.join(CROP, "%s__%s__tikz.pdf" % (ch, name))
+        img = C.load_png(orig)
+        pymupdf.Pixmap(pymupdf.csRGB, ix1 - ix0, iy1 - iy0, img[iy0:iy1, ix0:ix1].tobytes(), False).save(src_png)
+        reg = pymupdf.Rect(ix0 * ubp, iy0 * ubp, ix1 * ubp, iy1 * ubp)
+        sdoc = pymupdf.open(os.path.join(WORK, name, name + "_doc.pdf"))
+        sp = [q for q in sdoc if q.get_drawings() or q.get_text().strip()][0]
+        cdoc = pymupdf.open()
+        pg = cdoc.new_page(width=reg.width, height=reg.height)
+        pg.show_pdf_page(pg.rect, sdoc, sp.number, clip=reg)
+        cdoc.save(tikz_pdf, garbage=3, deflate=True)
+        cdoc.close()
+        sdoc.close()
         parts.append(r"\noindent\begin{minipage}[t]{%.1fpt}\centering\sub{源位图局部 3×}" % HALF)
-        parts.append("\n".join(crop(None, r"\includegraphics[width=%.2fpt]{%s}" % (natw * z, orig))) + r"\end{minipage}\hfill")
+        parts.append(r"\includegraphics[width=%.2fpt]{%s}\end{minipage}\hfill" % (bw, src_png))
         parts.append(r"\begin{minipage}[t]{%.1fpt}\centering\sub{%s 局部 3×}" % (HALF, kind))
-        parts.append("\n".join(crop(None, body(z))) + r"\end{minipage}\par")
+        parts.append(r"\includegraphics[width=%.2fpt]{%s}\end{minipage}\par" % (bw, tikz_pdf))
         parts.append(r"\clearpage")
     parts.append(r"\end{document}" + "\n")
     doc = os.path.join(CMP, "compare.tex")

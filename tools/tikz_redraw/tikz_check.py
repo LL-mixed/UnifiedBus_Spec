@@ -168,6 +168,19 @@ def fonts_not_embedded(doc):
     return sorted(bad)
 
 
+def caption_gap(page, rect):
+    """distance from the bottom of a figure rectangle to the caption that starts with 图 right below it"""
+    best = None
+    for b in page.get_text("dict")["blocks"]:
+        for ln in b.get("lines", []):
+            txt = "".join(s["text"] for s in ln["spans"]).strip()
+            y0 = ln["bbox"][1]
+            if txt.startswith("图") and y0 >= rect.y1 - 3.0 and y0 - rect.y1 < 90.0:
+                if best is None or y0 - rect.y1 < best:
+                    best = y0 - rect.y1
+    return best
+
+
 def main():
     new = pymupdf.open(sys.argv[1])
     old = pymupdf.open(sys.argv[2])
@@ -244,7 +257,15 @@ def main():
                 dmax = max(abs(rect_new.x0 - ro.x0), abs(rect_new.y0 - ro.y0), abs(rect_new.x1 - ro.x1), abs(rect_new.y1 - ro.y1))
                 line += "  old rect (page %d, scaled %.5f) %s  dmax %.2f pt" % (po + 1, k, tuple(round(v, 1) for v in ro), dmax)
                 if dmax > PLACEMENT_TOL:
-                    problem = problem or "placement differs by %.2f pt" % dmax
+                    # the page may have reflowed (other figures on the preceding pages changed height): what must hold is
+                    # the figure's own setting - same width, same horizontal place, same gap to its caption below
+                    g_new, g_old = caption_gap(page, rect_new), caption_gap(old[po], ro)
+                    anchored = (g_new is not None and g_old is not None and abs(g_new - g_old) <= 2.5
+                                and abs(rect_new.x0 - ro.x0) <= 2.5 and abs(rect_new.width - ro.width) <= 2.5)
+                    if anchored:
+                        line += "  (page reflowed; %.1f pt, caption gap %.1f -> %.1f pt)" % (rect_new.y0 - ro.y0, g_old, g_new)
+                    else:
+                        problem = problem or "placement differs by %.2f pt" % dmax
         if problem:
             bad += 1
         print(("FAIL " if problem else "ok   ") + line + ("   <- " + problem if problem else ""))

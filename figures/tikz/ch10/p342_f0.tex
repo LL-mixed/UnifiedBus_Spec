@@ -1,8 +1,7 @@
 % 图 ch10/p342_f0 的 TikZ 重绘。坐标 = 源位图像素 (x 向右, y 经 -y 向下), 单位见 tikzpicture 选项。
-% 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 7 处, 最小 IoU 0.97; 字体 Arial, Helvetica。
+% 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 7 处, 最小 IoU 0.94; 字体 Arial。
 % TikZ figure redrawn from p342_f0.png (942 x 922 px); coordinates are source pixels, 1 px = 0.23566 pt
 %% text labels are real text; the font families below are system fonts (sans family fallback)
-\ifdefined\figfontHa\else\IfFontExistsTF{Helvetica}{\newfontfamily\figfontHa[BoldFont={Helvetica Bold}]{Helvetica}}{\def\figfontHa{\sffamily}}\fi%
 \ifdefined\figfontHc\else\IfFontExistsTF{Arial}{\newfontfamily\figfontHc[BoldFont={Arial Bold}]{Arial}}{\def\figfontHc{\sffamily}}\fi%
 \begingroup%
 \definecolor{fc0}{HTML}{010101}%
@@ -81,12 +80,12 @@
 \draw[fc1,line width=0.665pt,line cap=butt,line join=round] (765.74,-153.99) -- (770.26,-157.01);
 \draw[fc1,line width=0.236pt,line cap=butt,line join=round] (190.50,-724.50) -- (190.50,-726.50);
 \fill[fc1] (756.00,-726.00) circle [radius=0.93];
-\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{9.05}{10.86}\selectfont] at (471.24,-81.03) {Software};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{8.89}{10.67}\selectfont] at (188.18,-325.66) {Error Msg};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{9.15}{10.98}\selectfont] at (189.99,-367.04) {Queue};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{8.99}{10.79}\selectfont] at (471.49,-322.09) {Event Queue};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{8.95}{10.74}\selectfont] at (755.49,-324.97) {Completion};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{8.96}{10.75}\selectfont] at (755.18,-367.12) {Queue};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{9.02}{10.83}\selectfont] at (470.88,-80.78) {Software};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{9.01}{10.82}\selectfont] at (188.49,-325.51) {Error Msg};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{9.19}{11.02}\selectfont] at (189.40,-366.78) {Queue};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.97}{10.77}\selectfont] at (471.52,-321.86) {Event Queue};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.95}{10.74}\selectfont] at (754.84,-324.60) {Completion};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{9.00}{10.80}\selectfont] at (754.61,-366.87) {Queue};
 \node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.81}{10.57}\selectfont] at (471.32,-821.79) {Local Error Detection};
 \end{tikzpicture}%
 \endgroup

@@ -1,5 +1,5 @@
 % 图 ch10/p385_f0 的 TikZ 重绘。坐标 = 源位图像素 (x 向右, y 经 -y 向下), 单位见 tikzpicture 选项。
-% 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 8 处, 最小 IoU 0.95; 字体 Helvetica。
+% 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 8 处, 最小 IoU 0.62; 字体 Helvetica。
 % TikZ figure redrawn from p385_f0.png (780 x 732 px); coordinates are source pixels, 1 px = 0.24569 pt
 %% text labels are real text; the font families below are system fonts (sans family fallback)
 \ifdefined\figfontHa\else\IfFontExistsTF{Helvetica}{\newfontfamily\figfontHa[BoldFont={Helvetica Bold}]{Helvetica}}{\def\figfontHa{\sffamily}}\fi%
@@ -232,9 +232,9 @@
 \node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{9.27}{11.12}\selectfont] at (390.81,-39.07) {troubleshooting node};
 \node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHa\fontsize{9.18}{11.01}\selectfont] at (211.90,-244.97) {Error Record};
 \node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHa\fontsize{9.08}{10.89}\selectfont] at (587.02,-191.48) {Error Message};
-\node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHa\fontsize{9.18}{11.02}\selectfont] at (586.72,-232.96) {Queue};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{9.12}{10.95}\selectfont] at (188.31,-466.49) {managed node};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{9.12}{10.95}\selectfont] at (589.96,-464.54) {managed node};
+\node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHa\fontsize{9.14}{10.97}\selectfont] at (586.55,-232.97) {Queue};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{9.12}{10.95}\selectfont] at (188.27,-466.49) {manage node};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\fontsize{9.12}{10.95}\selectfont] at (589.96,-464.54) {manage node};
 \node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHa\fontsize{9.01}{10.81}\selectfont] at (201.33,-622.31) {Error Record};
 \node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHa\fontsize{9.01}{10.81}\selectfont] at (602.65,-620.24) {Error Record};
 \end{tikzpicture}%

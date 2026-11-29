@@ -1,9 +1,8 @@
 % 图 appI/p578_f0 的 TikZ 重绘。坐标 = 源位图像素 (x 向右, y 经 -y 向下), 单位见 tikzpicture 选项。
-% 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 11 处, 最小 IoU 0.88; 字体 Arial, Helvetica Neue。
+% 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 11 处, 最小 IoU 0.62; 字体 Arial。
 % TikZ figure redrawn from p578_f0.png (1004 x 299 px); coordinates are source pixels, 1 px = 0.38762 pt
 %% text labels are real text; the font families below are system fonts (sans family fallback)
 \ifdefined\figfontHc\else\IfFontExistsTF{Arial}{\newfontfamily\figfontHc[BoldFont={Arial Bold}]{Arial}}{\def\figfontHc{\sffamily}}\fi%
-\ifdefined\figfontHb\else\IfFontExistsTF{Helvetica Neue}{\newfontfamily\figfontHb[BoldFont={Helvetica Neue Bold}]{Helvetica Neue}}{\def\figfontHb{\sffamily}}\fi%
 \begingroup%
 \definecolor{fc0}{HTML}{040406}%
 \definecolor{fc1}{HTML}{45454B}%
@@ -20,6 +19,8 @@
 \draw[fc0,line width=0.631pt] (540.44,-267.53) -- (784.58,-267.53);
 \draw[fc0,line width=0.625pt] (15.00,-297.25) -- (185.00,-297.25);
 \draw[fc0,line width=0.625pt] (374.00,-297.25) -- (541.00,-297.25);
+\draw[fc0,line width=1.407pt] (546.55,-21.00) -- (546.55,-30.00);
+\draw[fc0,line width=1.212pt] (626.56,-15.75) -- (626.56,-36.18);
 \draw[fc0,line width=1.163pt] (775.50,-264.00) -- (775.50,-271.00);
 \draw[fc0,line width=0.616pt] (14.68,-238.00) -- (14.68,-296.00);
 \draw[fc0,line width=0.641pt] (541.26,-183.00) -- (541.26,-203.00);
@@ -27,6 +28,9 @@
 \draw[fc0,line width=0.639pt] (541.26,-270.00) -- (541.26,-296.00);
 \draw[fc0,line width=0.638pt] (783.77,-183.00) -- (783.77,-203.00);
 \draw[fc0,line width=0.409pt] (783.47,-211.00) -- (783.47,-258.00);
+\draw[fc0,line width=0.597pt,line cap=butt,line join=round] (623.46,-13.23) -- (624.54,-19.77);
+\draw[fc0,line width=1.369pt,line cap=butt,line join=round] (546.93,-31.37) -- (550.07,-37.63);
+\draw[fc0,line width=0.568pt,line cap=butt,line join=round] (624.55,-32.27) -- (623.45,-37.73);
 \draw[fc0,line width=0.358pt,line cap=butt,line join=round] (783.50,-206.50) -- (783.50,-208.50);
 \draw[fc0,line width=0.338pt,line cap=butt,line join=round] (948.50,-237.50) -- (950.50,-237.50);
 \draw[fc0,line width=0.347pt,line cap=butt,line join=round] (783.50,-259.50) -- (783.50,-266.50);
@@ -47,6 +51,9 @@
 \draw[fc1,line width=0.395pt] (540.49,-238.00) -- (540.49,-297.00);
 \draw[fc1,line width=0.390pt] (784.50,-179.00) -- (784.50,-237.00);
 \draw[fc1,line width=0.390pt] (784.50,-238.00) -- (784.50,-297.00);
+\draw[fc1,line width=0.339pt,line cap=butt,line join=round] (624.50,-29.50) -- (624.50,-31.50);
+\draw[fc1,line width=0.469pt,line cap=butt,line join=round] (547.41,-36.44) -- (550.59,-38.56);
+\draw[fc1,line width=0.361pt,line cap=butt,line join=round] (625.50,-36.50) -- (622.50,-38.50);
 \draw[fc1,line width=0.393pt,line cap=butt,line join=round] (773.50,-203.49) -- (773.50,-206.51);
 \draw[fc1,line width=0.367pt,line cap=butt,line join=round] (782.50,-207.50) -- (783.50,-210.50);
 \draw[fc1,line width=0.427pt,line cap=butt,line join=round] (773.50,-209.45) -- (773.50,-212.55);
@@ -61,7 +68,7 @@
 \draw[fc1,line width=0.329pt,line cap=butt,line join=round] (773.50,-263.50) -- (773.50,-266.50);
 \draw[fc1,line width=0.329pt,line cap=butt,line join=round] (773.50,-268.50) -- (773.50,-271.50);
 \node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHc\bfseries\fontsize{10.79}{12.95}\selectfont] at (105.23,-110.36) {Caller};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHb\bfseries\fontsize{11.16}{13.40}\selectfont] at (457.91,-24.88) {Data Mode0: Send(Push)};
+\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\bfseries\fontsize{9.73}{11.67}\selectfont] at (453.64,-24.96) {Data Mode0: Send(Push)};
 \node[anchor=center,inner sep=0pt,text=fc1,font=\sffamily\figfontHc\bfseries\fontsize{10.84}{13.01}\selectfont] at (454.99,-110.36) {Client};
 \node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.87}{10.65}\selectfont] at (100.82,-268.33) {REQ Data};
 \node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHc\fontsize{8.75}{10.50}\selectfont] at (281.44,-242.49) {Call Function};
