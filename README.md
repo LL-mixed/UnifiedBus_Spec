@@ -21,15 +21,22 @@ figures/<chapter>/  从 PDF 裁剪/提取的图片
 figures/tikz/<chapter>/
   pNNN_fM.tex           由上述位图重绘的图源，可直接编辑：TikZ 线条图（矢量，文字为真文本）
                         或普通 LaTeX 表格（tabular，网格类的位域/寄存器表）
+figures/svg/<chapter>/
+  pNNN_fM.svg           由上述位图重绘的 SVG（矢量，文字为真文本；坐标 = 源位图像素，目前为第 9 章）
+figures/svgpdf/<chapter>/
+  pNNN_fM.pdf           上述 SVG 的打印版（headless Chrome 生成，随 SVG 一起入库；文档里嵌入的是它）
 convert_ub.py       转换脚本（PyMuPDF）：源 PDF → chapters/*.tex + figures/
-tools/tikz_redraw/  位图 → TikZ/表格 的重绘与核对脚本（不参与构建，见其 README）
+tools/tikz_redraw/  位图 → TikZ/表格/SVG 的重绘与核对脚本（不参与构建，见其 README）
 Makefile            make 构建（xelatex ×3）
 CMakeLists.txt      cmake 构建（pdf 目标）
 ```
 
 重新生成章节与插图：`python convert_ub.py`（可用 `python convert_ub.py ch07` 只转一章）。
-若 `figures/tikz/<chapter>/` 里有与某张位图同名的 `.tex`，转换时该图改用 `\input` 这个图源
-（过宽的图包在 `\resizebox{0.95\textwidth}{!}{…}` 里），原位图不再写出。
+若 `figures/svgpdf/<chapter>/` 里有与某张位图同名的 `.pdf`，转换时该图改用 `\includegraphics`
+嵌入它；否则若 `figures/tikz/<chapter>/` 里有同名的 `.tex`，改用 `\input` 这个图源
+（过宽的图包在 `\resizebox{0.95\textwidth}{!}{…}` 里）。两种情况下原位图都不再写出。
+修改了 `figures/svg/` 里的 SVG 后，运行 `python tools/tikz_redraw/svgbuild.py --pdf <svg>` 重新生成
+对应的 `figures/svgpdf/` 打印版（需要安装 Google Chrome；只构建文档不需要）。
 
 ## 构建
 
@@ -68,13 +75,14 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
 - **插图**：共三种来源。
   1. 源 PDF 里的矢量图（信号框图、寄存器位段图、PDU 格式图等）裁剪为**矢量 PDF 片段**
      嵌入 `figures/`（缩放不失真）。
-  2. 源 PDF 本身以位图存储的图（JPEG）共 216 张，其中 102 张已重绘为 **TikZ 图**（线条图、框图、
-     位域图：矢量，文字可搜索可编辑；99 张）或**普通 LaTeX 表格**（有完整格线的位域/寄存器表；3 张），
-     都在 `figures/tikz/`。每张都与源位图核对后才入库：图形墨迹逐像素比对；文字按字形相似度
-     或文字证据（把源图该处放大重读、把渲染结果重读、文档词汇、逐字形模板匹配）确认内容，
-     数字与依据记在文件头注释里。图内字体取最接近源图的系统字体，字形与原图有差异；
-     靠文字证据入库的图，个别标签的位置/宽度与原图略有出入，需要人工过目。
-  3. 其余 114 张位图以 PNG 嵌入（原始分辨率），暂未重绘。主要是：时序图里沿斜线书写的长标签
+  2. 源 PDF 本身以位图存储的图（JPEG）共 216 张，其中 114 张已重绘为可编辑的矢量图：**SVG**
+     （第 9 章全部 26 张：线条图、框图、位域图；矢量，文字可搜索可编辑，在 `figures/svg/`，
+     文档里嵌入其打印版 `figures/svgpdf/`）、**TikZ 图**（85 张，在 `figures/tikz/`）或**普通 LaTeX
+     表格**（有完整格线的位域/寄存器表；3 张）。每张都与源位图核对后才入库：图形墨迹逐像素比对；
+     文字按字形相似度或文字证据（把源图该处放大重读、把渲染结果重读、文档词汇、逐字形模板匹配、
+     对照源像素逐字确认）确认内容，数字与依据记在文件头注释里。图内字体取最接近源图的系统字体，
+     字形与原图有差异；靠文字证据入库的图，个别标签的位置/宽度与原图略有出入，需要人工过目。
+  3. 其余 102 张位图以 PNG 嵌入（原始分辨率），暂未重绘。主要是：时序图里沿斜线书写的长标签
      （约 32 张，工具目前只能部分还原）；个别标签位置/字形对不上或有重复（约 48 张）；
      低分辨率小字被 OCR 读错又没有其它依据（约 15 张）；图形本身无法矢量还原（约 19 张）。
      这些图可以逐张人工重打字后入库（工具见 `tools/tikz_redraw/`）。

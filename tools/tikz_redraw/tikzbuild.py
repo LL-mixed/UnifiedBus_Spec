@@ -468,6 +468,17 @@ def build_fig(fig, work, do_text=True, verbose=True):
     pymupdf.Pixmap(pymupdf.csRGB, ren.shape[1], ren.shape[0], ren.tobytes(), False).save(os.path.join(work, fig.name + "_render.png"))
     rep = compare(fig, ren)
     json.dump(nodes, open(os.path.join(work, fig.name + "_nodes.json"), "w"), ensure_ascii=False)
+    rep = judge(fig, nodes, rep, work)
+    if verbose:
+        report(fig, nodes, rep)
+        report_text_changes(fig, fig.text_changes)
+    return nodes, rep
+
+
+def judge(fig, nodes, rep, work):
+    """complete the measurement record of a render: spelling evidence for the labels that need it, how
+    every label was judged (pixel match or text evidence), and the record file <work>/<name>_rep.json.
+    Shared by the TikZ and the SVG pipelines."""
     sizes = {n["i"]: n["size"] for n in nodes}
     texts = {n["i"]: n["text"] for n in nodes}
     for i, r in enumerate(rep["labels"]):
@@ -486,10 +497,7 @@ def build_fig(fig, work, do_text=True, verbose=True):
         json.dump(rep, open(os.path.join(work, fig.name + "_rep.json"), "w"), ensure_ascii=False, default=str)
     except TypeError:
         pass
-    if verbose:
-        report(fig, nodes, rep)
-        report_text_changes(fig, fig.text_changes)
-    return nodes, rep
+    return rep
 
 
 # ------------------------------------------------------------------ fonts
@@ -1518,6 +1526,8 @@ def label_support(r, L):
     near = abs(r["dx"]) <= max(8.0, 0.25 * w) and abs(r["dy"]) <= max(8.0, 0.35 * h)
     r["_h"] = h
     tag = "" if not _box_off(r, w) else " (imperfect: %s)" % _box_off(r, w)
+    if L.get("manual"):                             # a reading settled against the source pixels by hand
+        return True, "read from the source pixels by hand" + tag
     if "render" in ev and "reread" in ev and near and not neg:
         # the source and the drawing read alike where the label is: a font that is merely unlike the
         # original's, or a box of the original that takes in its neighbour's strokes

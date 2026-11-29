@@ -1,8 +1,10 @@
-"""make_compare.py <repo> <out.pdf> <ch>/<name>... : side-by-side "original bitmap vs TikZ" PDF.
+"""make_compare.py <repo> <out.pdf> <ch>/<name>... : side-by-side "original bitmap vs vector redraw" PDF.
 
-The original bitmap is taken from git HEAD (the conversion deletes the PNG it replaces).  Every
-figure gets a page: caption + file, the two versions at the same size, and a zoomed crop of the
-same region around the longest text label, so crispness and text quality can be judged."""
+The redrawn figure is figures/svg/<ch>/<name>.svg if that exists (placed in the document through its printed
+figures/svgpdf/<ch>/<name>.pdf), else figures/tikz/<ch>/<name>.tex.  The original bitmap is taken from git HEAD
+(the conversion deletes the PNG it replaces).  Every figure gets a page: caption + file, the two versions at the
+same size, and a zoomed crop of the same region around the longest text label, so crispness and text quality can
+be judged."""
 import json
 import os
 import re
@@ -38,7 +40,7 @@ def plain(s):
 
 def caption_of(repo, ch, name):
     tex = open(os.path.join(repo, "chapters", ch + ".tex"), encoding="utf-8").read()
-    for m in re.finditer(r"figures/(?:tikz/)?%s/%s\.(?:tex|png)" % (ch, name), tex):
+    for m in re.finditer(r"figures/(?:tikz/|svgpdf/)?%s/%s\.(?:tex|png|pdf)" % (ch, name), tex):
         tail = tex[m.end():m.end() + 600]
         c = re.search(r"\\captionof\{figure\}\{(.*)", tail)
         if c:
@@ -46,14 +48,25 @@ def caption_of(repo, ch, name):
     return ""
 
 
+def is_svg(repo, ch, name):
+    """the figure was redrawn as SVG (figures/svg), not as TikZ source"""
+    return os.path.exists(os.path.join(repo, "figures", "svg", ch, name + ".svg"))
+
+
+def source_of(repo, ch, name):
+    """the editable source of a figure: the SVG or the TikZ/tabular source"""
+    sub = "svg" if is_svg(repo, ch, name) else "tikz"
+    return os.path.join(repo, "figures", sub, ch, name + (".svg" if sub == "svg" else ".tex"))
+
+
 def is_table(repo, ch, name):
     """the file is a LaTeX table (gridtab.py), not a TikZ picture"""
-    with open(os.path.join(repo, "figures", "tikz", ch, name + ".tex"), encoding="utf-8") as f:
+    with open(source_of(repo, ch, name), encoding="utf-8") as f:
         return "table redrawn" in f.readline()
 
 
 def header_metrics(repo, ch, name):
-    with open(os.path.join(repo, "figures", "tikz", ch, name + ".tex"), encoding="utf-8") as f:
+    with open(source_of(repo, ch, name), encoding="utf-8") as f:
         for _ in range(4):
             line = f.readline()
             m = re.search(r"IoU ([0-9.]+); 文字 (\d+) 处, 最小 IoU ([0-9.]+); 字体 (.*?)。", line)
@@ -67,13 +80,13 @@ def header_metrics(repo, ch, name):
 
 
 def unit_of_source(repo, ch, name):
-    """TeX pt per source pixel, from the header line of the installed TikZ source"""
-    with open(os.path.join(repo, "figures", "tikz", ch, name + ".tex"), encoding="utf-8") as f:
+    """TeX pt per source pixel, from the header line of the figure's source"""
+    with open(source_of(repo, ch, name), encoding="utf-8") as f:
         for line in f:
             m = re.search(r"1 px = ([0-9.]+) pt", line)
             if m:
                 return float(m.group(1))
-    raise SystemExit("no unit header in figures/tikz/%s/%s.tex" % (ch, name))
+    raise SystemExit("no unit header in %s" % source_of(repo, ch, name))
 
 
 def main():
@@ -98,8 +111,9 @@ def main():
 \begin{document}
 \section*{原图（PNG 位图）与矢量重绘对照}
 每页一张图：上排两种版本按同一尺寸并排，下排是同一区域按自然尺寸 3 倍放大（取文字最多处）。
-左列是源 PDF 里的内嵌位图，右列是由 convert 流程之外的工具重绘的矢量图（\verb|figures/tikz/<章>/<名>.tex|）：
-线条图是 TikZ，网格表是普通的 LaTeX 表格（\verb|tabular|），图内文字都是真正的文本。
+左列是源 PDF 里的内嵌位图，右列是由 convert 流程之外的工具重绘的矢量图（\verb|figures/svg/<章>/<名>.svg|，
+或早期的 \verb|figures/tikz/<章>/<名>.tex|）：线条图是 SVG 或 TikZ，网格表是普通的 LaTeX 表格（\verb|tabular|），
+图内文字都是真正的文本。
 每张图的右上角列出它与源位图逐像素核对的结果。
 \clearpage
 """]
@@ -110,7 +124,7 @@ def main():
         if not os.path.exists(orig):
             # the bitmap a figure replaces is deleted from the working tree; look for it in the current commit first,
             # then in the commits that hold the earlier batches
-            for rev in ("HEAD", "7d889c4", "f11dc2c", "40c855d"):
+            for rev in ("HEAD", "d10fae1", "3c925d6", "96214e9", "7d889c4", "f11dc2c", "40c855d"):
                 with open(orig, "wb") as f:
                     r = subprocess.run(GIT + ["-C", repo, "show", "%s:figures/%s/%s.png" % (rev, ch, name)], stdout=f, env=C.git_env())
                 if r.returncode == 0 and os.path.getsize(orig) > 0:
@@ -135,16 +149,20 @@ def main():
         x1, y1 = x0 + cw, y0 + chh
         cap = caption_of(repo, ch, name)
         ink, nl, ml, fams = header_metrics(repo, ch, name)
-        fsrc = os.path.join(repo, "figures/tikz/%s/%s.tex") % (ch, name)
+        svg = is_svg(repo, ch, name)
+        fsrc = (os.path.join(repo, "figures/svgpdf/%s/%s.pdf") if svg else os.path.join(repo, "figures/tikz/%s/%s.tex")) % (ch, name)
+        relsrc = ("figures/svg/%s/%s.svg" if svg else "figures/tikz/%s/%s.tex") % (ch, name)
         scale = (HALF - 6.0) / natw
-        parts.append(r"\hdr{%s}{%s}" % (cap.replace("#", r"\#"), ("figures/tikz/%s/%s.tex" % (ch, name)).replace("_", r"\_")))
+        parts.append(r"\hdr{%s}{%s}" % (cap.replace("#", r"\#"), relsrc.replace("_", r"\_")))
         parts.append(r"\noindent 核对: 图形墨迹 IoU %s; 文字 %s 处, %s; 字体 %s\par" % (ink, nl, ml, fams))
         parts.append(r"\vspace{2pt}")
         # a table file holds \par and \noindent: it goes in a \vbox wherever a box is wanted
         table = is_table(repo, ch, name)
-        kind = "LaTeX 表格" if table else "TikZ 重绘"
+        kind = "SVG 重绘" if svg else ("LaTeX 表格" if table else "TikZ 重绘")
 
         def body(mag):
+            if svg:                                   # the printed SVG: an ordinary PDF page of the figure's size
+                return r"\includegraphics[width=%.2fpt]{%s}" % (natw * mag, fsrc)
             inner = r"\input{%s}" % fsrc
             if table:                                   # the table source holds \par and \noindent: it goes in a \vbox
                 return r"\resizebox{%.2fpt}{!}{\vbox{\hsize=%.3fpt\relax%s\par}}" % (natw * mag, natw, inner)
@@ -164,8 +182,8 @@ def main():
         img = C.load_png(orig)
         pymupdf.Pixmap(pymupdf.csRGB, ix1 - ix0, iy1 - iy0, img[iy0:iy1, ix0:ix1].tobytes(), False).save(src_png)
         reg = pymupdf.Rect(ix0 * ubp, iy0 * ubp, ix1 * ubp, iy1 * ubp)
-        sdoc = pymupdf.open(os.path.join(WORK, name, name + "_doc.pdf"))
-        sp = [q for q in sdoc if q.get_drawings() or q.get_text().strip()][0]
+        sdoc = pymupdf.open(fsrc if svg else os.path.join(WORK, name, name + "_doc.pdf"))
+        sp = sdoc[0] if svg else [q for q in sdoc if q.get_drawings() or q.get_text().strip()][0]
         cdoc = pymupdf.open()
         pg = cdoc.new_page(width=reg.width, height=reg.height)
         pg.show_pdf_page(pg.rect, sdoc, sp.number, clip=reg)

@@ -1,6 +1,7 @@
-"""tikz_check.py <new main.pdf> <old main.pdf> <repo> : build-level check of the TikZ figures and tables.
+r"""tikz_check.py <new main.pdf> <old main.pdf> <repo> : build-level check of the redrawn figures and tables.
 
-For every figures/tikz/<ch>/<name>.tex (TikZ figure or tabular) referenced by the chapters:
+For every figures/svgpdf/<ch>/<name>.pdf (SVG figure, included as graphics) and figures/tikz/<ch>/<name>.tex
+(TikZ figure or tabular, via \input) referenced by the chapters:
   * locate the figure in the new PDF (its vector paths must re-appear, same size, at one translation);
   * the placement rectangle must coincide with the bitmap's rectangle in the old PDF (<= 1.5 pt);
   * the region must render like the standalone render of the figure (ink IoU >= 0.97);
@@ -14,7 +15,7 @@ import cv2
 import numpy as np
 import pymupdf
 
-WORK = "/tmp/svgpilot/fkwork"
+WORK = "/tmp/svgpilot/fkwork"                     # work dir of the TikZ figures (their standalone documents)
 PLACEMENT_TOL = 1.5
 
 
@@ -30,16 +31,35 @@ def plain(s):
 
 
 def figures(repo):
+    """[(chapter, name, figure file relative to the repo, caption, kind)] in chapter order; kind = "svg" or "tikz" """
     out = []
     for fn in sorted(os.listdir(os.path.join(repo, "chapters"))):
         if not fn.endswith(".tex"):
             continue
         tex = open(os.path.join(repo, "chapters", fn), encoding="utf-8").read()
-        for m in re.finditer(r"\\input\{(figures/tikz/[^}]+)\}", tex):
+        for m in re.finditer(r"\\input\{(figures/tikz/[^}]+)\}|\\includegraphics(?:\[[^\]]*\])?\{(figures/svgpdf/[^}]+)\}", tex):
+            kind = "tikz" if m.group(1) else "svg"
+            rel = m.group(1) or m.group(2)
             c = re.search(r"\\captionof\{figure\}\{(.*)", tex[m.end():m.end() + 600])
             cap = plain(c.group(1).split("\n")[0]) if c else ""
-            out.append((fn[:-4], os.path.basename(m.group(1))[:-4], m.group(1), cap))
+            out.append((fn[:-4], os.path.splitext(os.path.basename(rel))[0], rel, cap, kind))
     return out
+
+
+def metrics(rel, kind):
+    """(W, H, unit) of a figure: source pixels and TeX pt per pixel, from the header of its file
+    (an SVG figure is included through its printed PDF in figures/svgpdf/; the header is in the SVG)"""
+    if kind == "svg":
+        d, fn = os.path.split(rel)
+        rel = os.path.join(os.path.dirname(os.path.dirname(d)), "svg", os.path.basename(d),
+                           os.path.splitext(fn)[0] + ".svg")
+    txt = open(rel, encoding="utf-8").read()
+    m = re.search(r"1 px = ([0-9.]+) pt", txt)
+    if kind == "svg":
+        v = re.search(r"viewBox=\"0 0 (\d+) (\d+)\"", txt)
+        return int(v.group(1)), int(v.group(2)), float(m.group(1))
+    h = re.search(r"\((\d+) x (\d+) px\); .*?1 px = ([0-9.]+) pt", txt)
+    return int(h.group(1)), int(h.group(2)), float(h.group(3))
 
 
 def thin(r):
@@ -53,10 +73,15 @@ def thin(r):
     return (x0, y0, x1, y1)
 
 
-def standalone(name):
-    doc = pymupdf.open(os.path.join(WORK, name, name + "_doc.pdf"))
+def standalone(rel, kind):
+    """(paths, words) of the figure's own document: the standalone render of a TikZ figure, the printed
+    PDF of an SVG figure (its page-sized background rectangle is left out)"""
+    doc = pymupdf.open(rel if kind == "svg" else os.path.join(WORK, os.path.splitext(os.path.basename(rel))[0],
+                                                               os.path.splitext(os.path.basename(rel))[0] + "_doc.pdf"))
     p = doc[0]
-    paths = [thin(d["rect"]) for d in p.get_drawings()]
+    paths = [thin(d["rect"]) for d in p.get_drawings()
+             if not (kind == "svg" and (d.get("fill") is None or min(d["fill"]) >= 0.999)
+                    and abs(d["rect"].width - p.rect.width) < 0.5 and abs(d["rect"].height - p.rect.height) < 0.5)]
     words = [(w[4], (w[0] + w[2]) / 2.0, (w[1] + w[3]) / 2.0) for w in p.get_text("words")]
     doc.close()
     return paths, words
@@ -114,7 +139,7 @@ def tol_iou(A, B, r=1):
                (B & (cv2.dilate(A.astype(np.uint8), k) > 0)).sum() / max(1, B.sum()))
 
 
-def register(page, name, ox, oy, s, W, H, ubp):
+def register(page, doc_path, ox, oy, s, W, H, ubp):
     """sub-pixel placement of the figure on the page: correlate the page region (4x, with a margin) with the
     standalone document; returns (dx, dy) = offset of the true origin from (ox, oy) in pt, and the ink IoUs."""
     Z = 4.0 / ubp                                   # page zoom: 4/s px per scaled source pixel
@@ -122,7 +147,7 @@ def register(page, name, ox, oy, s, W, H, ubp):
     clip = pymupdf.Rect(ox - mg, oy - mg, ox + s * W * ubp + mg, oy + s * H * ubp + mg)
     pm = page.get_pixmap(matrix=pymupdf.Matrix(Z, Z), clip=clip, colorspace=pymupdf.csGRAY)       # Z = 4/s px per scaled source px
     A = np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width) < 160
-    doc = pymupdf.open(os.path.join(WORK, name, name + "_doc.pdf"))
+    doc = pymupdf.open(doc_path)
     ps = doc[0].get_pixmap(matrix=pymupdf.Matrix(Z * s, Z * s), clip=pymupdf.Rect(0, 0, W * ubp, H * ubp), colorspace=pymupdf.csGRAY)   # same scale as on the page
     doc.close()
     B = np.frombuffer(ps.samples, np.uint8).reshape(ps.height, ps.width) < 160
@@ -149,6 +174,10 @@ def fonts_not_embedded(doc):
             if xref in bad:
                 continue
             try:
+                if doc.xref_get_key(xref, "Subtype")[1] == "/Type3":
+                    # glyph procedures in the page (what browsers print for fonts they may not subset): vector, embedded
+                    if doc.xref_get_key(xref, "CharProcs")[0] == "dict":
+                        continue
                 fd = doc.xref_get_key(xref, "FontDescriptor")
                 if fd[0] == "xref":
                     pass
@@ -190,12 +219,12 @@ def main():
         print("FONT NOT EMBEDDED: xref %d %s %s" % (xref, new.xref_get_key(xref, "BaseFont")[1], new.xref_get_key(xref, "Subtype")[1]))
     ptext = ["".join(p.get_text().split()) for p in new]
     results, bad = [], 0
-    for ch, name, rel, cap in figures(repo):
-        tex = open(os.path.join(repo, rel), encoding="utf-8").read()
-        m = re.search(r"\((\d+) x (\d+) px\); .*?1 px = ([0-9.]+) pt", tex)
-        W, H, unit = int(m.group(1)), int(m.group(2)), float(m.group(3))
+    for ch, name, rel, cap, kind in figures(repo):
+        W, H, unit = metrics(os.path.join(repo, rel), kind)
         ubp = unit * 72.0 / 72.27
-        paths, words = standalone(name)
+        paths, words = standalone(os.path.join(repo, rel), kind)
+        doc_path = os.path.join(repo, rel) if kind == "svg" else os.path.join(
+            WORK, name, name + "_doc.pdf")
         line = "%s/%s" % (ch, name)
         problem = None
         rect_new = rect_old = None
@@ -244,7 +273,7 @@ def main():
                 line += "  (old bitmap placement not found)"
             # ---- render of the placed region vs the standalone document, registered to sub-pixel precision
             # (thin 1 px lines change their antialiasing with any sub-pixel shift of the box on the page)
-            dx, dy, iou1, iouh = register(page, name, ox, oy, s, W, H, ubp)
+            dx, dy, iou1, iouh = register(page, doc_path, ox, oy, s, W, H, ubp)
             ox, oy = ox + dx, oy + dy
             line += "  labels %d/%d  render IoU %.3f (1px tol) %.3f (0.5px tol), registered %+.2f %+.2f pt" % (len(words) - len(missing), len(words), iou1, iouh, dx, dy)
             if missing:
@@ -274,7 +303,8 @@ def main():
     json.dump(results, open("/tmp/svgpilot/tikz_check.json", "w"), indent=1)
     if nf:
         bad += 1
-    print("TIKZ_CHECK figures=%d bad=%d fonts_not_embedded=%d" % (len(results), bad, len(nf)))
+    kinds = ["%s=%d" % (k, sum(1 for f in figures(repo) if f[4] == k)) for k in ("svg", "tikz") if any(f[4] == k for f in figures(repo))]
+    print("TIKZ_CHECK figures=%d (%s) bad=%d fonts_not_embedded=%d" % (len(results), ", ".join(kinds), bad, len(nf)))
 
 
 if __name__ == "__main__":

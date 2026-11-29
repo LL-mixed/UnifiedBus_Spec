@@ -2061,6 +2061,14 @@ def tikz_source(key, pno, n):
     rel = os.path.join("figures", "tikz", key, "p%03d_f%d.tex" % (pno + 1, n))
     return rel if os.path.exists(os.path.join(OUT, rel)) else None
 
+
+def svg_source(key, pno, n):
+    """Hand-redrawn SVG version of an embedded bitmap: figures/svg/<chapter>/<name>.svg is the editable
+    source, figures/svgpdf/<chapter>/<name>.pdf the page printed from it by Chrome (tools/tikz_redraw/
+    svgbuild.py), included at its natural size = the placement in the source."""
+    rel = os.path.join("figures", "svgpdf", key, "p%03d_f%d.pdf" % (pno + 1, n))
+    return rel if os.path.exists(os.path.join(OUT, rel)) else None
+
 def save_heading_rule():
     """Chapter-heading ornament strip (very wide, thin image placed under
     every chapter title in the source) -> figures/heading_rule.png."""
@@ -2254,10 +2262,15 @@ def render_page(page, doc, key, pno, stats):
             if len(imgs_in) == 1 and not mats_in and imgs_in[0].im["r"].height >= 40:
                 im = imgs_in[0].im
                 figcounter[0] += 1
-                tikz = tikz_source(key, pno, figcounter[0] - 1)
-                if tikz:
+                svg = svg_source(key, pno, figcounter[0] - 1)
+                tikz = None if svg else tikz_source(key, pno, figcounter[0] - 1)
+                if svg:
+                    stats["fig_svg"] = stats.get("fig_svg", 0) + 1
+                    body = "\\includegraphics{%s}" % svg
+                elif tikz:
                     stats["fig_tikz"] = stats.get("fig_tikz", 0) + 1
                     body = "\\input{%s}" % tikz
+                if svg or tikz:
                     if im["r"].width > 470:
                         body = "\\resizebox{0.95\\textwidth}{!}{%s}" % body
                     cap = cap_tex(cap_el) if want_cap else None
@@ -2567,7 +2580,7 @@ def clean_orphans():
         refs.update(FIG_REF.findall(f.read()))
     removed = []
     for ch in sorted(os.listdir(FIGDIR)):
-        if ch == "tikz":                   # redrawn figures are hand-made sources: never removed automatically
+        if ch in ("tikz", "svg", "svgpdf"):   # redrawn figures are hand-made sources: never removed automatically
             continue
         d = os.path.join(FIGDIR, ch)
         if not os.path.isdir(d):

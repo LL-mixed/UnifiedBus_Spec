@@ -15,11 +15,13 @@ set(TARGET ${CMAKE_SOURCE_DIR}/main.pdf)
 
 file(GLOB CHAPTER_SOURCES ${CMAKE_SOURCE_DIR}/chapters/*.tex)
 file(GLOB FRONT_SOURCES ${CMAKE_SOURCE_DIR}/front/*.tex)
-# bitmaps, vector fragments (figures/<chapter>/pNNN_fM.pdf) and redrawn figures (figures/tikz/<chapter>/*.tex)
+# bitmaps (figures/<chapter>/*.png), vector fragments cut from the source PDF (figures/<chapter>/*.pdf),
+# SVG redraws and the PDFs Chrome printed from them (figures/svg, figures/svgpdf), TikZ redraws (figures/tikz)
 file(GLOB_RECURSE FIGURE_SOURCES
   ${CMAKE_SOURCE_DIR}/figures/*.png
   ${CMAKE_SOURCE_DIR}/figures/*.pdf
   ${CMAKE_SOURCE_DIR}/figures/*.tex
+  ${CMAKE_SOURCE_DIR}/figures/*.svg
 )
 
 add_custom_command(

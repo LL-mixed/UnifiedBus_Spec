@@ -6,9 +6,13 @@
 - **线条图**（波形图、框图、状态图）→ **TikZ**：线条、箭头、虚线、填充块还原为矢量路径，图内文字还原为真文本；
 - **带完整格线的表格式位图**（位域表、包格式表）→ **普通的 LaTeX 表格**（`tabular` + `\cellcolor`）：
   列宽、行高、格线、底色按源位图还原，单元格内容就是可以直接修改的文字。
+- **SVG**（目前是第 9 章的全部位图）：`svgbuild.py` 把同一套分解/文字标定的结果发射为 **SVG**（真文本，
+  坐标 = 源位图像素），用 headless Google Chrome 打印成 PDF（`figures/svgpdf/`，字体子集嵌入）后与源位图
+  逐像素核对；已入库的 TikZ 图可以用 `--from-tikz` 原样转成 SVG（不重新标定文字）。
 
-`convert_ub.py` 只做一件事：如果 `figures/tikz/<章>/pNNN_fM.tex` 存在，该位图就用这个图源（`\input`），
-不再写 PNG。**本目录的脚本不参与文档构建。**
+`convert_ub.py` 只做一件事：如果 `figures/svgpdf/<章>/pNNN_fM.pdf` 存在，该位图就用 `\includegraphics`
+嵌入它；否则如果 `figures/tikz/<章>/pNNN_fM.tex` 存在，就用这个图源（`\input`）；两种情况都不再写 PNG。
+**本目录的脚本不参与文档构建**（SVG 的打印版随 SVG 一起入库）。
 
 两种图源都是普通文本，可直接编辑。文件头的注释记录来源、坐标约定和核对数字；表格文件头的
 `%% texts:` 行列出全部文字，供拼写审计使用。
@@ -23,12 +27,16 @@
 | 线条图：重绘并核对 | `python tikzbuild.py [-q] <png...>` | 分解图形 + 文字标定（用系统字体的渲染探针做字形匹配，OCR 文本按字形和文档词汇修正错字/空格）+ XeLaTeX 编译 + 与源位图比较，给出 `RESULT: OK/REVIEW` |
 | 线条图：批处理 | `python pbatch.py <out> <进程数> <png...>` | 并行跑上一步（`-q` 式每图一行摘要） |
 | 线条图：入库 | `python install_tikz.py <repo> <章>/<name>...` | 只在核对通过（`OK`）时把图源写入 `figures/tikz/` |
+| SVG：重绘并核对 | `python svgbuild.py [-q] <png...>` | 通用路径（分解 + 标签整理：并入被截断的字形、把贴着文字的箭头/横线交回图形、拆开被并成一行的两行文字 + 文字标定）不通过时再试寄存器路径（先剥离规则线再确定性取字）；发射 SVG → Chrome 打印 → 与源位图比较，给出 `RESULT: OK/REVIEW` |
+| SVG：由 TikZ 转换 | `python svgbuild.py [-q] --from-tikz <repo> <章>/<name>...` | 把已入库的 TikZ 图原样转成 SVG（文字以 `.tex` 为准）并核对 |
+| SVG：入库 | `python svgbuild.py --install <repo> <章>/<name>...` | 把工作目录里核对通过的图写入 `figures/svg/` + `figures/svgpdf/`（删除同名 TikZ 源） |
+| SVG：重新打印 | `python svgbuild.py --pdf <svg>...` | 手工修改 SVG 后重新生成 `figures/svgpdf/` 里的打印版 |
 | 线条图：离线复核 | `python rejudge.py <repo> <清单> <out>... [--dry]` | 批处理跑完后不重跑管线，按放宽判据（见下）重新判定每张图，写出接受清单（每行 `章/name`）与拒收原因 |
 | 线条图：批量入库 | `python install_from_work.py <repo> (--list <清单> \| <out>...)` | 把批处理验证过的图源（`RESULT=OK` 的行，或复核清单里的图）从工作目录复制到 `figures/tikz/`，并写文件头 |
 | 重新入库 | `python reinstall.py <repo> <清单> [进程数]` | 对清单（每行 `章/name`）逐张重跑 `install_tikz.py`：PNG 不在工作树时先从 git 取回；未通过的图删除其 TikZ 源（该图保留 PNG） |
-| 拼写审计 | `python label_audit.py <repo>` | 汇总所有已入库图源里的文字（表格读 `%% texts:` 行），列出既不是文档词汇、也不是英文词/十六进制数的词（`unusual words` 需要人工看一眼） |
+| 拼写审计 | `python label_audit.py <repo>` | 汇总所有已入库图源里的文字（表格读 `%% texts:` 行，SVG 读 `<text>` 元素），列出既不是文档词汇、也不是英文词/十六进制数的词（`unusual words` 需要人工看一眼） |
 | 对照册 | `python make_compare.py <repo> <out.pdf> <章>/<name>...` | 生成“源位图 vs 重绘结果”对照 PDF（同尺寸并排 + 3 倍局部；源位图从 git 取） |
-| 构建后核对 | `python tikz_check.py <new main.pdf> <old main.pdf> <repo>` | 核对 main.pdf 中每张重绘图（TikZ 与表格）：位置和尺寸与原位图一致、文字可检索、渲染与独立渲染一致、字体已嵌入。`old main.pdf` 必须是这些图还是位图的那一版 |
+| 构建后核对 | `python tikz_check.py <new main.pdf> <old main.pdf> <repo>` | 核对 main.pdf 中每张重绘图（SVG、TikZ 与表格）：位置和尺寸与原位图一致、文字可检索、渲染与独立渲染一致、字体已嵌入。`old main.pdf` 必须是这些图还是位图的那一版 |
 
 ## 核对判据
 

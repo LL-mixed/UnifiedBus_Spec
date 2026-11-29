@@ -1,0 +1,1495 @@
+"""SVG emission for figvec figures: the same decomposition and text calibration as the TikZ pipeline
+(tikzbuild.py), written as an SVG with real text, rendered by headless Google Chrome, aligned to the
+source bitmap and checked with the same measurements.
+
+The SVG master is figures/svg/<chapter>/<name>.svg; the PDF placed in the document
+(figures/svgpdf/<chapter>/<name>.pdf) is printed from it by Chrome (make_pdf).  Coordinates in the SVG are
+source-bitmap pixels (origin top-left, y down); its width/height in CSS pt make one pixel fig.unit TeX pt,
+i.e. it has exactly the natural size of the TikZ version.
+
+    svgbuild.py [-q] png...                        one figure end to end (prints the report / one result line)
+    svgbuild.py --from-tikz <repo> <ch>/<name>...   an installed TikZ figure -> SVG, keeping its calibrated
+                                                   text, fonts and positions (the source PNG comes from git)
+    svgbuild.py --install <repo> <ch>/<name>...    install verified figures from the work directories
+    svgbuild.py --pdf <svg>...                     print the PDF of an SVG next to it
+"""
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+import cv2
+import numpy as np
+import pymupdf
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tikzbuild as T       # noqa: E402
+F = T.F
+
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+WORK = "/tmp/svgpilot/swork"
+PROFILE = "/tmp/svgpilot/chrome-profile-"
+CJK_FALLBACK = ["Heiti SC", "PingFang HK", "PingFang SC"]    # the document's sans CJK font (ctex, macOS font set; the
+                                                           # PingFang files carry an embedding restriction: Chrome
+                                                           # prints them as Type3 procedures, Heiti as TrueType)
+FONT_FILES = "/tmp/svgpilot/fontfiles.json"
+LM_DIR = os.path.expanduser("~/texlive/texmf-dist/fonts/opentype/public/lm")
+CJK_SERIF = ["Songti SC", "STSong"]               # ... and its serif CJK fonts
+DSF = "1"                      # headless Chrome: one CSS px per unit at device scale 1
+
+
+# ------------------------------------------------------------------ rendering
+def chrome(args, timeout=120):
+    """headless Chrome; one profile directory per process so that parallel runs do not disturb each other"""
+    cmd = [CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+           "--user-data-dir=" + PROFILE + str(os.getpid()), "--hide-scrollbars"] + args
+    return subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=timeout).returncode
+
+
+def _wrapper(svg, w_css, h_css, extra=""):
+    """an HTML page holding the SVG *inline* (an <img> reference would be resampled by Chrome and shift the
+    far edge of a figure by up to 1 px): <html><head><style>…</style></head><body><svg …/></body></html>"""
+    d, name = os.path.split(svg)
+    vd = os.path.join(WORK, "_views")                     # never next to the SVG: that may be the repository
+    os.makedirs(vd, exist_ok=True)
+    html = os.path.join(vd, hashlib.md5(os.path.abspath(d).encode()).hexdigest()[:8] + "_" + name[:-4] + "_view.html")
+    txt = re.sub(r'^<\?xml[^>]*>\s*', "", open(svg, encoding="utf-8").read())
+    open(html, "w", encoding="utf-8").write(
+        '<!doctype html><html><head><meta charset="utf-8"><style>%shtml,body{margin:0;padding:0;background:#fff}'
+        'svg{display:block;width:%s;height:%s;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+        '</style></head><body>%s</body></html>' % (extra, w_css, h_css, txt))
+    return html
+
+
+def render_screen(svg, W, H):
+    """the SVG drawn by a headless Chrome window (1 CSS px per source pixel): an RGB array of W x H"""
+    html = _wrapper(svg, "%dpx" % W, "%dpx" % H)
+    shot = os.path.join(os.path.dirname(svg), "_shot%d.png" % os.getpid())
+    if os.path.exists(shot):
+        os.remove(shot)
+    chrome(["--window-size=%d,%d" % (W, H), "--force-device-scale-factor=" + DSF, "--screenshot=" + shot, "file://" + html])
+    pm = cv2.imread(shot)
+    if pm is None:
+        raise RuntimeError("Chrome did not render %s" % svg)
+    os.remove(shot)
+    return cv2.cvtColor(pm, cv2.COLOR_BGR2RGB)[:H, :W]
+
+
+def render_svg(svg, W, H, out_png=None):
+    """the SVG as it goes into the document: printed to PDF by Chrome (next to the SVG, <name>.pdf) and
+    rasterised at source resolution (1 source pixel = 1 px): an RGB array of W x H."""
+    d = pymupdf.open(make_pdf(svg, svg[:-4] + ".pdf"))
+    z = W / d[0].rect.width
+    pix = d[0].get_pixmap(matrix=pymupdf.Matrix(z, z), alpha=False)
+    ren = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, 3)
+    d.close()
+    if ren.shape[0] < H or ren.shape[1] < W:
+        raise RuntimeError("render of %s is %dx%d, expected %dx%d" % (svg, ren.shape[1], ren.shape[0], W, H))
+    ren = np.ascontiguousarray(ren[:H, :W])
+    if out_png:
+        pymupdf.Pixmap(pymupdf.csRGB, ren.shape[1], ren.shape[0], ren.tobytes(), False).save(out_png)
+    return ren
+
+
+def make_pdf(svg, out_pdf=None):
+    """print the SVG to a one-page PDF of exactly its natural size (width x height in CSS pt = bp), real
+    text.  Chrome quantises the page size of a print (up to 0.4 bp off), so the page is made 2 pt larger
+    than the figure and then cropped to the figure: the PDF a document includes is figures/svgpdf/...,
+    regenerated from the SVG with `svgbuild.py --pdf <svg>`."""
+    txt = open(svg, encoding="utf-8").read()
+    m = re.search(r'width="([0-9.]+)pt" height="([0-9.]+)pt"', txt)
+    wpt, hpt = float(m.group(1)), float(m.group(2))
+    pw, ph = math.ceil(wpt) + 2, math.ceil(hpt) + 2
+    html = _wrapper(svg, "%.4fpt" % wpt, "%.4fpt" % hpt, "@page{size:%dpt %dpt;margin:0;}" % (pw, ph))
+    out_pdf = out_pdf or svg[:-4] + ".pdf"
+    tmp = out_pdf + ".tmp.pdf"
+    for f in (tmp,):
+        if os.path.exists(f):
+            os.remove(f)
+    chrome(["--no-pdf-header-footer", "--print-to-pdf=" + tmp, "file://" + html])
+    if not os.path.exists(tmp) or os.path.getsize(tmp) < 500:
+        raise RuntimeError("Chrome did not print %s" % svg)
+    d = pymupdf.open(tmp)
+    r = d[0].rect
+    n = len(d)
+    if n != 1 or r.width < wpt - 0.01 or r.height < hpt - 0.01 or r.width > pw + 0.12 or r.height > ph + 0.12:
+        d.close()
+        raise RuntimeError("printed %s is %d page(s) of %.3f x %.3f bp, expected one of at least %.3f x %.3f"
+                           % (svg, n, r.width, r.height, wpt, hpt))
+    # media box = crop box = the figure: a form whose media box differs from its crop box is placed
+    # by xdvipdfmx a fraction of a point off its TeX box
+    d[0].set_mediabox(pymupdf.Rect(0, 0, wpt, hpt))
+    d.save(tmp + "2", garbage=3, deflate=True)
+    d.close()
+    os.remove(tmp)
+    os.replace(tmp + "2", out_pdf)
+    return out_pdf
+
+
+# ------------------------------------------------------------------ emission
+def _esc(s):
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _hex(c):
+    return "#%02X%02X%02X" % tuple(int(round(v)) for v in list(c)[:3])
+
+
+def _fmt(v):
+    return ("%.2f" % v).rstrip("0").rstrip(".") if abs(v - round(v)) > 0.004 else "%d" % round(v)
+
+
+def _font_files():
+    """{family or full name: {subfamily: [file, index in the collection]}}: the installed fonts (the system
+    font folders and the on-demand font assets of macOS) plus the TeX Live Latin Modern faces."""
+    if os.path.exists(FONT_FILES):
+        return json.load(open(FONT_FILES))
+    import glob
+    from fontTools.ttLib import TTFont, TTCollection
+    out = {}
+    lm = [("Latin Modern Sans", "Regular", "lmsans10-regular.otf"), ("Latin Modern Sans", "Bold", "lmsans10-bold.otf"),
+          ("Latin Modern Roman", "Regular", "lmroman10-regular.otf"), ("Latin Modern Roman", "Bold", "lmroman10-bold.otf"),
+          ("Latin Modern Mono", "Regular", "lmmono10-regular.otf")]
+    found = [(os.path.join(LM_DIR, f), 0, fa, su) for fa, su, f in lm if os.path.exists(os.path.join(LM_DIR, f))]
+    dirs = list(T.FONT_DIRS) + sorted(glob.glob("/System/Library/AssetsV2/com_apple_MobileAsset_Font*/*.asset/AssetData"))
+    for d in dirs:
+        files = []
+        for pat in ("*.ttf", "*.otf", "*.ttc", "*.TTF", "*.OTF", "*.TTC"):
+            files += glob.glob(os.path.join(d, "**", pat), recursive=True)
+        for fn in files:
+            try:
+                fonts = TTCollection(fn).fonts if fn.lower().endswith(".ttc") else [TTFont(fn, lazy=True)]
+            except Exception:
+                continue
+            for k, f in enumerate(fonts):
+                try:
+                    nm = f["name"]
+                    fam, sub, full = nm.getDebugName(1) or "", nm.getDebugName(2) or "", nm.getDebugName(4) or ""
+                    fam16, sub17 = nm.getDebugName(16), nm.getDebugName(17)
+                except Exception:
+                    continue
+                for key, sk in {q for q in ((fam, sub), (full, sub), (fam16, sub17)) if q[0] and q[1]}:   # legacy names pair with
+                    out.setdefault(key, {}).setdefault(sk, [fn, k])                                   # legacy names, as in CoreText
+    for fn, k, fa, su in found:
+        out.setdefault(fa, {}).setdefault(su, [fn, k])
+    json.dump(out, open(FONT_FILES, "w"), ensure_ascii=False)
+    return out
+
+
+_FACES = {}
+
+
+def _face(path, k):
+    """(glyph set, cmap, upem) of a font face"""
+    if (path, k) not in _FACES:
+        from fontTools.ttLib import TTFont, TTCollection
+        f = TTCollection(path).fonts[k] if path.lower().endswith(".ttc") else TTFont(path, lazy=True)
+        _FACES[(path, k)] = (f.getGlyphSet(), f.getBestCmap() or {}, f["head"].unitsPerEm, {})   # the last: bounds per glyph
+    return _FACES[(path, k)]
+
+
+def _node_faces(n):
+    """[(glyph set, cmap, upem)] in the order Chrome tries them for the node's stack and weight"""
+    out, seen = [], set()
+    ff = _font_files()
+    for name in font_stack(n):
+        faces = ff.get(name) or {}
+        want = "Bold" if n["bold"] else "Regular"
+        face = faces.get(want) or faces.get("Demi Bold" if n["bold"] else "Medium") or (next(iter(faces.values())) if faces else None)
+        if face and tuple(face) not in seen:
+            seen.add(tuple(face))
+            out.append(_face(*face))
+    return out
+
+
+def _bounds(face, gname):
+    """(xMin, yMin, xMax, yMax) of a glyph in font units; cached per face (glyph names repeat across fonts)"""
+    gs, cmap, upem, cache = face
+    if gname not in cache:
+        from fontTools.pens.boundsPen import BoundsPen
+        pen = BoundsPen(gs)
+        try:
+            gs[gname].draw(pen)
+        except Exception:
+            pen.bounds = None
+        cache[gname] = pen.bounds
+    return cache[gname]
+
+
+def ink_extents(text, faces):
+    """(ascent, descent) of a string in em units, from the glyph outlines of the fonts that draw it:
+    the largest rise above and drop below the baseline over its characters (space and blanks count
+    for nothing), as XeTeX measures the box of a node with anchor=center"""
+    A = D = 0.0
+    for ch in text:
+        if ch.isspace():
+            continue
+        for face in faces:
+            gs, cmap, upem, _ = face
+            g = cmap.get(ord(ch))
+            if g is None:
+                continue
+            b = _bounds(face, g)
+            if b:
+                A, D = max(A, b[3] / upem), max(D, -b[1] / upem)
+            break
+    return A, D
+
+
+def text_width(n):
+    """advance width of a node's text in em units (the fonts that draw it, as Chrome lays it out)"""
+    faces = _node_faces(n)
+    w = 0.0
+    for ch in n["text"]:
+        for face in faces:
+            gs, cmap, upem, _ = face
+            g = cmap.get(ord(ch))
+            if g is None:
+                continue
+            w += gs[g].width / float(upem)
+            break
+        else:
+            w += 0.5                                   # no font has it: a default-width box
+    return w
+
+
+def baseline(n, unit):
+    """y of the text baseline (SVG, y down) that puts the ink centre of a node at its centre (x, y):
+    y + (A - D) / 2 with the ink ascent A and descent D in pixels"""
+    faces = _node_faces(n)
+    A, D = ink_extents(n["text"], faces) if faces else (0.0, 0.0)
+    if not faces:
+        A, D = 0.72, 0.22                       # an unknown font: a typical sans-serif box
+    size = n["size"] / unit
+    return n["y"] + (A - D) * size / 2.0
+
+
+def font_stack(n):
+    """font families tried in order: 'family' if given (list), else the calibrated system family
+    (nodes of T.calibrate_text carry only its index); then the CJK fonts of the document, the generic one."""
+    stack = list(n["family"]) if n.get("family") else None
+    if stack is None:
+        fam = None
+        if isinstance(n.get("fam"), int):
+            fams = T.system_font_families()
+            fam = fams[n["fam"]][0] if n["fam"] < len(fams) else None
+        stack = ([fam] if fam else ["Latin Modern Sans"]) + CJK_FALLBACK + ["sans-serif"]
+    return [re.sub(r"^'?(.*?)'?$", r"\1", f) for f in stack]
+
+
+def css_family(n):
+    """CSS font-family list of a node"""
+    return ", ".join("'%s'" % f if " " in f else f for f in font_stack(n))
+
+
+def node_colour(fig, n):
+    c = n["col"]
+    if isinstance(c, str):
+        if getattr(fig, "svgcols", None) and c in fig.svgcols:
+            return fig.svgcols[c]
+        m = re.match(r"fc(\d+)$", c)
+        if m:
+            return _hex(fig.cen[int(m.group(1))])
+        m = re.match(r"ft(\d+)$", c)
+        if m:
+            return _hex(fig.extra_cols[int(m.group(1))]["rgb"])
+    return _hex(c)
+
+
+def _bezier(pts, tension=0.7):
+    """smooth curve through the points (Catmull-Rom style, as TikZ's 'smooth, tension=0.7')"""
+    n = len(pts)
+    segs = ["M %s %s" % pts[0]]
+    for i in range(n - 1):
+        p0 = pts[i - 1] if i > 0 else pts[i]
+        p3 = pts[i + 2] if i + 2 < n else pts[i + 1]
+        (x1, y1), (x2, y2) = pts[i], pts[i + 1]
+        c1 = (x1 + (x2 - p0[0]) * tension / 3.0, y1 + (y2 - p0[1]) * tension / 3.0)
+        c2 = (x2 - (p3[0] - x1) * tension / 3.0, y2 - (p3[1] - y1) * tension / 3.0)
+        segs.append("C %s %s %s %s %s %s" % (c1 + c2 + (x2, y2)))
+    return " ".join(segs)
+
+
+def _pts(pts):
+    return " ".join("%s,%s" % (_fmt(x), _fmt(y)) for x, y in pts)
+
+
+def _stroke(col, w):
+    return 'stroke="%s" stroke-width="%s"' % (col, _fmt(w))
+
+
+def _poly_pts(pts):
+    return " ".join("%s %s" % (_fmt(x), _fmt(y)) for x, y in pts)
+
+
+def body_from_fig(fig):
+    """SVG elements of the primitives of a decomposed figure"""
+    L = []
+    for p in fig.prims:
+        k = p.get("t") or p.get("kind")
+        col = _hex(fig.cen[p["col"]])
+        if k == "stroke":
+            a, b = (p["a"], p["b"]) if p["horiz"] else (p["c"], p["c"])
+            y0, y1 = (p["c"], p["c"]) if p["horiz"] else (p["a"], p["b"])
+            L.append('<line x1="%s" y1="%s" x2="%s" y2="%s" %s/>' % (_fmt(a), _fmt(y0), _fmt(b), _fmt(y1), _stroke(col, p["w"])))
+        elif k == "dash":
+            q0, q1 = ((p["a"], p["c"]), (p["b"], p["c"])) if p["horiz"] else ((p["c"], p["a"]), (p["c"], p["b"]))
+            L.append('<line x1="%s" y1="%s" x2="%s" y2="%s" %s stroke-dasharray="%s %s"/>' % (
+                _fmt(q0[0]), _fmt(q0[1]), _fmt(q1[0]), _fmt(q1[1]), _stroke(col, p["w"]), _fmt(p["on"]), _fmt(p["off"])))
+        elif k == "line":
+            pts = p["pts"]
+            if len(pts) >= 5 and p.get("smooth"):
+                L.append('<path d="%s%s" fill="none" %s stroke-linejoin="round"/>' % (_bezier(pts), " Z" if p["closed"] else "", _stroke(col, p["w"])))
+            elif p["closed"]:
+                L.append('<polygon points="%s" fill="none" %s stroke-linejoin="round"/>' % (_pts(pts), _stroke(col, p["w"])))
+            else:
+                L.append('<polyline points="%s" fill="none" %s stroke-linejoin="round"/>' % (_pts(pts), _stroke(col, p["w"])))
+        elif k in ("rect", "rrect"):
+            x0, y0, x1, y1 = p["rect"]
+            r = ' rx="%s" ry="%s"' % (_fmt(p["r"]), _fmt(p["r"])) if k == "rrect" else ""
+            L.append('<rect x="%s" y="%s" width="%s" height="%s"%s fill="%s"/>' % (_fmt(x0), _fmt(y0), _fmt(x1 - x0), _fmt(y1 - y0), r, col))
+        elif k == "ellipse":
+            cx, cy = p["c"]
+            L.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s"/>' % (_fmt(cx), _fmt(cy), _fmt(p["rx"]), _fmt(p["ry"]), col))
+        elif k == "poly":
+            L.append('<polygon points="%s" fill="%s"/>' % (_pts(p["pts"]), col))
+        elif k == "restring":
+            x0, y0, x1, y1 = p["rect"]
+            L.append('<rect x="%s" y="%s" width="%s" height="%s" fill="none" %s/>' % (_fmt(x0), _fmt(y0), _fmt(x1 - x0), _fmt(y1 - y0), _stroke(col, p["width"])))
+        elif k == "fill":
+            rings = [p["outer"]] + list(p["holes"])
+            # "M x y L x y ... Z" per ring (a ring is a point list, not a string: joining the formatted
+            # string would put the L between its characters)
+            d = " ".join("M " + " L ".join("%s %s" % (_fmt(x), _fmt(y)) for x, y in r) + " Z" for r in rings)
+            L.append('<path d="%s" fill="%s" fill-rule="evenodd"/>' % (d, col))
+        elif k == "head":
+            L.append('<polygon points="%s" fill="%s"/>' % (_pts((p["tip"], p["p1"], p["p2"])), col))
+        elif k == "dot":
+            cx, cy = p["c"]
+            L.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (_fmt(cx), _fmt(cy), _fmt(p["r"]), col))
+        else:
+            raise ValueError("unknown primitive %r" % (k,))
+    return L
+
+
+# ------------------------------------------------------------------ TikZ -> SVG (installed figures)
+_P = r"\((-?[0-9.]+),(-?[0-9.]+)\)"
+_UNESC = [("\\textbackslash{}", "\\"), ("\\textasciitilde{}", "~"), ("\\textasciicircum{}", "^"), ("\\&", "&"), ("\\%", "%"),
+          ("\\$", "$"), ("\\#", "#"), ("\\_", "_"), ("\\{", "{"), ("\\}", "}")]
+
+
+def _tex_text(s):
+    for a, b in _UNESC:
+        s = s.replace(a, b)
+    return s
+
+
+def _css_stack(fam, base):
+    """the CSS font stack of a TikZ font switch: a system family (as named by fontspec) or the document's own
+    \\sffamily / \\rmfamily (Latin Modern + the CJK fonts of ctex's macOS font set)."""
+    if base == "rm":
+        return ["Latin Modern Roman", "Times New Roman"] + CJK_SERIF + ["serif"]
+    if not fam:
+        return ["Latin Modern Sans", "Helvetica"] + CJK_FALLBACK + ["sans-serif"]
+    fams = [fam] + ([fam[:-len(" Regular")]] if fam.endswith(" Regular") else [])
+    return fams + CJK_FALLBACK + ["sans-serif"]
+
+
+def from_tikz(tex, fig):
+    """read an installed TikZ figure: its shapes as SVG elements, its labels as nodes (text, colour, position,
+    size, bold, font stack, rotation).  Coordinates become source pixels with y down; the header gives the
+    colours and the font families.  fig.svgcols is set."""
+    cols, fonts, unit = {}, {}, None
+    body, nodes = [], []
+    for raw in open(tex, encoding="utf-8"):
+        ln = raw.rstrip("\n")
+        m = re.match(r"\\definecolor\{([A-Za-z0-9]+)\}\{HTML\}\{([0-9A-Fa-f]{6})\}", ln)
+        if m:
+            cols[m.group(1)] = "#" + m.group(2).upper()
+            continue
+        m = re.search(r"\\newfontfamily\\figfontH([a-z]+)\[BoldFont=\{[^}]*\}\]\{([^}]*)\}", ln)
+        if m:
+            fonts[m.group(1)] = m.group(2)
+            continue
+        m = re.search(r"x=([0-9.]+)pt, y=", ln)
+        if m:
+            unit = float(m.group(1))
+            continue
+        m = re.match(r"\\node\[([^\]]*)\] at %s \{(.*)\};" % _P, ln)
+        if m:
+            x, y = float(m.group(2)), -float(m.group(3))
+            opts = dict(o.split("=", 1) for o in m.group(1).split(",") if "=" in o)
+            fm = re.search(r"\\(sf|rm)family(?:\\figfontH([a-z]+))?(\\bfseries)?\\fontsize\{([0-9.]+)\}", opts["font"])
+            nodes.append({"text": _tex_text(m.group(4)), "col": opts["text"], "x": x, "y": y, "size": float(fm.group(4)),
+                          "bold": bool(fm.group(3)), "famname": "\\figfontH" + (fm.group(2) or ""),
+                          "family": _css_stack(fonts.get(fm.group(2)) if fm.group(2) else None, fm.group(1)),
+                          "rotate": float(opts["rotate"]) if "rotate" in opts else 0, "i": len(nodes)})
+            continue
+        m = re.match(r"\\(draw|fill)\[([^\]]*)\]\s*(.*?);\s*$", ln)
+        if not m:
+            if ln.startswith("\\draw") or ln.startswith("\\fill") or ln.startswith("\\node"):
+                raise ValueError("unparsed line in %s: %s" % (tex, ln[:80]))
+            continue
+        kind, opts, rest = m.group(1), m.group(2).split(","), m.group(3)
+        col = cols[opts[0]]
+        optstr = ",".join(opts)
+        wm = re.search(r"line width=([0-9.]+)pt", optstr)
+        width = float(wm.group(1)) / unit if wm else 1.0
+        evenodd = "even odd rule" in opts
+        dash = None
+        dm = re.search(r"dash pattern=on ([0-9.]+)pt off ([0-9.]+)pt", ",".join(opts))
+        if dm:
+            dash = (float(dm.group(1)) / unit, float(dm.group(2)) / unit)
+        cm = re.match(r"%s circle \[radius=([0-9.]+)\]$" % _P, rest)
+        rm = re.match(r"%s rectangle %s$" % (_P, _P), rest)
+        em = re.match(r"%s ellipse \[x radius=([0-9.]+), y radius=([0-9.]+)\]$" % _P, rest)
+        if cm:
+            cx, cy = float(cm.group(1)), -float(cm.group(2))
+            body.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (_fmt(cx), _fmt(cy), _fmt(float(cm.group(3))), col))
+        elif rm:
+            (x0, y0), (x1, y1) = [(float(a), -float(b)) for a, b in re.findall(_P, rest)]
+            body.append('<rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>' % (_fmt(x0), _fmt(y0), _fmt(x1 - x0), _fmt(y1 - y0), col))
+        elif em:
+            body.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s"/>' % (_fmt(float(em.group(1))), _fmt(-float(em.group(2))), _fmt(float(em.group(3))), _fmt(float(em.group(4))), col))
+        else:
+            rings = [[(float(a), -float(b)) for a, b in re.findall(_P, part)] for part in rest.split("-- cycle")]
+            rings = [r for r in rings if r]
+            if kind == "fill" and len(rings) == 1:
+                body.append('<polygon points="%s" fill="%s"/>' % (_pts(rings[0]), col))
+            elif kind == "fill":
+                body.append('<path d="%s" fill="%s" fill-rule="evenodd"/>' % (" ".join("M " + _poly_pts(r) + " Z" for r in rings), col))
+            else:
+                st = _stroke(col, width) + (' stroke-dasharray="%s %s"' % (_fmt(dash[0]), _fmt(dash[1])) if dash else "") + ' stroke-linejoin="round"'
+                if len(rings) == 1:
+                    body.append('<polyline points="%s" fill="none" %s/>' % (_pts(rings[0]), st))
+                else:
+                    body.append('<path d="%s" fill="none" %s/>' % (" ".join("M " + _poly_pts(r) + " Z" for r in rings), st))
+    if unit is None or abs(unit - fig.unit) > 1e-4:
+        raise ValueError("%s: unit %s differs from the source placement %s" % (tex, unit, fig.unit))
+    fig.svgcols = cols
+    return body, nodes
+
+
+# Strokes the decomposition lost inside a label's box (the box was cut out of the drawing before the
+# strokes were traced) and that the SVG restores by hand: (x0, y0, x1, y1, colour, width in px).
+DROP_LABELS = {"p321_f0": ["已到最后一级、•排他性指示位"]}    # OCR boxes without any text: a rule and an arrow only
+PATCHES = {
+    # p322_f1: the right border is black in the source (x 2045-2046, full height); the palette gave it navy
+    "p322_f1": [(2046.0, 0.0, 2046.0, 637.0, "#000000", 2.0)],
+    # p321_f0: the arrow head at (333-349, 231-249) is a triangle on a 3 px bar pointing at the vertical line
+    # x 351-353; the decomposition drew a diamond.  White it out, then the shaft, the triangle.
+    "p321_f0": [("poly", [(330.0, 229.5), (350.5, 229.5), (350.5, 251.0), (330.0, 251.0)], "#FFFFFF", "fill"),
+                (326.0, 240.5, 351.5, 240.5, "#1B1A1A", 3.0),
+                ("poly", [(333.5, 230.5), (333.5, 249.5), (349.5, 240.0)], "#1B1A1A", "fill")],
+    # p317_f1: the header rule (y 198-200) alternates black and navy under the header cells; the black runs
+    # 846-1061, 1443-1508, 1962-1978 (y 199.5) and 2453-2752 (y 200.5) came out navy
+    "p317_f1": [(846.0, 199.5, 1061.5, 199.5, "#1B1A19", 3.0), (1443.0, 199.5, 1508.5, 199.5, "#1B1A19", 3.0),
+                (1962.0, 199.5, 1978.5, 199.5, "#1B1A19", 3.0), (2453.0, 200.5, 2752.5, 200.5, "#1B1A19", 3.0)],
+    # p317_f0: the first 17 px of the rule at y 280-282 sat inside the "• MAPT Block基地址" label box
+    "p317_f0": [(1373.5, 281.0, 1391.0, 281.0, "#1A1918", 3.0)],
+    "p315_f0": [(1113.1, 232.0, 1113.1, 701.0, "#111741", 5.1),
+                (2024.5, 442.0, 2024.5, 1040.0, "#482E28", 5.0)],   # right border of the Entry column: drawn 2 px wide, 5 px in the source       # the upper half of a divider drawn at half width
+    "p314_f0": [(1565.5, 693.0, 1565.5, 768.0, "#010101", 3.0),        # the frame line behind "▶ Stage 2"
+                (1210.5, 415.25, 1209.5, 824.75, "#010101", 3.0)],      # the divider drawn at half its 3 px width
+}
+
+# Labels of installed TikZ figures whose node sits visibly off the source text (its box had taken in a
+# neighbouring stroke when the node was placed): label index -> (x, y) in source pixels.
+NODE_FIX = {
+    "p317_f0": {10: (1584.5, 444.6)},                                     # "[m:m]", 12 px right of its glyphs
+}
+
+
+def patch_body(name):
+    """hand-made corrections drawn on top of the body: (x0, y0, x1, y1, colour, width) lines, or
+    ("poly", [(x, y), ...], colour, "fill" | width) polygons."""
+    out = []
+    for p in PATCHES.get(name, []):
+        if p[0] == "poly":
+            pts = " ".join("%s,%s" % (_fmt(x), _fmt(y)) for x, y in p[1])
+            out.append('<polygon points="%s" fill="%s" stroke="none"/>' % (pts, p[2]) if p[3] == "fill" else
+                       '<polygon points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round"/>' % (pts, p[2], _fmt(p[3])))
+        else:
+            x0, y0, x1, y1, col, w = p
+            out.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>' % (
+                _fmt(x0), _fmt(y0), _fmt(x1), _fmt(y1), col, _fmt(w)))
+    return out
+
+
+def near_label_gaps(fig, ren):
+    """ink of the source inside the label windows but outside the label boxes (tight +- 3 px) that the render
+    lacks, or the render has in excess: (label index, missing px, excess px) where either exceeds 30 px.
+    The comparison proper leaves the label windows out, so a stroke lost inside one is otherwise unseen."""
+    out = []
+    dark = lambda a: a.min(axis=2) < 150
+    S, R = dark(np.asarray(fig.img).astype(np.uint8)), dark(ren)
+    wins, _ = T.label_windows(fig)
+    for i, L in enumerate(fig.labels):
+        x0, y0, x1, y1 = wins[i]
+        core = (int(max(x0, L["tight"][0] - 3)), int(max(y0, L["tight"][1] - 3)), int(min(x1, L["tight"][2] + 3)), int(min(y1, L["tight"][3] + 3)))
+        m = np.ones((y1 - y0, x1 - x0), bool)
+        m[core[1] - y0:core[3] - y0, core[0] - x0:core[2] - x0] = False
+        O, Rr = S[y0:y1, x0:x1] & m, R[y0:y1, x0:x1] & m
+        miss, extra = int((O & ~Rr).sum()), int((Rr & ~O).sum())
+        if max(miss, extra) > 30:
+            out.append((i, miss, extra))
+    return out
+
+
+def emit_svg(fig, nodes, out_svg, head=None, body=None):
+    """the figure as SVG: one element per primitive, then one <text> per label (anchored at its centre)"""
+    u = fig.unit
+    wpt, hpt = fig.W * u * 72.0 / 72.27, fig.H * u * 72.0 / 72.27
+    L = ['<?xml version="1.0" encoding="UTF-8"?>',
+         "<!-- SVG figure redrawn from %s (%d x %d px); coordinates are source pixels, 1 px = %.5f pt; origin top-left, y down -->"
+         % (os.path.basename(fig.path), fig.W, fig.H, u)]
+    L += [h for h in (head or []) if h]
+    L.append('<svg xmlns="http://www.w3.org/2000/svg" width="%.3fpt" height="%.3fpt" viewBox="0 0 %d %d">' % (wpt, hpt, fig.W, fig.H))
+    L += (body if body is not None else body_from_fig(fig)) + patch_body(fig.name)
+    for n in nodes:
+        text = " ".join(str(n["text"]).split())          # TeX ignores runs of spaces and spaces at the ends
+        size = n["size"] / u
+        yb = baseline(n, u)
+        rot = n.get("rotate") or 0
+        a = ' transform="translate(%s %s) rotate(%s)"' % (_fmt(n["x"]), _fmt(n["y"]), _fmt(-rot)) if rot else ""
+        tx, ty = ("0", _fmt(yb - n["y"])) if rot else (_fmt(n["x"]), _fmt(yb))     # in the text's own frame
+        b = ' font-weight="bold"' if n["bold"] else ""
+        L.append('<text x="%s" y="%s" font-family="%s" font-size="%.2f"%s fill="%s" text-anchor="middle"%s>%s</text>' % (
+            tx, ty, css_family(n), size, b, node_colour(fig, n), a, _esc(text)))
+    L.append("</svg>")
+    open(out_svg, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    return out_svg
+
+
+# ------------------------------------------------------------------ labels
+def match_labels(fig, nodes):
+    """fig.labels in node order, for a figure whose text is already settled (read from its TikZ version):
+    every node takes the decomposed label whose tight box holds its centre (the nearest one if several),
+    or a tight box of the source ink around its centre when the decomposition found none.  Decomposed
+    labels without a node are not text in the settled figure (they are drawn as shapes) and are dropped:
+    compared as shape, they no longer open a label window."""
+    old, out, used = list(fig.labels), [], set()
+    for n in nodes:
+        cx, cy = n["x"], n["y"]
+        best = None
+        for j, L in enumerate(old):
+            tx0, ty0, tx1, ty1 = L["tight"]
+            if j not in used and tx0 - 4 <= cx <= tx1 + 4 and ty0 - 4 <= cy <= ty1 + 4:
+                d = abs(cx - (tx0 + tx1) / 2) + abs(cy - (ty0 + ty1) / 2)
+                if best is None or d < best[0]:
+                    best = (d, j)
+        if best:
+            used.add(best[1])
+            out.append(old[best[1]])
+            continue
+        s = n["size"] / fig.unit
+        hw, hh = 0.35 * s * max(1, len(n["text"])) + 4, 0.8 * s + 3
+        x0, y0 = int(max(0, cx - hw)), int(max(0, cy - hh))
+        x1, y1 = int(min(fig.W, cx + hw + 1)), int(min(fig.H, cy + hh + 1))
+        bgc = np.array([255., 255., 255.], np.float32)
+        col = np.array([int(node_colour(fig, n)[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
+        Z = F.cov(fig.img[y0:y1, x0:x1], col, bgc) > 0.5
+        ys, xs = np.nonzero(Z)
+        tight = [x0 + xs.min(), y0 + ys.min(), x0 + xs.max() + 1, y0 + ys.max() + 1] if len(xs) else [cx - hw, cy - hh, cx + hw, cy + hh]
+        out.append(dict(text=n["text"], conf=0.0, bg=-1, bgc=bgc, col=col, ink=int(len(xs)), tight=tight,
+                        nglyph=max(1, len(n["text"])), obox=tuple(tight), rot=0, rr_rot=[]))
+    fig.labels = out
+    return out
+
+
+# ------------------------------------------------------------------ alignment
+def render_box(fig, ren, L, n, excl=None):
+    """the ink box of a label as rendered: the ink pieces of the label's colour that lie mostly inside the
+    box the node's text occupies (its centre, its advance width, its ink height) and are not larger than
+    that box by a third - the rules, borders and neighbours' glyphs that run through it are left out.
+    None when nothing reaches the box."""
+    size = n["size"] / fig.unit
+    faces = _node_faces(n)
+    A, D = ink_extents(n["text"], faces) if faces else (0.72, 0.22)
+    tw, th = text_width(n) * size, (A + D) * size
+    if n.get("rotate"):                       # type on its side: the advance runs along y, the ink height along x
+        tw, th = th, tw
+    hw, hh = tw / 2 + 3, th / 2 + 3
+    cx, cy = n["x"], n["y"]
+    g = 6
+    x0, y0 = int(max(0, math.floor(cx - hw - g))), int(max(0, math.floor(cy - hh - g)))
+    x1, y1 = int(min(fig.W, math.ceil(cx + hw + g))), int(min(fig.H, math.ceil(cy + hh + g)))
+    R = F.cov(ren[y0:y1, x0:x1], L["col"], L["bgc"]) > 0.5
+    if excl is not None:                        # the type of the neighbouring labels (a line right above or below)
+        R &= ~excl[y0:y1, x0:x1]
+    if not R.any():
+        return None
+    nc, lab, st, _ = cv2.connectedComponentsWithStats(R.astype(np.uint8), connectivity=8)
+    bx0, by0, bx1, by1 = cx - hw - x0, cy - hh - y0, cx + hw - x0, cy + hh - y0
+    keep = np.zeros(nc, bool)
+    for k in range(1, nc):
+        ax, ay, aw, ah = st[k, :4]
+        iw, ih = max(0, min(ax + aw, bx1) - max(ax, bx0)), max(0, min(ay + ah, by1) - max(ay, by0))
+        if iw * ih >= 0.6 * max(1, aw * ah) and aw <= 1.3 * (bx1 - bx0) and ah <= 1.3 * (by1 - by0):
+            keep[k] = True
+    if not keep.any():
+        return None
+    ys, xs = np.nonzero(keep[lab])
+    return [float(xs.min() + x0), float(ys.min() + y0), float(xs.max() + x0 + 1), float(ys.max() + y0 + 1)]
+
+
+def settle_boxes(fig, ren, nodes, verbose=False):
+    """the label boxes of a settled figure (text read from its TikZ version): where the decomposition's box
+    of a label is much larger than the box its rendered text occupies, it takes in neighbouring strokes
+    (a frame line joined to the glyphs by weak JPEG pixels) and is replaced by the rendered box, so that
+    the comparison measures the glyphs alone.  Also records, per node, the centre offset of its rendered
+    ink against the source's (n["d"])."""
+    boxes = [tuple(int(round(v)) for v in L["tight"]) for L in fig.labels[:len(nodes)]]
+    for i, n in enumerate(nodes):
+        if i >= len(fig.labels):
+            break
+        L = fig.labels[i]
+        excl = np.zeros((fig.H, fig.W), bool)
+        for j, (ax0, ay0, ax1, ay1) in enumerate(boxes):
+            if j != i:
+                excl[max(0, ay0 - 3):ay1 + 3, max(0, ax0 - 3):ax1 + 3] = True
+        rb = render_box(fig, ren, L, n, excl)
+        if rb is None:
+            n["d"] = None
+            continue
+        tx0, ty0, tx1, ty1 = L["tight"]
+        n["d"] = [((rb[0] + rb[2]) - (tx0 + tx1)) / 2.0, ((rb[1] + rb[3]) - (ty0 + ty1)) / 2.0]
+        if (ty1 - ty0) > 1.45 * (rb[3] - rb[1]) and (tx1 - tx0) > 1.15 * (rb[2] - rb[0]):      # grown on both sides
+            n["d"] = [((rb[0] + rb[2]) - (n["x"] * 2)) / 2.0, ((rb[1] + rb[3]) - (n["y"] * 2)) / 2.0]
+            n["box"] = "render"
+            L["tight"] = list(rb)
+            if verbose:
+                print("  label %d %r: box %s -> rendered box %s" % (i, n["text"], [round(v) for v in (tx0, ty0, tx1, ty1)], [round(v) for v in rb]))
+
+
+# ------------------------------------------------------------------ pipeline
+# readings settled against the source pixels by eye (step-1 dumps), where the OCR and the vocabulary
+# together could not get there: {bitmap: {old text: new text}}.
+LABEL_CUT = {                                          # pixel boxes handed from a label back to the shapes
+    "p325_f0": [(1050, 308, 1101, 332)],               # the pointer before "权限校验未通过"
+    "p313_f1": [(2106, 549, 2130, 590)],                # arrow head before 根据PA进行访问 (the rule beside it crosses the label)
+    "p300_f0": [(324, 142, 335, 153)],                  # the pointer between the two lines • PA / •UBPU架构属性
+}
+TEXT_FIX = {
+    "p313_f1": {"Stage 2 only": "Stage 2 Only",         # the O is as tall as the l (x 1026-1285, y 86-128)
+                "Stage 1 only": "Stage 1 Only",         # same (x 1762-2018, y 505-546); the chapter has no lower-case only
+                "TokenID -": "TokenID"},               # the dash is the arrow after the word (x 673-729, y 629-648)
+    "p300_f0": {"• •P": "• PA",                         # the pointer was read as a second bullet
+                "•UBPU架构": "•UBPU架构属性",             # UBPU confirmed glyph by glyph (x 346-470, y 149-162)
+                "MA": "MATT"},                          # re-read 4 of 4
+    "p325_f0": {"相同、枚": ("相同", (984, 27, 1052, 63)),                 # two glyphs confirmed (x 984-1052, y 27-63)
+                "作日1 权限校验通过": ("权限校验通过", (1118, 56, 1342, 92)),   # the line inside the frame
+                "▶ 权限校验未通过": ("权限校验未通过", (1102, 304, 1393, 340))},
+    "p315_f0": {"BlOCK": "Block",                         # small caps: B-l-o-c-k (x 906-1090, y 144-199)
+                "LX": None,                               # the "l x" of the line below, OCR'd apart
+                "MAPT@1786,971": "Entry"},                 # the lowest Entry cell: the text of its three siblings
+                                                                 # (the big "MAPT" cell at x 894-1117, y 749-797 is read right)
+    "p302_f0": {"NS_S2_MAII[51:32]": "NS_S2_MATT[51:32]",   # the TT read as II (x 1326-1560, y 1326-1357)
+                "S_S2__MAII[31:4]": "S_S2_MATT[31:4]",      # same, one underscore (x 846-1070, y 1370-1401)
+                "TCTL_PTR[51:32]": "TCT_PTR[51:32]"},       # TCT + underscore (x 1300-1580, y 716-748)
+    "p317_f0": {"• MAPT Block基地址!": "• MAPT Block基地址",      # the "!" was the start of the rule at y 280-282 (x 1373-1467)
+                "• MAPT Block Size l": "• MAPT Block Size",     # no letter after "Size": that bar is the right side of the e
+                "[m:m]": "[m:m]"},                             # read glyph by glyph from the source pixels (x 1543-1615, y 433-458)
+}
+
+
+# pixel-verified readings of the register-type diagrams (source pixels read glyph by glyph, cross-checked with the
+# vocabulary of chapters/ch09.tex: table 9-1 uses the short names RTGS/FBR/FBS/HAF/HDF; MAPT_BBA/MAPT_BTA/MATTR0/1,
+# TokenVal0/TokenVal1, Next_Level_Offset, UBA[47:39]/[38:30]/[29:21]/[20:12], "Stage x Only", MAPTE.Next_Level_Offset)
+TEXT_FIX.update({
+    "p308_f1": {"E Bit": "E_Bit",                       # stacked E _ B i t (x 732-764, y 128-206)
+                "IMIPL_DEF": "IMPL_DEF",                # x 1211-1340, y 411-441: I M P L _ D E F
+                "MAIIBA[31:4]": "MATTBA[31:4]",         # x 852-990, y 562-584: M A T T B A
+                "MAIIRO[31:0]": "MATTR0[31:0]",         # x 973-1110, y 1633-1655: M A T T R 0
+                "MAIIR1[31:0]": "MATTR1[31:0]",
+                "MAPT _BBA[47:32]": "MAPT_BBA[47:32]"},
+    "p322_f0": {"E Bit": "E_Bit",
+                "Next Level Offset[29:20]": "Next_Level_Offset[29:20]",
+                "Limit「20:01": "Limit[20:0]",          # x 1335-1489, y 478-506: L i m i t [ 2 0 : 0 ]
+                "TokenVall": "TokenVal0"},              # x 1150-1160: an oval 0
+    "p322_f1": {"E Bit": "E_Bit",
+                "Limit[20:01": "Limit[20:0]",
+                "IMPL#45": None,                        # "IMPL_DEF" was split into IMPL / _ / DEF (x 153-317, y 527-552)
+                "DEF#46": ("IMPL_DEF", (153, 527, 317, 552))},
+    "p322_f2": {"E Bit": "E_Bit",
+                "TokenVall#48": "TokenVal0",            # oval 0 at x 1150-1160, y 555-577
+                "TokenVall#50": "TokenVal1"},           # a flagged 1 at x 1146-1154, y 594-616
+    "p317_f1": {"Block A.MAPT_ _BA+": "Block A MAPT_BA+",     # x 1524-1975, y 52-84 (+ is a plus sign)
+                "L1_MAPTE_Next-": "L1 MAPTE.Next_",           # x 1555-1926, y 97-130, underscore at y 88-90
+                "Offset#7": ("Level_Offset", (1616, 143, 1854, 202)),   # underscore at y 198-201
+                "Level#8": None,
+                "MAPTE_Next-": "MAPTE.Next_",                 # vertical cells at x 2300-2333 / 688-721
+                "C.MAPT": "L3_MAPT",                          # rotated cell x 2471-2504, y 445-624
+                "A.MAPT": "L1_MAPT",                          # rotated cell x 870-903, y 478-656
+                "L2#42": "L1", "10#43": "L0", "LO": "L0",
+                "38:30.": "[38:30]", "47:39.": "[47:39]", "20:12.": "[20:12]", "29:21": "[29:21]"},
+    "p321_f0": {"LO MAPT": "L0 MAPT", "29:21]": "[29:21]",
+                "•谄六": ("未通过", (3036, 1176, 3106, 1208)),  # second line under 地址范围校验: 未 通 过
+                "已到最后一级、•排他性指示位#46": None,       # phantom: a rule (y 664) and an arrowhead, no glyphs
+                "•TokenValue": "• TokenValue", "•排他性指示位": "• 排他性指示位"},
+    "p314_f1": {"(IPA": "(IPA)", "(PA": "(PA)", "IPA": "(IPA)"},   # the parentheses are spaced wide in the source
+})
+
+
+def apply_text_fix(fig, nodes):
+    """settle the readings listed in TEXT_FIX; returns [(old, new)] applied"""
+    done = []
+    rules = TEXT_FIX.get(fig.name, {})
+    if not rules:
+        return done, nodes
+    by_index = len(fig.labels) == len(nodes)
+    keep_nodes, keep_labels = [], []
+    for k, n in enumerate(nodes):
+        L = fig.labels[k] if by_index else None
+        hit = None
+        for rk in rules:                                      # "text#index" / "text@x,y" pin a reading to one label
+            if "#" in rk and by_index:
+                rt, ri = rk.rsplit("#", 1)
+                if int(ri) == k and rt in ("*", n["text"]):
+                    hit = rk
+                    break
+            if "@" in rk:
+                rt, pos = rk.split("@")
+                px, py = (float(v) for v in pos.split(","))
+                if rt in ("*", n["text"]) and abs(n["x"] - px) <= 60 and abs(n["y"] - py) <= 40:
+                    hit = rk
+                    break
+        t = rules[hit] if hit else rules.get(n["text"])
+        if t is None and (hit or n["text"] in rules):         # a reading that belongs to a neighbouring label: dropped
+            done.append((n["text"], None))
+            continue
+        if t is not None:
+            done.append((n["text"], t))
+            box = None
+            if isinstance(t, tuple):                          # (text, the box of its glyphs in source pixels)
+                t, box = t
+                if L is not None:
+                    L["tight"] = [float(v) for v in box]
+            same = t == n["text"]
+            n["text"] = t
+            if L is not None:
+                L["text"] = t
+                L["manual"] = True                     # judged as read from the source pixels by hand
+                L["nglyph"] = max(1, len(t))
+            b = L["tight"] if L is not None else None
+            if not same and b is not None and L is not None:
+                bx0, by0 = max(0, int(b[0]) - 2), max(0, int(b[1]) - 2)       # 2 px of air around the box
+                bx1, by1 = min(fig.W, int(math.ceil(b[2])) + 2), min(fig.H, int(math.ceil(b[3])) + 2)
+                if getattr(fig, "_cc", None) is None:              # connected components of the whole ink, once per figure
+                    ink = (np.sqrt(((fig.img.astype(np.float32) - np.array([255, 255, 255], np.float32)) ** 2).sum(axis=2)) > 70).astype(np.uint8)
+                    fig._cc = cv2.connectedComponentsWithStats(ink, connectivity=8)
+                nc, cc, st, _ = fig._cc
+                inside = np.unique(cc[by0:by1, bx0:bx1])
+                def _glyph(k):                          # a glyph: wholly inside the window (a rule line or the cell grid
+                    x, y, w, h = (int(v) for v in st[k, :4])   # is part of a component that reaches out of it), neither
+                    return (k > 0 and w >= 3 and h >= 8 and int(st[k, 4]) >= 0.15 * w * h and max(w, h) <= 4 * min(w, h)   # a frame is not a glyph
+                            and x >= bx0 and y >= by0 and x + w <= bx1 and y + h <= by1)
+                hs = [int(st[k, 3]) if not n["rotate"] else int(st[k, 2]) for k in inside if _glyph(int(k))]
+                if hs and box is not None and 0 < abs(n["rotate"]) < 45:   # slanted type: centred in its box, sized by its width
+                    bw = box[2] - box[0]
+                    n["x"], n["y"] = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
+                    n["size"] = bw / math.cos(math.radians(n["rotate"])) / max(0.5, text_width(n)) * fig.unit
+                elif hs and not n["rotate"]:           # centred on the label's glyphs again, their size from their ink
+                    mh = max(set(hs), key=lambda h: sum(1 for v in hs if abs(v - h) <= max(2, 0.1 * h)))
+                    sel = [int(k) for k in inside if _glyph(int(k)) and (st[k, 3] if not n["rotate"] else st[k, 2]) >= 0.6 * mh]
+                    gy0, gy1 = min(st[k, 1] for k in sel), max(st[k, 1] + st[k, 3] for k in sel)
+                    gx0, gx1 = min(st[k, 0] for k in sel), max(st[k, 0] + st[k, 2] for k in sel)
+                    n["x"], n["y"] = (gx0 + gx1) / 2.0, (gy0 + gy1) / 2.0
+                    A, D = ink_extents(t, _node_faces(n))
+                    n["size"] = (gy1 - gy0) / max(0.3, A + D) * fig.unit
+        keep_nodes.append(n)
+        if L is not None:
+            keep_labels.append(L)
+    if by_index and len(keep_labels) != len(fig.labels):
+        fig.labels[:] = keep_labels
+    for k, n in enumerate(keep_nodes):                    # judge maps nodes to labels by this number
+        n["i"] = k
+    return done, keep_nodes
+
+
+def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
+    """complete pipeline: probe -> nodes -> SVG -> Chrome render -> compare.  Like tikzbuild.build_fig with
+    Chrome instead of xelatex; the labels stand where their calibrated centres are, their baselines from the
+    glyph outlines of the fonts that draw them (as XeTeX places a node with anchor=center).  Nodes and body
+    may be given (a figure whose text is already settled, e.g. read from its TikZ version)."""
+    os.makedirs(work, exist_ok=True)
+    if nodes is None:
+        nodes = T.calibrate_text(fig, work) if (do_text and fig.labels) else []
+        fig.text_changes = T.final_text(fig, nodes, work) if (T.SPELL_FIX and nodes) else []
+    manual, nodes = apply_text_fix(fig, nodes)
+    if verbose and manual:
+        print("  pixel-verified text:", manual)
+    svg = os.path.join(work, fig.name + ".svg")
+    emit_svg(fig, nodes, svg, body=body)
+    ren = render_svg(svg, fig.W, fig.H)
+    settle_boxes(fig, ren, nodes, verbose=verbose and False)
+    fig.render = ren
+    pymupdf.Pixmap(pymupdf.csRGB, ren.shape[1], ren.shape[0], ren.tobytes(), False).save(os.path.join(work, fig.name + "_render.png"))
+    rep = T.compare(fig, ren)
+    rep["gaps"] = near_label_gaps(fig, ren)
+    if verbose and rep["gaps"]:
+        print("  ink near labels: missing/excess px", [(fig.labels[i]["text"], a, b) for i, a, b in rep["gaps"]])
+    json.dump(nodes, open(os.path.join(work, fig.name + "_nodes.json"), "w"), ensure_ascii=False)
+    rep = T.judge(fig, nodes, rep, work)
+    json.dump(rep, open(os.path.join(work, fig.name + "_rep.json"), "w"), ensure_ascii=False, default=str)
+    json.dump(fig.labels, open(os.path.join(work, fig.name + "_labels.json"), "w"), ensure_ascii=False, default=str)
+    if verbose:
+        T.report(fig, nodes, rep)
+        T.report_text_changes(fig, getattr(fig, "text_changes", []))
+    return nodes, rep
+
+
+RULE_MINLEN = 36          # px: a straight dark run at least this long is a rule, not a glyph stroke
+REGISTER_RULES = 12       # a bitmap with at least this many rules is a ruled register figure
+LINE_GAP = 5              # px: an empty run of rows / columns this long separates two lines of type
+REGISTER_FAMILY = ["Avenir Next"]      # the sans of these bitmaps (Chrome embeds it as a TrueType subset)
+
+
+def long_rules(img, thr=140, minlen=RULE_MINLEN):
+    """straight dark rules of a bitmap: [(horiz, x0, y0, x1, y1)] with y1/x1 exclusive, plus their mask"""
+    dark = (img.max(axis=2) < thr).astype(np.uint8)
+    k = cv2.getStructuringElement(cv2.MORPH_RECT, (minlen, 1))
+    hor = cv2.dilate(cv2.erode(dark, k), k)
+    k2 = cv2.getStructuringElement(cv2.MORPH_RECT, (1, minlen))
+    ver = cv2.dilate(cv2.erode(dark, k2), k2)
+    rules = []
+    for m, horiz in ((hor, True), (ver, False)):
+        n, _, st, _ = cv2.connectedComponentsWithStats(m)
+        for i in range(1, n):
+            x, y, w, h, a = (int(v) for v in st[i])
+            if (horiz and h > 8) or (not horiz and w > 8):
+                continue                                   # a solid block, not a rule
+            rules.append((horiz, x, y, x + w, y + h))
+    return rules, (hor | ver).astype(bool)
+
+
+def rule_prims(fig, rules):
+    """the rules as stroke primitives: centre and effective width from the darkness profile across the rule"""
+    img = fig.img.astype(np.float32).mean(axis=2)
+    out = []
+    for horiz, x0, y0, x1, y1 in rules:
+        lo, hi = (y0, y1) if horiz else (x0, x1)
+        a0, a1 = (x0, x1) if horiz else (y0, y1)
+        if a1 - a0 < 24:
+            continue
+        mid = img[:, a0 + 10:a1 - 10] if horiz else img[a0 + 10:a1 - 10, :]
+        prof = mid.mean(axis=1) if horiz else mid.mean(axis=0)       # intensity across the rule
+        bgv = float(np.median(np.concatenate([prof[max(0, lo - 5):max(1, lo - 2)], prof[hi + 2:hi + 5]])))
+        core = float(prof[lo:hi].min())
+        if bgv - core < 60:
+            continue                                                   # too faint to be a rule
+        cov = np.clip((bgv - prof) / (bgv - core), 0, 1)
+        sel = slice(max(0, lo - 3), hi + 3)
+        c = cov[sel]
+        idx = np.arange(sel.start, sel.start + len(c), dtype=np.float64) + 0.5
+        centre = float((c * idx).sum() / max(1e-6, c.sum()))
+        width = float(c.sum())
+        colr = fig.img[y0:y1, x0:x1].reshape(-1, 3).mean(axis=0)
+        out.append(dict(kind="stroke", horiz=horiz, a=float(a0), b=float(a1), c=centre, w=width, col=fig.nearest_col(colr)))
+    return out
+
+
+def strip_rules(fig, work_root=WORK):
+    """ruled bitmaps (register field diagrams): the long rules are taken out of the bitmap and put back as
+    exact line primitives.  Left in, the JPEG halo around a rule welds the glyphs next to it into one label
+    (a ruler digit plus its tick marks: a 65x44 "label" set in 74 px type), and the label window opened
+    over it then hides the rule from every check.  Leaves fig.clean (the rule-free bitmap) and fig.rules;
+    the original bitmap and its palette labels are restored.  Returns the number of rules taken out."""
+    rules, mask = long_rules(fig.img)
+    if len(rules) < 4:
+        return 0
+    clean = cv2.inpaint(fig.img[..., ::-1], cv2.dilate(mask.astype(np.uint8), np.ones((3, 3), np.uint8)), 3, cv2.INPAINT_TELEA)[..., ::-1]
+    os.makedirs(work_root, exist_ok=True)
+    tmp = os.path.join(work_root, fig.name + "_clean.png")
+    cv2.imwrite(tmp, cv2.cvtColor(clean, cv2.COLOR_RGB2BGR))
+    fig.clean, fig.rules = np.ascontiguousarray(clean), rules
+    return len(rules)
+
+
+def _annex_orphans(fig, L, work):
+    """glyphs on the label's own line that the OCR left out (MATT read as MA, the TT left to the shapes): the strip
+    beside the label is read again; when the reading carries the old text on, the label grows over the glyphs.
+    Returns (tight, text) or None."""
+    x0, y0, x1, y1 = (int(round(v)) for v in L["tight"])
+    h = y1 - y0
+    if h < 8 or L.get("rot"):
+        return None
+    os.makedirs(work, exist_ok=True)
+    best = None
+    for side in (1, -1):
+        sx0, sx1 = (x1, int(min(fig.W, x1 + 1.6 * h))) if side > 0 else (int(max(0, x0 - 1.6 * h)), x0)
+        if sx1 - sx0 < 4:
+            continue
+        ry0, ry1 = max(0, y0 - 2), min(fig.H, y1 + 2)
+        dist = np.sqrt(((fig.img[ry0:ry1, sx0:sx1].astype(np.float32) - L["bgc"]) ** 2).sum(axis=2))
+        I = (dist > 70).astype(np.uint8)
+        I &= ~fig.T[ry0:ry1, sx0:sx1]                      # another label's type is not an orphan
+        n, cc, st, _ = cv2.connectedComponentsWithStats(I, connectivity=8)
+        comps = sorted([(int(x) + sx0, int(y) + ry0, int(w), int(hh), int(a))
+                        for ci, (x, y, w, hh, a) in enumerate(st) if ci and a >= 6], key=lambda c: c[0])
+        if not comps:
+            continue
+        keep, edge, gap = [], (x1 if side > 0 else x0), max(3, 0.5 * h)
+        for c in (comps if side > 0 else comps[::-1]):
+            near = c[0] if side > 0 else c[0] + c[2]
+            if abs(near - edge) > gap or not (0.45 * h <= c[3] <= 1.3 * h) or c[2] > 3.5 * h or c[1] + c[3] <= y0 + 2 or c[1] >= y1 - 2:
+                break
+            keep.append(c)
+            edge = c[0] + c[2] if side > 0 else c[0]
+            gap = max(3, 0.45 * h)
+        if not keep:
+            continue
+        tx0 = min(x0, min(c[0] for c in keep))
+        tx1 = max(x1, max(c[0] + c[2] for c in keep))
+        ty0, ty1 = min(y0, min(c[1] for c in keep)), max(y1, max(c[1] + c[3] for c in keep))
+        crop = fig.img[max(0, ty0 - 4):ty1 + 4, max(0, tx0 - 4):tx1 + 4]
+        r = _read(cv2.resize(crop, None, fx=3, fy=3, interpolation=cv2.INTER_LANCZOS4), work, "%s_annex_%d_%d" % (fig.name, ty0, tx0))
+        old = re.sub(r"[^A-Za-z0-9\u4e00-\u9fff]", "", L["text"]).lower()
+        for text, conf in r[:2]:
+            new = re.sub(r"[^A-Za-z0-9\u4e00-\u9fff]", "", text).lower()
+            if old and (new == old or new.startswith(old) or new.endswith(old)) and (tx1 - tx0) > (x1 - x0) * 1.15:
+                got = ((tx0, ty0, tx1, ty1), text.strip())
+                if best is None or (got[0][2] - got[0][0]) > (best[0][2] - best[0][0]):
+                    best = got
+    return best
+
+
+def tidy_labels(fig, work=WORK):
+    """labels that hold two lines of type are cut into one label per line (each line read by the OCR), and
+    a rule running on from a word (EID---) is handed back to the shapes.  Returns the number of labels
+    changed.  Runs after text_glyphs and before decompose, so both see the cut."""
+    os.makedirs(work, exist_ok=True)
+    out, changed = [], 0
+    cuts = LABEL_CUT.get(fig.name, [])
+    for (cx0, cy0, cx1, cy1) in cuts:                 # an arrow head and the like welded into a label: a shape
+        fig.T[max(0, cy0):cy1, max(0, cx0):cx1] = False
+    for L in [L for L in fig.labels if L["text"] in DROP_LABELS.get(fig.name, ())]:   # a box without any text
+        x0, y0, x1, y1 = (int(v) for v in L["tight"])
+        fig.T[max(0, y0 - 2):y1 + 3, max(0, x0 - 2):x1 + 3] = False      # its rule and arrow are graphics
+        fig.labels.remove(L)
+    for L in fig.labels:
+        x0, y0, x1, y1 = (int(round(v)) for v in L["tight"])
+        if not re.search(r"[A-Za-z0-9\u4e00-\u9fff]", L["text"]):
+            fig.T[max(0, y0 - 4):y1 + 4, max(0, x0 - 4):x1 + 4] = False     # a lone marker (an arrow, a bullet): a shape
+            changed += 1
+            continue
+        if L.get("rot"):
+            out.append(L)
+            continue
+        grown = _annex_orphans(fig, L, work)
+        if grown:
+            (x0, y0, x1, y1), text = grown
+            ax0, ay0, ax1, ay1 = int(max(0, x0 - 2)), int(max(0, y0 - 2)), int(min(fig.W, x1 + 2)), int(min(fig.H, y1 + 2))
+            dist = np.sqrt(((fig.img[ay0:ay1, ax0:ax1].astype(np.float32) - L["bgc"]) ** 2).sum(axis=2))
+            fig.T[ay0:ay1, ax0:ax1] |= dist > 70
+            L = dict(L, text=text, conf=min(L["conf"], 0.5), tight=(float(x0), float(y0), float(x1), float(y1)),
+                     obox=(float(x0), float(y0), float(x1), float(y1)), annexed=True)
+            changed += 1
+        wx0, wy0 = int(max(0, x0 - 4)), int(max(0, y0 - 4))
+        wx1, wy1 = int(min(fig.W - 1, x1 + 4)), int(min(fig.H - 1, y1 + 4))
+        R = (slice(wy0, wy1 + 1), slice(wx0, wx1 + 1))
+        dist = np.sqrt(((fig.img[R].astype(np.float32) - L["bgc"]) ** 2).sum(axis=2))
+        I = (dist > 70).astype(np.uint8)
+        hit = False
+        for (cx0, cy0, cx1, cy1) in cuts:
+            ax0, ay0, ax1, ay1 = max(cx0, wx0), max(cy0, wy0), min(cx1, wx1 + 1), min(cy1, wy1 + 1)
+            if ax0 < ax1 and ay0 < ay1:
+                I[ay0 - wy0:ay1 - wy0, ax0 - wx0:ax1 - wx0] = 0
+                hit = True
+        n, cc, st, _ = cv2.connectedComponentsWithStats(I, connectivity=8)
+        comps = [(int(x) + wx0, int(y) + wy0, int(w), int(h), int(a), ci)
+                 for ci, (x, y, w, h, a) in enumerate(st) if ci and a >= 4]
+        if len(comps) < 2:
+            out.append(L)
+            continue
+        hs = [c[3] for c in comps if c[2] >= 3 and c[3] >= 8]
+        mh = float(max(set(hs), key=lambda h: sum(1 for v in hs if abs(v - h) <= max(2, 0.1 * h)))) if hs else 0.0   # the usual glyph height
+        rules = [c for c in comps
+                 if (mh and (c[3] > 2.0 * mh or (c[2] >= 1.6 * mh and c[3] <= 0.6 * mh and c[2] >= 40)))   # a blob, an arrow
+                 or (c[2] >= 50 and c[3] <= 6) or (c[3] >= 50 and c[2] <= 6)
+                 or (c[1] == wy0 and c[1] + c[3] == wy1 + 1 and c[2] <= 6)       # a rule crossing the label
+                 or (c[0] == wx0 and c[0] + c[2] == wx1 + 1 and c[3] <= 6)
+                 or (c[3] <= 3 and c[2] >= 15 and (c[0] == wx0 or c[0] + c[2] == wx1 + 1))]   # an arrow shaft entering the label
+        rest = [c for c in comps if c not in rules]
+        if rules and not rest:
+            out.append(L)
+            continue
+        if rules or hit:                                  # the label is cut back to its glyphs
+            if rules:
+                keep = np.ones(n, bool)
+                for c in rules:
+                    keep[c[5]] = False
+                fig.T[R] &= keep[cc]
+            L = dict(L, tight=_bbox(rest), ink=int(sum(c[4] for c in rest)), nglyph=len([c for c in rest if c[3] >= 6]))
+            changed += 1
+        glyphs = [c for c in rest if c[3] >= 6]
+        if not glyphs:
+            out.append(L)
+            continue
+        tall = (y1 - y0) >= 1.6 * float(np.median([c[3] for c in glyphs]))
+        if not tall:
+            out.append(L)
+            continue
+        rows = np.zeros((wy1 - wy0 + 1, wx1 - wx0 + 1), bool)
+        for c in rest:
+            rows[c[1] - wy0:c[1] - wy0 + c[3], c[0] - wx0:c[0] - wx0 + c[2]] |= cc[c[1] - wy0:c[1] - wy0 + c[3], c[0] - wx0:c[0] - wx0 + c[2]] == c[5]
+        spans = _spans(rows.any(axis=1), 3)
+        groups = []
+        for a, b in spans:
+            inside = [c for c in rest if a <= (c[1] - wy0) + c[3] / 2.0 < b]
+            if inside:
+                groups.append(inside)
+        wmax = max(max(c[0] + c[2] for c in g) - min(c[0] for c in g) for g in groups)
+        good = [g for g in groups if sum(c[4] for c in g) >= 12 and max(c[1] + c[3] for c in g) - min(c[1] for c in g) >= 8
+                and max(c[0] + c[2] for c in g) - min(c[0] for c in g) >= 0.2 * wmax]
+        if len(good) < 2:
+            out.append(L)
+            continue
+        # small rows (a dot, an accent) go with the nearest line
+        for g in groups:
+            if g in good:
+                continue
+            cy = sum(c[1] + c[3] / 2.0 for c in g) / len(g)
+            near = min(good, key=lambda h: abs(sum(c[1] + c[3] / 2.0 for c in h) / len(h) - cy))
+            near.extend(g)
+        parts = []
+        for g in good:
+            gx0, gy0, gx1, gy1 = _bbox(g)
+            crop = fig.img[max(0, gy0 - 4):gy1 + 4, max(0, gx0 - 4):gx1 + 4]
+            r = _read(cv2.resize(crop, None, fx=3, fy=3, interpolation=cv2.INTER_LANCZOS4), work, "%s_%d_%d" % (fig.name, gy0, gx0))
+            text = r[0][0] if len(r) == 1 and r[0][0] else L["text"]
+            conf = r[0][1] if len(r) == 1 and r[0][0] else 0.0
+            parts.append((g, text, conf))
+        real = [p for p in parts if re.search(r"[A-Za-z0-9\u4e00-\u9fff]", p[1])]
+        if not real:                                       # lone markers (arrows, bullets): shapes, not type
+            out.append(L)
+            continue
+        # the cut lines are read worse than the whole label was (one line of type cut into letter fragments): keep it
+        if len(real) == len(parts) and L["conf"] >= 0.5 and sum(p[2] for p in parts) / len(parts) < L["conf"] - 0.15:
+            out.append(L)
+            continue
+        fig.T[R] = False
+        for g, text, conf in real:
+            gx0, gy0, gx1, gy1 = _bbox(g)
+            keep = np.zeros(n, bool)
+            for c in g:
+                keep[c[5]] = True
+            fig.T[R] |= keep[cc]
+            out.append(dict(L, text=text, conf=min(L["conf"], 0.5), tight=(float(gx0), float(gy0), float(gx1), float(gy1)),
+                            obox=(float(gx0), float(gy0), float(gx1), float(gy1)), ink=int(sum(c[4] for c in g)),
+                            nglyph=max(1, sum(1 for c in g if c[3] >= 6 and c[2] >= 2)), alt="", split=True))
+        changed += 1
+    fig.labels = out
+    return changed
+
+
+def _bbox(comps):
+    return (min(c[0] for c in comps), min(c[1] for c in comps), max(c[0] + c[2] for c in comps), max(c[1] + c[3] for c in comps))
+
+
+def plain_decompose(fig, work_root=WORK):
+    """a bitmap: decomposed as it is, or over the rule-free bitmap when its rules were taken out (register reading)"""
+    if getattr(fig, "clean", None) is None:
+        tidy_labels(fig, os.path.join(work_root, fig.name))
+        fig.decompose()
+        return
+    orig = fig.img
+    fig.img = fig.clean
+    fig.lab = F.assign(fig.img, fig.cen)
+    fig.ocr = F.ocr(os.path.join(work_root, fig.name + "_clean.png"))
+    fig.T, fig.labels = fig.text_glyphs()
+    tidy_labels(fig, os.path.join(work_root, fig.name))
+    fig.decompose()
+    fig.img = orig
+    fig.lab = F.assign(orig, fig.cen)
+    fig.prims = fig.prims + rule_prims(fig, fig.rules)      # the rules go on top: they overlie the fills in the source
+    fig.stats["rules"] = len(fig.rules)
+
+
+def _spans(profile, gap):
+    """the runs of True in a 1-D profile, cutting at every run of >= gap False"""
+    out, start, empty = [], None, 0
+    for i, v in enumerate(profile):
+        if v:
+            if start is None:
+                start = i
+            empty = 0
+        elif start is not None:
+            empty += 1
+            if empty >= gap:
+                out.append((start, i - empty + 1))
+                start, empty = None, 0
+    if start is not None:
+        out.append((start, len(profile)))
+    return out
+
+
+def text_lines(mask):
+    """a cluster of ink cut into its lines of type: at runs of empty rows, and for a tall cluster (type
+    turned on its side) at runs of empty columns.  [(row offset, column offset, the line's mask)]."""
+    ys, xs = np.nonzero(mask)
+    if len(xs) == 0:
+        return []
+    oy, ox = int(ys.min()), int(xs.min())            # the cluster's own frame
+    mask = mask[oy:ys.max() + 1, ox:xs.max() + 1]
+    H, W = mask.shape
+    if H >= 1.6 * W and H >= 40:                # type turned on its side: one line, whatever the letter spacing
+        return [(oy, ox + a, mask[:, a:b]) for a, b in _spans(mask.any(axis=0), 2 * LINE_GAP + 2)]
+    out = []
+    for a, b in _spans(mask.any(axis=1), LINE_GAP):
+        q = mask[a:b, :]
+        if q.shape[0] >= 1.6 * q.shape[1] and q.shape[0] >= 40:
+            # a line may still hold a vertical run beside a horizontal one
+            out.extend((oy + a, ox + c, q[:, c:d]) for c, d in _spans(q.any(axis=0), 2 * LINE_GAP + 2))
+        else:
+            out.append((oy + a, ox, q))
+    return out
+
+
+def _merge_lines(st, n, gap=18):
+    """the clusters of ink that lie on one line with a small gap between them (two words of one label)"""
+    parent = list(range(n))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    boxes = [tuple(int(v) for v in st[i]) for i in range(1, n)]
+    for a in range(len(boxes)):
+        xa, ya, wa, ha, _ = boxes[a]
+        if min(wa, ha) < 10 or wa <= ha:
+            continue                                   # a tick or a dot, or type on its side
+        for b in range(a + 1, len(boxes)):
+            xb, yb, wb, hb, _ = boxes[b]
+            if min(wb, hb) < 10 or wb <= hb:
+                continue
+            if min(ya + ha, yb + hb) - max(ya, yb) < 0.6 * min(ha, hb):
+                continue                               # not on the same line
+            if max(xa, xb) - min(xa + wa, xb + wb) <= gap:
+                parent[find(b + 1)] = find(a + 1)
+    groups = {}
+    for k in range(1, n):
+        groups.setdefault(find(k), []).append(k)
+    return groups
+
+
+def _joined(text):
+    """the reading with the gaps after an all-caps token read as underscores: 'IMPL DEF' -> 'IMPL_DEF',
+    'S2 FBS' -> 'S2_FBS', 'Stage 2 Only' unchanged"""
+    toks = re.split(r"([ .]+)", text)
+    out = []
+    for k in range(0, len(toks) - 2, 2):
+        m = re.fullmatch(r"([A-Z0-9_]{2,})(\.)?", toks[k])
+        join = m is not None and re.match(r"[A-Z]", toks[k + 2]) is not None
+        out.append(m.group(1) if join else toks[k])        # a '.' after the token was the underscore too
+        out.append("_" if join else toks[k + 1])
+    out.append(toks[-1])
+    return "".join(out)
+
+
+def _has_underscore(crop):
+    """is there an underscore in this upright crop: a flat dark run at the bottom of the ink, longer than
+    any glyph's foot ('TCT_PTR' set in 34 px: a 30 px run three rows below the baseline)"""
+    g = cv2.cvtColor(np.ascontiguousarray(crop), cv2.COLOR_RGB2GRAY)
+    dark = g < 140
+    ys, xs = np.nonzero(dark)
+    if len(ys) < 12:
+        return False
+    y1 = int(ys.max()) + 1
+    h = y1 - int(ys.min())
+    band = dark[max(0, y1 - max(3, int(round(0.08 * h)))):y1]
+    run = max((b - a for a, b in _spans(band.any(axis=0), 1)), default=0)
+    return run >= max(6, 0.2 * h)
+
+
+def _read(crop, work, tag):
+    """the OCR's reading of a bitmap crop: [(text, confidence)] per line"""
+    f = os.path.join(work, "_r_%s.png" % tag)
+    cv2.imwrite(f, cv2.cvtColor(np.ascontiguousarray(crop), cv2.COLOR_RGB2BGR))
+    return [(o["text"].strip(), o["conf"]) for o in F.ocr(f) if o["text"].strip()]
+
+
+def _halfwidth(text):
+    """the OCR writes full-width brackets and tildes beside Latin type (NFKC on the ASCII block only)"""
+    return "".join(chr(ord(ch) - 0xFEE0) if 0xFF01 <= ord(ch) <= 0xFF5E else ch for ch in text)
+
+
+def _variants(crop):
+    """an upscaled RGB crop as the OCR sees it twice: as it is, and as hard black on white (small type on
+    a tinted fill reads far better thresholded)"""
+    grey = cv2.cvtColor(np.ascontiguousarray(crop), cv2.COLOR_RGB2GRAY)
+    hard = cv2.threshold(grey, 128, 255, cv2.THRESH_BINARY)[1]
+    return [("g", crop), ("t", cv2.cvtColor(hard, cv2.COLOR_GRAY2RGB))]
+
+
+def _known(text):
+    return len(T._unknown_tokens(text)) if hasattr(T, "_unknown_tokens") else 0
+
+
+def _read_part(clean, comp, oy, ox, part, work, tag):
+    """the OCR's reading of one line of ink (a slice of `comp` at offset oy, ox): (text, rotation,
+    score, upright crop), or None when nothing is read.  Type turned on its side is read both ways up."""
+    ys, xs = np.nonzero(part)
+    x0, y0, x1, y1 = ox + int(xs.min()), oy + int(ys.min()), ox + int(xs.max()) + 1, oy + int(ys.max()) + 1
+    w, h = x1 - x0, y1 - y0
+    vert = h >= 1.6 * w and h >= 40
+    pad = 6
+    crop = clean[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad]
+    crop = cv2.resize(crop, None, fx=3, fy=3, interpolation=cv2.INTER_LANCZOS4)
+    cands = []
+    for vtag, vcrop in _variants(crop):
+        if vert:
+            for rot, name in ((cv2.ROTATE_90_CLOCKWISE, -90), (cv2.ROTATE_90_COUNTERCLOCKWISE, 90)):
+                r = _read(np.ascontiguousarray(cv2.rotate(vcrop, rot)), work, "%s_%d_%s" % (tag, name, vtag))
+                if len(r) == 1:
+                    cands.append((r[0][1] - 0.1 * _known(r[0][0]), r[0][0], name))
+        else:
+            r = _read(np.ascontiguousarray(vcrop), work, "%s_%s" % (tag, vtag))
+            if r:
+                cands.append((sum(c for _, c in r) / len(r) - 0.1 * sum(_known(t) for t, _ in r), " ".join(t for t, _ in r), 0))
+    if not cands:
+        return None
+    score, text, rot = max(cands)
+    upright = crop if not rot else cv2.rotate(crop, cv2.ROTATE_90_CLOCKWISE if rot < 0 else cv2.ROTATE_90_COUNTERCLOCKWISE)
+    return dict(x0=x0, y0=y0, x1=x1, y1=y1, w=w, h=h, rot=rot, text=_halfwidth(text), score=score, upright=upright, n=len(xs))
+
+
+def register_nodes(fig, work):
+    """the texts of a ruled register figure, read from its rule-free bitmap: clusters of ink components
+    (a line of type, or a vertical run turned upright), each read by the OCR and set at the size that
+    matches its ink extent with the glyph outlines of the font, centred on its ink.  Deterministic in
+    place of the probe calibration, which loses its footing on these bitmaps (a field name turned on its
+    side inside a narrow cell came out at 4 px, another at 158 px).  Ink the OCR reads nothing into stays
+    a shape.  Returns (nodes, labels, text mask); fig.reg_fixes lists the spellings settled here."""
+    clean = fig.clean
+    dark = (clean.max(axis=2) < 128)
+    n, cc, st, _ = cv2.connectedComponentsWithStats(dark.astype(np.uint8), connectivity=8)
+    keep = st[:, 4] >= 6
+    keep[0] = False
+    ink = keep[cc] & dark
+    m = cv2.dilate(ink.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    n2, cc2, st2, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+    nodes, labels = [], []
+    tmask = np.zeros((fig.H, fig.W), bool)
+    fig.reg_fixes = []
+    for i, members in _merge_lines(st2, n2).items():
+        comp = np.isin(cc2, members) & ink
+        parts = [(comp, oy, ox, part) for oy, ox, part in text_lines(comp)]
+        if len(members) > 1 and len(parts) == 1:
+            # clusters joined on a line: one label ('NS_S2_MAT' + 'T[51:32]') or two ('Offset' and the
+            # ruler digits)?  Read both ways and keep the reading the OCR is more sure of.
+            sep = [(cc2 == k) & ink for k in members]
+            sparts = [(c, oy, ox, part) for c in sep for oy, ox, part in text_lines(c)]
+            rm = _read_part(clean, comp, *parts[0][1:], work, "%s_%d_m" % (fig.name, i))
+            rs = [_read_part(clean, c, oy, ox, part, work, "%s_%d_s%d" % (fig.name, i, j)) for j, (c, oy, ox, part) in enumerate(sparts)]
+            if rm is None or (all(r is not None for r in rs) and sum(r["score"] for r in rs) / len(rs) > rm["score"] + 0.05):
+                parts = sparts
+        for cm, oy, ox, part in parts:
+            if part.sum() < 12:
+                continue
+            r = _read_part(clean, cm, oy, ox, part, work, "%s_%d_%d_%d" % (fig.name, i, oy, ox))
+            if r is None or min(r["w"], r["h"]) < 5 or max(r["w"], r["h"]) > 1500:
+                continue                                   # not type: a shape for the decomposition
+            x0, y0, x1, y1, w, h, rot = r["x0"], r["y0"], r["x1"], r["y1"], r["w"], r["h"], r["rot"]
+            text = r["text"]
+            if _joined(text) != text and _has_underscore(r["upright"]):
+                text = _joined(text)
+            if _known(text):
+                vs = T._vocab_variants(text)
+                if len(vs) == 1 and not _known(vs[0]):
+                    fig.reg_fixes.append((text, vs[0]))
+                    text = vs[0]
+            colr = np.asarray(clean[oy:oy + part.shape[0], ox:ox + part.shape[1]][part], np.float32).mean(axis=0)
+            node = dict(text=text, col=fig.col_name(colr), x=(x0 + x1) / 2.0, y=(y0 + y1) / 2.0, size=0.0, bold=False,
+                        family=list(REGISTER_FAMILY), rotate=rot, i=len(nodes))
+            A, D = ink_extents(text, _node_faces(node))
+            node["size"] = (w if rot else h) / max(0.3, A + D) * fig.unit
+            nodes.append(node)
+            tight = [x0, y0, x1, y1]
+            labels.append(dict(text=text, conf=0.0, bg=-1, bgc=np.full(3, 255.0, np.float32), col=colr,
+                               ink=int(r["n"]), tight=tight, nglyph=max(1, len(text)), obox=tuple(tight), rot=0, rr_rot=[]))
+            d = cv2.dilate(part.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+            ya, yb, xa, xb = max(0, oy - 2), min(fig.H, oy - 2 + d.shape[0]), max(0, ox - 2), min(fig.W, ox - 2 + d.shape[1])
+            tmask[ya:yb, xa:xb] |= d[ya - oy + 2:yb - oy + 2, xa - ox + 2:xb - ox + 2]
+    return nodes, labels, tmask
+
+
+def _wild(rep):
+    """the calibrated text has lost its footing: many labels with nothing where their glyphs should be"""
+    lab = rep.get("labels") or []
+    return bool(lab) and sum(1 for r in lab if r["iou"] < 0.3) >= 0.4 * len(lab)
+
+
+def process(path, unit=None, verbose=True, work_root=WORK, rules=True):
+    """one bitmap end to end: decompose -> calibrate -> SVG -> render -> compare.  The probe calibration
+    comes first; when it loses its footing on a ruled register figure (the shapes do not line up, or
+    the labels are set wild), the figure is read the register way and the better result is kept."""
+    name = os.path.splitext(os.path.basename(path))[0]
+    fig = F.Fig(path, unit_pt=unit if unit is not None else T.unit_for(path))
+    work = os.path.join(work_root, name)
+    os.makedirs(work, exist_ok=True)
+    nrules = len(long_rules(fig.img)[0]) if rules else 0        # counted only: the generic reading keeps its rules
+    plain_decompose(fig, work_root)
+    nodes, rep = build_svg(fig, work, verbose=verbose)
+    best = (fig, nodes, rep, T.verdict(fig, rep))
+    if os.environ.get("SVGBUILD_NO_REGISTER"):        # debugging: the generic reading alone
+        return best
+    if nrules >= 4 and not best[3] and (rep["ink"]["iou"] < T.INK_IOU or _wild(rep)):
+        if verbose:
+            print("  register reading (the calibration lost its footing: ink %.3f, %d of %d labels without glyphs)"
+                  % (rep["ink"]["iou"], sum(1 for r in rep["labels"] if r["iou"] < 0.3), len(rep["labels"])))
+        work2 = work + "_reg"
+        os.makedirs(work2, exist_ok=True)
+        fig2 = F.Fig(path, unit_pt=fig.unit)
+        strip_rules(fig2, work_root)
+        nodes2, labels, tmask = register_nodes(fig2, work2)
+        fig2.labels = labels
+        orig = fig2.img
+        fig2.img, fig2.lab, fig2.T, fig2.prims = fig2.clean, F.assign(fig2.clean, fig2.cen), tmask, []
+        fig2.decompose()
+        fig2.img, fig2.lab = orig, F.assign(orig, fig2.cen)
+        fig2.prims = fig2.prims + rule_prims(fig2, fig2.rules)   # the rules go on top: they overlie the fills in the source
+        fig2.stats["rules"] = len(fig2.rules)
+        fig2.text_changes = []
+        nodes2, rep2 = build_svg(fig2, work2, nodes=nodes2, verbose=verbose)
+        cand = (fig2, nodes2, rep2, T.verdict(fig2, rep2))
+        if cand[3] or not best[3] and rep2["ink"]["iou"] > rep["ink"]["iou"] + 0.005:
+            best = cand
+            for f in os.listdir(work2):                   # the register reading is the figure: its files are the record
+                os.replace(os.path.join(work2, f), os.path.join(work, f))
+        shutil.rmtree(work2, ignore_errors=True)
+    return best
+
+
+def source_png(ch, base, repo=T.F.REPO):
+    """the deleted source bitmap of an installed figure, restored from git into /tmp/svgpilot/t/"""
+    dst = "/tmp/svgpilot/t/%s.png" % base
+    if not os.path.exists(dst):
+        for rev in ("HEAD", "d10fae1", "3c925d6", "96214e9", "7d889c4", "f11dc2c", "40c855d"):
+            r = subprocess.run(["git", "-C", repo, "show", "%s:figures/%s/%s.png" % (rev, ch, base)], stdout=subprocess.PIPE,
+                               stderr=subprocess.DEVNULL, env={k: v for k, v in os.environ.items() if not k.startswith("GIT_CONFIG_")})
+            if r.returncode == 0 and r.stdout[:4] == b"\x89PNG":
+                open(dst, "wb").write(r.stdout)
+                break
+        else:
+            raise RuntimeError("source png of %s/%s not found in git" % (ch, base))
+    return dst
+
+
+def process_tikz(tex, png, verbose=True, work_root=WORK):
+    """an installed TikZ figure -> SVG with the same shapes, texts, fonts and positions compared with the source like a new figure."""
+    name = os.path.splitext(os.path.basename(tex))[0]
+    fig = F.Fig(png, unit_pt=T.unit_for(png))
+    fig.decompose()
+    body, nodes = from_tikz(tex, fig)
+    for i, (x, y) in NODE_FIX.get(name, {}).items():
+        nodes[i]["x"], nodes[i]["y"] = x, y
+    match_labels(fig, nodes)
+    nodes, rep = build_svg(fig, os.path.join(work_root, name), nodes=nodes, body=body, verbose=verbose)
+    return fig, nodes, rep, T.verdict(fig, rep)
+
+
+# ------------------------------------------------------------------ install
+def header(ch, base, work_root=WORK):
+    """the comment lines written above <svg> of an installed figure (read by make_compare.py, tikz_check.py)"""
+    d = os.path.join(work_root, base)
+    rep = json.load(open(os.path.join(d, base + "_rep.json")))
+    nodes = json.load(open(os.path.join(d, base + "_nodes.json")))
+    li = [r["iou"] for r in rep["labels"]]
+    fams = sorted({font_stack(n)[0] for n in nodes if n.get("text")}) or ["-"]
+    unit = float(re.search(r"1 px = ([0-9.]+) pt", open(os.path.join(d, base + ".svg"), encoding="utf-8").read()).group(1))
+    head = [
+        "<!-- 图 %s/%s 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = %.5f pt (TeX pt); 画布宽高 = 自然尺寸。-->" % (ch, base, unit),
+        "<!-- 与源位图逐像素核对: 图形墨迹 IoU %.3f; 文字 %d 处, 最小 IoU %.2f; 字体 %s。-->" % (
+            rep["ink"]["iou"], len(li), (min(li) if li else 1.0), ", ".join(fams)),
+    ]
+    ev = [r for r in rep["labels"] if r.get("how") and r.get("how") != "pixel"]
+    if ev:
+        head.append("<!-- 其中 %d 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, "
+                    "且拼写属于文档词汇或与字形逐一吻合。-->" % len(ev))
+    return head
+
+
+def install(repo, ch, base, work_root=WORK):
+    """verified figure -> figures/svg/<ch>/<base>.svg (with header) and figures/svgpdf/<ch>/<base>.pdf;
+    a TikZ version of the same figure is removed."""
+    d = os.path.join(work_root, base)
+    svg = os.path.join(d, base + ".svg")
+    if not os.path.exists(svg):
+        print("no work file for %s/%s" % (ch, base))
+        return False
+    head = header(ch, base, work_root)
+    os.makedirs(os.path.join(repo, "figures", "svg", ch), exist_ok=True)
+    os.makedirs(os.path.join(repo, "figures", "svgpdf", ch), exist_ok=True)
+    body = [ln for ln in open(svg, encoding="utf-8").read().split("\n") if not ln.startswith("<!--")]   # the work file's own comment goes
+    dst = os.path.join(repo, "figures", "svg", ch, base + ".svg")
+    with open(dst, "w", encoding="utf-8") as f:
+        f.write(body[0] + "\n" + "\n".join(head) + "\n" + "\n".join(body[1:]) + "\n")
+    make_pdf(dst, os.path.join(repo, "figures", "svgpdf", ch, base + ".pdf"))
+    old = os.path.join(repo, "figures", "tikz", ch, base + ".tex")
+    if os.path.exists(old):
+        os.remove(old)
+        print("removed figures/tikz/%s/%s.tex" % (ch, base))
+    print("installed figures/svg/%s/%s.svg + figures/svgpdf/%s/%s.pdf" % (ch, base, ch, base))
+    return True
+
+
+def _quiet(path, fig, rep, ok, t0):
+    li = [r["iou"] for r in rep["labels"]]
+    print("%-22s %5dx%-5d u=%.4f inkIoU=%.3f labels=%d minIoU=%.2f%s RESULT=%s  %.0fs" % (
+        os.path.basename(path), fig.W, fig.H, fig.unit, rep["ink"]["iou"], len(li), min(li) if li else 1.0,
+        "" if ok else " (%d check)" % len(rep["bad"]), "OK" if ok else "REVIEW", time.time() - t0), flush=True)
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    quiet = "-q" in args
+    args = [a for a in args if a != "-q"]
+    if args and args[0] == "--install":
+        n = 0
+        for nm in args[2:]:
+            if nm.strip():
+                ch, base = nm.strip().split("/")
+                n += install(args[1], ch, base)
+        print("INSTALLED", n)
+    elif args and args[0] == "--pdf":
+        for s in args[1:]:
+            d, fn = os.path.split(s)
+            # figures/svg/<ch>/x.svg -> figures/svgpdf/<ch>/x.pdf (what the document includes)
+            out = (os.path.join(os.path.dirname(os.path.dirname(d)), "svgpdf", os.path.basename(d), fn[:-4] + ".pdf")
+                   if os.path.basename(d) != "svgpdf" and fn.endswith(".svg")
+                   and os.path.basename(os.path.dirname(d)) == "svg" else None)
+            print(make_pdf(s, out))
+    elif args and args[0] == "--from-tikz":
+        for nm in args[2:]:
+            if not nm.strip():
+                continue
+            ch, base = nm.strip().split("/")
+            t0 = time.time()
+            try:
+                fig, nodes, rep, ok = process_tikz(os.path.join(args[1], "figures", "tikz", ch, base + ".tex"), source_png(ch, base, args[1]),
+                                                   verbose=not quiet)
+                if quiet:
+                    _quiet(base, fig, rep, ok, t0)
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                print("%-22s FAILED: %s" % (base, e), flush=True)
+    else:
+        for path in args:
+            t0 = time.time()
+            try:
+                fig, nodes, rep, ok = process(path, verbose=not quiet)
+                if quiet:
+                    _quiet(path, fig, rep, ok, t0)
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                print("%-22s FAILED: %s" % (os.path.basename(path), e), flush=True)
