@@ -27,7 +27,7 @@ def half_info(ink, y0, y1, cols):
 for pno in range(1, len(d)):
     p = d[pno]
     pix = p.get_pixmap(matrix=pymupdf.Matrix(Z, Z), colorspace=pymupdf.csGRAY)
-    ink = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width) < 160
+    ink = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width) < 200      # grey rules (0.63 = 161) count as ink
     mid = pix.width // 2
     # the "same size" row starts with the left image, placed at a fixed x; the zoom image is clipped by its picture
     # box, so its placement rectangle says nothing about where that row lies
