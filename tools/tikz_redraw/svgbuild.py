@@ -389,6 +389,31 @@ def body_from_fig(fig):
             L.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (_fmt(cx), _fmt(cy), _fmt(p["r"]), col))
         else:
             raise ValueError("unknown primitive %r" % (k,))
+    # glyphs traced as outlines whose strokes are fainter than the original's (the anti-aliased edge of a
+    # bitmap stroke is not geometry): the shapes inside such a label are stroked with their own colour
+    thick = [(l["tight"][0] - 2, l["tight"][1] - 2, l["tight"][2] + 2, l["tight"][3] + 2, float(l["thicken"]), l.get("font_px", 99.0))
+             for l in getattr(fig, "labels", []) if l.get("thicken")]
+    if thick:
+        for j, e in enumerate(L):
+            try:
+                b = _shape_box(ET.fromstring(e))
+            except Exception:
+                b = None
+            if not b:
+                continue
+            for wx0, wy0, wx1, wy1, d, fp in thick:
+                # glyph pieces only: a filled shape of the box (glyphs set along a slanted line touch and form
+                # long shapes), or a small piece - not a line that crosses the label's box
+                filled = fig.prims[j].get("t") in ("poly", "fill", "dot")
+                lim = max(40.0, 2.5 * fp) if filled else max(24.0, 1.5 * fp)
+                if b[0] >= wx0 and b[2] <= wx1 and b[1] >= wy0 and b[3] <= wy1 and (b[2] - b[0]) <= lim and (b[3] - b[1]) <= lim:
+                    m = re.search(r'stroke-width="([0-9.]+)"', e)
+                    if m:
+                        e = e[:m.start(1)] + _fmt(float(m.group(1)) + d) + e[m.end(1):]
+                    elif "stroke=" not in e:
+                        e = e[:-2] + ' stroke="%s" stroke-width="%s" stroke-linejoin="round"/>' % (_hex(fig.cen[fig.prims[j]["col"]]), _fmt(d))
+                    break
+            L[j] = e
     return L
 
 
@@ -1005,7 +1030,9 @@ def soften_outlines(fig, work, max_px=12.0):
     (every anti-aliased pixel goes to the type's colour).  The figure is rendered once, and in each
     window of an outlined small label the darkness of the drawing is scaled to that of the source by
     lightening the colours of the shapes that lie in it.  Returns the number of labels scaled."""
-    idxs = [i for i, L in enumerate(fig.labels) if L.get("outline") and L.get("font_px", 99.0) < max_px]
+    # (labels of larger type too: the traced strokes of a bitmap's anti-aliased glyphs are usually fainter
+    # than the glyphs, and are given back their weight by a stroke of their own colour - see body_from_fig)
+    idxs = [i for i, L in enumerate(fig.labels) if L.get("outline") and not L.get("sliver")]
     if not idxs:
         return 0
     svg = os.path.join(work, fig.name + "_pre.svg")
@@ -1021,17 +1048,38 @@ def soften_outlines(fig, work, max_px=12.0):
         x1, y1 = int(min(fig.W, math.ceil(tx1 + 3))), int(min(fig.H, math.ceil(ty1 + 3)))
         if x1 <= x0 or y1 <= y0:
             continue
-        ds = float((255 - fig.img[y0:y1, x0:x1].min(axis=2)).sum())
-        dr = float((255 - ren[y0:y1, x0:x1].min(axis=2)).sum())
+        # only the glyph-sized shapes count and are recoloured: an arrow's shaft or a rule that crosses the
+        # box of a slanted label is drawing, not type, and keeps its colour and weight
+        fp = float(L.get("font_px") or 14.0)
+        lim = max(24.0, 1.5 * fp)
+        glyph = [(p_, b_) for p_, b_ in zip(fig.prims, boxes)
+                 if b_ is not None and not (b_[0] >= x1 or b_[2] <= x0 or b_[1] >= y1 or b_[3] <= y0)
+                 and max(b_[2] - b_[0], b_[3] - b_[1]) <= lim]
+        if not glyph:
+            continue
+        mask = np.zeros((y1 - y0, x1 - x0), bool)
+        for p_, b_ in glyph:
+            gx0, gy0 = int(max(x0, math.floor(b_[0] - 2))), int(max(y0, math.floor(b_[1] - 2)))
+            gx1, gy1 = int(min(x1, math.ceil(b_[2] + 2))), int(min(y1, math.ceil(b_[3] + 2)))
+            mask[gy0 - y0:max(gy0 - y0 + 1, gy1 - y0), gx0 - x0:max(gx0 - x0 + 1, gx1 - x0)] = True
+        ds = float(((255 - fig.img[y0:y1, x0:x1].min(axis=2)).astype(np.float64) * mask).sum())
+        dr = float(((255 - ren[y0:y1, x0:x1].min(axis=2)).astype(np.float64) * mask).sum())
         if dr < 1.0:
             continue
-        k = min(1.0, ds / dr)
-        if k > 0.95:
-            continue
-        for p, b in zip(fig.prims, boxes):
-            if b is None or b[0] >= x1 or b[2] <= x0 or b[1] >= y1 or b[3] <= y0:
+        k = ds / dr
+        if k < 1.08:
+            if k > 0.95:
                 continue
-            c = fig.cen[p["col"]].astype(np.float32)
+            k = min(1.0, k)
+        else:
+            # fainter than the original: a stroke of the shapes' own colour (a glyph stroke of unit width
+            # gains twice its length in area) gives the glyphs back the darkness of the original
+            L["thicken"] = round(min(0.8, (k - 1.0) / 2.0), 2)
+            L["softened"] = round(k, 2)
+            done += 1
+            continue
+        for p, b in glyph:
+            c = np.asarray(cen[p["col"]], np.float32)          # cen: this pass's palette, prims already re-indexed by an earlier window
             p["col"] = _palette_index(cen, 255.0 - k * (255.0 - c), 6.0)
         L["softened"] = round(k, 2)
         done += 1
@@ -1052,7 +1100,9 @@ def outline_labels(fig, nodes, ks, force=False):
         if not (0 <= i < len(fig.labels)):
             continue
         L = fig.labels[i]
-        if not (force or L.get("force_outline")) and (L.get("manual") or L.get("vocab_read") or L.get("vocab_fit") or L.get("ruler")):
+        # (a reading settled by hand, or a bit number of a ruler cell, keeps its text; a reading the machine
+        # guessed - vocab_read, vocab_fit - is outlined like any other when its text cannot be matched)
+        if not (force or L.get("force_outline")) and (L.get("manual") or L.get("ruler")):
             continue
         x0, y0, x1, y1 = [int(round(v)) for v in L.get("tight", (0, 0, 0, 0))]
         if x1 <= x0 or y1 <= y0:
@@ -1162,6 +1212,10 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
             fig.text_changes = list(fig.text_changes) + reread
             if verbose:
                 print("  re-read against the document's words:", reread)
+    odd = [i for i, L in enumerate(fig.labels) if not L.get("outline") and len(L.get("text", "")) > 1
+           and (L["tight"][2] - L["tight"][0] < 8 or L["tight"][3] - L["tight"][1] < 6)]
+    for i in odd:                                      # a box of a few pixels for a line of type: its glyphs were lost
+        fig.labels[i]["force_outline"] = True
     manual, nodes = apply_text_fix(fig, nodes)
     for n in nodes:                                    # readings listed in OUTLINE: traced, whatever evidence an OCR gives
         i = n.get("i")
@@ -2508,25 +2562,28 @@ def header(ch, base, work_root=WORK):
     d = os.path.join(work_root, base)
     rep = json.load(open(os.path.join(d, base + "_rep.json")))
     nodes = json.load(open(os.path.join(d, base + "_nodes.json")))
-    li = [r["iou"] for r in rep["labels"]]
-    fams = sorted({font_stack(n)[0] for n in nodes if n.get("text")}) or ["-"]
+    outl = set(rep.get("outlined") or [])            # type whose reading could not be settled: traced, not set as text
+    ol = []
+    try:
+        ol = json.load(open(os.path.join(d, base + "_labels.json")))
+        outl |= {i for i, L in enumerate(ol) if L.get("outline")}
+    except Exception:
+        pass
+    kept = [r for i, r in enumerate(rep["labels"]) if i not in outl]
+    li = [r["iou"] for r in kept]
+    fams = sorted({font_stack(n)[0] for n in nodes if n.get("text") and n.get("i") not in outl}) or ["-"]
     unit = float(re.search(r"1 px = ([0-9.]+) pt", open(os.path.join(d, base + ".svg"), encoding="utf-8").read()).group(1))
     head = [
         "<!-- 图 %s/%s 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = %.5f pt (TeX pt); 画布宽高 = 自然尺寸。-->" % (ch, base, unit),
         "<!-- 与源位图逐像素核对: 图形墨迹 IoU %.3f; 文字 %d 处, 最小 IoU %.2f; 字体 %s。-->" % (
             rep["ink"]["iou"], len(li), (min(li) if li else 1.0), ", ".join(fams)),
     ]
-    ev = [r for r in rep["labels"] if r.get("how") and r.get("how") != "pixel"]
+    ev = [r for r in kept if r.get("how") and r.get("how") != "pixel"]
     if ev:
         head.append("<!-- 其中 %d 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, "
                     "且拼写属于文档词汇或与字形逐一吻合。-->" % len(ev))
-    outl = list(rep.get("outlined") or [])            # type whose reading could not be settled: traced, not set as text
+    n_orph = sum(1 for i in outl if 0 <= i < len(ol) and ol[i].get("orphan"))
     if outl:
-        try:
-            ol = json.load(open(os.path.join(d, base + "_labels.json")))
-            n_orph = sum(1 for i in outl if 0 <= i < len(ol) and ol[i].get("orphan"))
-        except Exception:
-            ol, n_orph = [], 0
         head.append("<!-- 其中 %d 处文字的读法无法核实(原图文字过小或斜排): 按源位图逐笔描成矢量轮廓, 不出文字%s。-->" % (
             len(outl) - n_orph, "(另有 %d 组不属任何标签的字形同样描出)" % n_orph if n_orph else ""))
     # the acceptance record: strict, or the relaxed tier (shape and every reading verified; hairlines of another weight)

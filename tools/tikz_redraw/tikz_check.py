@@ -99,55 +99,90 @@ def standalone(rel, kind):
     doc = pymupdf.open(rel if kind == "svg" else os.path.join(WORK, os.path.splitext(os.path.basename(rel))[0],
                                                                os.path.splitext(os.path.basename(rel))[0] + "_doc.pdf"))
     p = doc[0]
+    # (the geometry is taken as the page lists it, unclipped: a fragment page's lines may run on far beyond its
+    # box, and the built document lists exactly the same geometry for the embedded form)
     paths = [thin(d["rect"]) for d in p.get_drawings()
              if not (kind == "svg" and (d.get("fill") is None or min(d["fill"]) >= 0.999)
-                    and abs(d["rect"].width - p.rect.width) < 0.5 and abs(d["rect"].height - p.rect.height) < 0.5)]
+                     and abs(d["rect"].width - p.rect.width) < 0.5 and abs(d["rect"].height - p.rect.height) < 0.5)]
     words = [(w[4], (w[0] + w[2]) / 2.0, (w[1] + w[3]) / 2.0) for w in p.get_text("words")]
     doc.close()
     return paths, words
 
 
-def locate(dr, paths, scales):
-    """find (ox, oy, s) such that the standalone paths re-appear in the page drawings dr"""
+def locate(dr, paths, scales, page=None, words=(), fallback=True):
+    """every placement (ox, oy, s, hits) in the page drawings at which the standalone paths re-appear; when
+    the page and the figure's words are given the placements are ordered by the number of the figure's words
+    missing there (twin figures of one size differ in their text)."""
     if not paths:
-        return None
+        return []
     # 1) seed = the largest standalone path: page paths of the same size give the origin candidates.
     #    The scale of a figure resized to 0.95\textwidth is also estimated from the page drawings themselves
     #    (the width of \textwidth is the document's, not a constant of this script).
     big = max(paths, key=lambda r: (r[2] - r[0]) * (r[3] - r[1]))
     bw, bh = big[2] - big[0], big[3] - big[1]
-    est = [d for d in dr if 0.3 * bw < d[2] - d[0] <= 1.0005 * bw and abs((d[3] - d[1]) - bh * (d[2] - d[0]) / bw) < 0.6]
+    #    (a figure may also be set a little wider than its own size: width=<N>pt)
+    est = [d for d in dr if 0.3 * bw < d[2] - d[0] <= 1.05 * bw and abs((d[3] - d[1]) - bh * (d[2] - d[0]) / bw) < 0.6]
     est = sorted({round((d[2] - d[0]) / bw, 4) for d in est}, reverse=True)[:6]
-    scales = list(scales) + [s for s in est if all(abs(s - q) > 0.001 for q in scales)]
+    scales = list(scales) + [s for s in est if all(abs(s - q) > 0.0002 for q in scales)]     # 0.9991 is not 1.0 for a 490 pt line
+    cands = {}
     for s in scales:
         for d in dr:
             if abs((d[2] - d[0]) - s * (big[2] - big[0])) < 0.25 and abs((d[3] - d[1]) - s * (big[3] - big[1])) < 0.25:
                 f = _hits(dr, paths, d[0] - s * big[0], d[1] - s * big[1], s)
                 if f[3] >= 0.9 * len(paths):
-                    return f
-    # 2) fallback: vote on all size-matched paths
-    best = None
-    for s in scales:
-        votes = {}
-        for q in paths:
-            qs = ((q[2] - q[0]) * s, (q[3] - q[1]) * s)
-            for d in dr:
-                if abs((d[2] - d[0]) - qs[0]) < 0.05 and abs((d[3] - d[1]) - qs[1]) < 0.05:
-                    k = (round((d[0] - s * q[0]) * 2.0) / 2.0, round((d[1] - s * q[1]) * 2.0) / 2.0)
-                    votes.setdefault(k, []).append((d[0] - s * q[0], d[1] - s * q[1]))
-        for k, offs in sorted(votes.items(), key=lambda kv: -len(kv[1]))[:3]:
-            f = _hits(dr, paths, float(np.median([o[0] for o in offs])), float(np.median([o[1] for o in offs])), s)
-            if f[3] >= 0.9 * len(paths) and (best is None or f[3] > best[3]):
-                best = f
-    return best
+                    cands[(round(f[0], 1), round(f[1], 1), round(s, 4))] = f
+    out = list(cands.values())
+    if not out and fallback:
+        # 2) fallback: vote on all size-matched paths
+        for s in scales:
+            votes = {}
+            for q in paths:
+                qs = ((q[2] - q[0]) * s, (q[3] - q[1]) * s)
+                for d in dr:
+                    if abs((d[2] - d[0]) - qs[0]) < 0.05 and abs((d[3] - d[1]) - qs[1]) < 0.05:
+                        k = (round((d[0] - s * q[0]) * 2.0) / 2.0, round((d[1] - s * q[1]) * 2.0) / 2.0)
+                        votes.setdefault(k, []).append((d[0] - s * q[0], d[1] - s * q[1]))
+            for k, offs in sorted(votes.items(), key=lambda kv: -len(kv[1]))[:3]:
+                f = _hits(dr, paths, float(np.median([o[0] for o in offs])), float(np.median([o[1] for o in offs])), s)
+                if f[3] >= 0.9 * len(paths):
+                    out.append(f)
+    if out and page is not None and words:
+        pw = page.get_text("words")
+        def nmiss(f):
+            n = 0
+            for t, cx, cy in words:
+                e = (f[0] + f[2] * cx, f[1] + f[2] * cy)
+                if not any(t == q[4] and abs((q[0] + q[2]) / 2 - e[0]) < 3 and abs((q[1] + q[3]) / 2 - e[1]) < 3 for q in pw):
+                    n += 1
+            return n
+        out.sort(key=lambda f: (nmiss(f), -f[3]))
+    return out
+
+
+def missing_words(page, words, ox, oy, s, pw=None):
+    """the figure's words that are not in the page's text at the place where the placement puts them"""
+    pw = pw if pw is not None else page.get_text("words")
+    missing = []
+    for t, cx, cy in words:
+        e = (ox + s * cx, oy + s * cy)
+        if not any(t == q[4] and abs((q[0] + q[2]) / 2 - e[0]) < 3 and abs((q[1] + q[3]) / 2 - e[1]) < 3 for q in pw):
+            # a narrow gap between two words may not be split by the page's word extraction: the word is
+            # there if it is part of the text of the words around its place
+            near = "".join(q[4] for q in pw if abs((q[0] + q[2]) / 2 - e[0]) < 4 * len(t) and abs((q[1] + q[3]) / 2 - e[1]) < 3)
+            if t not in near:
+                missing.append(t)
+    return missing
 
 
 def _hits(dr, paths, ox, oy, s):
+    """(ox, oy, s, hits): how many of the figure's paths re-appear among the page drawings at this placement"""
+    D = np.asarray(dr, dtype=float)
+    if D.ndim != 2 or D.shape[0] == 0 or not paths:
+        return (ox, oy, s, 0)
+    P = np.asarray(paths, dtype=float) * s + np.array([ox, oy, ox, oy])
     hit = 0
-    for q in paths:
-        e = (ox + s * q[0], oy + s * q[1], ox + s * q[2], oy + s * q[3])
-        if any(abs(f[0] - e[0]) < 0.2 and abs(f[1] - e[1]) < 0.2 and abs(f[2] - e[2]) < 0.2 and abs(f[3] - e[3]) < 0.2 for f in dr):
-            hit += 1
+    for i in range(0, len(P), 256):                        # chunks keep the (paths x drawings) difference small
+        hit += int((np.abs(P[i:i + 256, None, :] - D[None, :, :]).max(axis=2) < 0.2).any(axis=1).sum())
     return (ox, oy, s, hit)
 
 
@@ -199,7 +234,16 @@ def register(page, doc_path, ox, oy, s, W, H, ubp):
                 best = (v, sx, sy)
     Bs = cv2.warpAffine(Bu, np.float32([[1, 0, best[1]], [0, 1, best[2]]]), (Bu.shape[1], Bu.shape[0]), flags=cv2.INTER_NEAREST).astype(bool)
     dx, dy = x / Z - mg + best[1] / Z, y / Z - mg + best[2] / Z
-    return dx, dy, tol_iou(Ac, Bs, 4), tol_iou(Ac, Bs, 2)
+    full = (tol_iou(Ac, Bs, 4), tol_iou(Ac, Bs, 2))
+    if Ac.shape[0] > 16 and Ac.shape[1] > 16:
+        # a rule that a fragment page clips at its own edge is a sliver a fraction of a point thick, and the last
+        # rule of a strip falls within half a pixel of its box: the grey such a line gets depends on where the pixels
+        # of a render happen to fall.  The outer pixel is therefore left out of the comparison when that is what
+        # keeps the figure from its standalone render (the interior is compared as strictly as ever).
+        inner = (tol_iou(Ac[4:-4, 4:-4].copy(), Bs[4:-4, 4:-4].copy(), 4), tol_iou(Ac[4:-4, 4:-4].copy(), Bs[4:-4, 4:-4].copy(), 2))
+        if inner[0] > full[0]:
+            return dx, dy, inner[0], inner[1]
+    return dx, dy, full[0], full[1]
 
 
 def _ref(v):
@@ -264,7 +308,10 @@ def main():
     for src, err in xb:
         print("SVG NOT WELL-FORMED: %s: %s" % (src, err))
     bad += len(xb)
+    only = [a for a in sys.argv[4:5] if a]                     # optional: check only the figures whose name contains it
     for ch, name, rel, cap, kind in figures(repo):
+        if only and only[0] not in (ch + "/" + name):
+            continue
         W, H, unit = metrics(os.path.join(repo, rel), kind)
         ubp = unit * 72.0 / 72.27
         paths, words = standalone(os.path.join(repo, rel), kind)
@@ -277,12 +324,24 @@ def main():
         pages = sorted(set(pno + d for pno in cands for d in (-1, 0, 1) if 0 <= pno + d < len(new)))
         if not pages:                                   # no caption found: scan everything
             pages = list(range(len(new)))
-        found = None
-        for pno in pages:
-            page = new[pno]
-            found = locate([thin(d["rect"]) for d in page.get_drawings()], paths, (1.0, 0.95 * 483.5 / (W * unit)))
-            if found:
+        found = page = pno = None
+        best = None
+        for fallback in (False, True):                   # the cheap pass over all pages first; the voting fallback
+            for pno_ in pages:                           # (a pure-Python pass over every path) only where it is needed
+                got = False
+                for f in locate([thin(d["rect"]) for d in new[pno_].get_drawings()], paths, (1.0, 0.95 * 483.5 / (W * unit)), fallback=fallback):
+                    got = True
+                    # figures of one size are twins (register strips one above the other): the right one is the one
+                    # with the figure's own text (in the fallback pass the first page that holds the figure wins)
+                    key = (len(missing_words(new[pno_], words, f[0], f[1], f[2])), -f[3], pno_) if not fallback else (0, 0, pno_)
+                    if best is None or key < best[0]:
+                        best = (key, f, new[pno_], pno_)
+                if got and fallback:
+                    break
+            if best is not None:
                 break
+        if best is not None:
+            found, page, pno = best[1], best[2], best[3]
         if found is None:
             problem = "figure paths not located in the PDF"
         else:
@@ -290,16 +349,7 @@ def main():
             rect_new = pymupdf.Rect(ox, oy, ox + s * W * ubp, oy + s * H * ubp)
             line += "  page %d  paths %d/%d  scale %.4f  rect %s" % (pno + 1, hit, len(paths), s, tuple(round(v, 1) for v in rect_new))
             # ---- labels present as text inside the rectangle
-            pw = page.get_text("words")
-            missing = []
-            for t, cx, cy in words:
-                e = (ox + s * cx, oy + s * cy)
-                if not any(t == q[4] and abs((q[0] + q[2]) / 2 - e[0]) < 3 and abs((q[1] + q[3]) / 2 - e[1]) < 3 for q in pw):
-                    # a narrow gap between two words may not be split by the page's word extraction: the word is
-                    # there if it is part of the text of the words around its place
-                    near = "".join(q[4] for q in pw if abs((q[0] + q[2]) / 2 - e[0]) < 4 * len(t) and abs((q[1] + q[3]) / 2 - e[1]) < 3)
-                    if t not in near:
-                        missing.append(t)
+            missing = missing_words(page, words, ox, oy, s)
             # ---- old placement (bitmap): the same-size image nearest to the new rectangle
             best = None
             for po in range(max(0, pno - 3), min(len(old), pno + 4)):

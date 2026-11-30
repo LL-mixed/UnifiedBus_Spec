@@ -1581,7 +1581,7 @@ def label_support(r, L):
         if L.get("font_px", 99.0) < TINY_TYPE:
             return False, "small type, and a word the document does not use"     # a reading of type this small is not to be trusted
         return False, "a word the document does not use: " + ",".join(unk)
-    if "render" in ev and "reread" in ev and near and not neg and not _unknown_tokens(text):
+    if "render" in ev and "reread" in ev and near and not neg and not _unknown_tokens(text) and r["iou"] >= RELAX_IOU:
         # the source and the drawing read alike where the label is: a font that is merely unlike the
         # original's, or a box of the original that takes in its neighbour's strokes.  Not for a reading
         # with a word the document never uses: the drawing shows that word, so of course it reads alike.
@@ -1616,7 +1616,10 @@ def label_windows(fig):
     Twin = np.zeros((fig.H, fig.W), bool)
     for L in fig.labels:
         tx0, ty0, tx1, ty1 = L["tight"]
-        mx, my = max(4.0, 0.45 * (tx1 - tx0)), max(4.0, 0.45 * (ty1 - ty0))
+        if L.get("outline"):                    # traced as outlines: only its own box is left out of the comparison;
+            mx, my = 3.0, 3.0                   # the drawing around it is compared like any other graphics
+        else:
+            mx, my = max(4.0, 0.45 * (tx1 - tx0)), max(4.0, 0.45 * (ty1 - ty0))
         x0, y0 = int(max(0, math.floor(tx0 - mx))), int(max(0, math.floor(ty0 - my)))
         x1, y1 = int(min(fig.W, math.ceil(tx1 + mx))), int(min(fig.H, math.ceil(ty1 + my)))
         wins.append((x0, y0, x1, y1))
@@ -1639,7 +1642,12 @@ def compare(fig, ren):
     out = ~Twin
     ink_o = (fig.lab >= 0) & (fig.img.min(axis=2) < INK_MAX) & out
     ink_r = (lab_r >= 0) & (ren.min(axis=2) < INK_MAX) & out
-    rep["ink"] = dict(px=int(ink_o.sum()), iou=tol_iou(ink_o, ink_r), iou2=tol_iou(ink_o, ink_r, 2),
+    ni = int(ink_o.sum())
+    if ni < 30:                                  # (nearly) every label is traced as outlines: no shape left to compare,
+        i1 = i2 = 1.0                            # each outline is judged by outline_coverage instead
+    else:
+        i1, i2 = tol_iou(ink_o, ink_r), tol_iou(ink_o, ink_r, 2)
+    rep["ink"] = dict(px=ni, iou=i1, iou2=i2,
                       strict=float((ink_o & ink_r).sum()) / max(1.0, float((ink_o | ink_r).sum())))
     o = cv2.blur(fig.img.astype(np.float32), (5, 5))
     r = cv2.blur(ren.astype(np.float32), (5, 5))

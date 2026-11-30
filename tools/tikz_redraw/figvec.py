@@ -188,6 +188,8 @@ def thick_map(mask):
     return 2.0 * ndimage.distance_transform_edt(np.pad(mask, 1, constant_values=False))[1:-1, 1:-1]
 
 
+INK_MAX = 222        # a pixel whose darkest channel is at least this bright carries no ink
+
 def assign(img, cen):
     flat = img.reshape(-1, 3).astype(np.float32)
     white = flat.min(axis=1) >= 236
@@ -605,6 +607,9 @@ def is_convex(pts):
             if (sg > 0 and cr < 0) or (sg < 0 and cr > 0):
                 return False
     return True
+
+
+_DBG = [int(v) for v in os.environ.get("FIGVEC_DBG", "0,0,0,0").split(",")]     # x0,y0,x1,y1: report on the components of this box
 
 
 def classify_shape(comp, ox, oy, img, col):
@@ -1547,7 +1552,7 @@ class Fig:
             cx0, cx1 = int(max(0, x0 - 6)), int(min(self.W, x1 + 7))
             cy0, cy1 = int(max(0, gy[0] - 6)), int(min(self.H, gy[1] + 7))
             crop = cv2.resize(self.img[cy0:cy1, cx0:cx1], None, fx=3.0, fy=3.0, interpolation=cv2.INTER_CUBIC)
-            tmp = os.path.join(TMPDIR, "_ocr_tok.png")
+            tmp = os.path.join(TMPDIR, "_ocr_tok_%d.png" % os.getpid())       # per process: parallel runs must not overwrite each other's crops
             cv2.imwrite(tmp, cv2.cvtColor(crop, cv2.COLOR_RGB2BGR))
             rows = [r for r in ocr(tmp) if r["text"].strip()]
             reread.append(max(rows, key=lambda r: r["conf"])["text"].strip() if rows else "")
@@ -1575,9 +1580,40 @@ class Fig:
         merged from stroke chains, then the remaining components as shapes / polylines."""
         H, W = self.H, self.W
         prims = self.prims
+        # thin or light strokes (a hairline drawn at a slant covers a third of each pixel): their pixels are
+        # nearer to white than to any palette colour, so the assignment left them out - and nothing drew them.
+        # They are ink all the same (as dark as the comparison's own definition of ink) and go with the
+        # palette colour nearest to them.
+        inkU = (self.lab < 0) & ~self.T & (self.img.min(axis=2) < INK_MAX)
+        nearU = None
+        if inkU.any():
+            # ... but not the fringe of ink that is assigned (the anti-aliased edge of a shape or of a glyph,
+            # which the shape's outline covers already, and the halo a JPEG leaves around ink): a piece of
+            # unassigned ink that mostly touches assigned ink is such a fringe; the light piece of a thin
+            # stroke touches assigned ink only where it meets the stroke's darker part
+            val = self.img.min(axis=2).astype(np.float32)
+            # the darkest assigned pixel next to each pixel (255: none)
+            nb = ndimage.minimum_filter(np.where(self.lab >= 0, val, 255.0), size=3)
+            nu, ccu, stu, _ = cv2.connectedComponentsWithStats(inkU.astype(np.uint8), connectivity=8)
+            if nu > 1:
+                idx = list(range(1, nu))
+                mv = np.asarray(ndimage.mean(val, ccu, idx))
+                nbv = np.minimum(np.asarray(ndimage.mean(nb, ccu, idx)), 255.0)
+                fr = np.asarray(ndimage.mean(nb < 255.0, ccu, idx))          # share of the piece touching assigned ink
+                # ... and that assigned ink is solid (the edge of a filled shape or of a bold stroke), not the thin
+                # stroke of a small glyph, whose lighter strokes are just as unassigned
+                sol = ndimage.maximum_filter(cv2.erode((self.lab >= 0).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool), size=3)
+                fs = np.asarray(ndimage.mean(sol, ccu, idx))
+                drop = np.zeros(nu, bool)
+                drop[1:] = (fr > 0.5) & (nbv < 0.6 * mv) & (fs > 0.5)
+                inkU &= ~drop[ccu]
+        if inkU.any():
+            flat = self.img.reshape(-1, 3).astype(np.float32)
+            dist = ((flat[:, None, :] - self.cen[None, :, :]) ** 2).sum(axis=2)
+            nearU = dist.argmin(axis=1).reshape(self.H, self.W)
         for ci in range(len(self.cen)):
             col = self.cen[ci]
-            M = ((self.lab == ci) & ~self.T)
+            M = ((self.lab == ci) | (inkU & (nearU == ci))) & ~self.T
             if M.sum() < 6:
                 continue
             n, cc, stats, _ = cv2.connectedComponentsWithStats(M.astype(np.uint8), connectivity=8)
@@ -1658,6 +1694,9 @@ class Fig:
                 if a < 3:
                     continue
                 sub = cc[y:y + h, x:x + w] == k
+                dbg = _DBG and _DBG[0] <= x <= _DBG[2] and _DBG[1] <= y <= _DBG[3]
+                if dbg:
+                    print("DBG comp col%d at (%d,%d) %dx%d area %d used %.2f" % (ci, x, y, w, h, a, used[y:y + h, x:x + w][sub].mean()))
                 if used[y:y + h, x:x + w][sub].mean() >= 0.7:
                     continue                         # already covered by strokes drawn above
                 x0, y0 = max(0, x - 2), max(0, y - 2)
@@ -1672,6 +1711,27 @@ class Fig:
                     continue
                 thin = max_thickness(comp) <= 8.0
                 sh = classify_shape(comp, x0, y0, self.img, col)
+                glyph = next((L for L in self.labels if L.get("outline") and L["tight"][0] - 3 <= x and x + w <= L["tight"][2] + 3
+                              and L["tight"][1] - 3 <= y and y + h <= L["tight"][3] + 3), None)
+                if dbg:
+                    print("DBG    thin %s sh %s glyph %s" % (thin, (sh or {}).get("kind"), bool(glyph)))
+                if glyph is not None or (w <= 24 and h <= 24):
+                    # a small blob (a glyph traced as outlines, a piece of one): its exact outline - outer ring and
+                    # holes - never a skeleton polyline pruned of its short strokes, which loses half of it
+                    drawn = False
+                    for oi_, ring_ in outline(comp, 0.5)[0]:
+                        dp_ = cv2.approxPolyDP(np.array(ring_, np.float32).reshape(-1, 1, 2), 0.5, True).reshape(-1, 2).astype(np.float64)
+                        if len(dp_) < 3:
+                            continue
+                        hh_ = []
+                        for hole_ in outline(comp, 0.5)[1][oi_]:
+                            dh_ = cv2.approxPolyDP(np.array(hole_, np.float32).reshape(-1, 1, 2), 0.5, True).reshape(-1, 2).astype(np.float64)
+                            if len(dh_) >= 3:
+                                hh_.append([(float(q_[0] + x0), float(q_[1] + y0)) for q_ in dh_])
+                        prims.append(dict(kind="fill", col=ci, outer=[(float(q_[0] + x0), float(q_[1] + y0)) for q_ in dp_], holes=hh_))
+                        drawn = True
+                    if drawn:
+                        continue
                 simple = sh is not None and sh["kind"] == "poly" and len(sh.get("pts", [])) <= 6 and sh.get("convex")
                 if thin and not simple:
                     pls = path_polylines(comp.astype(bool), prune_px=max(4.0, max_thickness(comp) * 0.8))
