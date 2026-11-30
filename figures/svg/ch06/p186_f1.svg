@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch06/p186_f1：矢量片段 figures/ch06/p186_f1.pdf 的页面原样改写为 SVG。画布 = 片段页 (51.93 x 22.24 bp), 坐标单位 bp, viewBox 0 0 51.93 22.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.995 (容差 1 像素: 1.000); 文字 1 段, 各段墨迹中心最大偏移 0.03 bp; 图形路径 5 条; 裁剪掉的正文行区域 0 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="51.93pt" height="22.24pt" viewBox="0 0 51.93 22.24">
+<path d="M-227.98 0.86L265.25 0.86" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-227.98 21.41L265.25 21.41" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M10.86 -19.98L10.86 0.62" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M25.81 -40.53L25.81 0.62" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M40.76 -19.98L40.76 0.62" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 6.96 12.24 17.52 23.28 30.24 36.12" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 14.86)">Ack_Seq</text>
+</svg>

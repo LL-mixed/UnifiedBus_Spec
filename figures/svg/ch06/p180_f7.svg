@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch06/p180_f7：矢量片段 figures/ch06/p180_f7.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 25 bp), 坐标单位 bp, viewBox 0 0 495 25, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.991 (容差 1 像素: 1.000); 文字 0 段, 各段墨迹中心最大偏移 0.00 bp; 图形路径 13 条; 裁剪掉的正文行区域 4 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="25pt" viewBox="0 0 495 25">
+<defs><clipPath id="page"><rect x="0" y="0" width="5.96" height="25"/><rect x="427.9" y="0" width="67.1" height="25"/><rect x="5.96" y="0" width="421.94" height="2"/><rect x="5.96" y="20.39" width="421.94" height="4.61"/></clipPath></defs>
+<g clip-path="url(#page)">
+<path d="M2.8 0.12L66.75 0.12L66.75 24.12L2.8 24.12Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M67.2 0.12L129.6 0.12L129.6 24.12L67.2 24.12Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M130.05 0.12L298 0.12L298 24.12L130.05 24.12Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M298.45 0.12L391.85 0.12L391.85 24.12L298.45 24.12Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M392.3 0.12L492.55 0.12L492.55 24.12L392.3 24.12Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M2.19 -0.12L493.11 -0.12" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M2.19 24.28L493.11 24.28" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M2.55 -0.48L2.55 23.92" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M66.95 -0.48L66.95 23.92" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M129.8 -0.48L129.8 23.92" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M298.2 -0.48L298.2 23.92" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M392.05 -0.48L392.05 23.92" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M492.75 -0.48L492.75 23.92" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+</g>
+</svg>

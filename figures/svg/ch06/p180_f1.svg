@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch06/p180_f1：矢量片段 figures/ch06/p180_f1.pdf 的页面原样改写为 SVG。画布 = 片段页 (343.08 x 20.27 bp), 坐标单位 bp, viewBox 0 0 343.08 20.27, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.958 (容差 1 像素: 1.000); 文字 5 段, 各段墨迹中心最大偏移 0.66 bp; 图形路径 5 条; 裁剪掉的正文行区域 0 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="343.08pt" height="20.27pt" viewBox="0 0 343.08 20.27">
+<path d="M-46.3 19.5L436.13 19.5" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M84.59 -42.24L84.59 39.76" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M113.64 -21.74L113.64 19.26" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M146.09 -21.74L146.09 19.26" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M201.69 -42.24L201.69 19.26" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 5.4 11.4 18.48 23.52 28.08 33.12 38.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="9" fill="#000000" transform="translate(5 13.35)">TPOpcode</text>
+<text x="0 5.4 11.4 17.4 22.44" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="9" fill="#000000" transform="translate(86.36 13.35)">TPVer</text>
+<text x="0 5.88 10.8 15.6 20.4 22.2 27" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="9" fill="#000000" transform="translate(114.08 13.35)">Padding</text>
+<text x="0 6.48 11.52" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="9" fill="#000000" transform="translate(165.08 13.35)">NLP</text>
+<text x="0 6.48 11.52 16.08 21.12 24.12 28.56 33.6" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="9" fill="#000000" transform="translate(299.48 13.35)">Reserved</text>
+</svg>

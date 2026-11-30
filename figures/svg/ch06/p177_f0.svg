@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch06/p177_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.31482 pt (TeX pt); 画布宽高 = 自然尺寸。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 10 处, 最小 IoU 0.85; 字体 Tahoma。-->
+<!-- 其中 1 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="246.840pt" height="128.595pt" viewBox="0 0 787 410">
+<polyline points="641,103 787,103" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/>
+<polyline points="637,307 785,307" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/>
+<polyline points="635,102 635,307" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/>
+<polyline points="786,112 786,302" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/>
+<polyline points="0,1 787,1" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="410,43.07 427.08,43.07" fill="none" stroke="#000000" stroke-width="2.14" stroke-linejoin="round"/>
+<polyline points="0,86 787,86" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0,103 620,103" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="329.46,128.36 347.49,128.36" fill="none" stroke="#000000" stroke-width="3.29" stroke-linejoin="round"/>
+<polyline points="31,162 195,162" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="224,162 389,162" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="418,162 587,162" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="31,218 195,218" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="224,218 389,218" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="418,218 587,218" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="31,231 195,231" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="224,231 389,231" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="418,231 587,231" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="31,287 195,287" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="224,287 389,287" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="418,287 587,287" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0,307 620,307" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="0,324 787,324" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="410,366.07 427.08,366.07" fill="none" stroke="#000000" stroke-width="2.14" stroke-linejoin="round"/>
+<polyline points="0,409 787,409" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1,0 1,87" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1,102 1,308" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1,323 1,410" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="32,161 32,219" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="32,230 32,288" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="194,161 194,219" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="194,230 194,288" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="225,161 225,219" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="225,230 225,288" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="388,161 388,219" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="388,230 388,288" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="419,161 419,219" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="419,230 419,288" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="586,161 586,219" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="586,230 586,288" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="619,102 619,308" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="786,0 786,87" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="786,323 786,410" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="786" cy="105" r="1.07" fill="#000000"/>
+<text x="112.03" y="198.39" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.24" fill="#000000" text-anchor="middle">可靠传输</text>
+<text x="112.6" y="267.09" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.92" fill="#000000" text-anchor="middle">RTP</text>
+<text x="386.73" y="54.37" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="30.14" fill="#000000" text-anchor="middle">事务层</text>
+<text x="306.15" y="138.67" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="30.02" font-weight="bold" fill="#000000" text-anchor="middle">传输层</text>
+<text x="304.81" y="198.74" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.30" fill="#000000" text-anchor="middle">负载均衡</text>
+<text x="305.91" y="267.71" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.24" fill="#000000" text-anchor="middle">CTP</text>
+<text x="387.29" y="377" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="30.08" fill="#000000" text-anchor="middle">网络层</text>
+<text x="501.42" y="198.8" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.27" fill="#000000" text-anchor="middle">拥塞控制</text>
+<text x="501.76" y="267.66" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.97" fill="#000000" text-anchor="middle">UTP</text>
+<text x="707.69" y="213.82" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.71" fill="#000000" text-anchor="middle">TP Bypass</text>
+</svg>
+

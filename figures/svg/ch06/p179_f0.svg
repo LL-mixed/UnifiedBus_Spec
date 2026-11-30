@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch06/p179_f0 的 SVG 重绘。画布 = 矢量片段 figures/ch06/p179_f0.pdf 的页面 (218.80 x 29.60 bp), 坐标单位 bp, viewBox 0 0 218.80 29.60, 1 px = 1.00375 pt (TeX pt); 片段里可见的只有一张内嵌位图 (2056 x 213 px, 放在 (5.00, 4.00)-(213.80, 25.60) bp), 位图部分在嵌套 <svg> 里按源像素坐标绘制。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 1 处, 最小 IoU 0.82; 字体 Avenir Next。-->
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="218.800pt" height="29.600pt" viewBox="0 0 218.80 29.60">
+  <svg x="5.000" y="3.999" width="208.800" height="21.600" viewBox="0 0 2056 213">
+    <polygon points="520.5,7.5 521.5,206.5 1024.5,206.5 1024.5,7.5" fill="#FDCCAB"/>
+    <line x1="242" y1="83.5" x2="259" y2="83.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="1199" y1="83.5" x2="1216" y2="83.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="1293" y1="83.5" x2="1309" y2="83.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="699" y1="87.5" x2="705" y2="87.5" stroke="#0A0909" stroke-width="7"/>
+    <line x1="1211.62" y1="89.27" x2="1224" y2="89.27" stroke="#0A0909" stroke-width="6.54"/>
+    <line x1="702.54" y1="93.5" x2="710" y2="93.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="705.58" y1="98.5" x2="713" y2="98.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="708.62" y1="103.5" x2="716" y2="103.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="1216" y1="107.5" x2="1224.49" y2="107.5" stroke="#0A0909" stroke-width="3"/>
+    <line x1="711.64" y1="108" x2="719" y2="108" stroke="#0A0909" stroke-width="4"/>
+    <line x1="259" y1="110.5" x2="268.48" y2="110.5" stroke="#0A0909" stroke-width="3"/>
+    <line x1="1309" y1="110.5" x2="1318.57" y2="110.5" stroke="#0A0909" stroke-width="3"/>
+    <line x1="714.58" y1="112.5" x2="722" y2="112.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="242" y1="115.24" x2="265.42" y2="115.24" stroke="#0A0909" stroke-width="6.49"/>
+    <line x1="1293" y1="115.22" x2="1316.33" y2="115.22" stroke="#0A0909" stroke-width="6.45"/>
+    <line x1="717.62" y1="117.5" x2="725" y2="117.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="1209.55" y1="118" x2="1218" y2="118" stroke="#0A0909" stroke-width="4"/>
+    <line x1="1213.54" y1="122.5" x2="1221" y2="122.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="721.51" y1="123" x2="729" y2="123" stroke="#0A0909" stroke-width="6"/>
+    <line x1="1216.59" y1="127.5" x2="1224" y2="127.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="725.48" y1="129" x2="733" y2="129" stroke="#0A0909" stroke-width="6"/>
+    <line x1="1219.58" y1="132.5" x2="1227" y2="132.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="728.64" y1="135" x2="738" y2="135" stroke="#0A0909" stroke-width="6"/>
+    <line x1="1222.58" y1="137.5" x2="1230" y2="137.5" stroke="#0A0909" stroke-width="5"/>
+    <line x1="196" y1="137.7" x2="222.36" y2="137.7" stroke="#0A0909" stroke-width="6.59"/>
+    <line x1="263" y1="83" x2="263" y2="92" stroke="#0A0909" stroke-width="2"/>
+    <line x1="1218" y1="106" x2="1218" y2="112.35" stroke="#0A0909" stroke-width="4"/>
+    <line x1="1316.5" y1="83.56" x2="1316.5" y2="96" stroke="#0A0909" stroke-width="5"/>
+    <line x1="1320" y1="89" x2="1320" y2="107" stroke="#0A0909" stroke-width="2"/>
+    <path d="M 248.56 79.94 L 249.06 81.44 L 253.44 81.06 L 252.94 79.56 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 699.56 82.94 L 700.06 84.44 L 705.44 84.06 L 702.94 80.56 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 241.06 81.56 L 238.56 85.06 L 241.94 86.44 L 242.44 81.94 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 252.69 85.69 L 252.69 87.31 L 256.44 87.44 L 262.31 91.31 L 262.31 81.69 L 258.69 81.69 L 258.44 85.56 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1198.06 81.56 L 1195.56 85.06 L 1198.94 86.44 L 1199.44 81.94 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1215.69 81.69 L 1215.69 86.31 L 1223.31 86.31 L 1221.31 82.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1292.06 81.56 L 1289.56 85.06 L 1292.94 86.44 L 1293.44 81.94 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1308.69 81.69 L 1308.56 85.44 L 1304.69 85.69 L 1304.56 87.06 L 1309.44 88.44 L 1312.69 93.31 L 1314.31 93.31 L 1314.44 82.94 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <polyline points="263.45,83.35 267.5,95.5 267.5,101.5 264.02,108.47" fill="none" stroke="#0A0909" stroke-width="7.64" stroke-linejoin="round"/>
+    <path d="M 704.69 84.69 L 704.69 91.31 L 709.31 91.31 L 706.31 84.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 698.06 85.56 L 697.56 89.06 L 698.94 89.44 L 699.44 85.94 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1225.31 86.69 L 1223.56 86.94 L 1223.44 91.56 L 1219.56 91.94 L 1219.56 101.44 L 1216.69 106.31 L 1225.31 106.31 L 1227.44 102.06 L 1227.44 90.94 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 709.69 92.69 L 709.69 96.31 L 712.31 96.31 L 712.31 93.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1319.31 95.69 L 1314.69 95.69 L 1313.56 104.44 L 1310.69 109.31 L 1319.31 109.31 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1321.06 95.56 L 1320.56 101.06 L 1321.94 101.44 L 1322.44 95.94 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 712.69 97.69 L 712.69 101.31 L 715.31 101.31 L 715.31 98.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 715.69 101.69 L 715.69 106.31 L 719.31 106.31 L 717.31 101.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 718.69 106.69 L 718.69 110.31 L 721.31 110.31 L 721.31 107.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1216.44 106.94 L 1211.44 108.56 L 1198.69 108.69 L 1195.69 110.69 L 1195.56 114.06 L 1208.06 116.44 L 1217.31 116.31 L 1217.31 114.69 L 1214.94 113.44 L 1216.44 112.06 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 259.44 109.94 L 253.69 110.69 L 253.56 112.06 L 259.31 112.31 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1309.31 109.69 L 1304.69 110.69 L 1304.69 112.31 L 1309.31 112.31 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 238.69 112.69 L 237.69 116.31 L 242.31 117.31 L 242.31 112.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 721.69 111.69 L 721.69 115.31 L 724.31 115.31 L 724.31 112.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1289.69 112.69 L 1289.69 117.31 L 1293.31 117.31 L 1293.31 112.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 724.69 115.69 L 724.69 120.31 L 728.31 120.31 L 726.31 115.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1217.69 116.69 L 1217.69 120.31 L 1220.31 120.31 L 1220.31 117.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1220.69 120.69 L 1220.69 125.31 L 1224.31 125.31 L 1222.31 120.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 728.69 122.69 L 728.69 126.31 L 731.31 126.31 L 731.31 123.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1223.69 125.69 L 1223.69 130.31 L 1227.31 130.31 L 1226.31 126.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 732.69 128.69 L 732.69 132.31 L 738.31 132.31 L 738.31 129.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1226.69 130.69 L 1226.69 135.31 L 1230.31 135.31 L 1229.31 131.69 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 1233.44 138.94 L 1230.06 135.56 L 1229.56 139.44 L 1225.69 139.69 L 1225.56 141.06 L 1232.94 141.44 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <path d="M 732.56 137.94 L 733.06 140.44 L 736.44 139.06 L 735.94 137.56 Z" fill="#0A0909" fill-rule="evenodd"/>
+    <line x1="813" y1="80.5" x2="845" y2="80.5" stroke="#FDCCAB" stroke-width="3"/>
+    <line x1="704" y1="81" x2="737" y2="81" stroke="#FDCCAB" stroke-width="4"/>
+    <line x1="707" y1="86" x2="755" y2="86" stroke="#FDCCAB" stroke-width="2"/>
+    <line x1="737.5" y1="80" x2="737.5" y2="127" stroke="#FDCCAB" stroke-width="5"/>
+    <line x1="809.5" y1="0" x2="809.5" y2="79" stroke="#FDCCAB" stroke-width="7"/>
+    <line x1="848.5" y1="0" x2="848.5" y2="79" stroke="#FDCCAB" stroke-width="7"/>
+    <line x1="1543.43" y1="0.83" x2="1543.43" y2="213.2" stroke="#FDCCAB" stroke-width="1.32"/>
+    <path d="M 11.44 0.06 L 8.56 0.06 L 7.44 2.56 L 5.69 2.69 L 2.56 7.44 L 0.06 8.56 L 0.06 11.44 L 2.31 11.31 L 11.31 2.31 Z" fill="#FDCCAB" fill-rule="evenodd"/>
+    <path d="M 516.56 0.06 L 516.56 213.94 L 1030.44 213.94 L 1030.44 0.06 L 851.56 0.06 L 851.56 80.44 L 849.44 82.56 L 845.94 79.56 L 844.44 81.56 L 813.56 81.56 L 812.94 79.56 L 808.56 81.56 L 806.44 79.44 L 806.44 0.06 Z M 694.06 79.44 L 741.94 79.44 L 739.56 81.94 L 739.69 85.31 L 755.56 85.56 L 739.56 86.94 L 739.56 126.44 L 737.56 126.94 L 739.56 129.56 L 739.44 138.56 L 733.44 140.81 L 704.44 96.44 L 703.31 92.69 L 698.56 93.56 L 697.44 92.44 L 697.44 82.94 Z" fill="#FDCCAB" fill-rule="evenodd"/>
+    <path d="M 812.56 0.06 L 812.56 79.06 L 845.31 79.31 L 845.44 0.06 Z" fill="#FDCCAB" fill-rule="evenodd"/>
+    <polyline points="706.94,83.5 734.06,83.5" fill="none" stroke="#FDCCAB" stroke-width="2.11" stroke-linejoin="round"/>
+    <path d="M 707.69 86.69 L 708.69 90.31 L 723.56 111.56 L 731.69 126.31 L 735.31 127.31 L 735.31 86.69 Z" fill="#FDCCAB" fill-rule="evenodd"/>
+    <path d="M 0.06 205.56 L 0.06 208.44 L 5.69 213.31 L 9.31 213.31 L 9.31 211.69 L 3.31 205.69 Z" fill="#FDCCAB" fill-rule="evenodd"/>
+    <line x1="1223" y1="84" x2="1233" y2="84" stroke="#8DBFFD" stroke-width="2"/>
+    <path d="M 1029.56 0.06 L 1029.56 213.94 L 1544.44 213.94 L 1544.44 0.06 Z M 1196.56 81.44 L 1216.44 80.44 L 1221.06 83.44 L 1233.56 83.56 L 1224.69 84.69 L 1227.56 90.56 L 1227.56 101.44 L 1224.56 107.44 L 1216.69 111.69 L 1215.56 114.06 L 1221.56 119.56 L 1234.44 141.56 L 1226.56 141.56 L 1223.44 138.44 L 1221.31 132.69 L 1211.31 117.69 L 1206.94 115.56 L 1195.44 115.44 L 1194.44 110.56 L 1195.56 108.44 L 1211.94 108.44 L 1216.31 106.31 L 1219.44 102.06 L 1219.44 92.94 L 1215.31 87.69 L 1195.56 86.56 L 1194.44 83.56 Z M 1315.44 83.44 L 1319.56 87.56 L 1322.56 95.56 L 1321.56 105.44 L 1319.56 109.44 L 1314.44 114.56 L 1308.44 117.56 L 1289.56 118.56 L 1288.44 117.44 L 1289.56 111.44 L 1304.94 111.44 L 1311.31 108.31 L 1314.44 102.06 L 1314.44 95.94 L 1312.31 90.69 L 1308.31 87.69 L 1290.44 86.94 L 1288.44 83.56 L 1292.56 80.44 L 1298.56 79.44 L 1309.44 80.44 Z" fill="#8DBFFD" fill-rule="evenodd"/>
+    <path d="M 0.06 10.56 L 0.06 206.44 L 2.44 206.44 L 7.56 211.56 L 7.56 213.94 L 517.44 213.94 L 517.44 0.06 L 10.56 0.06 Z M 194.44 136.56 L 195.56 134.44 L 221.44 134.44 L 221.56 141.44 L 197.56 141.56 L 195.44 140.44 Z M 266.44 84.44 L 271.56 93.56 L 271.56 102.44 L 266.56 112.44 L 260.44 116.56 L 253.44 118.56 L 238.56 118.56 L 237.44 117.44 L 238.56 111.44 L 253.94 111.44 L 259.31 109.31 L 263.44 104.06 L 263.44 93.94 L 259.31 88.69 L 253.94 86.56 L 238.56 87.56 L 237.44 82.56 L 241.56 80.44 L 251.44 79.44 L 258.44 80.44 Z" fill="#FDCC53" fill-rule="evenodd"/>
+    <path d="M 692.56 78.94 L 696.06 83.44 L 701.44 81.06 L 699.94 78.56 Z" fill="#FDCC53" fill-rule="evenodd"/>
+    <path d="M 734.56 78.94 L 738.06 83.44 L 740.31 83.31 L 743.44 80.06 L 742.94 78.56 Z" fill="#FDCC53" fill-rule="evenodd"/>
+    <path d="M 805.56 78.94 L 808.06 82.44 L 813.44 80.06 L 812.94 78.56 Z" fill="#FDCC53" fill-rule="evenodd"/>
+    <path d="M 844.56 78.94 L 848.06 83.44 L 852.44 81.06 L 851.94 78.56 Z" fill="#FDCC53" fill-rule="evenodd"/>
+    <polygon points="253,80 261,80.58 266,83.54 267,85.79 261,82.58 253,82" fill="#5D5A54"/>
+    <line x1="1198" y1="80.5" x2="1217.55" y2="80.5" stroke="#5D5A54" stroke-width="1"/>
+    <line x1="1195" y1="86.78" x2="1212" y2="86.78" stroke="#5D5A54" stroke-width="1.55"/>
+    <line x1="1289" y1="86.79" x2="1305" y2="86.79" stroke="#5D5A54" stroke-width="1.58"/>
+    <line x1="1194.43" y1="108.29" x2="1212" y2="108.29" stroke="#5D5A54" stroke-width="1.41"/>
+    <line x1="238" y1="111.24" x2="254" y2="111.24" stroke="#5D5A54" stroke-width="1.52"/>
+    <line x1="1288.42" y1="111.26" x2="1305" y2="111.26" stroke="#5D5A54" stroke-width="1.48"/>
+    <line x1="238" y1="118.75" x2="254" y2="118.75" stroke="#5D5A54" stroke-width="1.5"/>
+    <line x1="195" y1="134.24" x2="222.52" y2="134.24" stroke="#5D5A54" stroke-width="1.53"/>
+    <line x1="197" y1="141.73" x2="222.51" y2="141.73" stroke="#5D5A54" stroke-width="1.46"/>
+    <line x1="739.18" y1="127.43" x2="739.18" y2="139.48" stroke="#5D5A54" stroke-width="2.35"/>
+    <line x1="1227.75" y1="89.48" x2="1227.75" y2="102" stroke="#5D5A54" stroke-width="1.51"/>
+    <polyline points="716.41,114.36 724.59,126.64" fill="none" stroke="#5D5A54" stroke-width="1.34" stroke-linejoin="round"/>
+    <polyline points="714.41,98.36 722.59,110.64" fill="none" stroke="#5D5A54" stroke-width="1.34" stroke-linejoin="round"/>
+    <polyline points="725.41,128.36 732.5,139.5 736.67,139.5" fill="none" stroke="#5D5A54" stroke-width="1.34" stroke-linejoin="round"/>
+    <polyline points="707.41,87.36 713.59,96.64" fill="none" stroke="#5D5A54" stroke-width="1.34" stroke-linejoin="round"/>
+    <polyline points="705.41,97.36 713.59,109.64" fill="none" stroke="#5D5A54" stroke-width="1.34" stroke-linejoin="round"/>
+    <polyline points="703.4,81.36 706.6,85.64" fill="none" stroke="#5D5A54" stroke-width="1.34" stroke-linejoin="round"/>
+    <polyline points="697.5,84.33 697.5,90.5 699.5,92.5 702.5,92.5 704.59,95.64" fill="none" stroke="#5D5A54" stroke-width="1.34" stroke-linejoin="round"/>
+    <polyline points="723.41,112.36 733.5,127.5 736.67,127.5" fill="none" stroke="#5D5A54" stroke-width="1.34" stroke-linejoin="round"/>
+    <polygon points="697.5,83.5 703.5,80.5" fill="none" stroke="#5D5A54" stroke-width="1.34" stroke-linejoin="round"/>
+    <polyline points="1299.29,79.48 1308.71,80.52" fill="none" stroke="#5D5A54" stroke-width="1.43" stroke-linejoin="round"/>
+    <polyline points="1313.68,114.39 1308.5,117.5 1305.29,117.5" fill="none" stroke="#5D5A54" stroke-width="1.43" stroke-linejoin="round"/>
+    <polyline points="1322.53,96.29 1321.47,104.71" fill="none" stroke="#5D5A54" stroke-width="1.43" stroke-linejoin="round"/>
+    <polyline points="1289.5,113.29 1289.5,117.5 1303.71,118.52" fill="none" stroke="#5D5A54" stroke-width="1.43" stroke-linejoin="round"/>
+    <polyline points="1313.34,82.36 1319.5,87.5 1321.56,94.71" fill="none" stroke="#5D5A54" stroke-width="1.43" stroke-linejoin="round"/>
+    <polygon points="1318.5,109.5 1320.5,107.5 1319.5,108.5" fill="none" stroke="#5D5A54" stroke-width="1.43" stroke-linejoin="round"/>
+    <path d="M 236.56 81.94 L 238.06 88.44 L 253.44 87.06 L 252.94 85.56 L 241.56 85.56 L 239.94 84.44 L 242.44 82.06 L 241.94 79.56 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 1199.31 80.69 L 1195.69 80.69 L 1193.56 82.94 L 1193.69 86.31 L 1198.31 86.31 L 1196.94 84.44 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 1215.69 80.69 L 1215.69 82.31 L 1220.44 83.44 L 1225.56 88.56 L 1225.69 91.31 L 1227.31 91.31 L 1227.44 87.94 L 1223.31 82.69 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 1297.31 79.69 L 1289.69 80.69 L 1287.56 82.94 L 1287.69 86.31 L 1292.31 86.31 L 1291.44 83.56 L 1293.56 81.44 L 1297.31 81.31 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 253.69 86.69 L 253.69 88.31 L 258.44 89.44 L 261.69 94.31 L 263.31 94.31 L 261.31 88.69 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 1212.06 86.56 L 1211.69 88.31 L 1214.44 88.44 L 1218.56 93.56 L 1218.56 101.44 L 1215.44 105.56 L 1211.56 106.94 L 1211.69 108.31 L 1214.94 108.44 L 1220.44 102.06 L 1220.44 91.94 L 1217.31 87.69 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 1304.69 86.69 L 1304.69 88.31 L 1307.44 88.44 L 1311.56 91.56 L 1313.56 101.06 L 1315.31 101.31 L 1315.44 95.94 L 1313.31 90.69 L 1308.31 86.69 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 271.06 92.56 L 270.56 103.06 L 271.94 103.44 L 272.44 92.94 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 263.06 94.56 L 262.56 102.06 L 263.94 102.44 L 264.44 94.94 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <polyline points="1224.34,139.34 1226.5,141.5 1232.73,141.5" fill="none" stroke="#5D5A54" stroke-width="1.45" stroke-linejoin="round"/>
+    <polyline points="1196.27,114.48 1206.73,115.52" fill="none" stroke="#5D5A54" stroke-width="1.45" stroke-linejoin="round"/>
+    <polyline points="1223.37,123.31 1227.63,129.69" fill="none" stroke="#5D5A54" stroke-width="1.45" stroke-linejoin="round"/>
+    <polyline points="1231.4,136.3 1233.6,140.7" fill="none" stroke="#5D5A54" stroke-width="1.45" stroke-linejoin="round"/>
+    <polyline points="1215.34,113.34 1220.66,118.66" fill="none" stroke="#5D5A54" stroke-width="1.45" stroke-linejoin="round"/>
+    <polyline points="1215.38,124.31 1223.62,137.69" fill="none" stroke="#5D5A54" stroke-width="1.45" stroke-linejoin="round"/>
+    <polyline points="1223.68,107.37 1216.32,112.63" fill="none" stroke="#5D5A54" stroke-width="1.45" stroke-linejoin="round"/>
+    <polyline points="1198.7,109.4 1194.5,111.5 1195.6,113.7" fill="none" stroke="#5D5A54" stroke-width="1.45" stroke-linejoin="round"/>
+    <polyline points="1228.37,131.31 1230.63,134.69" fill="none" stroke="#5D5A54" stroke-width="1.45" stroke-linejoin="round"/>
+    <polygon points="1226.5,102.5 1225.5,104.5 1226.5,103.5" fill="none" stroke="#5D5A54" stroke-width="1.45" stroke-linejoin="round"/>
+    <path d="M 1314.31 101.69 L 1312.69 101.69 L 1310.56 107.44 L 1304.69 109.69 L 1304.69 111.31 L 1307.94 111.44 L 1311.31 109.31 L 1314.44 105.06 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 263.31 103.69 L 261.69 103.69 L 258.44 108.56 L 253.69 109.69 L 253.69 111.31 L 259.31 110.31 L 263.31 106.31 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 269.31 108.69 L 258.69 115.69 L 258.69 117.31 L 261.31 117.31 L 267.31 113.31 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 237.69 111.69 L 236.69 118.31 L 242.31 118.31 L 242.31 116.69 L 238.44 115.44 L 239.56 113.44 L 242.31 113.31 L 242.31 111.69 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 253.56 116.94 L 254.06 118.44 L 258.44 118.06 L 257.94 116.56 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <path d="M 194.69 134.69 L 193.56 135.94 L 194.69 141.31 L 199.31 141.31 L 199.31 139.69 L 196.44 139.44 L 196.44 136.56 L 199.31 136.31 L 199.31 134.69 Z" fill="#5D5A54" fill-rule="evenodd"/>
+    <line x1="0" y1="3.56" x2="2057" y2="3.56" stroke="#0A0909" stroke-width="6.17"/>
+    <line x1="756" y1="83.84" x2="800" y2="83.84" stroke="#0A0909" stroke-width="7.52"/>
+    <line x1="1235" y1="83.87" x2="1278" y2="83.87" stroke="#0A0909" stroke-width="7.51"/>
+    <line x1="284" y1="110.14" x2="331" y2="110.14" stroke="#0A0909" stroke-width="6.83"/>
+    <line x1="807" y1="110.16" x2="854" y2="110.16" stroke="#0A0909" stroke-width="7.04"/>
+    <line x1="1335" y1="110.17" x2="1382" y2="110.17" stroke="#0A0909" stroke-width="7.05"/>
+    <line x1="1851" y1="137.77" x2="1887" y2="137.77" stroke="#0A0909" stroke-width="4.4"/>
+    <line x1="0" y1="210.44" x2="2057" y2="210.44" stroke="#0A0909" stroke-width="6.18"/>
+    <line x1="3.6" y1="0" x2="3.6" y2="214" stroke="#0A0909" stroke-width="6.1"/>
+    <line x1="516.57" y1="0" x2="516.57" y2="214" stroke="#0A0909" stroke-width="6.87"/>
+    <line x1="1029.08" y1="0" x2="1029.08" y2="214" stroke="#0A0909" stroke-width="6.78"/>
+    <line x1="1541.97" y1="0" x2="1541.97" y2="214" stroke="#0A0909" stroke-width="7.04"/>
+    <line x1="2054.17" y1="0" x2="2054.17" y2="214" stroke="#0A0909" stroke-width="5.62"/>
+    <line x1="193.61" y1="81" x2="193.61" y2="143" stroke="#0A0909" stroke-width="7.87"/>
+    <line x1="237.52" y1="81" x2="237.52" y2="143" stroke="#0A0909" stroke-width="7.92"/>
+    <line x1="287.56" y1="81" x2="287.56" y2="143" stroke="#0A0909" stroke-width="7.98"/>
+    <line x1="326.22" y1="81" x2="326.22" y2="143" stroke="#0A0909" stroke-width="7.88"/>
+    <line x1="696.99" y1="81" x2="696.99" y2="143" stroke="#0A0909" stroke-width="7.71"/>
+    <line x1="739.2" y1="81" x2="739.2" y2="143" stroke="#0A0909" stroke-width="7.89"/>
+    <line x1="777.24" y1="81" x2="777.24" y2="143" stroke="#0A0909" stroke-width="7.87"/>
+    <line x1="809.71" y1="81" x2="809.71" y2="143" stroke="#0A0909" stroke-width="8.05"/>
+    <line x1="848.39" y1="81" x2="848.39" y2="143" stroke="#0A0909" stroke-width="8.04"/>
+    <line x1="1194.34" y1="81" x2="1194.34" y2="143" stroke="#0A0909" stroke-width="8"/>
+    <line x1="1255.6" y1="81" x2="1255.6" y2="143" stroke="#0A0909" stroke-width="7.94"/>
+    <line x1="1288.16" y1="81" x2="1288.16" y2="143" stroke="#0A0909" stroke-width="8.09"/>
+    <line x1="1338.17" y1="81" x2="1338.17" y2="143" stroke="#0A0909" stroke-width="8.06"/>
+    <line x1="1376.72" y1="81" x2="1376.72" y2="143" stroke="#0A0909" stroke-width="8.06"/>
+    <line x1="1716.24" y1="81" x2="1716.24" y2="143" stroke="#0A0909" stroke-width="7.9"/>
+    <line x1="1797.82" y1="81" x2="1797.82" y2="143" stroke="#0A0909" stroke-width="8.1"/>
+    <line x1="1738.62" y1="90" x2="1738.62" y2="135" stroke="#0A0909" stroke-width="7.11"/>
+    <line x1="1844.85" y1="90" x2="1844.85" y2="135" stroke="#0A0909" stroke-width="7.49"/>
+    <text x="1809.5" y="141.45" font-family="'Avenir Next'" font-size="86.02" fill="#292929" text-anchor="middle">CRC</text>
+  </svg>
+</svg>

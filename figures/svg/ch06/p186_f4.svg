@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch06/p186_f4：矢量片段 figures/ch06/p186_f4.pdf 的页面原样改写为 SVG。画布 = 片段页 (487 x 150 bp), 坐标单位 bp, viewBox 0 0 487 150, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.858 (容差 1 像素: 0.987); 文字 43 段, 各段墨迹中心最大偏移 1.01 bp; 图形路径 10 条; 裁剪掉的正文行区域 4 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="487pt" height="150pt" viewBox="0 0 487 150">
+<defs><clipPath id="page"><rect x="0" y="0" width="6.04" height="150"/><rect x="139.89" y="0" width="347.11" height="150"/><rect x="6.04" y="0" width="133.85" height="3.21"/><rect x="6.04" y="20.17" width="133.85" height="129.83"/></clipPath></defs>
+<g clip-path="url(#page)">
+<path d="M2.95 -0L55.35 -0L55.35 24L2.95 24Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M55.8 -0L111.3 -0L111.3 24L55.8 24Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M111.75 -0L484.45 -0L484.45 24L111.75 24Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M2.34 -0.24L485.01 -0.24" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M2.34 24.26L485.01 24.26" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M2.34 96.11L485.01 96.11" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M2.7 -0.6L2.7 151.8" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M55.55 -0.6L55.55 151.8" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M111.5 -0.6L111.5 151.8" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M484.65 -0.6L484.65 151.8" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 6.96 12.24 17.52 23.28 30.24 36.12" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(8.04 38.4)">Ack_Seq</text>
+<text x="0 5.76" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(60.96 38.4)">32</text>
+<text x="0 6.96 12.24 20.16 27.12 32.88 38.76 44.64 50.4 56.28 61.56" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(116.88 39.84)">AckSequence</text>
+<text x="0 8.16 18.6" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(184.32 39.84)">，表示</text>
+<text x="0 6.48 16.08 23.64 29.4 34.68 40.44 42.84 48.12 53.88" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(216.12 39.84)">TPReceiver</text>
+<text x="0 10.44 21" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(276.24 39.84)">收到的</text>
+<text x="0 6.96 12.72 18.6 24.48 30.24 36.12 41.4" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(310.32 39.84)">Sequence</text>
+<text x="0 10.44 21 31.44 39.6" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(360.24 39.84)">累计数，以</text>
+<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(413.04 39.84)">2</text>
+<text x="0 10.44 21 31.44 42 52.56" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(421.44 39.84)">字节为单位，</text>
+<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(116.88 55.56)">即</text>
+<text x="0 8.76 15.72 21.6 27.36 33.24 39.12 44.88 50.16 56.04 62.16 71.04 78 83.04 86.04 91.92" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(129.96 55.56)">1Sequence=2Bytes</text>
+<text x="0 10.44 21 31.44 42 52.44 63 73.44 84 94.44 105 115.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(227.16 55.56)">；特别地，数据包大小不被</text>
+<text x="0 6.96 12.84 18.6 24.48 30.36 36.12 41.4" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(355.8 55.56)">Sequence</text>
+<text x="0 10.44 21 31.44 42" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(405.72 55.56)">整除时，以</text>
+<text x="0 6.96 12.84 18.6 24.48 30.36 36.12 41.4" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(116.88 71.4)">Sequence</text>
+<text x="0 10.44 21 31.44 42 52.44 63 73.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(166.8 71.4)">为单位向上对齐。</text>
+<text x="0 6.48 16.32 23.88 29.64 34.92 40.8 43.08 48.36 54.24" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(250.8 71.4)">TPReceiver</text>
+<text x="0 10.44 21 31.44 42" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(311.16 71.4)">每收到一个</text>
+<text x="0 6.48 16.44 23.4 29.16 34.44 39.72 45.48" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(366.24 71.4)">TPPacket</text>
+<text x="0 10.44 21 31.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(414.72 71.4)">，累加此</text>
+<text x="0 6.48" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(459.36 71.4)">TP</text>
+<text x="0 6.96 12.84 18.12 23.4 29.16" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(116.88 87.12)">Packet</text>
+<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(151.56 87.12)">的</text>
+<text x="0 6.96 12.84 18.6 24.48 30.36 36.12 41.4" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(164.64 87.12)">Sequence</text>
+<text x="0 10.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(214.68 87.12)">数。</text>
+<text x="0 7.56 13.32 19.2 26.16 32.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(8.04 110.28)">Ce_Seq</text>
+<text x="0 5.76" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(60.96 110.28)">32</text>
+<text x="0 7.56 13.32 19.2 24.96 30.84 36.12 39 44.88 53.4 60.36 66.24 72 77.88 83.76 89.52 94.8" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(116.88 111.6)">CongestedSequence</text>
+<text x="0 5.28 15.84" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(217.56 111.6)">，表示</text>
+<text x="0 6.48 16.08 23.64 29.4 34.68 40.56 42.84 48.12 54" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(246.24 111.6)">TPReceiver</text>
+<text x="0 10.44 21 31.44 42 52.44 63 73.44 84 94.56" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(306.24 111.6)">收到含拥塞标记的累计</text>
+<text x="0 6.96 12.84 18.6 24.48 30.36 36.12 41.52" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(413.64 111.6)">Sequence</text>
+<text x="0 10.56" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(463.44 111.6)">数，</text>
+<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(116.88 127.44)">以</text>
+<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(129.96 127.44)">2</text>
+<text x="0 10.44 21 31.44 42 52.44 63 73.44 84 94.44 105 115.44 126 136.44 146.99 157.43 168 178.44 189 199.44 210 220.44 231" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(138.48 127.44)">字节为单位。数据接收端每收到一个携带拥塞标志的</text>
+<text x="0 6.48 16.32 23.4 29.16 34.44 39.72 45.48" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(382.56 127.44)">TPPacket</text>
+<text x="0 10.44 21 31.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(431.04 127.44)">，累加此</text>
+<text x="0 6.48 16.32 23.28 29.04 34.32 39.6 45.36" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(116.88 143.16)">TPPacket</text>
+<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(168 143.16)">的</text>
+<text x="0 6.96 12.72 18.6 24.48 30.24 36.12 41.4" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(181.08 143.16)">Sequence</text>
+<text x="0 10.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(231 143.16)">数。</text>
+</g>
+</svg>
