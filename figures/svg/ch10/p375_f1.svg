@@ -2,6 +2,7 @@
 <!-- 图 ch10/p375_f1 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.18593 pt (TeX pt); 画布宽高 = 自然尺寸。-->
 <!-- 与源位图逐像素核对: 图形墨迹 IoU 0.983; 文字 16 处, 最小 IoU 0.44; 字体 Arial, Gill Sans, Verdana。-->
 <!-- 其中 4 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+<!-- 验收: 放宽层 — 图形墨迹 IoU >= 0.975, 每处文字的读法均已核对; 与原图的差别只在细线的深浅/字重: thin strokes of another lightness: 4.7% of the ink (<= 25%), largest strip 1728 px。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="343.800pt" height="172.270pt" viewBox="0 0 1856 930">
 <polygon points="1613.33,250.41 1602.27,244.12 1602.27,254.89" fill="#020202"/>
 <polygon points="1354.75,828.49 1302,806.69 1302,845.07" fill="#020202"/>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 ch10/p333_f1 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.45122 pt (TeX pt); 画布宽高 = 自然尺寸。-->
 <!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 6 处, 最小 IoU 0.92; 字体 Arial, Tahoma。-->
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="292.200pt" height="115.981pt" viewBox="0 0 650 258">
 <polyline points="0,1.57 649.38,1.57" fill="none" stroke="#101010" stroke-width="1.21" stroke-linejoin="round"/>
 <polyline points="39,154.55 225,154.55" fill="none" stroke="#101010" stroke-width="1.15" stroke-linejoin="round"/>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 ch10/p373_f1 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.24767 pt (TeX pt); 画布宽高 = 自然尺寸。-->
 <!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 14 处, 最小 IoU 0.93; 字体 Arial。-->
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="417.000pt" height="143.606pt" viewBox="0 0 1690 582">
 <polyline points="880,333 898,333" fill="none" stroke="#D8D8D7" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="882,344.5 898,344.5" fill="none" stroke="#D8D8D7" stroke-width="3" stroke-linejoin="round"/>

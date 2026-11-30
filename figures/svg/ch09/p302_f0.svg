@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 ch09/p302_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.23619 pt (TeX pt); 画布宽高 = 自然尺寸。-->
 <!-- 与源位图逐像素核对: 图形墨迹 IoU 0.994; 文字 101 处, 最小 IoU 0.28; 字体 Avenir Next。-->
-<!-- 其中 60 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+<!-- 其中 61 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="481.920pt" height="439.799pt" viewBox="0 0 2048 1869">
 <line x1="262" y1="31" x2="510" y2="31" stroke="#BFBFBE" stroke-width="2" stroke-dasharray="7 53.5"/>
 <line x1="113.61" y1="2.5" x2="2048" y2="2.5" stroke="#BFBFBE" stroke-width="5"/>

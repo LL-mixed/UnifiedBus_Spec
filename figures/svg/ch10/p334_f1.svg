@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 ch10/p334_f1 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.21501 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 27 处, 最小 IoU 0.31; 字体 Avenir Next, Gill Sans, Latin Modern Sans, Lucida Grande。-->
-<!-- 其中 24 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 26 处, 最小 IoU 0.31; 字体 Avenir Next, Gill Sans, Latin Modern Sans, Lucida Grande。-->
+<!-- 其中 23 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+<!-- 其中 1 处文字的读法无法核实(原图文字过小或斜排): 按源位图逐笔描成矢量轮廓, 不出文字。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="461.400pt" height="200.711pt" viewBox="0 0 2154 937">
 <polygon points="435.51,247.06 447,253.06 447,241.44" fill="#010100"/>
 <polygon points="1719,276.56 1713.35,288 1724.65,288" fill="#010100"/>

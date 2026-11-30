@@ -2,6 +2,7 @@
 <!-- 图 ch11/p396_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.43234 pt (TeX pt); 画布宽高 = 自然尺寸。-->
 <!-- 与源位图逐像素核对: 图形墨迹 IoU 0.998; 文字 7 处, 最小 IoU 0.77; 字体 Gill Sans, Helvetica。-->
 <!-- 其中 1 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="250.680pt" height="163.674pt" viewBox="0 0 582 380">
 <polyline points="383,43.46 482,43.46" fill="none" stroke="#121214" stroke-width="1.32" stroke-linejoin="round"/>
 <polyline points="484,43.46 579,43.46" fill="none" stroke="#121214" stroke-width="1.32" stroke-linejoin="round"/>
