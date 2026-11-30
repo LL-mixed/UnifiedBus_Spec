@@ -13,6 +13,7 @@ i.e. it has exactly the natural size of the TikZ version.
     svgbuild.py --install <repo> <ch>/<name>...    install verified figures from the work directories
     svgbuild.py --pdf <svg>...                     print the PDF of an SVG next to it
 """
+from types import SimpleNamespace
 import hashlib
 import json
 import math
@@ -25,6 +26,7 @@ import time
 import xml.etree.ElementTree as ET
 
 import cv2
+import unicodedata
 import numpy as np
 import pymupdf
 
@@ -328,7 +330,12 @@ def _pts(pts):
 
 
 def _stroke(col, w):
-    return 'stroke="%s" stroke-width="%s"' % (col, _fmt(w))
+    """a line of a bitmap is at least one pixel wide: a thinner stroke is spread over two pixel rows by the
+    renderer and comes out paler than the source (a light grey rule read as missing ink)"""
+    return 'stroke="%s" stroke-width="%s"' % (col, _fmt(max(w, MIN_STROKE)))
+
+
+MIN_STROKE = 1.0
 
 
 def _poly_pts(pts):
@@ -631,6 +638,7 @@ def drop_label_halos(fig, svg_text):
         return svg_text
     if not wins:
         return svg_text
+    keep_wins = [w for w, L in zip(wins, fig.labels) if L.get("outline")]      # traced glyphs stay, however faint
     out = []
     for ln in svg_text.split("\n"):
         if ln.startswith("<") and 'fill="' in ln or (ln.startswith("<") and 'stroke="' in ln):
@@ -644,7 +652,7 @@ def drop_label_halos(fig, svg_text):
             b = _shape_box(e)
             if lums and min(lums) >= 160 and b:
                 x0, y0, x1, y1 = b
-                for wx0, wy0, wx1, wy1 in wins:
+                for wx0, wy0, wx1, wy1 in [w for w in wins if w not in keep_wins]:
                     if wx0 - 2 <= x0 and x1 <= wx1 + 2 and wy0 - 2 <= y0 and y1 <= wy1 + 2 \
                             and (x1 - x0) * (y1 - y0) <= 2.0 * (wx1 - wx0) * (wy1 - wy0):
                         _halo_in_labels += 1
@@ -841,6 +849,15 @@ TEXT_FIX.update({
 # the source glyphs and checked against the words of its chapter
 TEXT_FIX.update({
     "p020_f0": {"多Entity协办同": "多Entity协同"},      # ch02: two glyphs after Entity (x 335-360 协, 362-400 同), 协同 is the chapter's word
+    # ch04, figure 4-3 (DLLDP / DLLDB / Flit): small type of ~9 px; the words follow ch04.tex:115-120 - "每个
+    # Flit 大小固定为 20 Bytes", "每个 DLLDB 的最大长度为 32 Flits", "切分为最多 16 个 DLLDB"
+    "p112_f0": {"Pavbad": "Payload", "Paybad": "Payload", "Pau bad": "Payload",       # the Payload of every block
+                "Link PacketHeader": "Link Packet Header", "Link Bbck Header": "Link Block Header",
+                "Link Bbcb Header": "Link Block Header", "Link Count IH eade": "Link Control Header",
+                "1F l20Bytes": "1Flit20Bytes",
+                "M ax16 Q DLLDB": "Max 16 DLLDB", "M ax0 LL0 B S ze 32 F 1its": "Max DLLDB Size 32 Flits",
+                "0 DLLDB Sie 32 F bits": "DLLDB Size 32 Flits", "D LL0 B Sie 32 F bits": "DLLDB Size 32 Flits",
+                "D LL0 B Sze3Flis": "DLLDB Size 3 Flits"},
 })
 
 
@@ -936,15 +953,115 @@ def apply_text_fix(fig, nodes):
     return done, keep_nodes
 
 
+def redecompose(fig):
+    """decompose again, over the rule-free bitmap when the figure's rules were taken out (plain_decompose)"""
+    if getattr(fig, "clean", None) is None:
+        fig.decompose()
+        return
+    orig = fig.img
+    fig.img = fig.clean
+    fig.lab = F.assign(fig.img, fig.cen)
+    fig.decompose()
+    fig.img = orig
+    fig.lab = F.assign(orig, fig.cen)
+    fig.prims = fig.prims + rule_prims(fig, fig.rules)
+
+
+def _prim_box(p, cen):
+    """bbox of a primitive (source pixels), through the element the emitter writes for it"""
+    try:
+        line = [ln for ln in body_from_fig(SimpleNamespace(prims=[p], cen=cen, name="", path="")) if ln.startswith("<")]
+        return _shape_box(ET.fromstring(line[0])) if line else None
+    except Exception:
+        return None
+
+
+def soften_outlines(fig, work, max_px=12.0):
+    """the traced glyphs of small type come out heavier than the faint strokes of the JPEG source
+    (every anti-aliased pixel goes to the type's colour).  The figure is rendered once, and in each
+    window of an outlined small label the darkness of the drawing is scaled to that of the source by
+    lightening the colours of the shapes that lie in it.  Returns the number of labels scaled."""
+    idxs = [i for i, L in enumerate(fig.labels) if L.get("outline") and L.get("font_px", 99.0) < max_px]
+    if not idxs:
+        return 0
+    svg = os.path.join(work, fig.name + "_pre.svg")
+    emit_svg(fig, [], svg)
+    ren = render_svg(svg, fig.W, fig.H)
+    cen = [c.copy() for c in fig.cen]
+    boxes = [_prim_box(p, fig.cen) for p in fig.prims]
+    done = 0
+    for i in idxs:
+        L = fig.labels[i]
+        tx0, ty0, tx1, ty1 = L["tight"]
+        x0, y0 = int(max(0, math.floor(tx0 - 3))), int(max(0, math.floor(ty0 - 3)))
+        x1, y1 = int(min(fig.W, math.ceil(tx1 + 3))), int(min(fig.H, math.ceil(ty1 + 3)))
+        if x1 <= x0 or y1 <= y0:
+            continue
+        ds = float((255 - fig.img[y0:y1, x0:x1].min(axis=2)).sum())
+        dr = float((255 - ren[y0:y1, x0:x1].min(axis=2)).sum())
+        if dr < 1.0:
+            continue
+        k = min(1.0, ds / dr)
+        if k > 0.95:
+            continue
+        for p, b in zip(fig.prims, boxes):
+            if b is None or b[0] >= x1 or b[2] <= x0 or b[1] >= y1 or b[3] <= y0:
+                continue
+            c = fig.cen[p["col"]].astype(np.float32)
+            p["col"] = _palette_index(cen, 255.0 - k * (255.0 - c), 6.0)
+        L["softened"] = round(k, 2)
+        done += 1
+    if done:
+        fig.cen = np.stack(cen).astype(np.float32)
+        fig.lab = F.assign(fig.img, fig.cen)
+    return done
+
+
+def outline_labels(fig, nodes, ks):
+    """labels whose reading cannot be settled become part of the drawing: their glyphs are no longer
+    taken out of the colour layers (fig.T) and are traced as vector shapes, and no text stands for them.
+    ks are label indices (as the verdict names them).  A label settled by hand (manual, vocab_read,
+    vocab_fit, ruler) keeps its text; a sliver (a fragment of a glyph run narrower than a third of the
+    type size) is simply dropped - its glyphs belong to a neighbouring label."""
+    done = []
+    for i in ks:
+        if not (0 <= i < len(fig.labels)):
+            continue
+        L = fig.labels[i]
+        if L.get("manual") or L.get("vocab_read") or L.get("vocab_fit") or L.get("ruler"):
+            continue
+        x0, y0, x1, y1 = [int(round(v)) for v in L.get("tight", (0, 0, 0, 0))]
+        if x1 <= x0 or y1 <= y0:
+            continue
+        fp = L.get("font_px", 99.0)
+        if min(x1 - x0, y1 - y0) < 0.3 * fp:
+            L["outline"], L["sliver"] = True, True
+            done.append(i)
+            continue
+        fig.T[max(0, y0 - 1):y1 + 1, max(0, x0 - 1):x1 + 1] = False
+        L["outline"] = True
+        done.append(i)
+    return done
+
+
 def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     """complete pipeline: probe -> nodes -> SVG -> Chrome render -> compare.  Like tikzbuild.build_fig with
     Chrome instead of xelatex; the labels stand where their calibrated centres are, their baselines from the
     glyph outlines of the fonts that draw them (as XeTeX places a node with anchor=center).  Nodes and body
     may be given (a figure whose text is already settled, e.g. read from its TikZ version)."""
     os.makedirs(work, exist_ok=True)
+    fresh = body is None and (nodes is None or bool(getattr(fig, "outlined", False)) or bool(getattr(fig, "ruled", False)))
     if nodes is None:
         nodes = T.calibrate_text(fig, work) if (do_text and fig.labels) else []
         fig.text_changes = T.final_text(fig, nodes, work) if (T.SPELL_FIX and nodes) else []
+        reread = vocab_relabel(fig, nodes, work) + vocab_fit(fig, nodes, work)
+        tiny = settle_tiny(fig, nodes)
+        if tiny:
+            reread = reread + [(i, a, b) for i, a, b in tiny]
+        if reread:
+            fig.text_changes = list(fig.text_changes) + reread
+            if verbose:
+                print("  re-read against the document's words:", reread)
     manual, nodes = apply_text_fix(fig, nodes)
     if verbose and manual:
         print("  pixel-verified text:", manual)
@@ -963,6 +1080,35 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     json.dump(rep, open(os.path.join(work, fig.name + "_rep.json"), "w"), ensure_ascii=False, default=str)
     json.dump(fig.labels, open(os.path.join(work, fig.name + "_labels.json"), "w"), ensure_ascii=False, default=str)
     json.dump([[round(float(v), 2) for v in c] for c in fig.cen], open(os.path.join(work, fig.name + "_cen.json"), "w"))
+    T.verdict(fig, rep)                               # sets rep["bad"]
+    if fresh and (not getattr(fig, "rules", None) or getattr(fig, "ruled", False)) \
+            and not os.environ.get("SVGBUILD_NO_OUTLINE") \
+            and getattr(fig, "outline_rounds", 0) < 6:
+        bad = []
+        for b in rep["bad"]:
+            if str(b).startswith("label"):
+                k = int(str(b).split()[1].split("(")[0])
+                if k < len(fig.labels) and not fig.labels[k].get("outline"):
+                    bad.append(k)
+        if verbose and (rep["bad"] or bad):
+            print("  outline round %d: bad %s -> outlining %s" % (getattr(fig, "outline_rounds", 0) + 1, rep["bad"], bad))
+        done = outline_labels(fig, nodes, bad)
+        if done:
+            if verbose:
+                print("  labels whose reading cannot be settled are traced as outlines:",
+                      [(i, fig.labels[i]["text"], [round(v) for v in fig.labels[i]["tight"]]) for i in done])
+            fig.text_changes = list(getattr(fig, "text_changes", [])) + [(-1, fig.labels[i]["text"], "<outline>", []) for i in done]
+            keep = [n for n in nodes if n.get("i") not in set(done)]
+            fig.prims = []
+            redecompose(fig)
+            recolor_fills(fig)
+            tint_fills(fig)
+            nsoft = soften_outlines(fig, work)
+            if verbose and nsoft:
+                print("  outlines of small type lightened to the faintness of the source:", nsoft)
+            fig.outlined = True
+            fig.outline_rounds = getattr(fig, "outline_rounds", 0) + 1
+            return build_svg(fig, work, nodes=keep, verbose=verbose)
     if verbose:
         T.report(fig, nodes, rep)
         T.report_text_changes(fig, getattr(fig, "text_changes", []))
@@ -1806,6 +1952,211 @@ def tint_fills(fig, min_lum=150, min_area=400):
     return len(adds)
 
 
+def _fit_iou(gimg, src_mask):
+    """the glyph match of a probe's ink with the label's ink, both stretched to the label's box"""
+    if gimg is None or gimg.size == 0 or src_mask.size == 0:
+        return 0.0
+    pm = cv2.resize(gimg, (src_mask.shape[1], src_mask.shape[0]), interpolation=cv2.INTER_LINEAR) > 0.5
+    inter = float((pm & src_mask).sum())
+    union = float((pm | src_mask).sum())
+    return inter / union if union else 0.0
+
+
+def _spell_candidates(tok):
+    """document words and English words of about the token's length that start with the same letter,
+    within two or three characters of it: the spellings the OCR could have garbled ('Paybad' -> 'Payload')"""
+    V, _, W = T._vocab()
+    low = tok.lower()
+    dmax = 1 if len(tok) <= 3 else (3 if len(tok) <= 8 else 4)
+    out = []
+    seen = set()
+    for w in list(V.keys()) + [x for x in W if len(x) >= 4]:
+        if w in seen or len(w) < 3 or w[0].lower() != tok[0].lower() or w.lower() == low:
+            continue
+        seen.add(w)
+        if abs(len(w) - len(tok)) > dmax:
+            continue
+        if T._edist(w.lower(), low) <= dmax and T._token_known(w) and not w.isdigit():
+            out.append(w)
+    return sorted(out, key=lambda w: T._edist(w.lower(), low))
+
+
+_LOOKALIKE = {"o": "0", "O": "0", "Q": "0", "D": "0", "l": "1", "I": "1", "i": "1", "|": "1",
+              "S": "5", "s": "5", "B": "8", "Z": "2", "z": "2", "g": "9", "q": "9", "A": "4"}
+
+
+def _lookalikes(t, V):
+    """readings of t in which one letter that looks like a digit is the digit ('Byteo' -> 'Byte0'), when
+    that is a word of the document (at any type size: a letter for a digit is a misreading, not a small
+    type problem)"""
+    out = []
+    for tok in set(re.findall(r"[A-Za-z][A-Za-z0-9_]*", t)):
+        if tok in V:
+            continue
+        for k, ch in enumerate(tok):
+            for d in _LOOKALIKE.get(ch, ""):
+                w = tok[:k] + d + tok[k + 1:]
+                if w in V and V[w] >= 2:
+                    out.append(t.replace(tok, w))
+    return out
+
+
+def settle_tiny(fig, nodes):
+    """small type read with a word the document does not use ('Paybad', 'Bbcb').  The reading of type
+    this small is not to be trusted, so the nearest spelling made of the document's words is taken for
+    it (two characters at most; the first letter kept); a label without such a spelling is left to the
+    outline pass."""
+    out = []
+    V = T._vocab()[0]
+    for n in nodes:
+        t = n["text"]
+        tiny = n.get("size", 99.0) / fig.unit < T.TINY_TYPE
+        if not T._unknown_tokens(t) or not (tiny or _lookalikes(t, V)):
+            continue
+        best = None
+        for v in (list(T._vocab_variants(t)) if tiny else []) + _lookalikes(t, V):
+            if v == t or T._unknown_tokens(v) or v[0] != t[0]:
+                continue
+            d = T._edist(t, v)
+            if d > 2 and not (d <= 3 and len(t) >= 6):
+                continue
+            if not all(tk in V for tk in re.findall(r"[A-Za-z][A-Za-z0-9_]*", v) if tk not in re.findall(r"[A-Za-z][A-Za-z0-9_]*", t)):
+                continue                   # the changed word must be a word of the document, not merely an English one
+            if best is None or d < best[0] or (d == best[0] and len(v) < len(best[1])):
+                best = (d, v)
+        if best is None:
+            continue
+        i = n.get("i")
+        L = fig.labels[i] if (i is not None and 0 <= i < len(fig.labels)) else None
+        if L is None:
+            continue
+        L["vocab_read"], L["text"], L["negative"] = t, best[1], False
+        n["text"] = best[1]
+        out.append((i, t, best[1]))
+    return out
+
+
+def vocab_fit(fig, nodes, work):
+    """the spelling of a label whose words are not words of the document, settled by the glyphs: every
+    document spelling within two or three characters of the unknown token is set in the label's font and
+    compared with the label's ink; it replaces the reading when it matches clearly better.  Returns the
+    changes as (index, old, new, readings)."""
+    todo = []
+    for n in nodes:
+        i = n.get("i")
+        L = fig.labels[i] if (i is not None and 0 <= i < len(fig.labels)) else None
+        if L is None or n.get("rotate") or not n.get("setup"):
+            continue
+        text = n["text"]
+        toks = [tk for tk in T._TOKEN.findall(unicodedata.normalize("NFKC", text)) if not T._token_known(tk)]
+        if not toks:
+            continue
+        cands = []
+        for tk in toks:
+            if len(tk) < 3 or tk.isdigit():
+                continue
+            for w in _spell_candidates(tk)[:60]:
+                new = text.replace(tk, w, 1)
+                if new != text and not T._unknown_tokens(new) and new not in cands:
+                    cands.append(new)
+        if cands:
+            todo.append((n, L, text, cands[:60]))
+    if not todo:
+        return []
+    fams, cells, keys = [], [], {}
+    for n, L, text, cands in todo:
+        fk = (n["famname"], n["setup"])
+        if fk not in keys:
+            keys[fk] = len(fams)
+            fams.append((None, n["famname"], n["setup"]))
+        f = keys[fk]
+        for v, t in enumerate([text] + cands):
+            cells.append(((n["i"], bool(n["bold"]), v), t, f, bool(n["bold"])))
+    try:
+        boxes, ink = T._probe(fig, work, fams, cells, "fit")
+    except Exception as ex:                      # a font that fails to load here must not lose the figure
+        print("  vocab_fit: probe failed: %r" % (ex,))
+        return []
+    changes = []
+    for n, L, text, cands in todo:
+        x0, y0, x1, y1 = [int(round(v)) for v in L["tight"]]
+        crop = fig.img[max(0, y0 - 2):y1 + 2, max(0, x0 - 2):x1 + 2]
+        if crop.size == 0:
+            continue
+        m = crop.min(axis=2) < 150
+        ys, xs = np.nonzero(m)
+        if len(xs) == 0:
+            continue
+        src = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        i0 = (n["i"], bool(n["bold"]), 0)
+        g0 = ink.get(i0)
+        old_iou = _fit_iou(g0[5], src) if g0 else 0.0
+        best = (old_iou, 0)
+        for v in range(1, len(cands) + 1):
+            g = ink.get((n["i"], bool(n["bold"]), v))
+            if g:
+                val = _fit_iou(g[5], src)
+                if val > best[0]:
+                    best = (val, v)
+        if os.environ.get("SVGBUILD_FIT_DEBUG"):
+            vals = [(round(_fit_iou(ink[(n["i"], bool(n["bold"]), v)][5], src), 3), cands[v - 1]) for v in range(1, len(cands) + 1)
+                    if (n["i"], bool(n["bold"]), v) in ink]
+            print("  FIT %r old %.3f; best: %s" % (text, old_iou, sorted(vals, reverse=True)[:4]))
+        if best[1] and best[0] >= 0.5 and best[0] >= old_iou + 0.10:
+            new = cands[best[1] - 1]
+            n["text"] = new
+            L["text"] = new
+            L["vocab_fit"] = (text, new, round(old_iou, 3), round(best[0], 3))
+            L["negative"] = False
+            changes.append((n["i"], text, new, ["%.2f -> %.2f" % (old_iou, best[0])]))
+    return changes
+
+
+def vocab_relabel(fig, nodes, work):
+    """a second reading of every label with a word that is not a word of the document ('Pavbad',
+    'F |it0 B yte0').  The label's ink is upscaled three times over and read grey and thresholded; a
+    reading whose words are all known, of about the width of the first reading, replaces it.  The
+    label keeps its place (it is the same ink); its evidence is recorded in the label."""
+    changes = []
+    for n in nodes:
+        i = n.get("i")
+        L = fig.labels[i] if (i is not None and 0 <= i < len(fig.labels)) else None
+        if L is None:
+            continue
+        old = n["text"]
+        if not _known(old):
+            continue
+        x0, y0, x1, y1 = [int(round(v)) for v in L["tight"]]
+        crop = fig.img[max(0, y0 - 2):y1 + 2, max(0, x0 - 2):x1 + 2]
+        if crop.size == 0 or crop.shape[0] < 4:
+            continue
+        cjk = any("\u4e00" <= ch <= "\u9fff" for ch in old)
+        tw_old = text_width(n)
+        best = None
+        for scale in (3, 5, 8):
+            big = cv2.resize(crop, None, fx=scale, fy=scale, interpolation=cv2.INTER_LANCZOS4)
+            for vtag, vcrop in _variants(big):
+                for text, conf in _read(vcrop, work, "v%d%s%d" % (i, vtag, scale)):
+                    text = _halfwidth(" ".join(text.split()))
+                    if len(text) < 2 or _known(text):
+                        continue
+                    if cjk != any("\u4e00" <= ch <= "\u9fff" for ch in text):
+                        continue                           # the two readings are not the same kind of text
+                    ratio = text_width(dict(n, text=text)) / max(tw_old, 1e-6)
+                    if not 0.75 <= ratio <= 1.3:
+                        continue                           # a word lost or a neighbour gained
+                    score = conf + 0.02 * scale
+                    if best is None or score > best[0]:
+                        best = (score, text)
+        if best and best[1] != old:
+            n["text"] = best[1]
+            L["text"] = best[1]
+            L["vocab_read"] = old
+            L["negative"] = False                       # the new text is itself one of the re-readings
+            changes.append((i, old, best[1], [best[1]]))
+    return changes
+
+
 def _ruled_reading(path, unit, work2, work_root, reader, verbose):
     """a ruled bitmap read the deterministic way: the rules taken out and put back as exact line
     primitives (on top), the text read by `reader` (register_nodes or strip_nodes).  Returns the candidate
@@ -1826,6 +2177,7 @@ def _ruled_reading(path, unit, work2, work_root, reader, verbose):
     fig2.prims = extra + fig2.prims + rule_prims(fig2, fig2.rules)   # the rules go on top: they overlie the fills in the source
     fig2.stats["rules"] = len(fig2.rules)
     fig2.text_changes = []
+    fig2.ruled = reader is register_nodes          # its shapes are only decompose() + rules: an outline pass may redo them
     recolor_fills(fig2)
     tint_fills(fig2)
     nodes2, rep2 = build_svg(fig2, work2, nodes=nodes2, verbose=verbose)

@@ -40,8 +40,10 @@ def figures(repo):
         for m in re.finditer(r"\\input\{(figures/tikz/[^}]+)\}|\\includegraphics(?:\[[^\]]*\])?\{(figures/svgpdf/[^}]+)\}", tex):
             kind = "tikz" if m.group(1) else "svg"
             rel = m.group(1) or m.group(2)
-            c = re.search(r"\\captionof\{figure\}\{(.*)", tex[m.end():m.end() + 600])
-            cap = plain(c.group(1).split("\n")[0]) if c else ""
+            # the figure's own caption: \captionof right after it, or the centered small caption line
+            tail = tex[m.end():m.end() + 600]
+            c = re.search(r"\\captionof\{figure\}\{(.*)|\n(?:\\begin\{center\})?\\small (图[^\n]*)", tail)
+            cap = plain((c.group(1) or c.group(2)).split("\n")[0]) if c else ""
             out.append((fn[:-4], os.path.splitext(os.path.basename(rel))[0], rel, cap, kind))
     return out
 
@@ -174,9 +176,30 @@ def register(page, doc_path, ox, oy, s, W, H, ubp):
     res = cv2.matchTemplate(A.astype(np.float32), B.astype(np.float32), cv2.TM_CCORR)
     _, _, _, loc = cv2.minMaxLoc(res)
     x, y = loc
+    # the correlation of a register strip (parallel rules, little else) can lock a pixel off: of the
+    # integer placements around its choice, the one with the best overlap of the ink is taken ...
+    R = 3
+    besti = None
+    for yy in range(max(0, y - R), min(A.shape[0] - B.shape[0], y + R) + 1):
+        for xx in range(max(0, x - R), min(A.shape[1] - B.shape[1], x + R) + 1):
+            v = tol_iou(A[yy:yy + B.shape[0], xx:xx + B.shape[1]], B, 2)
+            if besti is None or v > besti[0] + 1e-9:
+                besti = (v, xx, yy)
+    x, y = besti[1], besti[2]
     Ac = A[y:y + B.shape[0], x:x + B.shape[1]]
-    dx, dy = x / Z - mg, y / Z - mg
-    return dx, dy, tol_iou(Ac, B, 4), tol_iou(Ac, B, 2)
+    # ... and the box may sit at a fractional pixel: shift the standalone render by fractions of a pixel
+    # and keep the placement with the best overlap of the ink.
+    best = (besti[0], 0.0, 0.0)
+    Bu = B.astype(np.uint8)
+    for sy in np.arange(-1.0, 1.01, 0.25):
+        for sx in np.arange(-1.0, 1.01, 0.25):
+            Bs = cv2.warpAffine(Bu, np.float32([[1, 0, sx], [0, 1, sy]]), (Bu.shape[1], Bu.shape[0]), flags=cv2.INTER_NEAREST).astype(bool)
+            v = tol_iou(Ac, Bs, 2)
+            if v > best[0] + 1e-6:
+                best = (v, sx, sy)
+    Bs = cv2.warpAffine(Bu, np.float32([[1, 0, best[1]], [0, 1, best[2]]]), (Bu.shape[1], Bu.shape[0]), flags=cv2.INTER_NEAREST).astype(bool)
+    dx, dy = x / Z - mg + best[1] / Z, y / Z - mg + best[2] / Z
+    return dx, dy, tol_iou(Ac, Bs, 4), tol_iou(Ac, Bs, 2)
 
 
 def _ref(v):
@@ -272,7 +295,11 @@ def main():
             for t, cx, cy in words:
                 e = (ox + s * cx, oy + s * cy)
                 if not any(t == q[4] and abs((q[0] + q[2]) / 2 - e[0]) < 3 and abs((q[1] + q[3]) / 2 - e[1]) < 3 for q in pw):
-                    missing.append(t)
+                    # a narrow gap between two words may not be split by the page's word extraction: the word is
+                    # there if it is part of the text of the words around its place
+                    near = "".join(q[4] for q in pw if abs((q[0] + q[2]) / 2 - e[0]) < 4 * len(t) and abs((q[1] + q[3]) / 2 - e[1]) < 3)
+                    if t not in near:
+                        missing.append(t)
             # ---- old placement (bitmap): the same-size image nearest to the new rectangle
             best = None
             for po in range(max(0, pno - 3), min(len(old), pno + 4)):

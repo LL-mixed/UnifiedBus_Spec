@@ -309,7 +309,7 @@ def build_svg(pdf, ch, name):
         "(%s x %s bp), 坐标单位 bp, viewBox 0 0 %s %s, 1 px = %s pt (TeX pt)。文字与图形取自源页面"
         "该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 %s "
         "在打印版里由系统同名字体或黑体/宋体替代。-->" % (
-            ch, name, ch, name, _n(W), _n(H), _n(W), _n(H), _n(K),
+            ch, name, ch, name, _n(W), _n(H), _n(W), _n(H), "%.5f" % K,
             "、".join(fonts) or "无"),
     ]
     body = ['<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="%spt" '

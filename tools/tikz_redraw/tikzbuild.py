@@ -485,12 +485,17 @@ def judge(fig, nodes, rep, work):
         r["size"] = sizes.get(i, 99.0)
         r["text"] = texts.get(i, "")
         r["unknown"] = _unknown_tokens(r["text"])
+        if i < len(fig.labels) and i in sizes:
+            fig.labels[i]["font_px"] = sizes[i] / fig.unit          # the type size in source pixels
     for i, r in enumerate(rep["labels"]):
-        if i < len(fig.labels) and ((RELAX_TEXT and not label_ok(r)) or r["unknown"]):
+        if i < len(fig.labels) and ((RELAX_TEXT and not label_ok(r)) or r["unknown"]) and not fig.labels[i].get("outline"):
             text_evidence(fig, i, work, fig.name, text=r["text"])
     for i, r in enumerate(rep["labels"]):          # how every label was judged, for later analysis
         if i < len(fig.labels):
             L = fig.labels[i]
+            if L.get("outline"):                   # traced as vector shapes: no reading to judge
+                r["ev"], r["how"] = [], "traced as vector outlines (its reading could not be settled)"
+                continue
             r["ev"], r["how"] = list(L.get("evidence") or []), label_support(r, L)[1]
             r["rot"], r["neg"], r["reread"] = L.get("rot"), bool(L.get("negative")), L.get("reread")
     try:
@@ -1330,6 +1335,7 @@ def calibrate_text(fig, work):
 #   glyph  - each character of the reading is among the best template matches of its glyph (two fonts of
 #            template, so this does not depend on the font drawn into the figure)
 RELAX_TEXT = True         # False: labels are accepted by glyph IoU only
+TINY_TYPE = 14.0       # source pixels of type size below which the OCR's reading of a word is not trusted
 RELAX_IOU = 0.35          # a label below this IoU is grossly different (another text, another size), whatever the evidence
 _HAN = re.compile(u"[\u4e00-\u9fff]{2,}")
 _HANCORPUS = None
@@ -1530,9 +1536,16 @@ def label_support(r, L):
         return True, "read from the source pixels by hand" + tag
     if L.get("ruler"):                              # a digit of a register ruler, settled by its run of bit numbers
         return True, "bit number of a ruler cell" + tag
-    if "render" in ev and "reread" in ev and near and not neg:
+    if L.get("vocab_read"):                         # re-read at a higher magnification; every word is a word of the document
+        return True, "re-read against the document's words" + tag
+    if L.get("vocab_fit"):                          # a document spelling whose glyphs match the label's ink clearly better
+        return True, "document spelling chosen by the match of its glyphs" + tag
+    if L.get("font_px", 99.0) < TINY_TYPE and _unknown_tokens(L.get("text", "")):
+        return False, "small type, and a word the document does not use"     # a reading of type this small is not to be trusted
+    if "render" in ev and "reread" in ev and near and not neg and not _unknown_tokens(L.get("text", "")):
         # the source and the drawing read alike where the label is: a font that is merely unlike the
-        # original's, or a box of the original that takes in its neighbour's strokes
+        # original's, or a box of the original that takes in its neighbour's strokes.  Not for a reading
+        # with a word the document never uses: the drawing shows that word, so of course it reads alike.
         return True, "read alike in source and render" + tag
     if r["iou"] < RELAX_IOU:
         return False, ""
@@ -1685,18 +1698,23 @@ def verdict(fig, rep):
     bad += ["fill %d" % c["col"] for c in rep["colours"]
             if c["thick_px"] > 200 and c["thick_iou"] < FILL_IOU and min(fig.cen[c["col"]]) < INK_MAX]
     bad += ["label %d" % i for i, r in enumerate(rep["labels"])
-            if not label_support(r, fig.labels[i] if i < len(fig.labels) else {})[0]]
+            if i < len(fig.labels) and not fig.labels[i].get("outline")
+            and not label_support(r, fig.labels[i])[0]]
     # a word that is not in the vocabulary is a misreading - unless the original itself spells it so: a second
     # OCR pass reads it again and its glyphs do look like those characters ('Correactable' in a register map)
     rep["source_typos"] = []
     for i, r in enumerate(rep["labels"]):
-        if _unknown_words(r.get("text") or "") and _vocab_variants(r["text"]):
+        if _unknown_words(r.get("text") or "") and _vocab_variants(r["text"]) \
+                and not (i < len(fig.labels) and fig.labels[i].get("outline")) \
+                and not (i < len(fig.labels) and fig.labels[i].get("font_px", 99.0) < TINY_TYPE):
             ev = (fig.labels[i].get("evidence") if i < len(fig.labels) else None) or []
             if "reread" in ev and "glyph" in ev:
                 rep["source_typos"].append((i, "/".join(r["unknown"])))
             else:
                 bad.append("label %d (misspelled %s)" % (i, "/".join(r["unknown"])))
-    rep["unusual"] = [(i, t) for i, r in enumerate(rep["labels"]) for t in (r.get("unknown") or []) if not _ident_like(t)]
+    rep["unusual"] = [(i, t) for i, r in enumerate(rep["labels"]) for t in (r.get("unknown") or [])
+                      if not _ident_like(t) and not (i < len(fig.labels) and fig.labels[i].get("outline"))]
+    rep["outlined"] = [i for i, L in enumerate(fig.labels) if L.get("outline")]
     rep["bad"] = bad
     return not bad
 
