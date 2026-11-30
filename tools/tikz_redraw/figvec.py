@@ -1665,7 +1665,8 @@ class Fig:
                 comp = (cc[y0:y1, x0:x1] == k).astype(np.uint8)
                 if cv_[y0:y1, x0:x1][comp > 0].mean() < 0.5 and usedD[y0:y1, x0:x1][comp > 0].any():
                     continue                         # antialias fringe of a stroke
-                lab = next((L for L in self.labels if L["tight"][0] - 3 <= x and x + w <= L["tight"][2] + 3 and L["tight"][1] - 3 <= y and y + h <= L["tight"][3] + 3), None)
+                # (not a label traced as outlines: its glyphs are meant to be drawn, whatever their size)
+                lab = next((L for L in self.labels if not L.get("outline") and L["tight"][0] - 3 <= x and x + w <= L["tight"][2] + 3 and L["tight"][1] - 3 <= y and y + h <= L["tight"][3] + 3), None)
                 if lab is not None and w <= 30 and h <= 30:
                     self.warn.append("small leftover inside label %r at (%d,%d) %dx%d" % (lab["text"], x, y, w, h))
                     continue
@@ -1674,6 +1675,17 @@ class Fig:
                 simple = sh is not None and sh["kind"] == "poly" and len(sh.get("pts", [])) <= 6 and sh.get("convex")
                 if thin and not simple:
                     pls = path_polylines(comp.astype(bool), prune_px=max(4.0, max_thickness(comp) * 0.8))
+                    # one stroke the tracer walked in both directions (or twice): one line stands for it, and
+                    # its width is the whole of the stroke's - not a share that leaves the line too faint
+                    seen, uniq = set(), []
+                    for p in pls:
+                        (ax_, ay_), (bx_, by_) = p["pts"][0], p["pts"][-1]
+                        key = (round(ax_), round(ay_), round(bx_), round(by_), bool(p["closed"]))
+                        if key in seen or (round(bx_), round(by_), round(ax_), round(ay_), bool(p["closed"])) in seen:
+                            continue
+                        seen.add(key)
+                        uniq.append(p)
+                    pls = uniq
                     length = sum(p["n"] for p in pls)
                     if pls and length >= 3:
                         wid = max(0.8, float(cv_[y0:y1, x0:x1][comp > 0].sum()) / float(length))

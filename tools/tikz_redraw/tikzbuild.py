@@ -758,7 +758,9 @@ _INDEXED = re.compile(r"([A-Za-z]+)([0-9]{1,2})")             # a word followed 
 
 def _part_known(p):
     V, idx, W = _vocab()
-    if p in V or p.lower() in W or _HEX.fullmatch(p) or _HEXCAPS.fullmatch(p):
+    if p in V or (p.lower() in W and (p.islower() or p.istitle() or p.isupper())) \
+            or _HEX.fullmatch(p) or _HEXCAPS.fullmatch(p):
+        # an English word only in its own case ('Flit', 'flit', 'FLIT'); 'FIt' is a misreading of one
         return True
     if len(p) > 4 and p.endswith("s") and (p[:-1] in V or p[:-1].lower() in W):
         return True                             # the plural of a word of the document ('errors')
@@ -784,6 +786,37 @@ def _token_known(tk):
     """a token the labels may contain: a document token, an English word, a (hex) number, a short capital
     run, or known parts with short capitals / digits ('ByteA', 'Flit0'); '_' joins known parts."""
     return all(not _BAD_HEX.fullmatch(p) and _part_known(p) for p in tk.split("_"))   # 'OxFF' is not a word
+
+
+_CJK = None
+
+
+def _doc_cjk():
+    """the Chinese characters the document's own text uses (chapters and front matter)"""
+    global _CJK
+    if _CJK is None:
+        import glob
+        cs = set()
+        for fn in glob.glob(os.path.join(F.REPO, "chapters/*.tex")) + glob.glob(os.path.join(F.REPO, "front/*.tex")):
+            try:
+                with open(fn, encoding="utf-8") as fh:
+                    cs.update(ch for ch in fh.read() if "\u4e00" <= ch <= "\u9fff")
+            except OSError:
+                pass
+        _CJK = cs
+    return _CJK
+
+
+def _odd_chars(text):
+    """characters of the document's script that the document itself never uses ('香' read for '否')"""
+    cs = _doc_cjk()
+    return sorted(set(ch for ch in unicodedata.normalize("NFKC", text) if "\u4e00" <= ch <= "\u9fff" and ch not in cs))
+
+
+# identifiers that the vocabulary of the document does not contain but that were confirmed by hand,
+# each against the table or the text it belongs to (table 9-1 of chapter 9, table B-1, appendix E)
+VERIFIED_TERMS = set("""dport Eth EthType INST_SEL MEM_ATTR MTMC_PTR MTMC NS_S2_TSZ PRIV_SEL S2_VMID
+    SECURE_SEL S_S2_TSZ TCT_FMT TCT_PTR MAPT_BTA TOKEN_CHK""".split())
 
 
 def _unknown_tokens(text):
@@ -1522,6 +1555,7 @@ def label_support(r, L):
     """a label that does not reach the glyph IoU is accepted when it sits where the original's does
     and its reading has independent support.  Returns (accepted, how); 'imperfect' in `how` means the
     reading is verified but the substitute font's box is off (a local blemish, not a wrong word)."""
+    text = r.get("text") or L.get("text", "")          # the reading as it stands (the node's text)
     if label_ok(r):
         return True, "pixel"
     if not RELAX_TEXT:
@@ -1540,9 +1574,14 @@ def label_support(r, L):
         return True, "re-read against the document's words" + tag
     if L.get("vocab_fit"):                          # a document spelling whose glyphs match the label's ink clearly better
         return True, "document spelling chosen by the match of its glyphs" + tag
-    if L.get("font_px", 99.0) < TINY_TYPE and _unknown_tokens(L.get("text", "")):
-        return False, "small type, and a word the document does not use"     # a reading of type this small is not to be trusted
-    if "render" in ev and "reread" in ev and near and not neg and not _unknown_tokens(L.get("text", "")):
+    if L.get("force_outline"):                      # listed in OUTLINE: its reading is in doubt, it is traced
+        return False, "its reading is in doubt; traced as outlines"
+    unk = [tk for tk in _unknown_tokens(text) if tk not in VERIFIED_TERMS] + _odd_chars(text)
+    if unk:
+        if L.get("font_px", 99.0) < TINY_TYPE:
+            return False, "small type, and a word the document does not use"     # a reading of type this small is not to be trusted
+        return False, "a word the document does not use: " + ",".join(unk)
+    if "render" in ev and "reread" in ev and near and not neg and not _unknown_tokens(text):
         # the source and the drawing read alike where the label is: a font that is merely unlike the
         # original's, or a box of the original that takes in its neighbour's strokes.  Not for a reading
         # with a word the document never uses: the drawing shows that word, so of course it reads alike.
@@ -1689,7 +1728,7 @@ RELAX_INK_IOU = 0.975      # relaxed tier: the shape is still the original's, a 
 RELAX_COLOUR_FRAC = 0.25  #              ... and thin strokes may differ in lightness, but no solid area is of the wrong colour
 
 
-def verdict(fig, rep, relax=False):
+def verdict(fig, rep, relax=False, labels=True):
     """True when shape, colours, fills and labels all match the original within tolerance; the failing
     parts are listed in rep['bad'].
 
@@ -1697,7 +1736,7 @@ def verdict(fig, rep, relax=False):
     lines are one pixel wide): the shape must still match (ink IoU >= RELAX_INK_IOU) and every label must
     still have its reading verified, but thin strokes may come out lighter or heavier than the original's.
     A solid area of the wrong colour (an error region that fills its box) is still refused.  What needed
-    the relaxation is listed in rep['relaxed']."""
+    the relaxation is listed in rep['relaxed'].  labels=False leaves the readings of the labels out."""
     bad = []
     relaxed = []
     if rep["ink"]["iou"] < (RELAX_INK_IOU if relax else INK_IOU):
@@ -1719,14 +1758,16 @@ def verdict(fig, rep, relax=False):
     # halo of the JPEG original and is not redrawn
     bad += ["fill %d" % c["col"] for c in rep["colours"]
             if c["thick_px"] > 200 and c["thick_iou"] < FILL_IOU and min(fig.cen[c["col"]]) < INK_MAX]
+    # labels=False: the readings are not judged here (a figure whose text is that of the TikZ version already
+    # in the document; its parity with that version is what admits it)
     bad += ["label %d" % i for i, r in enumerate(rep["labels"])
-            if i < len(fig.labels) and not fig.labels[i].get("outline")
+            if labels and i < len(fig.labels) and not fig.labels[i].get("outline")
             and not label_support(r, fig.labels[i])[0]]
     # a word that is not in the vocabulary is a misreading - unless the original itself spells it so: a second
     # OCR pass reads it again and its glyphs do look like those characters ('Correactable' in a register map)
     rep["source_typos"] = []
     for i, r in enumerate(rep["labels"]):
-        if _unknown_words(r.get("text") or "") and _vocab_variants(r["text"]) \
+        if labels and _unknown_words(r.get("text") or "") and _vocab_variants(r["text"]) \
                 and not (i < len(fig.labels) and fig.labels[i].get("outline")) \
                 and not (i < len(fig.labels) and fig.labels[i].get("font_px", 99.0) < TINY_TYPE):
             ev = (fig.labels[i].get("evidence") if i < len(fig.labels) else None) or []
@@ -1736,6 +1777,9 @@ def verdict(fig, rep, relax=False):
                 bad.append("label %d (misspelled %s)" % (i, "/".join(r["unknown"])))
     rep["unusual"] = [(i, t) for i, r in enumerate(rep["labels"]) for t in (r.get("unknown") or [])
                       if not _ident_like(t) and not (i < len(fig.labels) and fig.labels[i].get("outline"))]
+    # a label traced as outlines must show the original's ink (its box is left out of the shape comparison)
+    # (a group of a few characters, traced stroke by stroke, keeps less of the anti-aliased darkness of the bitmap)
+    bad += ["outline %d (shows %d%% of its ink)" % (i, round(100.0 * r)) for i, r, a in (rep.get("outline_cov") or []) if a >= 20 and r < (0.55 if a >= 60 else 0.40)]
     rep["outlined"] = [i for i, L in enumerate(fig.labels) if L.get("outline")]
     rep["bad"] = bad
     rep["relaxed"] = relaxed

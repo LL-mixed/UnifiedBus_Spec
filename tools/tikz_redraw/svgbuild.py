@@ -773,6 +773,11 @@ LABEL_CUT = {                                          # pixel boxes handed from
     "p313_f1": [(2106, 549, 2130, 590)],                # arrow head before 根据PA进行访问 (the rule beside it crosses the label)
     "p300_f0": [(324, 142, 335, 153)],                  # the pointer between the two lines • PA / •UBPU架构属性
 }
+# readings that a re-reading keeps changing (a glyph the OCR cannot make out): the label is traced as
+# vector outlines, faithful to the original, instead of being printed as a text whose reading is in doubt
+OUTLINE = {
+}
+
 TEXT_FIX = {
     "p313_f1": {"Stage 2 only": "Stage 2 Only",         # the O is as tall as the l (x 1026-1285, y 86-128)
                 "Stage 1 only": "Stage 1 Only",         # same (x 1762-2018, y 505-546); the chapter has no lower-case only
@@ -851,6 +856,25 @@ TEXT_FIX.update({
     "p020_f0": {"多Entity协办同": "多Entity协同"},      # ch02: two glyphs after Entity (x 335-360 协, 362-400 同), 协同 is the chapter's word
     # ch04, figure 4-3 (DLLDP / DLLDB / Flit): small type of ~9 px; the words follow ch04.tex:115-120 - "每个
     # Flit 大小固定为 20 Bytes", "每个 DLLDB 的最大长度为 32 Flits", "切分为最多 16 个 DLLDB"
+    # ch04, figure 4-37 "CRC 模式定界流程" (1446 x 2048, type 8.5 pt): every reading below was taken from the
+    # cells of its glyphs at full resolution - "S O P / S O B ," (x 520-730, y 1325-1366), "E O P / E O B  F l i t"
+    # (x 369-607, y 1410-1442), the second word of label 15 is D L L D B: its B (x 497-512) matches the B of
+    # "SOB" (0.998) and not a P (0.261); the branches of the diamonds read 是 / 否 (香 never occurs in the document)
+    "p113_f1": {"IFlit20Bytes": "1Flit20Bytes"},                       # same drawing as figure 4-3 (ch04.tex:115-120)
+    "p131_f0": {"默认收到第一个FIt为SOP /SOB,": "默认收到第一个Flit为SOP/SOB，",      # Flit is the word of the chapter (241 times)
+                "默认收到第一个Flit为SO P/50B,": "默认收到第一个Flit为SOP/SOB，",
+                "默认收到第一个Flit为SOP SSOB，": "默认收到第一个Flit为SOP/SOB，",
+                "默认收到第一个Flit为SOP SSOB,": "默认收到第一个Flit为SOP/SOB，",
+                "根据PLENGTH CLENGTH信息等": "根据PLENGTH/CLENGTH信息等",       # re-read 2 of 2: "/CLENGTH"
+                "根据PLENGTH /CLENGTH信息等": "根据PLENGTH/CLENGTH信息等",
+                "待EOPEEOB F |it": "待EOP/EOB Flit", "待EOPEOB F Iit": "待EOP/EOB Flit",
+                "待EOPEOB F lit": "待EOP/EOB Flit", "待EOPEOB Flit": "待EOP/EOB Flit",
+                "接收到EOPEEOB F |it": "接收到EOP/EOB Flit", "接收到EO PEOB F lit": "接收到EOP/EOB Flit",
+                "接收到EOPEOB F Iit": "接收到EOP/EOB Flit",
+                "对D LLCBALLDB 做CRC校验": "对DLLCB/DLLDB做CRC校验",      # x 262-512: D L L C B / D L L D B, then 做
+                "对D LLCB/LLDB 做CRC校验": "对DLLCB/DLLDB做CRC校验",
+                "丢弃整个D DLLCB/DLLDB并发起重传": "丢弃整个DLLCB/DLLDB并发起重传",
+                "香": "否"},
     "p112_f0": {"Pavbad": "Payload", "Paybad": "Payload", "Pau bad": "Payload",       # the Payload of every block
                 "Link PacketHeader": "Link Packet Header", "Link Bbck Header": "Link Block Header",
                 "Link Bbcb Header": "Link Block Header", "Link Count IH eade": "Link Control Header",
@@ -1017,7 +1041,7 @@ def soften_outlines(fig, work, max_px=12.0):
     return done
 
 
-def outline_labels(fig, nodes, ks):
+def outline_labels(fig, nodes, ks, force=False):
     """labels whose reading cannot be settled become part of the drawing: their glyphs are no longer
     taken out of the colour layers (fig.T) and are traced as vector shapes, and no text stands for them.
     ks are label indices (as the verdict names them).  A label settled by hand (manual, vocab_read,
@@ -1028,7 +1052,7 @@ def outline_labels(fig, nodes, ks):
         if not (0 <= i < len(fig.labels)):
             continue
         L = fig.labels[i]
-        if L.get("manual") or L.get("vocab_read") or L.get("vocab_fit") or L.get("ruler"):
+        if not (force or L.get("force_outline")) and (L.get("manual") or L.get("vocab_read") or L.get("vocab_fit") or L.get("ruler")):
             continue
         x0, y0, x1, y1 = [int(round(v)) for v in L.get("tight", (0, 0, 0, 0))]
         if x1 <= x0 or y1 <= y0:
@@ -1042,6 +1066,82 @@ def outline_labels(fig, nodes, ks):
         L["outline"] = True
         done.append(i)
     return done
+
+
+def outline_coverage(fig, ren, pad=2):
+    """[(label index, share, ink px)] of every label traced as outlines (not a sliver of a neighbour): the
+    share of the original's ink inside the label's box that the render shows.  The shape comparison leaves
+    the boxes of the labels out, so this is what tells that the outlines were drawn at all."""
+    out = []
+    srcd = (255 - fig.img.min(axis=2)).astype(np.float64)          # ink as darkness mass: anti-aliased strokes
+    rend = (255 - ren.min(axis=2)).astype(np.float64)               # of a bitmap count by what they darken
+    for i, L in enumerate(fig.labels):
+        if not L.get("outline") or L.get("sliver"):
+            continue
+        x0, y0, x1, y1 = (int(math.floor(v)) for v in L["tight"])
+        x0, y0, x1, y1 = max(0, x0 - pad), max(0, y0 - pad), min(fig.W, x1 + pad), min(fig.H, y1 + pad)
+        a = float(srcd[y0:y1, x0:x1].sum()) / 255.0
+        out.append((i, round(float(rend[y0:y1, x0:x1].sum()) / max(1.0, 255.0 * a), 2), int(a)))
+    return out
+
+
+def colour_suspects(fig, ren, min_px=150):
+    """labels still drawn as text in whose window a large colour error lies (a reading set down where the
+    original has other glyphs, a glyph of another colour): their drawing is not the original's."""
+    wins, Twin = T.label_windows(fig)
+    o = cv2.blur(fig.img.astype(np.float32), (5, 5))
+    r = cv2.blur(ren.astype(np.float32), (5, 5))
+    m = ((np.abs(o - r).max(axis=2) > T.COLOUR_ERR) & ~Twin).astype(np.uint8)
+    n, cl, st, cen = cv2.connectedComponentsWithStats(cv2.dilate(m, np.ones((5, 5), np.uint8)))
+    out = []
+    for k in range(1, n):
+        if st[k, 4] < min_px:
+            continue
+        best, best_ov = None, 0
+        for i, L in enumerate(fig.labels):
+            if L.get("outline"):
+                continue
+            x0, y0, x1, y1 = wins[i]
+            ov = max(0, min(x1, st[k, 0] + st[k, 2]) - max(x0, st[k, 0])) * max(0, min(y1, st[k, 1] + st[k, 3]) - max(y0, st[k, 1]))
+            if ov > best_ov:
+                best, best_ov = i, ov
+        if best is not None and best_ov >= 0.25 * st[k, 2] * st[k, 3]:
+            out.append(best)
+    return sorted(set(out))
+
+
+def reclaim_orphans(fig, nodes, ren, min_px=3):
+    """Text pixels of the original that no label of the drawing accounts for any more (a fragment cut off a
+    slanted line of type, a reading that was dropped as a duplicate): they are masked as text, so nothing
+    draws them.  Where the render lacks them they are given back to the shapes, which trace them."""
+    cov = np.zeros((fig.H, fig.W), bool)
+    for n in nodes:
+        i = n.get("i")
+        if i is None or not (0 <= i < len(fig.labels)) or fig.labels[i].get("outline"):
+            continue
+        x0, y0, x1, y1 = (int(math.floor(v)) for v in fig.labels[i]["tight"])
+        cov[max(0, y0 - 2):y1 + 2, max(0, x0 - 2):x1 + 2] = True
+    if not fig.T.any():
+        return 0
+    src = (fig.lab >= 0) & (fig.img.min(axis=2) < T.INK_MAX)
+    got = cv2.dilate((ren.min(axis=2) < T.INK_MAX).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    orph = (fig.T & src & ~got & ~cov).astype(np.uint8)
+    # the rest of the released glyphs too (the pixels the tolerance counts as drawn): all the masked ink
+    # that joins them, short of the labels that are drawn as text
+    for _ in range(4):
+        orph = (orph | (cv2.dilate(orph, np.ones((3, 3), np.uint8)) & fig.T & ~cov).astype(np.uint8)).astype(np.uint8)
+    orph = orph & (fig.T & ~cov).astype(np.uint8)
+    n, cc, st, _ = cv2.connectedComponentsWithStats(orph, connectivity=8)
+    ks = [k for k in range(1, n) if st[k, 4] >= min_px]
+    for k in ks:
+        fig.T[cc == k] = False
+    if not ks:
+        return []
+    # one box per group of the released pieces (pieces within 5 px of each other): the box is entered as a
+    # label traced as outlines, so the shape comparison leaves it out and the outline check judges it instead
+    m = np.isin(cc, ks).astype(np.uint8)
+    n2, cc2, st2, _ = cv2.connectedComponentsWithStats(cv2.dilate(m, np.ones((5, 5), np.uint8)), connectivity=8)
+    return [(int(st2[k, 0]), int(st2[k, 1]), int(st2[k, 0] + st2[k, 2]), int(st2[k, 1] + st2[k, 3])) for k in range(1, n2) if st2[k, 4] >= min_px]
 
 
 def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
@@ -1063,6 +1163,10 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
             if verbose:
                 print("  re-read against the document's words:", reread)
     manual, nodes = apply_text_fix(fig, nodes)
+    for n in nodes:                                    # readings listed in OUTLINE: traced, whatever evidence an OCR gives
+        i = n.get("i")
+        if n["text"] in OUTLINE.get(fig.name, ()) and i is not None and 0 <= i < len(fig.labels):
+            fig.labels[i]["force_outline"] = True
     if verbose and manual:
         print("  pixel-verified text:", manual)
     svg = os.path.join(work, fig.name + ".svg")
@@ -1072,6 +1176,7 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     fig.render = ren
     pymupdf.Pixmap(pymupdf.csRGB, ren.shape[1], ren.shape[0], ren.tobytes(), False).save(os.path.join(work, fig.name + "_render.png"))
     rep = T.compare(fig, ren)
+    rep["outline_cov"] = outline_coverage(fig, ren)
     rep["gaps"] = near_label_gaps(fig, ren)
     if verbose and rep["gaps"]:
         print("  ink near labels: missing/excess px", [(fig.labels[i]["text"], a, b) for i, a, b in rep["gaps"]])
@@ -1090,9 +1195,19 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
                 k = int(str(b).split()[1].split("(")[0])
                 if k < len(fig.labels) and not fig.labels[k].get("outline"):
                     bad.append(k)
+        if "colour" in rep["bad"] and fig.render is not None:
+            bad += [k for k in colour_suspects(fig, fig.render) if k not in bad]
+        if not bad and rep["bad"] and not all(str(b).startswith(("shape", "fill")) for b in rep["bad"]) \
+                and getattr(fig, "outline_rounds", 0) >= 2 and any(not L.get("outline") for L in fig.labels):
+            # labels that pass one by one but do not make up the original together: the last resort is to trace
+            # every line of type of the figure as outlines (faithful to the pixels, no reading claimed)
+            bad = [i for i, L in enumerate(fig.labels) if not L.get("outline")]
+            fig.trace_all = True
+            if verbose:
+                print("  the labels do not make up the original together: all type is traced as outlines")
         if verbose and (rep["bad"] or bad):
             print("  outline round %d: bad %s -> outlining %s" % (getattr(fig, "outline_rounds", 0) + 1, rep["bad"], bad))
-        done = outline_labels(fig, nodes, bad)
+        done = outline_labels(fig, nodes, bad, force=bool(getattr(fig, "trace_all", False)))
         if done:
             if verbose:
                 print("  labels whose reading cannot be settled are traced as outlines:",
@@ -1109,6 +1224,25 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
             fig.outlined = True
             fig.outline_rounds = getattr(fig, "outline_rounds", 0) + 1
             return build_svg(fig, work, nodes=keep, verbose=verbose)
+    if fresh and not os.environ.get("SVGBUILD_NO_OUTLINE") and getattr(fig, "orphan_rounds", 0) < 3 and fig.render is not None:
+        orphans = reclaim_orphans(fig, nodes, fig.render)
+        if orphans:
+            if verbose:
+                print("  masked text pixels that no label accounts for are traced as shapes: %d groups %s" % (len(orphans), orphans[:6]))
+            cen = np.asarray(fig.cen, np.float64)
+            col = cen[int(np.argmin(cen.sum(axis=1)))] if len(cen) else np.zeros(3)
+            for (gx0, gy0, gx1, gy1) in orphans:
+                fig.labels.append(dict(text="", tight=(float(gx0), float(gy0), float(gx1), float(gy1)), outline=True, orphan=True,
+                                       col=np.asarray(col, np.float64).copy(), bgc=np.full(3, 255.0, np.float32), evidence=[], nglyph=0))
+            fig.orphan_rounds = getattr(fig, "orphan_rounds", 0) + 1
+            if os.environ.get("SVGBUILD_DUMP"):
+                cv2.imwrite(os.path.join(work, fig.name + "_T.png"), fig.T.astype(np.uint8) * 255)
+                cv2.imwrite(os.path.join(work, fig.name + "_lab.png"), ((fig.lab + 1) * 255 // (len(fig.cen) + 1)).astype(np.uint8))
+            fig.prims = []
+            redecompose(fig)
+            recolor_fills(fig)
+            tint_fills(fig)
+            return build_svg(fig, work, nodes=nodes, verbose=verbose)
     if verbose:
         T.report(fig, nodes, rep)
         T.report_text_changes(fig, getattr(fig, "text_changes", []))
@@ -2011,16 +2145,22 @@ def settle_tiny(fig, nodes):
     for n in nodes:
         t = n["text"]
         tiny = n.get("size", 99.0) / fig.unit < T.TINY_TYPE
-        if not T._unknown_tokens(t) or not (tiny or _lookalikes(t, V)):
+        variants = list(T._vocab_variants(t))
+        if not (T._unknown_tokens(t) or T._odd_chars(t)) or not (tiny or _lookalikes(t, V) or variants):
             continue
+        toks = lambda q: re.findall(r"[A-Za-z][A-Za-z0-9_]*", q)
+        base = toks(t)
         best = None
-        for v in (list(T._vocab_variants(t)) if tiny else []) + _lookalikes(t, V):
-            if v == t or T._unknown_tokens(v) or v[0] != t[0]:
+        for v in variants + _lookalikes(t, V):
+            if v == t or T._unknown_tokens(v) or T._odd_chars(v) or v[0] != t[0]:
                 continue
             d = T._edist(t, v)
-            if d > 2 and not (d <= 3 and len(t) >= 6):
-                continue
-            if not all(tk in V for tk in re.findall(r"[A-Za-z][A-Za-z0-9_]*", v) if tk not in re.findall(r"[A-Za-z][A-Za-z0-9_]*", t)):
+            if tiny:
+                if d > 2 and not (d <= 3 and len(t) >= 6):
+                    continue
+            elif d != 1:
+                continue                   # type that can be read: only a reading one character from the document's
+            if not all(tk in V and (tiny or V[tk] >= 5) for tk in toks(v) if tk not in base):
                 continue                   # the changed word must be a word of the document, not merely an English one
             if best is None or d < best[0] or (d == best[0] and len(v) < len(best[1])):
                 best = (d, v)
@@ -2380,6 +2520,15 @@ def header(ch, base, work_root=WORK):
     if ev:
         head.append("<!-- 其中 %d 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, "
                     "且拼写属于文档词汇或与字形逐一吻合。-->" % len(ev))
+    outl = list(rep.get("outlined") or [])            # type whose reading could not be settled: traced, not set as text
+    if outl:
+        try:
+            ol = json.load(open(os.path.join(d, base + "_labels.json")))
+            n_orph = sum(1 for i in outl if 0 <= i < len(ol) and ol[i].get("orphan"))
+        except Exception:
+            ol, n_orph = [], 0
+        head.append("<!-- 其中 %d 处文字的读法无法核实(原图文字过小或斜排): 按源位图逐笔描成矢量轮廓, 不出文字%s。-->" % (
+            len(outl) - n_orph, "(另有 %d 组不属任何标签的字形同样描出)" % n_orph if n_orph else ""))
     # the acceptance record: strict, or the relaxed tier (shape and every reading verified; hairlines of another weight)
     try:
         import types
