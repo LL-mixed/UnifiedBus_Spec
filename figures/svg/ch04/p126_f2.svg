@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch04/p126_f2：矢量片段 figures/ch04/p126_f2.pdf 的页面原样改写为 SVG。画布 = 片段页 (488 x 53.5 bp), 坐标单位 bp, viewBox 0 0 488 53.5, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.884 (容差 1 像素: 1.000); 文字 4 段, 各段墨迹中心最大偏移 0.05 bp; 图形路径 14 条; 裁剪掉的正文行区域 8 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="488pt" height="53.5pt" viewBox="0 0 488 53.5">
+<defs><clipPath id="page"><rect x="0" y="0" width="18.66" height="53.5"/><rect x="18.66" y="0" width="3.48" height="34.66"/><rect x="18.66" y="50.91" width="3.48" height="2.59"/><rect x="482.54" y="0" width="5.46" height="53.5"/><rect x="22.14" y="-0" width="460.4" height="2.02"/><rect x="115.29" y="24.27" width="367.25" height="29.23"/><rect x="22.14" y="24.27" width="93.15" height="10.4"/><rect x="22.14" y="50.91" width="93.15" height="2.59"/></clipPath></defs>
+<g clip-path="url(#page)">
+<path d="M2.85 -20.6L375.75 -20.6L375.75 -0.3L2.85 -0.3Z" fill="#D8D8D8" fill-rule="evenodd"/>
+<path d="M131.65 -0L239.8 -0L239.8 32.35L131.65 32.35Z" fill="#D8D8D8" fill-rule="evenodd"/>
+<path d="M376 32.65L485.55 32.65L485.55 52.95L376 52.95Z" fill="#D8D8D8" fill-rule="evenodd"/>
+<path d="M255.4 53.2L485.55 53.2L485.55 73.5L255.4 73.5Z" fill="#D8D8D8" fill-rule="evenodd"/>
+<path d="M2.46 -0.16L485.89 -0.16" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M2.46 32.49L485.89 32.49" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M2.46 53.09L485.89 53.09" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M2.7 -90.95L2.7 73.88" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M131.5 -0.4L131.5 52.85" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M239.9 -0.4L239.9 32.25" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M255.25 -0.4L255.25 32.25" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M255.25 52.85L255.25 73.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M375.85 -90.95L375.85 52.85" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M485.65 -90.47L485.65 73.88" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 6.96 9.84 16.32" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(303.86 26)">SIZE</text>
+<text x="0 6.96 9.84 16.32" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(419.06 26)">SIZE</text>
+<text x="0 6.96 12.84 18.6 25.68 33.24 40.2 47.16 53.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(223.58 46.52)">VL_ENABLE</text>
+<text x="0 7.56 13.32 18.6 24.36 27.96 33.12 39" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(408.26 46.52)">Reserved</text>
+</g>
+</svg>

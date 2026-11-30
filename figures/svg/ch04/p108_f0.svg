@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch04/p108_f0：矢量片段 figures/ch04/p108_f0.pdf 的页面原样改写为 SVG。画布 = 片段页 (106.7 x 83.92 bp), 坐标单位 bp, viewBox 0 0 106.7 83.92, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.988 (容差 1 像素: 1.000); 文字 4 段, 各段墨迹中心最大偏移 0.19 bp; 图形路径 5 条; 裁剪掉的正文行区域 0 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="106.7pt" height="83.92pt" viewBox="0 0 106.7 83.92">
+<path d="M-193.13 0.75L300 0.75" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-193.13 21.3L300 21.3" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-193.13 41.9L300 41.9" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-193.13 62.45L300 62.45" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-193.13 83.05L300 83.05" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 6.96 12.72 17.88 20.28 26.16 32.04 37.8 40.8 46.56 52.44 58.32 61.2 67.08 72.83" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(15.44 14.86)">Payload[127:96]</text>
+<text x="0 6.96 12.72 17.88 20.28 26.16 32.04 37.8 40.8 46.56 52.44 55.32 61.2 67.08" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(18.44 35.38)">Payload[95:64]</text>
+<text x="0 6.96 12.72 17.88 20.28 26.16 32.04 37.92 40.8 46.56 52.44 55.32 61.2 66.96" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(18.44 55.9)">Payload[63:32]</text>
+<text x="0 6.96 12.72 17.88 20.28 26.16 32.04 37.8 40.8 46.56 52.44 55.32 61.2 64.08 67.08 74.04 81.59 89.15" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 76.54)">Payload[31:0]/BCRC</text>
+</svg>

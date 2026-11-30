@@ -27,7 +27,7 @@
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=206pt]{figures/ch04/p100_f0.png}
+\includegraphics{figures/svgpdf/ch04/p100_f0.pdf}
 \captionof{figure}{图4-2 数据链路状态机}
 \end{center}
 
@@ -116,7 +116,7 @@
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=316pt]{figures/ch04/p102_f0.png}
+\includegraphics{figures/svgpdf/ch04/p102_f0.pdf}
 \captionof{figure}{图4-3 DLLDP、DLLDB 和 Flit 关系图}
 \end{center}
 
@@ -124,7 +124,7 @@
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p103_f0.png}
+\resizebox{0.95\textwidth}{!}{\includegraphics{figures/svgpdf/ch04/p103_f0.pdf}}
 \captionof{figure}{图4-4 Padding 填充示例}
 \end{center}
 
@@ -136,7 +136,7 @@ CRC30 模式下，DLLDP 中 First Block 的前 4 字节为 LPH（Link Packet Hea
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p103_f1.png}
+\resizebox{0.95\textwidth}{!}{\includegraphics{figures/svgpdf/ch04/p103_f1.pdf}}
 \captionof{figure}{图4-5 CRC 模式 DLLDP 格式}
 \end{center}
 
@@ -286,7 +286,7 @@ LPH 共占用 4 Bytes，其中各个域段的定义见表 4-1。
 
 \begin{center}
 \vspace{2pt}
-\input{figures/tikz/ch04/p107_f0.tex}
+\includegraphics{figures/svgpdf/ch04/p107_f0.pdf}
 \captionof{figure}{图4-7 PLENGTH 换算示例 DLLDP/\allowbreak{}DLLDB 格式 1}
 \end{center}
 
@@ -294,7 +294,7 @@ LPH 共占用 4 Bytes，其中各个域段的定义见表 4-1。
 
 \begin{center}
 \vspace{2pt}
-\input{figures/tikz/ch04/p107_f1.tex}
+\includegraphics{figures/svgpdf/ch04/p107_f1.pdf}
 \captionof{figure}{图4-8 PLENGTH 换算示例 DLLDP/\allowbreak{}DLLDB 格式 2}
 \end{center}
 
@@ -302,7 +302,7 @@ LPH 共占用 4 Bytes，其中各个域段的定义见表 4-1。
 
 \begin{center}
 \vspace{2pt}
-\input{figures/tikz/ch04/p107_f2.tex}
+\includegraphics{figures/svgpdf/ch04/p107_f2.pdf}
 \captionof{figure}{图4-9 PLENGTH 换算示例 DLLDP/\allowbreak{}DLLDB 格式 3}
 \end{center}
 
@@ -327,7 +327,7 @@ LBH（Link Block Header）用于存储 DLLDB 的描述和控制信息，包括�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=107pt]{figures/ch04/p108_f0.pdf}
+\includegraphics[width=107pt]{figures/svgpdf/ch04/p108_f0.pdf}
 \captionof{figure}{图4-10 Middle Block 和 Last Block 的第一个 Flit 格式}
 \end{center}
 
@@ -384,13 +384,13 @@ BCRC 存储了 DLLDB 的 CRC 校验信息，同时包含 Reserved 和 ERROR\allo
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p109_f0.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p109_f0.pdf}
 \captionof{figure}{图4-11 CRC30 模式 DLLDB 的最后一个 Flit 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p109_f1.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p109_f1.pdf}
 \captionof{figure}{图4-12 CRC62 模式 DLLDB 的最后一个 Flit 格式}
 \end{center}
 
@@ -534,7 +534,7 @@ Non-\allowbreak{}CRC 模式 DLLDP 的 First Block 前 4 字节为 LPH，Middle B
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p112_f0.png}
+\resizebox{0.95\textwidth}{!}{\includegraphics{figures/svgpdf/ch04/p112_f0.pdf}}
 \captionof{figure}{图4-13 Non-\allowbreak{}CRC 模式 DLLDP 格式}
 \end{center}
 
@@ -614,13 +614,13 @@ Non-\allowbreak{}CRC 模式下的 LPH、LBH 格式与 CRC 模式一致，LPH 格
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p113_f0.png}
+\resizebox{0.95\textwidth}{!}{\includegraphics{figures/svgpdf/ch04/p113_f0.pdf}}
 \captionof{figure}{图4-15 CRC 模式 DLLCB 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p113_f1.png}
+\resizebox{0.95\textwidth}{!}{\includegraphics{figures/svgpdf/ch04/p113_f1.pdf}}
 \captionof{figure}{图4-16 Non-\allowbreak{}CRC 模式 DLLCB 格式}
 \end{center}
 
@@ -884,14 +884,14 @@ Retry\allowbreak{}\_Req Block 用于发出重传请求，长度为 1Flit。
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p118_f0.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p118_f0.pdf}
 \end{center}
 
 b01' CFG CTRL SUB\allowbreak{}\_CTRL Reserved CLENGTH 6’b100000
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p118_f1.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p118_f1.pdf}
 \captionof{figure}{图4-20 CRC 模式 Retry\allowbreak{}\_Req Block 格式}
 \end{center}
 
@@ -957,20 +957,20 @@ Crd\allowbreak{}\_Ack Block 长度为 2 Flits，格式如下图 4-22 和图 4-23
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p119_f0.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p119_f0.pdf}
 \end{center}
 
 b01' CLENGTH 6’b100000 CFG CTRL SUB\allowbreak{}\_CTRL SD Reserved T
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=333pt]{figures/ch04/p119_f1.pdf}
+\includegraphics[width=333pt]{figures/svgpdf/ch04/p119_f1.pdf}
 \captionof{figure}{图4-22 CRC 模式 Crd\allowbreak{}\_Ack Block Flit0 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p119_f2.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p119_f2.pdf}
 \captionof{figure}{图4-23 CRC 模式 Crd\allowbreak{}\_Ack Block Flit1 格式}
 \end{center}
 
@@ -1099,7 +1099,7 @@ UB 物理层支持动态升降 Lane 功能：本端物理层向本端数据链�
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p122_f0.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p122_f0.pdf}
 \captionof{figure}{图4-27 CRC 模式 Lane\allowbreak{}\_Manage Block 格式}
 \end{center}
 
@@ -1225,14 +1225,14 @@ UB 支持数据链路层封装模式切换功能，可以在 CRC30、CR\textcolo
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p124_f0.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p124_f0.pdf}
 \end{center}
 
 1'b0 CLENGTH 6’b100000 CFG CTRL SUB\allowbreak{}\_CTRL Reserved TYPE
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p124_f1.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p124_f1.pdf}
 \captionof{figure}{图4-28 CRC 模式 Block\allowbreak{}\_Mode\allowbreak{}\_Chg Block 格式}
 \end{center}
 
@@ -1288,71 +1288,71 @@ Init Block 的长度 N 可变，N 可以为\textcolor{ubc0}{56}\textasciitilde{}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f0.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p126_f0.pdf}
 \end{center}
 
 1'b0 CFG CTRL SUB\allowbreak{}\_CTRL Reserved CLENGTH 6’b100000
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f1.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p126_f1.pdf}
 \end{center}
 
 FEATURE\allowbreak{}\_ID[\allowbreak{}7:0] Reserved R DATA\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_ CTRL\allowbreak{}\_ACK\allowbreak{}\_GRAIN\_
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f2.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p126_f2.pdf}
 \end{center}
 
 FLOW\allowbreak{}\_CTRL\allowbreak{}\_SIZE
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f3.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p126_f3.pdf}
 \captionof{figure}{图4-30 CRC 模式 Init Block Flit0 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f4.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p126_f4.pdf}
 \captionof{figure}{图4-31 CRC 模式 Init Block Flit1 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p126_f5.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p126_f5.pdf}
 \captionof{figure}{图4-32 CRC 模式 Init Block Flit2 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f0.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p127_f0.pdf}
 \captionof{figure}{图4-33 CRC 模式 Init Block Flit3 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f1.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p127_f1.pdf}
 \end{center}
 
 \textcolor{ubc0}{P}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f2.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p127_f2.pdf}
 \captionof{figure}{图4-34 CRC 模式 Init Block Flit4 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f3.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p127_f3.pdf}
 \captionof{figure}{图4-35 CRC 模式 Init Block Flit54\textasciitilde{}Flit(\allowbreak{}N-\allowbreak{}2)格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=0.95\textwidth]{figures/ch04/p127_f4.pdf}
+\includegraphics[width=0.95\textwidth]{figures/svgpdf/ch04/p127_f4.pdf}
 \captionof{figure}{图4-36 CRC 模式 Init Block Flit(\allowbreak{}N-\allowbreak{}1)格式}
 \end{center}
 
@@ -1492,7 +1492,7 @@ CRC 模式的 DLLCB/\allowbreak{}DLLDP 定界流程见图 4-3\textcolor{ubc0}{67
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=363pt]{figures/ch04/p131_f0.png}
+\includegraphics{figures/svgpdf/ch04/p131_f0.pdf}
 \captionof{figure}{图4-37 CRC 模式定界流程}
 \end{center}
 
@@ -1535,7 +1535,7 @@ Flit 填充规则如下：从首个 Flit 开始，按 Flit 顺序逐一填充满
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=317pt]{figures/ch04/p134_f0.png}
+\includegraphics{figures/svgpdf/ch04/p134_f0.pdf}
 \captionof{figure}{图4-39 DLLDP 发送流程（CRC 模式）}
 \end{center}
 
@@ -1707,7 +1707,7 @@ DLLCB 不占用信用证，因此传输 DLLCB 时不指定 VL。
 
 \begin{center}
 \vspace{2pt}
-\input{figures/tikz/ch04/p139_f0.tex}
+\includegraphics{figures/svgpdf/ch04/p139_f0.pdf}
 \captionof{figure}{图4-40 信用流控过程}
 \end{center}
 
@@ -1923,7 +1923,7 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 
 \begin{center}
 \vspace{2pt}
-\input{figures/tikz/ch04/p147_f0.tex}
+\includegraphics{figures/svgpdf/ch04/p147_f0.pdf}
 \captionof{figure}{图4-42 Retry Buffer 空间管理示意图}
 \end{center}
 
@@ -1950,7 +1950,7 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=348pt]{figures/ch04/p148_f0.png}
+\includegraphics{figures/svgpdf/ch04/p148_f0.pdf}
 \captionof{figure}{图4-43 重传请求状态机}
 \end{center}
 
@@ -2020,7 +2020,7 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=166pt]{figures/ch04/p150_f0.png}
+\includegraphics{figures/svgpdf/ch04/p150_f0.pdf}
 \captionof{figure}{图4-44 重传应答状态机}
 \end{center}
 
@@ -2046,7 +2046,7 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=298pt]{figures/ch04/p151_f0.png}
+\includegraphics{figures/svgpdf/ch04/p151_f0.pdf}
 \captionof{figure}{图4-45 正常重传处理流程示意图}
 \end{center}
 
@@ -2062,7 +2062,7 @@ Retry Buffer 空间管理示意图如图 4-4\textcolor{ubc0}{12} 所示。每个
 
 \begin{center}
 \vspace{2pt}
-\includegraphics[width=342pt]{figures/ch04/p152_f0.png}
+\includegraphics{figures/svgpdf/ch04/p152_f0.pdf}
 \captionof{figure}{图4-46 Retry\allowbreak{}\_Req\allowbreak{}\_Set 超时重传流程示意图}
 \end{center}
 
