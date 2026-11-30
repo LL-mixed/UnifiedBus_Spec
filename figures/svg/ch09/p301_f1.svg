@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 ch09/p301_f1 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.19871 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.995; 文字 5 处, 最小 IoU 0.93; 字体 Arial。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.996; 文字 5 处, 最小 IoU 0.93; 字体 Arial。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="124.920pt" height="90.275pt" viewBox="0 0 631 456">
 <polyline points="171,220.5 264,220.5" fill="none" stroke="#1C1917" stroke-width="3.24" stroke-linejoin="round"/>
 <polyline points="259,216.6 259,224.4" fill="none" stroke="#1C1917" stroke-width="2" stroke-linejoin="round"/>
@@ -14,29 +14,22 @@
 <circle cx="425.5" cy="330" r="2.14" fill="#1C1917"/>
 <polyline points="559.5,354.5 559.5,358.5" fill="none" stroke="#1C1917" stroke-width="0.99" stroke-linejoin="round"/>
 <polyline points="559.5,448.5 559.5,450.5" fill="none" stroke="#1C1917" stroke-width="0.99" stroke-linejoin="round"/>
-<polygon points="388,58 407,58 408,59 408,61 407,60 388,60" fill="#F1F4E7"/>
-<polygon points="424,131 424,143 425.07,143 425.04,134 425.78,133 425.18,132 426,131" fill="#F1F4E7"/>
-<polygon points="361.46,213 361.44,239 362.89,239 362.67,213" fill="#F1F4E7"/>
-<polygon points="429,217 429.77,218 429,219 429.55,239 431.55,239 431.59,218" fill="#F1F4E7"/>
-<polygon points="416.94,222 415.84,222 415.84,223 414,224 414,240 415.18,240 415.64,224" fill="#F1F4E7"/>
-<polygon points="54,233 73,233 74,234 74,236 73,235 54,235" fill="#F1F4E7"/>
-<polygon points="424,403 424,415 425.07,415 425.04,406 425.78,405 425.18,404 426,403" fill="#F1F4E7"/>
-<polyline points="368,148.47 387,148.47" fill="none" stroke="#F1F4E7" stroke-width="1.07" stroke-linejoin="round"/>
-<polyline points="368,239.47 388.37,239.47" fill="none" stroke="#F1F4E7" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="368,420.47 387,420.47" fill="none" stroke="#F1F4E7" stroke-width="1.07" stroke-linejoin="round"/>
-<polyline points="392.82,127.95 392.82,144.5" fill="none" stroke="#F1F4E7" stroke-width="2.36" stroke-linejoin="round"/>
-<polyline points="392.87,222 392.87,237" fill="none" stroke="#F1F4E7" stroke-width="2.25" stroke-linejoin="round"/>
-<polyline points="392.82,399.95 392.82,416.5" fill="none" stroke="#F1F4E7" stroke-width="2.36" stroke-linejoin="round"/>
-<polyline points="416.08,135.7 416.08,151" fill="none" stroke="#F1F4E7" stroke-width="2.16" stroke-linejoin="round"/>
-<polyline points="416.08,407.7 416.08,423" fill="none" stroke="#F1F4E7" stroke-width="2.16" stroke-linejoin="round"/>
-<polyline points="419.4,223.95 419.4,240.36" fill="none" stroke="#F1F4E7" stroke-width="1.21" stroke-linejoin="round"/>
-<polyline points="424.73,222 424.73,239" fill="none" stroke="#F1F4E7" stroke-width="1.46" stroke-linejoin="round"/>
-<polyline points="430.34,127.68 430.34,148.57" fill="none" stroke="#F1F4E7" stroke-width="1.32" stroke-linejoin="round"/>
-<polyline points="430.34,399.68 430.34,420.57" fill="none" stroke="#F1F4E7" stroke-width="1.32" stroke-linejoin="round"/>
-<polyline points="399.46,327.49 403.5,328.5 403.5,332.54" fill="none" stroke="#F1F4E7" stroke-width="1.08" stroke-linejoin="round"/>
-<polyline points="411,327.5 416,327.5" fill="none" stroke="#F1F4E7" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="422.5,327.5 427.5,327.5 428.5,331.5" fill="none" stroke="#F1F4E7" stroke-width="0.92" stroke-linejoin="round"/>
-<polyline points="421.5,329.5 422.5,331.5" fill="none" stroke="#F1F4E7" stroke-width="0.85" stroke-linejoin="round"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <polyline points="264,90.51 562,90.51" fill="none" stroke="#151A38" stroke-width="3.01" stroke-linejoin="round"/>
 <polyline points="264,181.5 562,181.5" fill="none" stroke="#151A38" stroke-width="3.03" stroke-linejoin="round"/>
 <polyline points="270,272.51 562,272.51" fill="none" stroke="#151A38" stroke-width="3.02" stroke-linejoin="round"/>

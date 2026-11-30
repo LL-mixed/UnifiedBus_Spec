@@ -9,6 +9,9 @@
 - **SVG**（目前是第 9 章的全部位图）：`svgbuild.py` 把同一套分解/文字标定的结果发射为 **SVG**（真文本，
   坐标 = 源位图像素），用 headless Google Chrome 打印成 PDF（`figures/svgpdf/`，字体子集嵌入）后与源位图
   逐像素核对；已入库的 TikZ 图可以用 `--from-tikz` 原样转成 SVG（不重新标定文字）。
+  核对时源位图里 JPEG 振铃造成的近白像素（最暗通道 ≥ 222）不算墨迹，对应的近白笔画不写进 SVG；
+  标签窗口内的浅灰“幽灵字形”填充也不输出（那里的文字已由真文本代替）。入库前检查 SVG 是良构 XML、
+  打印页包含全部文字。
   “矢量片段”里可见内容只是一张内嵌位图的（位域条），用 `--fragment` 以片段页为画布重绘：位图部分
   以嵌套 `<svg>` 放回原位，入库时与原片段比对并删掉原片段。
 
@@ -40,7 +43,7 @@
 | 重新入库 | `python reinstall.py <repo> <清单> [进程数]` | 对清单（每行 `章/name`）逐张重跑 `install_tikz.py`：PNG 不在工作树时先从 git 取回；未通过的图删除其 TikZ 源（该图保留 PNG） |
 | 拼写审计 | `python label_audit.py <repo>` | 汇总所有已入库图源里的文字（表格读 `%% texts:` 行，SVG 读 `<text>` 元素），列出既不是文档词汇、也不是英文词/十六进制数的词（`unusual words` 需要人工看一眼） |
 | 对照册 | `python make_compare.py <repo> <out.pdf> <章>/<name>...` | 生成“源位图 vs 重绘结果”对照 PDF（同尺寸并排 + 3 倍局部；源位图从 git 取） |
-| 构建后核对 | `python tikz_check.py <new main.pdf> <old main.pdf> <repo>` | 核对 main.pdf 中每张重绘图（SVG、TikZ 与表格）：位置和尺寸与原位图一致、文字可检索、渲染与独立渲染一致、字体已嵌入。`old main.pdf` 必须是这些图还是位图的那一版 |
+| 构建后核对 | `python tikz_check.py <new main.pdf> <old main.pdf> <repo>` | 核对 main.pdf 中每张重绘图（SVG、TikZ 与表格）：位置和尺寸与原位图一致、文字可检索、渲染与独立渲染一致、字体已嵌入、SVG 源文件是良构 XML。`old main.pdf` 必须是这些图还是位图的那一版 |
 
 ## 核对判据
 

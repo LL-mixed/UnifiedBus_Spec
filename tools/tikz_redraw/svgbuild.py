@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import time
+import xml.etree.ElementTree as ET
 
 import cv2
 import numpy as np
@@ -548,6 +549,23 @@ def near_label_gaps(fig, ren):
     return out
 
 
+_HALO = re.compile(r'<(line|polyline|polygon|path|rect|circle)\b([^>]*)>')
+_LUM = lambda h: (int(h[1:3], 16) + int(h[3:5], 16) + int(h[5:7], 16)) / 3.0
+
+
+def drop_halo(svg_text):
+    """the stroke primitives in the colour of the JPEG ringing (at or above T.INK_MAX) carry no visible ink:
+    left in, they halve the element count of a figure an editor has to wade through and show as pale ghosts
+    around the glyphs and lines at high zoom.  Filled shapes are kept whatever their colour."""
+    def keep(m):
+        a = m.group(2)
+        st = re.search(r'stroke="(#[0-9A-Fa-f]{6})"', a)
+        if st and not re.search(r'fill="(?!none)', a) and _LUM(st.group(1)) >= T.INK_MAX:
+            return ""
+        return m.group(0)
+    return _HALO.sub(keep, svg_text)
+
+
 def emit_svg(fig, nodes, out_svg, head=None, body=None):
     """the figure as SVG: one element per primitive, then one <text> per label (anchored at its centre)"""
     u = fig.unit
@@ -569,8 +587,73 @@ def emit_svg(fig, nodes, out_svg, head=None, body=None):
         L.append('<text x="%s" y="%s" font-family="%s" font-size="%.2f"%s fill="%s" text-anchor="middle"%s>%s</text>' % (
             tx, ty, css_family(n), size, b, node_colour(fig, n), a, _esc(text)))
     L.append("</svg>")
-    open(out_svg, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    text = drop_label_halos(fig, drop_halo("\n".join(L)))
+    fig.stats["halo_in_labels"] = _halo_in_labels
+    open(out_svg, "w", encoding="utf-8").write(text + "\n")
     return out_svg
+
+
+def _shape_box(e):
+    """bbox of a plain SVG shape from its attributes (None for anything else)"""
+    xs, ys = [], []
+    for a, b in (("x1", "y1"), ("x2", "y2"), ("cx", "cy")):
+        if e.get(a) is not None:
+            xs.append(float(e.get(a)))
+            ys.append(float(e.get(b)))
+    if e.get("x") is not None and e.get("width") is not None:
+        w, h = float(e.get("width")), float(e.get("height"))
+        xs += [float(e.get("x")), float(e.get("x")) + w]
+        ys += [float(e.get("y")), float(e.get("y")) + h]
+    r = e.get("r")
+    if r is not None and xs:
+        xs += [xs[0] - float(r), xs[0] + float(r)]
+        ys += [ys[0] - float(r), ys[0] + float(r)]
+    d = e.get("d") or e.get("points")
+    if d:
+        nums = [float(v) for v in re.findall(r"-?[0-9.]+", d)]
+        xs += nums[0::2]
+        ys += nums[1::2]
+    return (min(xs), min(ys), max(xs), max(ys)) if xs and ys else None
+
+
+_halo_in_labels = 0
+
+
+def drop_label_halos(fig, svg_text):
+    """small light shapes (mean channel >= 160) that lie inside a label window: the grey blur of a low
+    resolution JPEG around a glyph, which the decomposition turned into filled "ghost glyphs" behind the
+    text.  Label windows are left out of every comparison, so nothing measured depends on them."""
+    global _halo_in_labels
+    _halo_in_labels = 0
+    try:
+        wins = T.label_windows(fig)[0]
+    except Exception:
+        return svg_text
+    if not wins:
+        return svg_text
+    out = []
+    for ln in svg_text.split("\n"):
+        if ln.startswith("<") and 'fill="' in ln or (ln.startswith("<") and 'stroke="' in ln):
+            try:
+                e = ET.fromstring(ln)
+            except ET.ParseError:
+                out.append(ln)
+                continue
+            cols = [e.get("fill"), e.get("stroke")]
+            lums = [_LUM(c) for c in cols if c and c != "none"]
+            b = _shape_box(e)
+            if lums and min(lums) >= 160 and b:
+                x0, y0, x1, y1 = b
+                for wx0, wy0, wx1, wy1 in wins:
+                    if wx0 - 2 <= x0 and x1 <= wx1 + 2 and wy0 - 2 <= y0 and y1 <= wy1 + 2 \
+                            and (x1 - x0) * (y1 - y0) <= 2.0 * (wx1 - wx0) * (wy1 - wy0):
+                        _halo_in_labels += 1
+                        break
+                else:
+                    out.append(ln)
+                continue
+        out.append(ln)
+    return "\n".join(out)
 
 
 # ------------------------------------------------------------------ labels
@@ -924,7 +1007,10 @@ def rule_prims(fig, rules):
         idx = np.arange(sel.start, sel.start + len(c), dtype=np.float64) + 0.5
         centre = float((c * idx).sum() / max(1e-6, c.sum()))
         width = float(c.sum())
-        colr = fig.img[y0:y1, x0:x1].reshape(-1, 3).mean(axis=0)
+        box = fig.img[max(0, lo - 2):hi + 2, a0 + 10:max(a0 + 11, a1 - 10)] if horiz else \
+            fig.img[a0 + 10:max(a0 + 11, a1 - 10), max(0, lo - 2):hi + 2]
+        dark = box.reshape(-1, 3)[box.mean(axis=2).reshape(-1) <= core + 40]
+        colr = dark.mean(axis=0) if len(dark) >= 8 else np.zeros(3)   # the ink of the rule itself
         out.append(dict(kind="stroke", horiz=horiz, a=float(a0), b=float(a1), c=centre, w=width, col=fig.nearest_col(colr)))
     return out
 
@@ -1764,8 +1850,12 @@ def process_fragment(pdf, verbose=True, work_root=WORK):
 def fragment_svg(ch, base, work_root, frag):
     """the installed SVG of a fragment figure as text: the canvas is the clipped fragment page (coordinates in
     bp), the redrawn bitmap sits in a nested <svg> at the bitmap's rect and keeps its own pixel coordinates."""
-    lines = [ln for ln in open(os.path.join(work_root, base, base + ".svg"), encoding="utf-8").read().split("\n")
-             if not ln.startswith("<!--")]
+    lines = open(os.path.join(work_root, base, base + ".svg"), encoding="utf-8").read().split("\n")
+    lines = lines[next(i for i, ln in enumerate(lines) if ln.startswith("<svg")) + 1:]   # inside the kernel's root
+    while lines and not lines[-1].strip():                                       # blank line, then the root's </svg>
+        lines.pop()
+    assert lines and lines[-1].strip() == "</svg>", "kernel of %s does not end with </svg>" % base
+    lines = [ln for ln in lines[:-1] if not ln.startswith("<!--")]               # what is between the root tags
     k = 72.27 / 72.0                                            # bp -> CSS pt
     page, r = pymupdf.Rect(frag["page"]), pymupdf.Rect(frag["rect"])
     head = header(ch, base, work_root)
@@ -1775,12 +1865,12 @@ def fragment_svg(ch, base, work_root, frag):
                    ch, base, ch, base, page.width, page.height, page.width, page.height, k, frag["W"], frag["H"],
                    r.x0, r.y0, r.x1, r.y1))
     # a CSS pt is a PostScript point: the page in bp is the width in pt, so one user unit is one bp
-    return "\n".join([lines[0]] + head + [
+    return "\n".join(['<?xml version="1.0" encoding="UTF-8"?>'] + head + [
         '<svg xmlns="http://www.w3.org/2000/svg" width="%.3fpt" height="%.3fpt" viewBox="0 0 %.2f %.2f">' % (
             page.width, page.height, page.width, page.height),
         '  <svg x="%.3f" y="%.3f" width="%.3f" height="%.3f" viewBox="0 0 %d %d">' % (
             r.x0, r.y0, r.width, r.height, frag["W"], frag["H"]),
-    ] + ["    " + ln for ln in lines[2:-1]] + ["  </svg>", "</svg>"]) + "\n"
+    ] + ["    " + ln for ln in lines] + ["  </svg>", "</svg>"]) + "\n"
 
 
 def fragment_check(pdf_old, pdf_new):
@@ -1831,6 +1921,39 @@ def header(ch, base, work_root=WORK):
     return head
 
 
+def svg_wellformed(text, what):
+    """the SVG text must parse as XML with one <svg> root; returns the number of <text> elements"""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as e:
+        raise SystemExit("SVG of %s is not well-formed XML: %s" % (what, e))
+    if not root.tag.endswith("svg"):
+        raise SystemExit("SVG of %s has no <svg> root" % what)
+    return sum(1 for _ in root.iter() if _.tag.endswith("text"))
+
+
+def check_pdf_page(pdf, text):
+    """the printed page of an SVG: MediaBox == CropBox == the figure's size, anchored at the origin, and the
+    printed text layer carries every <text> element of the SVG (Chrome drops nothing on the way)"""
+    import xml.etree.ElementTree as ET
+    d = pymupdf.open(pdf)
+    page = d[0]
+    w = float(re.search(r'width="([0-9.]+)pt"', text).group(1))
+    h = float(re.search(r'height="([0-9.]+)pt"', text).group(1))
+    box = d.xref_get_key(page.xref, "MediaBox")[1]
+    m = re.match(r"\[0 0 ([0-9.]+) ([0-9.]+)\]$", box)
+    if not m or abs(float(m.group(1)) - w) > 0.06 or abs(float(m.group(2)) - h) > 0.06:
+        raise SystemExit("%s: media box %s is not [0 0 %.3f %.3f]" % (pdf, box, w, h))
+    printed = "".join(page.get_text().split())
+    root = ET.fromstring(text)
+    missing = [t.text for t in root.iter() if t.tag.endswith("text") and "".join((t.text or "").split()) not in printed]
+    d.close()
+    if missing:
+        raise SystemExit("%s: text missing from the printed page: %s" % (pdf, missing[:5]))
+    return True
+
+
 def install(repo, ch, base, work_root=WORK):
     """verified figure -> figures/svg/<ch>/<base>.svg (with header) and figures/svgpdf/<ch>/<base>.pdf;
     a TikZ version of the same figure is removed.  A figure redrawn from a clipped fragment (a
@@ -1850,17 +1973,21 @@ def install(repo, ch, base, work_root=WORK):
         head = header(ch, base, work_root)
         body = [ln for ln in open(svg, encoding="utf-8").read().split("\n") if not ln.startswith("<!--")]   # the work file's own comment goes
         text = body[0] + "\n" + "\n".join(head) + "\n" + "\n".join(body[1:]) + "\n"
+    svg_wellformed(text, "%s/%s" % (ch, base))           # a file browsers refuse to open is not installed
     dst = os.path.join(repo, "figures", "svg", ch, base + ".svg")
     with open(dst, "w", encoding="utf-8") as f:
         f.write(text)
     out = os.path.join(repo, "figures", "svgpdf", ch, base + ".pdf")
     make_pdf(dst, out)
+    check_pdf_page(out, text)
     if frag:
         # the clipped fragment the SVG replaces is no longer included: the converter takes figures/svgpdf/... instead
         old = os.path.join(repo, "figures", ch, base + ".pdf")
         if os.path.exists(old):
-            iou, off = fragment_check(old, out)
-            print("fragment check: ink IoU %.3f at 6x, ink centroid offset (%.2f, %.2f) bp" % (iou, off[1], off[0]))
+            iou, dx, dy = fragment_check(old, out)
+            print("fragment check: ink IoU %.3f at 6x (best shift dx %.2f dy %.2f bp)" % (iou, dx, dy))
+            if max(abs(dx), abs(dy)) > 0.5:
+                raise SystemExit("the printed fragment is off the one it replaces by (%.2f, %.2f) bp" % (dx, dy))
             os.remove(old)
             print("removed figures/%s/%s.pdf" % (ch, base))
     old = os.path.join(repo, "figures", "tikz", ch, base + ".tex")

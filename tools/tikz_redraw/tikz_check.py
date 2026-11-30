@@ -63,6 +63,23 @@ def metrics(rel, kind):
     return int(h.group(1)), int(h.group(2)), float(h.group(3))
 
 
+def svg_xml_errors(figs):
+    """SVG sources that do not parse as XML with an <svg> root (browsers refuse to open them)"""
+    import xml.etree.ElementTree as ET
+    out = []
+    for ch, name, rel, cap, kind in figs:
+        if kind != "svg":
+            continue
+        d, fn = os.path.split(rel)
+        src = os.path.join(os.path.dirname(os.path.dirname(d)), "svg", os.path.basename(d), os.path.splitext(fn)[0] + ".svg")
+        try:
+            if not ET.parse(src).getroot().tag.endswith("svg"):
+                raise ET.ParseError("no <svg> root")
+        except ET.ParseError as e:
+            out.append((src, str(e)))
+    return out
+
+
 def thin(r):
     """collapse the thin dimension of a rule to its centre line: an unscaled rule is a zero-height stroke, the same
     rule inside a resizebox comes out as a rectangle a little less than 1 pt high"""
@@ -220,6 +237,10 @@ def main():
         print("FONT NOT EMBEDDED: xref %d %s %s" % (xref, new.xref_get_key(xref, "BaseFont")[1], new.xref_get_key(xref, "Subtype")[1]))
     ptext = ["".join(p.get_text().split()) for p in new]
     results, bad = [], 0
+    xb = svg_xml_errors(figures(repo))
+    for src, err in xb:
+        print("SVG NOT WELL-FORMED: %s: %s" % (src, err))
+    bad += len(xb)
     for ch, name, rel, cap, kind in figures(repo):
         W, H, unit = metrics(os.path.join(repo, rel), kind)
         ubp = unit * 72.0 / 72.27
@@ -305,7 +326,7 @@ def main():
     if nf:
         bad += 1
     kinds = ["%s=%d" % (k, sum(1 for f in figures(repo) if f[4] == k)) for k in ("svg", "tikz") if any(f[4] == k for f in figures(repo))]
-    print("TIKZ_CHECK figures=%d (%s) bad=%d fonts_not_embedded=%d" % (len(results), ", ".join(kinds), bad, len(nf)))
+    print("TIKZ_CHECK figures=%d (%s) bad=%d fonts_not_embedded=%d xml_bad=%d" % (len(results), ", ".join(kinds), bad, len(nf), len(xb)))
 
 
 if __name__ == "__main__":

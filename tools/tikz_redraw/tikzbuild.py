@@ -1585,7 +1585,8 @@ def compare(fig, ren):
     lab_r = F.assign(ren, fig.cen)
     wins, Twin = label_windows(fig)
     out = ~Twin
-    ink_o, ink_r = (fig.lab >= 0) & out, (lab_r >= 0) & out
+    ink_o = (fig.lab >= 0) & (fig.img.min(axis=2) < INK_MAX) & out
+    ink_r = (lab_r >= 0) & (ren.min(axis=2) < INK_MAX) & out
     rep["ink"] = dict(px=int(ink_o.sum()), iou=tol_iou(ink_o, ink_r), iou2=tol_iou(ink_o, ink_r, 2),
                       strict=float((ink_o & ink_r).sum()) / max(1.0, float((ink_o | ink_r).sum())))
     o = cv2.blur(fig.img.astype(np.float32), (5, 5))
@@ -1610,7 +1611,7 @@ def compare(fig, ren):
                                    strict=float((A & B).sum()) / max(1.0, float((A | B).sum())),
                                    thick_px=int(Aq.sum()), thick_iou=tol_iou(Aq, Bq)))
     # everything not accounted for by palette colours / labels in the render
-    unk = (lab_r < 0) & (ren.min(axis=2) < 236) & out
+    unk = (lab_r < 0) & (ren.min(axis=2) < INK_MAX) & out
     rep["extra_ink"] = float(unk.sum())
     for L, (x0, y0, x1, y1) in zip(fig.labels, wins):
         O = F.cov(fig.img[y0:y1, x0:x1], L["col"], L["bgc"]) > 0.5
@@ -1661,6 +1662,8 @@ def label_ok(r):
     return r.get("size", 99.0) < 6.0 and r.get("iou2", 0.0) >= 0.86
 
 
+INK_MAX = 222            # a pixel is ink only if its darkest channel is below this: the faint JPEG ringing
+                         # around strokes (and the near-white strokes that would reproduce it) is not ink
 INK_IOU = 0.98           # shape: tolerance IoU of all ink (label windows excluded)
 COLOUR_ERR = 64          # colour: max-channel difference of the 5x5 blurred images that counts as an error
 COLOUR_FRAC = 0.06       #         at most this fraction of the ink pixels may be in error ...
@@ -1677,7 +1680,10 @@ def verdict(fig, rep):
         bad.append("shape")
     if rep["colour"]["frac"] > COLOUR_FRAC or rep["colour"]["blob"] > COLOUR_BLOB:
         bad.append("colour")
-    bad += ["fill %d" % c["col"] for c in rep["colours"] if c["thick_px"] > 200 and c["thick_iou"] < FILL_IOU]
+    # the thick parts of every visible colour layer are compared; a palette colour at or above INK_MAX is the
+    # halo of the JPEG original and is not redrawn
+    bad += ["fill %d" % c["col"] for c in rep["colours"]
+            if c["thick_px"] > 200 and c["thick_iou"] < FILL_IOU and min(fig.cen[c["col"]]) < INK_MAX]
     bad += ["label %d" % i for i, r in enumerate(rep["labels"])
             if not label_support(r, fig.labels[i] if i < len(fig.labels) else {})[0]]
     # a word that is not in the vocabulary is a misreading - unless the original itself spells it so: a second

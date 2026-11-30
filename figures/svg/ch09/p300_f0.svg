@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 ch09/p300_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.48114 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 17 处, 最小 IoU 0.71; 字体 Gill Sans, Lucida Grande。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.996; 文字 17 处, 最小 IoU 0.71; 字体 Gill Sans, Lucida Grande。-->
 <!-- 其中 5 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="262.200pt" height="249.258pt" viewBox="0 0 547 520">
 <polygon points="73,271 122,271 122,272.68 73,272.59" fill="#4C4D4D"/>
@@ -38,14 +38,12 @@
 <polyline points="325.5,426.5 325.5,428.5" fill="none" stroke="#4C4D4D" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="169.5,430.37 169.5,432.63" fill="none" stroke="#4C4D4D" stroke-width="1.26" stroke-linejoin="round"/>
 <polyline points="325.5,430.37 325.5,432.63" fill="none" stroke="#4C4D4D" stroke-width="1.25" stroke-linejoin="round"/>
-<polygon points="33.85,264 31.78,264 31,265 31,277 32.57,277 32.59,265" fill="#D8D9D8"/>
 <line x1="177.5" y1="59" x2="177.5" y2="200" stroke="#D8D9D8" stroke-width="1" stroke-dasharray="34 2"/>
 <line x1="177.5" y1="376" x2="177.5" y2="518" stroke="#D8D9D8" stroke-width="1" stroke-dasharray="34 2"/>
 <line x1="176" y1="56.5" x2="293.15" y2="56.5" stroke="#D8D9D8" stroke-width="1"/>
 <line x1="178" y1="58.51" x2="292" y2="58.51" stroke="#D8D9D8" stroke-width="1.03"/>
 <line x1="178" y1="92.49" x2="292" y2="92.49" stroke="#D8D9D8" stroke-width="1.03"/>
 <line x1="178" y1="129.51" x2="292" y2="129.51" stroke="#D8D9D8" stroke-width="1.03"/>
-<line x1="443.7" y1="148.49" x2="456.21" y2="148.49" stroke="#D8D9D8" stroke-width="1.02"/>
 <line x1="178" y1="165.5" x2="292" y2="165.5" stroke="#D8D9D8" stroke-width="1"/>
 <line x1="177" y1="199.49" x2="292" y2="199.49" stroke="#D8D9D8" stroke-width="1.02"/>
 <line x1="177" y1="201.5" x2="292" y2="201.5" stroke="#D8D9D8" stroke-width="1"/>
@@ -53,7 +51,6 @@
 <line x1="178" y1="374.5" x2="292" y2="374.5" stroke="#D8D9D8" stroke-width="1"/>
 <line x1="178" y1="410.49" x2="291" y2="410.49" stroke="#D8D9D8" stroke-width="1.02"/>
 <line x1="125" y1="428.49" x2="169" y2="428.49" stroke="#D8D9D8" stroke-width="1.02"/>
-<line x1="294" y1="428.49" x2="325" y2="428.49" stroke="#D8D9D8" stroke-width="1.02"/>
 <line x1="178" y1="483.51" x2="291" y2="483.51" stroke="#D8D9D8" stroke-width="1.02"/>
 <line x1="175.87" y1="519.5" x2="293.33" y2="519.5" stroke="#D8D9D8" stroke-width="1"/>
 <line x1="122.5" y1="146.51" x2="122.5" y2="271" stroke="#D8D9D8" stroke-width="1"/>
@@ -73,7 +70,6 @@
 <polyline points="240.5,150.5 239.5,153.5" fill="none" stroke="#D8D9D8" stroke-width="0.97" stroke-linejoin="round"/>
 <polyline points="291.5,368.5 291.5,371.5" fill="none" stroke="#D8D9D8" stroke-width="0.8" stroke-linejoin="round"/>
 <polyline points="291.5,376.5 291.5,383.5" fill="none" stroke="#D8D9D8" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="291.5,426.5 291.5,428.5" fill="none" stroke="#D8D9D8" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="230.5,435.5 228.5,433.5" fill="none" stroke="#D8D9D8" stroke-width="1.15" stroke-linejoin="round"/>
 <circle cx="234.5" cy="434.5" r="1.2" fill="#D8D9D8"/>
 <circle cx="239.5" cy="434.5" r="1.2" fill="#D8D9D8"/>
