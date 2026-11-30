@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch05/p160_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.34643 pt (TeX pt); 画布宽高 = 自然尺寸。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 5 处, 最小 IoU 0.81; 字体 Arial, Helvetica。-->
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="192.240pt" height="107.682pt" viewBox="0 0 557 312">
+<polyline points="6,1 549,1" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="5,84 550,84" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="6,1 6,84" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="291,0 291,85" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="549,0 549,85" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="14.44,137.14 26,142.88 26,131.4" fill="#5A5A5A"/>
+<polygon points="541.51,137.12 530,131.41 530,142.89" fill="#5A5A5A"/>
+<polygon points="243.49,205.23 255,210.83 255,199.32" fill="#5A5A5A"/>
+<polygon points="542.28,205.12 531.5,199.96 531.5,210.3" fill="#5A5A5A"/>
+<polygon points="349.53,277.18 361,282.86 361,271.34" fill="#5A5A5A"/>
+<polygon points="539.35,277.05 528.37,271.87 528.37,282.47" fill="#5A5A5A"/>
+<polyline points="16,137.5 541,137.5" fill="none" stroke="#5A5A5A" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="245,205.5 541,205.5" fill="none" stroke="#5A5A5A" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="351,277.5 539.52,277.5" fill="none" stroke="#5A5A5A" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="5.5,96.54 5.5,170" fill="none" stroke="#5A5A5A" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="238.5,150.48 238.5,224" fill="none" stroke="#5A5A5A" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="341.5,227.48 341.5,301" fill="none" stroke="#5A5A5A" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="549.5,93.48 549.5,310.22" fill="none" stroke="#5A5A5A" stroke-width="3" stroke-linejoin="round"/>
+<text x="148.2" y="51.8" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="28.52" fill="#020202" text-anchor="middle">Prefix</text>
+<text x="418.76" y="52.2" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="28.61" fill="#020202" text-anchor="middle">Sub Address</text>
+<text x="280.03" y="119.63" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="29.70" fill="#020202" text-anchor="middle">32-bit/128-bit 网络地址</text>
+<text x="386.05" y="186.26" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="28.49" fill="#020202" text-anchor="middle">24-bit CNA</text>
+<text x="437.25" y="254.14" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="28.52" fill="#020202" text-anchor="middle">16-bit CNA</text>
+</svg>
+

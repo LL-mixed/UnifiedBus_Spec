@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch05/p156_f1：矢量片段 figures/ch05/p156_f1.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 20.33 bp), 坐标单位 bp, viewBox 0 0 495 20.33, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.727 (容差 1 像素: 1.000); 文字 1 段, 各段墨迹中心最大偏移 0.26 bp; 图形路径 9 条; 裁剪掉的正文行区域 0 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="20.33pt" viewBox="0 0 495 20.33">
+<path d="M6.6 -0L488.05 -0L488.05 20.3L6.6 20.3Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M6.21 -0.16L488.39 -0.16" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M6.21 20.44L488.39 20.44" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M6.45 -126.4L6.45 20.68" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M247.3 -126.4L247.3 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M367.7 -44.1L367.7 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M428.5 -44.1L428.5 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M443.9 -44.1L443.9 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M488.15 -125.92L488.15 20.68" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 6.96 12.72 17.88 20.28 26.16 32.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(228.28 13.94)">Payload</text>
+</svg>

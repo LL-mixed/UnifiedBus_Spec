@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch05/p158_f1：矢量片段 figures/ch05/p158_f1.pdf 的页面原样改写为 SVG。画布 = 片段页 (487 x 28.5 bp), 坐标单位 bp, viewBox 0 0 487 28.5, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 1.000 (容差 1 像素: 1.000); 文字 0 段, 各段墨迹中心最大偏移 0.00 bp; 图形路径 9 条; 裁剪掉的正文行区域 4 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="487pt" height="28.5pt" viewBox="0 0 487 28.5">
+<defs><clipPath id="page"><rect x="0" y="0" width="5.59" height="28.5"/><rect x="135.12" y="0" width="351.88" height="28.5"/><rect x="5.59" y="-0" width="129.53" height="5.28"/><rect x="5.59" y="22.23" width="129.53" height="6.27"/></clipPath></defs>
+<g clip-path="url(#page)">
+<path d="M2.5 3L54.15 3L54.15 25L2.5 25Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M54.6 3L106.5 3L106.5 25L54.6 25Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M106.95 3L484 3L484 25L106.95 25Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M1.89 2.71L484.56 2.71" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M1.89 25.21L484.56 25.21" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M2.25 2.35L2.25 134.25" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M54.35 2.35L54.35 134.25" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M106.7 2.35L106.7 134.25" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M484.2 2.35L484.2 134.25" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+</g>
+</svg>
