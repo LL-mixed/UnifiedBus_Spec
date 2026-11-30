@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch07/p239_f2：矢量片段 figures/ch07/p239_f2.pdf 的页面原样改写为 SVG。画布 = 片段页 (299.81 x 22.24 bp), 坐标单位 bp, viewBox 0 0 299.81 22.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.973 (容差 1 像素: 1.000); 文字 2 段, 各段墨迹中心最大偏移 0.22 bp; 图形路径 3 条; 裁剪掉的正文行区域 0 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="299.81pt" height="22.24pt" viewBox="0 0 299.81 22.24">
+<path d="M-65.22 0.85L420.01 0.85" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-65.22 21.4L420.01 21.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M104.17 0.61L104.17 21.16" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 7.56 14.52 21.48" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 14.86)">RSVD</text>
+<text x="0 6.48 12.24 17.52 23.28 29.16 32.04 39.6 42.48 48.36 54.24 57.12 63" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(228.92 14.86)">TokenID[19:0]</text>
+</svg>

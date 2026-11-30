@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch07/p229_f3：矢量片段 figures/ch07/p229_f3.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 29.5 bp), 坐标单位 bp, viewBox 0 0 495 29.5, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.998 (容差 1 像素: 1.000); 文字 0 段, 各段墨迹中心最大偏移 0.00 bp; 图形路径 11 条; 裁剪掉的正文行区域 4 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="29.5pt" viewBox="0 0 495 29.5">
+<defs><clipPath id="page"><rect x="0" y="0" width="4.4" height="29.5"/><rect x="476.05" y="0" width="18.95" height="29.5"/><rect x="4.4" y="-0" width="471.65" height="5.75"/><rect x="4.4" y="22.71" width="471.65" height="6.79"/></clipPath></defs>
+<g clip-path="url(#page)">
+<path d="M1.25 2.5L69.25 2.5L69.25 26.5L1.25 26.5Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M69.7 2.5L133.7 2.5L133.7 26.5L69.7 26.5Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M134.15 2.5L370.85 2.5L370.85 26.5L134.15 26.5Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M371.3 2.5L494.2 2.5L494.2 26.5L371.3 26.5Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M0.64 2.26L494.76 2.26" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M0.64 26.66L494.76 26.66" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M1 1.9L1 26.3" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M69.45 1.9L69.45 26.3" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M133.9 1.9L133.9 26.3" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M371.05 1.9L371.05 26.3" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M494.4 1.9L494.4 26.3" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
+</g>
+</svg>

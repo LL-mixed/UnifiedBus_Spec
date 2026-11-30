@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch07/p276_f0 的 SVG 重绘。画布 = 矢量片段 figures/ch07/p276_f0.pdf 的页面 (77.80 x 29.00 bp), 坐标单位 bp, viewBox 0 0 77.80 29.00, 1 px = 1.00375 pt (TeX pt); 片段里可见的只有一张内嵌位图 (199 x 62 px, 放在 (5.00, 4.00)-(72.80, 25.00) bp), 位图部分在嵌套 <svg> 里按源像素坐标绘制。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 1 处, 最小 IoU 0.95; 字体 Arial。-->
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="77.800pt" height="29.000pt" viewBox="0 0 77.80 29.00">
+  <svg x="5.000" y="4.000" width="67.800" height="21.000" viewBox="0 0 199 62">
+    <line x1="0" y1="5.05" x2="200" y2="5.05" stroke="#060606" stroke-width="2.1"/>
+    <line x1="0" y1="48.38" x2="200" y2="48.38" stroke="#060606" stroke-width="1.24"/>
+    <line x1="1" y1="4" x2="1" y2="49" stroke="#060606" stroke-width="2.01"/>
+    <line x1="199" y1="4" x2="199" y2="49" stroke="#060606" stroke-width="2"/>
+    
+    <line x1="2" y1="47.5" x2="198" y2="47.5" stroke="#BBBBBB" stroke-width="1"/>
+    <line x1="0" y1="49.5" x2="200" y2="49.5" stroke="#363636" stroke-width="1"/>
+    <text x="98.71" y="37.35" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="30.27" fill="#060606" text-anchor="middle">ATAH</text>
+  </svg>
+</svg>
