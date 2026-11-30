@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch10/p356_f3：矢量片段 figures/ch10/p356_f3.pdf 的页面原样改写为 SVG。画布 = 片段页 (292.53 x 22.24 bp), 坐标单位 bp, viewBox 0 0 292.53 22.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei、Wingdings-Regular 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.970 (容差 1 像素: 1.000); 文字 2 段, 各段墨迹中心最大偏移 0.57 bp; 图形路径 8 条; 裁剪掉的正文行区域 0 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="292.53pt" height="22.24pt" viewBox="0 0 292.53 22.24">
+<path d="M-101.26 0.9L381.17 0.9" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-101.26 21.45L381.17 21.45" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M19.43 -103.04L19.43 0.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M140.13 -103.04L140.13 21.21" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M155.18 -82.49L155.18 0.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M200.33 -82.49L200.33 0.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M215.38 -82.49L215.38 0.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M260.53 -103.04L260.53 0.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 7.56 14.52 21.48" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 14.86)">RSVD</text>
+<text x="0 7.56 9.84 15.72 21 29.16 36.72 42.48 48.36" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(233.36 14.86)">ClassCode</text>
+</svg>

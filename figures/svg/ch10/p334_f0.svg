@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch10/p334_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.30016 pt (TeX pt); 画布宽高 = 自然尺寸。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 4 处, 最小 IoU 0.96; 字体 Arial。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="167.160pt" height="76.553pt" viewBox="0 0 559 256">
+<polygon points="14.46,146.22 26,151.84 26,140.33" fill="#585858"/>
+<polygon points="541.56,146.13 530,140.35 530,151.85" fill="#585858"/>
+<polygon points="371.49,236.18 383,241.82 383,230.34" fill="#585858"/>
+<polygon points="543.96,236.07 532,230.24 532,242.1" fill="#585858"/>
+<polyline points="16,146.5 541,146.5" fill="none" stroke="#585858" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="373,236.5 543,236.5" fill="none" stroke="#585858" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="5.5,93.48 5.5,180.2" fill="none" stroke="#585858" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="358.5,180.52 358.5,254" fill="none" stroke="#585858" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="549.5,95.46 549.5,254" fill="none" stroke="#585858" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="3,1 549,1" fill="none" stroke="#020202" stroke-width="2.01" stroke-linejoin="round"/>
+<polyline points="2,83 550,83" fill="none" stroke="#020202" stroke-width="2.01" stroke-linejoin="round"/>
+<polyline points="3,1 3,83" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="288,0 288,84" fill="none" stroke="#020202" stroke-width="2.02" stroke-linejoin="round"/>
+<polyline points="549,0 549,84" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
+<text x="146.33" y="50.88" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="28.39" fill="#020202" text-anchor="middle">Prefix</text>
+<text x="281.35" y="129.37" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="28.55" fill="#020202" text-anchor="middle">128-bit ElD</text>
+<text x="418.12" y="50.87" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="28.45" fill="#020202" text-anchor="middle">Sub ID</text>
+<text x="449.11" y="215.37" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="28.55" fill="#020202" text-anchor="middle">20-bit ElD</text>
+</svg>
+

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch10/p337_f1：矢量片段 figures/ch10/p337_f1.pdf 的页面原样改写为 SVG。画布 = 片段页 (124.84 x 145.72 bp), 坐标单位 bp, viewBox 0 0 124.84 145.72, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.991 (容差 1 像素: 1.000); 文字 7 段, 各段墨迹中心最大偏移 0.22 bp; 图形路径 8 条; 裁剪掉的正文行区域 0 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="124.84pt" height="145.72pt" viewBox="0 0 124.84 145.72">
+<path d="M-178.66 0.89L303.77 0.89" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-178.66 21.44L303.77 21.44" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-178.66 42.04L303.77 42.04" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-178.66 62.59L303.77 62.59" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-178.66 83.19L303.77 83.19" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-178.66 103.74L303.77 103.74" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-178.66 124.34L303.77 124.34" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-178.66 144.89L303.77 144.89" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 2.88 8.64 11.64 17.4 21 24.48 30.24 36.12 42 49.56 55.32 64.2 69.96 75.72" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(22.88 14.86)">InterruptNumber</text>
+<text x="0 2.88 8.64 11.64 17.4 21 24.48 30.24 36.12 42 48.96 54.84 60.6 66.48 68.76 77.64 85.2 90.96 99.84 105.6 111.36" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 35.5)">InterruptEnableNumber</text>
+<text x="0 2.88 8.64 11.52 17.4 20.88 24.36 30.24 36.12 42 49.56 55.32 58.32" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(30.44 56.02)">InterruptData</text>
+<text x="0 2.88 8.64 11.64 17.4 21 24.48 30.24 36.12 42 48.96 54.72 60.6 64.08 69.96 75.24" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(22.28 76.66)">InterruptAddress</text>
+<text x="0 2.88 8.64 11.52 17.4 20.88 24.36 30.24 36.12 42 44.88" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(36.32 97.18)">InterruptID</text>
+<text x="0 2.88 8.64 11.52 17.4 20.88 24.36 30.24 36 42 50.64 56.52 61.8" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(29 117.82)">InterruptMask</text>
+<text x="0 2.88 8.64 11.52 17.4 20.88 24.36 30.24 36.12 42 48.96 54.84 60.6 66.48 68.76 74.64" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(22.28 138.34)">InterruptPending</text>
+</svg>
