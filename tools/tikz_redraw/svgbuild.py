@@ -2380,6 +2380,23 @@ def header(ch, base, work_root=WORK):
     if ev:
         head.append("<!-- 其中 %d 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, "
                     "且拼写属于文档词汇或与字形逐一吻合。-->" % len(ev))
+    # the acceptance record: strict, or the relaxed tier (shape and every reading verified; hairlines of another weight)
+    try:
+        import types
+        labels = json.load(open(os.path.join(d, base + "_labels.json")))
+        for L in labels:
+            L.setdefault("tight", [0, 0, 1, 1])
+        cen = None
+        if os.path.exists(os.path.join(d, base + "_cen.json")):
+            cen = np.array(json.load(open(os.path.join(d, base + "_cen.json"))), np.float32)
+        strict = T.verdict(types.SimpleNamespace(labels=labels, cen=cen), rep)
+        if strict:
+            head.append("<!-- 验收: 严格判据通过 (图形墨迹 IoU >= %.2f, 颜色、填充、每处文字的读法与位置均核对)。-->" % T.INK_IOU)
+        elif T.verdict(types.SimpleNamespace(labels=labels, cen=cen), rep, relax=True):
+            head.append("<!-- 验收: 放宽层 — 图形墨迹 IoU >= %.3f, 每处文字的读法均已核对; 与原图的差别只在细线的深浅/字重: %s。-->" % (
+                T.RELAX_INK_IOU, "; ".join(rep.get("relaxed") or [])))
+    except Exception as e:                                   # the record is incomplete: say so rather than stay silent
+        head.append("<!-- 验收: 记录不完整 (%s)。-->" % e)
     return head
 
 
@@ -2462,9 +2479,14 @@ def install(repo, ch, base, work_root=WORK):
 
 def _quiet(path, fig, rep, ok, t0):
     li = [r["iou"] for r in rep["labels"]]
+    note = "" if ok else " (%d check)" % len(rep["bad"])
+    result = "OK" if ok else "REVIEW"
+    if not ok and T.verdict(fig, rep, relax=True):         # the relaxed tier: shape and readings verified, hairlines differ in weight
+        result = "RELAXED"
+        note += "  [relaxed: %s]" % "; ".join(rep.get("relaxed") or [])
     print("%-22s %5dx%-5d u=%.4f inkIoU=%.3f labels=%d minIoU=%.2f%s RESULT=%s  %.0fs" % (
         os.path.basename(path), fig.W, fig.H, fig.unit, rep["ink"]["iou"], len(li), min(li) if li else 1.0,
-        "" if ok else " (%d check)" % len(rep["bad"]), "OK" if ok else "REVIEW", time.time() - t0), flush=True)
+        note, result, time.time() - t0), flush=True)
 
 
 if __name__ == "__main__":

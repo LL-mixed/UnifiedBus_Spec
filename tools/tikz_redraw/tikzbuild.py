@@ -1685,13 +1685,35 @@ FILL_MIN_THICK = 3.5     # fills: ink at least this thick (px) is compared pixel
 FILL_IOU = 0.85
 
 
-def verdict(fig, rep):
+RELAX_INK_IOU = 0.975      # relaxed tier: the shape is still the original's, a few hairlines differ in weight
+RELAX_COLOUR_FRAC = 0.25  #              ... and thin strokes may differ in lightness, but no solid area is of the wrong colour
+
+
+def verdict(fig, rep, relax=False):
     """True when shape, colours, fills and labels all match the original within tolerance; the failing
-    parts are listed in rep['bad']."""
+    parts are listed in rep['bad'].
+
+    relax=True is the relaxed tier for bitmaps drawn with hairlines (a low-resolution original whose text and
+    lines are one pixel wide): the shape must still match (ink IoU >= RELAX_INK_IOU) and every label must
+    still have its reading verified, but thin strokes may come out lighter or heavier than the original's.
+    A solid area of the wrong colour (an error region that fills its box) is still refused.  What needed
+    the relaxation is listed in rep['relaxed']."""
     bad = []
-    if rep["ink"]["iou"] < INK_IOU:
+    relaxed = []
+    if rep["ink"]["iou"] < (RELAX_INK_IOU if relax else INK_IOU):
         bad.append("shape")
-    if rep["colour"]["frac"] > COLOUR_FRAC or rep["colour"]["blob"] > COLOUR_BLOB:
+    elif relax and rep["ink"]["iou"] < INK_IOU:
+        relaxed.append("shape: ink IoU %.4f (< %.2f, >= %.3f)" % (rep["ink"]["iou"], INK_IOU, RELAX_INK_IOU))
+    col = rep["colour"]
+    at = col.get("at") or [0, 0, 1, 1]
+    solid = col["blob"] / float(max(1.0, at[2] * at[3])) if col["blob"] else 0.0     # how much of its box the largest error region fills
+    if relax:
+        if col["frac"] > RELAX_COLOUR_FRAC or (col["blob"] > COLOUR_BLOB and solid > 0.5):
+            bad.append("colour")
+        elif col["frac"] > COLOUR_FRAC or col["blob"] > COLOUR_BLOB:
+            relaxed.append("thin strokes of another lightness: %.1f%% of the ink (<= %.0f%%), largest strip %d px" % (
+                100.0 * col["frac"], 100.0 * RELAX_COLOUR_FRAC, col["blob"]))
+    elif col["frac"] > COLOUR_FRAC or col["blob"] > COLOUR_BLOB:
         bad.append("colour")
     # the thick parts of every visible colour layer are compared; a palette colour at or above INK_MAX is the
     # halo of the JPEG original and is not redrawn
@@ -1716,6 +1738,7 @@ def verdict(fig, rep):
                       if not _ident_like(t) and not (i < len(fig.labels) and fig.labels[i].get("outline"))]
     rep["outlined"] = [i for i, L in enumerate(fig.labels) if L.get("outline")]
     rep["bad"] = bad
+    rep["relaxed"] = relaxed
     return not bad
 
 
