@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 appF/p556_f3：矢量片段 figures/appF/p556_f3.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 40.9 bp), 坐标单位 bp, viewBox 0 0 495 40.9, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.994 (容差 1 像素: 1.000); 文字 3 段, 各段墨迹中心最大偏移 0.02 bp; 图形路径 8 条; 裁剪掉的正文行区域 0 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="40.9pt" viewBox="0 0 495 40.9">
+<path d="M247.8 -0L493.95 -0L493.95 20.3L247.8 20.3Z" fill="#D8D8D8" fill-rule="evenodd"/>
+<path d="M1.45 20.6L493.95 20.6L493.95 40.9L1.45 40.9Z" fill="#D8D8D8" fill-rule="evenodd"/>
+<path d="M1.06 -0.11L494.29 -0.11" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M1.06 20.44L494.29 20.44" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M1.06 41.04L494.29 41.04" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M1.3 -144.35L1.3 41.28" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M247.65 -0.35L247.65 20.2" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M494.05 -143.87L494.05 41.28" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 6.96 15.12 22.68 25.56 36.12 39 44.76 50.64 53.52 59.4" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(93.28 13.93)">SGUID[15:0]</text>
+<text x="0 6.96 12.72 17.88 20.28 26.16 32.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(351.88 13.93)">Payload</text>
+<text x="0 6.96 12.84 17.88 20.28 26.16 32.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(228.64 34.45)">Payload</text>
+</svg>
