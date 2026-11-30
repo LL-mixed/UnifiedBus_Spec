@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 appD/p442_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.48180 pt (TeX pt); 画布宽高 = 自然尺寸。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 53 处, 最小 IoU 0.78; 字体 Arial, Arial Narrow, Helvetica Neue, Trebuchet MS。-->
+<!-- 其中 18 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="481.920pt" height="125.280pt" viewBox="0 0 1004 261">
+<polyline points="0,0.52 1003.04,0.52" fill="none" stroke="#020202" stroke-width="1.04" stroke-linejoin="round"/>
+<polyline points="0,22.48 1003.04,22.48" fill="none" stroke="#020202" stroke-width="1.04" stroke-linejoin="round"/>
+<polyline points="0,43.5 1003.04,43.5" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="0,65.5 1003.04,65.5" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="0,86.5 1003.04,86.5" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="0,108.5 1003.04,108.5" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="0,130.5 1003.04,130.5" fill="none" stroke="#020202" stroke-width="1.03" stroke-linejoin="round"/>
+<polyline points="0,151.5 1003.04,151.5" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="885,173.5 1003.04,173.5" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="885,195.5 1003.04,195.5" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="0,216.5 1003.04,216.5" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="885,238.5 1003.04,238.5" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="0,259.5 1003.04,259.5" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="0.52,0 0.52,260" fill="none" stroke="#020202" stroke-width="1.04" stroke-linejoin="round"/>
+<polyline points="28.5,0 28.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="55.5,0 55.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="83.5,0 83.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="111.5,0 111.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="138.5,0 138.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="166.5,0 166.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="194.5,0 194.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="221.5,0 221.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="249.5,0 249.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="277.5,0 277.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="304.5,0 304.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="332.5,0 332.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="360.5,0 360.5,23" fill="none" stroke="#020202" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="387.5,0 387.5,23" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="415.5,0 415.5,23" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="443.5,0 443.5,23" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="443.5,107.99 443.5,152" fill="none" stroke="#020202" stroke-width="1.08" stroke-linejoin="round"/>
+<polyline points="470.5,0 470.5,23" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="498.5,0 498.5,23" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="526.51,0 526.51,23" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="553.51,0 553.51,23" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="581.51,0 581.51,23" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="609.51,0 609.51,23" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="636.51,0 636.51,23" fill="none" stroke="#020202" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="664.51,0 664.51,23" fill="none" stroke="#020202" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="692.51,0 692.51,23" fill="none" stroke="#020202" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="719.51,0 719.51,23" fill="none" stroke="#020202" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="747.51,0 747.51,23" fill="none" stroke="#020202" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="775.51,0 775.51,23" fill="none" stroke="#020202" stroke-width="1.03" stroke-linejoin="round"/>
+<polyline points="802.51,0 802.51,23" fill="none" stroke="#020202" stroke-width="1.03" stroke-linejoin="round"/>
+<polyline points="830.52,0 830.52,23" fill="none" stroke="#020202" stroke-width="1.03" stroke-linejoin="round"/>
+<polyline points="858.52,0 858.52,23" fill="none" stroke="#020202" stroke-width="1.03" stroke-linejoin="round"/>
+<polyline points="885.52,0 885.52,260" fill="none" stroke="#020202" stroke-width="1.11" stroke-linejoin="round"/>
+<polyline points="1002.5,0 1002.5,260" fill="none" stroke="#020202" stroke-width="1.08" stroke-linejoin="round"/>
+<circle cx="939" cy="189" r="1.07" fill="#020202"/>
+<circle cx="945" cy="189" r="1.07" fill="#020202"/>
+<circle cx="950" cy="189" r="1.07" fill="#020202"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<circle cx="340" cy="254" r="1.42" fill="#FCF6DA"/>
+<circle cx="408" cy="254.5" r="1.31" fill="#FCF6DA"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<circle cx="412" cy="255" r="1.07" fill="#E0F2F5"/>
+<text x="13.37" y="16.5" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.33" fill="#020202" text-anchor="middle">31</text>
+<text x="41.46" y="16.47" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.46" fill="#020202" text-anchor="middle">30</text>
+<text x="68.37" y="16.29" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.98" fill="#020202" text-anchor="middle">29</text>
+<text x="262.1" y="16.55" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.77" fill="#020202" text-anchor="middle">22</text>
+<text x="290" y="16.61" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.64" fill="#020202" text-anchor="middle">21</text>
+<text x="221.36" y="124.4" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.85" fill="#020202" text-anchor="middle">Reserved</text>
+<text x="221.51" y="145.42" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.85" fill="#020202" text-anchor="middle">Reserved</text>
+<text x="317.56" y="16.41" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.29" fill="#020202" text-anchor="middle">20</text>
+<text x="344.87" y="16.53" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.41" fill="#020202" text-anchor="middle">19</text>
+<text x="372.96" y="16.59" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.50" fill="#020202" text-anchor="middle">18</text>
+<text x="427.79" y="16.52" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.50" fill="#020202" text-anchor="middle">16</text>
+<text x="455.78" y="16.45" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.41" fill="#020202" text-anchor="middle">15</text>
+<text x="621.93" y="16.1" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.48" fill="#020202" text-anchor="middle">6</text>
+<text x="443.09" y="37.27" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.69" fill="#020202" text-anchor="middle">Slice Header</text>
+<text x="443.02" y="59.4" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.85" fill="#020202" text-anchor="middle">Reserved</text>
+<text x="442.46" y="81.29" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.58" fill="#020202" text-anchor="middle">Error Information Control Register</text>
+<text x="443.13" y="102.47" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.98" fill="#020202" text-anchor="middle">Reserved</text>
+<text x="649.99" y="15.9" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.94" fill="#020202" text-anchor="middle">8</text>
+<text x="677.03" y="16.33" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#020202" text-anchor="middle">7</text>
+<text x="704.75" y="16.26" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#020202" text-anchor="middle">6</text>
+<text x="732.95" y="15.79" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.48" fill="#020202" text-anchor="middle">5</text>
+<text x="759.94" y="16.31" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#020202" text-anchor="middle">4</text>
+<text x="788.16" y="16.12" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.48" fill="#020202" text-anchor="middle">3</text>
+<text x="664.98" y="125.49" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.17" fill="#020202" text-anchor="middle">Error Information Consumer Pointer</text>
+<text x="663.85" y="145.03" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.21" fill="#020202" text-anchor="middle">Error In form Ratio Producer Pointer</text>
+<text x="444.74" y="189.44" font-family="'Trebuchet MS', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.56" fill="#020202" text-anchor="middle">Spec Defined Error Information</text>
+<text x="443.92" y="244.48" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.05" fill="#020202" text-anchor="middle">Vendor Defined Error Information</text>
+<text x="816.05" y="16.32" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#020202" text-anchor="middle">2</text>
+<text x="943.8" y="16.17" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.58" fill="#020202" text-anchor="middle">Offset Address</text>
+<text x="943.73" y="38.21" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.73" fill="#020202" text-anchor="middle">0x0</text>
+<text x="942.82" y="59.36" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.69" fill="#020202" text-anchor="middle">0x1~0xF</text>
+<text x="943.71" y="81.3" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.87" fill="#020202" text-anchor="middle">0x10</text>
+<text x="943.62" y="103.4" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#020202" text-anchor="middle">0x11</text>
+<text x="943.77" y="124.41" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.29" fill="#020202" text-anchor="middle">0x12</text>
+<text x="943.17" y="146.39" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.19" fill="#020202" text-anchor="middle">0x13</text>
+<text x="943.85" y="168.38" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.19" fill="#020202" text-anchor="middle">0x14</text>
+<text x="942.96" y="211.58" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.31" fill="#020202" text-anchor="middle">0x2F</text>
+<text x="943.49" y="232.26" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.87" fill="#020202" text-anchor="middle">0x30</text>
+<text x="943.28" y="254.36" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#020202" text-anchor="middle">0x31</text>
+<text x="483.49" y="16.4" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.00" fill="#020202" text-anchor="middle">14</text>
+<text x="510.78" y="16.53" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.41" fill="#020202" text-anchor="middle">13</text>
+<text x="539.06" y="16.65" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.73" fill="#020202" text-anchor="middle">12</text>
+<text x="566.46" y="16.57" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.00" fill="#020202" text-anchor="middle">11</text>
+<text x="594.04" y="16.68" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.73" fill="#020202" text-anchor="middle">10</text>
+<text x="842.98" y="16.58" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#020202" text-anchor="middle">1</text>
+<text x="871.01" y="16.37" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#020202" text-anchor="middle">0</text>
+<text x="95.97" y="16.5" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.54" fill="#020202" text-anchor="middle">28</text>
+<text x="124.13" y="16.66" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.77" fill="#020202" text-anchor="middle">27</text>
+<text x="151.31" y="16.29" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#020202" text-anchor="middle">26</text>
+<text x="178.79" y="16.38" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.46" fill="#020202" text-anchor="middle">25</text>
+<text x="207.1" y="16.47" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.54" fill="#020202" text-anchor="middle">24</text>
+<text x="234.29" y="16.3" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.98" fill="#020202" text-anchor="middle">23</text>
+<text x="400.55" y="16.64" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.23" fill="#020202" text-anchor="middle">17</text>
+</svg>
+

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 appD/p468_f0：矢量片段 figures/appD/p468_f0.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 60.01 bp), 坐标单位 bp, viewBox 0 0 495 60.01, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.960 (容差 1 像素: 0.996); 文字 8 段, 各段墨迹中心最大偏移 0.50 bp; 图形路径 8 条; 裁剪掉的正文行区域 0 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="60.01pt" viewBox="0 0 495 60.01">
+<path d="M40.4 0.17L247.55 0.17L247.55 20.47L40.4 20.47Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M247.8 0.17L454.95 0.17L454.95 20.47L247.8 20.47Z" fill="#D9D9D9" fill-rule="evenodd"/>
+<path d="M40.01 0.01L455.29 0.01" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M40.01 20.61L455.29 20.61" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M40.01 39.16L455.29 39.16" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M40.25 -0.23L40.25 61.22" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M247.65 -0.23L247.65 61.22" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M455.05 -0.23L455.05 61.22" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0 6.36 9.24 12.24 18 27.36 34.92 40.68 50.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" font-weight="bold" transform="translate(45.64 14.02)">FiledName</text>
+<text x="0 6.96 12.84 15.72 22.08" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" font-weight="bold" transform="translate(253 14.02)">Value</text>
+<text x="0 6.96 9.24 11.64 16.92 25.68 32.64 38.4 41.88 47.16 49.56 55.32" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(45.64 33.59)">SliceVersion</text>
+<text x="0 5.76 11.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(253 33.59)">0x0</text>
+<text x="0 6.96 9.24 11.64 16.92 25.68 33.24 38.52 44.28 53.16 60.12 62.4 67.56" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(45.64 52.19)">SliceUsedSize</text>
+<text x="0 10.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(253 53.62)">基于</text>
+<text x="0 6.96 12.24 15.12 21 26.76 32.64 38.52 47.28 54.84 64.8 72.36 78.12 87" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(274 53.62)">ExtendedRSNums</text>
+<text x="0 10.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(366.28 53.62)">填写</text>
+</svg>

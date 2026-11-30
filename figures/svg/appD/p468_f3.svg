@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 appD/p468_f3：矢量片段 figures/appD/p468_f3.pdf 的页面原样改写为 SVG。画布 = 片段页 (345.74 x 95.68 bp), 坐标单位 bp, viewBox 0 0 345.74 95.68, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
+<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.984 (容差 1 像素: 1.000); 文字 9 段, 各段墨迹中心最大偏移 0.11 bp; 图形路径 7 条; 裁剪掉的正文行区域 0 块。-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="345.74pt" height="95.68pt" viewBox="0 0 345.74 95.68">
+<path d="M-132.46 1.91L349.47 1.91" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-132.46 32.56L349.47 32.56" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M310.09 63.21L349.47 63.21" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M-132.46 93.86L349.47 93.86" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M75.18 -52.23L75.18 1.67" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M89.03 -52.23L89.03 1.67" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<path d="M310.33 -113.53L310.33 93.62" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
+<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(85.84 0.58) rotate(-90)">A</text>
+<text x="0 6.96 12.24 15.12 21 26.76 32.64 38.4 47.28 54.84 64.68 71.64" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(49.64 20.86)">ExtendedRSSS</text>
+<text x="0 5.76 11.04 19.8" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(310.52 14.86)">0x2+</text>
+<text x="0 7.56 11.64 17.4 22.68" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(310.52 26.98)">N*0xC</text>
+<text x="0 6.96 12.12 15.12 20.88 26.76 32.64 38.4 47.28 54.84 64.68 71.64 78.6 81.6 88.56 93.84 96.72 102.6 108.36 114.24 120.12 128.88 136.44 146.52 154.08 161.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 66.82)">ExtendedRSSA/ExtendedRSUBA</text>
+<text x="0 5.76 11.04 19.8" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(310.52 45.58)">0x3+</text>
+<text x="0 7.56 11.64 17.4 22.68" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(310.52 57.58)">N*0xC</text>
+<text x="0 5.76 11.04 19.8" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(310.52 76.18)">0x4+</text>
+<text x="0 7.56 11.64 17.4 22.68" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(310.52 88.3)">N*0xC</text>
+</svg>
