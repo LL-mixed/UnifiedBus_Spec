@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 appB/p418_f3 的 SVG 重绘。画布 = 矢量片段 figures/appB/p418_f3.pdf 的页面 (199.00 x 34.76 bp), 坐标单位 bp, viewBox 0 0 199.00 34.76, 1 px = 1.00375 pt (TeX pt); 片段里可见的只有一张内嵌位图 (345 x 49 px, 放在 (5.00, 4.00)-(194.00, 30.76) bp), 位图部分在嵌套 <svg> 里按源像素坐标绘制。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 4 处, 最小 IoU 0.72; 字体 Menlo。-->
+<!-- 其中 2 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="199.000pt" height="34.760pt" viewBox="0 0 199.00 34.76">
+  <svg x="5.000" y="4.000" width="189.000" height="26.760" viewBox="0 0 345 49">
+    <polygon points="87.5,0.5 88.5,49.5 171.5,49.5 171.5,0.5" fill="#F9CAA9"/>
+    <line x1="35.5" y1="31" x2="35.5" y2="49" stroke="#FBCB52" stroke-width="5"/>
+    <path d="M 0.69 2.69 L 0.69 49.31 L 33.31 49.31 L 32.56 28.06 L 37.06 29.44 L 35.56 31.06 L 37.56 31.56 L 37.69 49.31 L 86.31 49.31 L 86.31 0.69 L 4.06 0.56 Z M 32.56 23.06 L 32.56 26.94 Z M 32.44 19.56 L 44.44 19.06 L 46.56 21.56 L 45.06 26.44 L 48.31 26.31 L 48.56 20.06 L 50.06 23.44 L 54.31 23.31 L 54.56 20.06 L 55.56 28.44 L 54.44 28.81 L 54.31 24.69 L 50.06 24.56 L 48.44 29.56 L 39.56 29.56 L 37.31 21.69 L 32.56 21.94 Z" fill="#FBCB52" fill-rule="evenodd"/>
+    <line x1="1" y1="0.63" x2="345" y2="0.63" stroke="#080200" stroke-width="1.26"/>
+    <line x1="1" y1="49.36" x2="345" y2="49.36" stroke="#080200" stroke-width="1.28"/>
+    <line x1="0.63" y1="1" x2="0.63" y2="49" stroke="#080200" stroke-width="1.27"/>
+    <line x1="345.5" y1="1" x2="345.5" y2="49" stroke="#080200" stroke-width="1"/>
+    <line x1="200.5" y1="29" x2="200.5" y2="49" stroke="#92CF50" stroke-width="3"/>
+    <line x1="204" y1="1" x2="204" y2="19" stroke="#92CF50" stroke-width="4"/>
+    <line x1="214" y1="21" x2="214" y2="28" stroke="#92CF50" stroke-width="2"/>
+    <path d="M 173.69 0.69 L 173.69 49.31 L 199.31 49.31 L 199.44 28.56 L 203.44 21.06 L 202.31 0.69 Z" fill="#92CF50" fill-rule="evenodd"/>
+    <path d="M 205.69 0.69 L 204.56 20.06 L 208.56 29.44 L 206.31 26.69 L 201.56 26.94 L 201.69 49.31 L 258.31 49.31 L 258.31 0.69 Z M 213.44 21.19 L 216.31 23.31 L 218.44 19.44 L 221.69 27.31 L 222.94 27.44 L 223.44 19.56 L 224.56 19.56 L 224.69 23.31 L 228.94 23.44 L 230.44 19.44 L 230.56 28.81 L 228.94 24.56 L 224.69 24.69 L 224.44 29.56 L 221.56 29.56 L 219.94 26.56 L 216.06 26.56 L 215.44 28.56 L 213.56 28.56 Z M 208.06 19.44 L 214.06 19.56 L 211.56 20.94 L 211.44 28.94 L 210.44 20.94 Z" fill="#92CF50" fill-rule="evenodd"/>
+    <line x1="14" y1="1.5" x2="80" y2="1.5" stroke="#F9CAA9" stroke-width="1"/>
+    <line x1="1.5" y1="16" x2="1.5" y2="48" stroke="#F9CAA9" stroke-width="1"/>
+    <circle cx="2.5" cy="2" r="1.2" fill="#F9CAA9"/>
+    <polyline points="5.5,1.5 10.5,1.5" fill="none" stroke="#F9CAA9" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M 86.69 1.69 L 86.56 48.06 L 87.69 49.31 L 172.31 49.31 L 172.31 0.69 L 88.06 0.56 Z M 118.44 19.56 L 123.94 25.44 L 124.56 19.44 L 135.44 19.44 L 136.06 23.44 L 140.31 23.31 L 141.44 19.44 L 141.56 29.44 L 140.44 29.44 L 139.94 24.56 L 135.69 24.69 L 134.56 28.94 L 134.44 20.94 L 131.06 20.56 L 129.56 29.56 L 129.44 20.94 L 126.06 20.56 L 125.56 29.44 L 120.06 23.56 L 118.56 29.56 Z" fill="#F9CAA9" fill-rule="evenodd"/>
+    <polyline points="1.5,6.5 1.5,8.5" fill="none" stroke="#F9CAA9" stroke-width="1" stroke-linejoin="round"/>
+    <polyline points="1.5,12.5 1.5,14.5" fill="none" stroke="#F9CAA9" stroke-width="1" stroke-linejoin="round"/>
+    <line x1="172.32" y1="1" x2="172.32" y2="49" stroke="#877F5D" stroke-width="1.35"/>
+    <line x1="258.5" y1="2" x2="258.5" y2="49" stroke="#877F5D" stroke-width="1"/>
+    <polygon points="258,1 258.22,48 260,48 259.87,1" fill="#4D552E"/>
+    <line x1="86.53" y1="1" x2="86.53" y2="49" stroke="#4D552E" stroke-width="1.88"/>
+    <line x1="173.79" y1="1" x2="173.79" y2="49" stroke="#4D552E" stroke-width="1.57"/>
+    <text x="43.43" y="29.82" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.07" fill="#4D552E" text-anchor="middle">LPH</text>
+    <text x="129.5" y="29.59" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.42" font-weight="bold" fill="#877F5D" text-anchor="middle">NTH</text>
+    <text x="214.97" y="29.6" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.51" font-weight="bold" fill="#4D552E" text-anchor="middle">ATAH</text>
+    <text x="301.97" y="29.93" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.26" fill="#4D552E" text-anchor="middle">PLD</text>
+  </svg>
+</svg>
