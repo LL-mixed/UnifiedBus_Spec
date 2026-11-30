@@ -1528,6 +1528,8 @@ def label_support(r, L):
     tag = "" if not _box_off(r, w) else " (imperfect: %s)" % _box_off(r, w)
     if L.get("manual"):                             # a reading settled against the source pixels by hand
         return True, "read from the source pixels by hand" + tag
+    if L.get("ruler"):                              # a digit of a register ruler, settled by its run of bit numbers
+        return True, "bit number of a ruler cell" + tag
     if "render" in ev and "reread" in ev and near and not neg:
         # the source and the drawing read alike where the label is: a font that is merely unlike the
         # original's, or a box of the original that takes in its neighbour's strokes

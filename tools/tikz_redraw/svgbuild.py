@@ -61,7 +61,7 @@ def _wrapper(svg, w_css, h_css, extra=""):
     txt = re.sub(r'^<\?xml[^>]*>\s*', "", open(svg, encoding="utf-8").read())
     open(html, "w", encoding="utf-8").write(
         '<!doctype html><html><head><meta charset="utf-8"><style>%shtml,body{margin:0;padding:0;background:#fff}'
-        'svg{display:block;width:%s;height:%s;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+        'body>svg{display:block;width:%s;height:%s;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
         '</style></head><body>%s</body></html>' % (extra, w_css, h_css, txt))
     return html
 
@@ -121,8 +121,15 @@ def make_pdf(svg, out_pdf=None):
         d.close()
         raise RuntimeError("printed %s is %d page(s) of %.3f x %.3f bp, expected one of at least %.3f x %.3f"
                            % (svg, n, r.width, r.height, wpt, hpt))
-    # media box = crop box = the figure: a form whose media box differs from its crop box is placed
-    # by xdvipdfmx a fraction of a point off its TeX box
+    # media box = crop box = the figure, anchored at the origin: the printed page is taller than the figure by
+    # a couple of points (Chrome quantises the page size) and the figure sits at its TOP, so the content is moved
+    # down onto the origin and the page is then cut to the figure.  A form whose media box has an origin other
+    # than (0, 0) -- or differs from its crop box -- is placed by xdvipdfmx a fraction of a point off its TeX box.
+    ph = d[0].rect.height
+    parts = [d.xref_stream(x) for x in d[0].get_contents()]
+    d.update_stream(d[0].get_contents()[0], ("q 1 0 0 1 0 %.6f cm\n" % (hpt - ph)).encode()
+                    + b"\n".join(parts) + b"\nQ")
+    d[0].set_contents(d[0].get_contents()[0])
     d[0].set_mediabox(pymupdf.Rect(0, 0, wpt, hpt))
     d.save(tmp + "2", garbage=3, deflate=True)
     d.close()
@@ -736,6 +743,18 @@ TEXT_FIX.update({
 })
 
 
+# the two bit-field strips that were embedded bitmaps inside vector fragments (figure 9-9 and the
+# one after table 9-x): their field names were read from the glyphs pixel by pixel and checked against
+# table 9-1 (MAPT_BA [47:5], MAPT_BS) and the L2TCTPtr row of table 9-x ([51:12], drawn as [31:12] and
+# [51:32]); the OCR loses the brackets and the underscores that sit on the rules
+TEXT_FIX.update({
+    "p316_f1": {"@236,100": ("MAPT_BS", (160, 87, 313, 114)),          # M A P T _ B S, glyphs x 160..312, y 87..113
+                "@1563,100": ("MAPT_BA[47:32]", (1436, 87, 1691, 114))},  # M A P T _ B A [ 4 7 : 3 2 ]
+    "p313_f0": {"@349,30": ("L2TCTPtr[31:12]", (289, 22, 411, 37)),    # L2TCTPtr [31:12], x 289..409
+                "@714,50": ("L2TCTPtr[51:32]", (640, 41, 788, 56))},   # L2TCTPtr [51:32], x 640..787
+})
+
+
 def apply_text_fix(fig, nodes):
     """settle the readings listed in TEXT_FIX; returns [(old, new)] applied"""
     done = []
@@ -743,7 +762,17 @@ def apply_text_fix(fig, nodes):
     if not rules:
         return done, nodes
     by_index = len(fig.labels) == len(nodes)
-    keep_nodes, keep_labels = [], []
+    keep_nodes, keep_labels, fixed = [], [], []
+    # "text@x,y" pins a reading to the one label nearest that point (within 60 x 40 px); "" = any reading there
+    near = {}
+    for rk in rules:
+        if "@" in rk:
+            rt, pos = rk.split("@")
+            px, py = (float(v) for v in pos.split(","))
+            cand = [(abs(n["x"] - px) + abs(n["y"] - py), k) for k, n in enumerate(nodes)
+                    if rt in ("", "*", n["text"]) and abs(n["x"] - px) <= 60 and abs(n["y"] - py) <= 40]
+            if cand:
+                near[rk] = min(cand)[1]
     for k, n in enumerate(nodes):
         L = fig.labels[k] if by_index else None
         hit = None
@@ -753,12 +782,9 @@ def apply_text_fix(fig, nodes):
                 if int(ri) == k and rt in ("*", n["text"]):
                     hit = rk
                     break
-            if "@" in rk:
-                rt, pos = rk.split("@")
-                px, py = (float(v) for v in pos.split(","))
-                if rt in ("*", n["text"]) and abs(n["x"] - px) <= 60 and abs(n["y"] - py) <= 40:
-                    hit = rk
-                    break
+            if "@" in rk and near.get(rk) == k:
+                hit = rk
+                break
         t = rules[hit] if hit else rules.get(n["text"])
         if t is None and (hit or n["text"] in rules):         # a reading that belongs to a neighbouring label: dropped
             done.append((n["text"], None))
@@ -777,6 +803,8 @@ def apply_text_fix(fig, nodes):
                 L["manual"] = True                     # judged as read from the source pixels by hand
                 L["nglyph"] = max(1, len(t))
             b = L["tight"] if L is not None else None
+            if box is not None:
+                fixed.append((n, box))
             if not same and b is not None and L is not None:
                 bx0, by0 = max(0, int(b[0]) - 2), max(0, int(b[1]) - 2)       # 2 px of air around the box
                 bx1, by1 = min(fig.W, int(math.ceil(b[2])) + 2), min(fig.H, int(math.ceil(b[3])) + 2)
@@ -805,6 +833,13 @@ def apply_text_fix(fig, nodes):
         keep_nodes.append(n)
         if L is not None:
             keep_labels.append(L)
+    if fixed:                                             # another reading inside the box of a settled one
+        def _inside(n):                                   # is a fragment of the same field: dropped with its label
+            return any(n is not m and b[0] <= n["x"] <= b[2] and b[1] <= n["y"] <= b[3] for m, b in fixed)
+        pairs = [(n, L) for n, L in zip(keep_nodes, keep_labels) if not _inside(n)]
+        done += [(n["text"], None) for n in keep_nodes if _inside(n)]
+        keep_nodes = [n for n, L in pairs]
+        keep_labels = [L for n, L in pairs]
     if by_index and len(keep_labels) != len(fig.labels):
         fig.labels[:] = keep_labels
     for k, n in enumerate(keep_nodes):                    # judge maps nodes to labels by this number
@@ -1327,43 +1362,328 @@ def _wild(rep):
     return bool(lab) and sum(1 for r in lab if r["iou"] < 0.3) >= 0.4 * len(lab)
 
 
+STRIP_ASPECT = 6            # width / height from which a ruled bitmap is a bit-field strip
+
+
+def _words(cc, st, ids):
+    """the ink components of a strip grouped into words: components whose vertical ranges overlap are on
+    one line; on a line, a gap wider than half a glyph starts a new word.  [(x0, y0, x1, y1, [ids])]"""
+    out = []
+    line = None
+    for i in sorted(ids, key=lambda i: (st[i][1], st[i][0])):
+        x, y, w, h, a = (int(v) for v in st[i])
+        if line is not None and y < line["y1"] and y + h > line["y0"]:
+            line["ids"].append(i)
+            line["y0"], line["y1"] = min(line["y0"], y), max(line["y1"], y + h)
+        else:
+            line = dict(y0=y, y1=y + h, ids=[i])
+            out.append(line)
+    words = []
+    for line in out:
+        hs = [int(st[i][3]) for i in line["ids"]]
+        gap = max(5, 0.5 * float(np.median(hs)))
+        cur = None
+        for i in sorted(line["ids"], key=lambda i: st[i][0]):
+            x, y, w, h = (int(v) for v in st[i][:4])
+            if cur is not None and x - cur[2] <= gap:
+                cur[2], cur[3], cur[4] = max(cur[2], x + w), max(cur[3], y + h), cur[4] + [i]
+            else:
+                cur = [x, y, x + w, y + h, [i]]
+                words.append(cur)
+    return words
+
+
+def _ocr_word(clean, work, tag, box, pad=4):
+    """the OCR's reading of one word of ink (a box in the bitmap): grey and thresholded, upscaled until the
+    type is about 40 px high; the reading the OCR is most sure of, minus unknown words"""
+    x0, y0, x1, y1 = box
+    crop = clean[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad]
+    scale = max(3, min(8, int(round(40.0 / max(1, y1 - y0)))))
+    crop = cv2.resize(crop, None, fx=scale, fy=scale, interpolation=cv2.INTER_LANCZOS4)
+    cands = []
+    for vtag, vcrop in _variants(crop):
+        r = _read(np.ascontiguousarray(vcrop), work, "%s_%s_%d" % (tag, vtag, scale))
+        if len(r) == 1:
+            cands.append((r[0][1] - 0.1 * _known(r[0][0]), r[0][0]))
+    return _halfwidth(max(cands)[1].strip()) if cands else None
+
+
+def _char_adv(ch, faces):
+    """the advance width of one character in em (the font's, or half an em when the font lacks it)"""
+    for gs, cmap, upem, _ in faces:
+        if ord(ch) in cmap:
+            return gs[cmap[ord(ch)]].width / float(upem)
+    return 0.5
+
+
+def _put_underscores(text, fracs, faces):
+    """the OCR drops the underscores of a field name: put them back where the bars of ink sit (fracs =
+    their positions across the word, 0..1), by the advances of the characters read"""
+    out = text
+    for f in sorted(fracs):
+        if "_" in out:
+            break
+        adv = [_char_adv(c, faces) for c in out]
+        tot = sum(adv) or 1.0
+        acc, i = 0.0, len(out)
+        for k, a in enumerate(adv):
+            if (acc + a / 2) / tot > f:
+                i = k
+                break
+            acc += a
+        out = out[:i] + "_" + (out[i + 1:] if i < len(out) and out[i] == " " else out[i:])
+    return out
+
+
+def strip_nodes(fig, work):
+    """the texts and tick marks of a bit-field strip (a ruled register figure a line or three high), read
+    deterministically from its rule-free bitmap.  Thin tall components are tick marks and become filled
+    rectangles; the other ink is grouped into words, each read by the OCR alone and set at the size
+    matching its ink with the glyph outlines of the font, centred on its ink; a bar of ink at the foot of
+    a word is its underscore.  The ruler cells (between the ticks) number their bits in a regular run, so
+    a digit the OCR misreads or drops is settled by the run.  Returns (nodes, labels, text mask, prims)."""
+    clean = fig.clean
+    H, W = fig.H, fig.W
+    # a strip of low resolution (type a dozen pixels high) has thin grey strokes: read them by luminance
+    dark = ((clean.mean(axis=2) < 150) if H < 80 else (clean.max(axis=2) < 128))
+    n, cc, st, _ = cv2.connectedComponentsWithStats(dark.astype(np.uint8), connectivity=8)
+    full = sorted([(y0, y1) for horiz, x0, y0, x1, y1 in fig.rules if horiz and x1 - x0 > 0.9 * W])
+    ry0, ry1 = (full[0][1], full[1][0]) if len(full) >= 2 else (-1, -1)   # the ruler row
+    ticks, ids, bars = [], [], []
+    for i in range(1, n):
+        x, y, w, h, a = (int(v) for v in st[i])
+        if a < 3:                                               # the dots of a colon are 2 x 2 at low resolution
+            continue
+        if w <= 6 and h >= 12 and a >= 0.8 * w * h and ry0 - 3 <= y <= ry1 + 3:
+            ticks.append((i, x, y, w, h))                    # a thin filled bar rising from the ruler row: a tick
+        elif w <= 6 and h >= 12 and a >= 0.8 * w * h:        # a thin bar elsewhere in the strip: a bracket
+            ids.append(i)
+        elif h <= 4 and 8 <= w <= 60 and a >= 0.7 * w * h:  # an underscore
+            bars.append(i)
+        elif h >= 2 and w >= 2:                              # type, or the dots of a colon
+            ids.append(i)
+    # underscores the rule stripping wiped out: bars of ink in the original just above a horizontal rule,
+    # in a gap between glyphs (the clean image keeps only the ones that clear the rule)
+    gy = fig.img.max(axis=2) if fig.img.ndim == 3 else fig.img
+    extra = []
+    for horiz, rx0, ry, rx1, ry1_ in fig.rules:
+        if not horiz or rx1 - rx0 < 0.5 * W:
+            continue
+        for y in range(max(0, ry - 6), ry):
+            row = gy[y] < 140
+            x = 0
+            while x < W:
+                if not row[x]:
+                    x += 1
+                    continue
+                s = x
+                while x < W and row[x]:
+                    x += 1
+                if not 8 <= x - s <= 70:
+                    continue
+                if any(i not in bars and st[i][1] + st[i][3] > y - 1 and st[i][0] < x - 1 and st[i][0] + st[i][2] > s + 1 for i in ids):
+                    continue                                   # the foot of a glyph (L, E, Z ...), not a bar
+                if any(abs(st[i][0] - s) <= 2 and abs(st[i][0] + st[i][2] - x) <= 2 for i in bars) or \
+                        any(abs(e[0] - s) <= 2 and abs(e[0] + e[2] - x) <= 2 for e in extra):
+                    continue                                   # the same bar on the row above
+                extra.append((s, y, x - s, 1, x - s))
+    if extra:
+        bars += list(range(n, n + len(extra)))
+        st = np.vstack([st, np.array(extra, dtype=st.dtype)])
+        n += len(extra)
+    tmask = np.zeros((H, W), bool)
+    prims = []
+    for i, x, y, w, h in ticks:
+        colr = clean[y:y + h, x:x + w][cc[y:y + h, x:x + w] == i].mean(axis=0)
+        prims.append(dict(kind="rect", rect=(float(x), float(y), float(x + w), float(y + h)), r=0.0, col=fig.nearest_col(colr)))
+        tmask[max(0, y - 1):y + h + 1, max(0, x - 1):x + w + 1] = True
+    nodes, labels = [], []
+    fig.reg_fixes = []
+
+    def add_word(members, text, ruler=False):
+        comp = np.isin(cc, members) & dark
+        glyph = comp & np.isin(cc, [i for i in members if i not in bars])
+        ys, xs = np.nonzero(glyph)
+        if not len(xs):
+            return None
+        x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+        colr = clean[comp].astype(np.float32).mean(axis=0)
+        node = dict(text=text, col=fig.col_name(colr), x=(x0 + x1) / 2.0, y=(y0 + y1) / 2.0, size=0.0, bold=False,
+                    family=list(REGISTER_FAMILY), rotate=0, i=len(nodes))
+        A, D = ink_extents(text, _node_faces(node))
+        node["size"] = (y1 - y0) / max(0.3, A + D) * fig.unit
+        nodes.append(node)
+        tight = [x0, y0, x1, y1]
+        L = dict(text=text, conf=0.0, bg=-1, bgc=np.full(3, 255.0, np.float32), col=colr,
+                 ink=int(glyph.sum()), tight=tight, nglyph=max(1, len(text)), obox=tuple(tight), rot=0, rr_rot=[])
+        if ruler:
+            L["ruler"] = True
+        labels.append(L)
+        tmask[:] |= cv2.dilate(comp.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+        return len(nodes) - 1
+
+    words = _words(cc, st, ids + bars)
+    hidden = []                                               # synthetic bars: [x0, y, w, h, area]
+    for a_, b_ in zip(words, words[1:]):
+        if a_[1] < b_[3] and b_[1] < a_[3]:                  # the same line
+            gap = b_[0] - a_[2]
+            hs = [int(st[i][3]) for i in a_[4] + b_[4] if i not in bars]
+            lim = max(5, 0.5 * float(np.median(hs))) if hs else 5
+            yb = max(a_[3], b_[3])
+            # not in the ruler row (its digits stand apart by design), and a rule lies right under the line
+            if ry1 + 3 < yb and lim < gap <= 2.0 * lim and any(horiz and rx1 - rx0 > 0.9 * W and 0 <= ry - yb <= 6
+                                                             for horiz, rx0, ry, rx1, _ in fig.rules):
+                hidden.append([a_[2], yb - 2, gap, 1, gap])
+    if hidden:
+        st = np.vstack([st, np.array(hidden, dtype=st.dtype)])
+        bars += list(range(n, n + len(hidden)))
+        n += len(hidden)
+    words = _words(cc, st, ids + bars)
+    for k, (x0, y0, x1, y1, members) in enumerate(words):
+        glyph = [i for i in members if i not in bars]
+        if not glyph or sum(int(st[i][4]) for i in members) < 20:
+            continue
+        text = _ocr_word(clean, work, "%s_%d" % (fig.name, k), (x0, y0, x1, y1))
+        if not text or len(text) > 60:
+            continue                                           # not type: a shape for the decomposition
+        if _known(text):
+            vs = T._vocab_variants(text)
+            if len(vs) == 1 and not _known(vs[0]):
+                fig.reg_fixes.append((text, vs[0]))
+                text = vs[0]
+        if bars and any(i in bars for i in members) and "_" not in text:
+            faces = _node_faces(dict(family=list(REGISTER_FAMILY), bold=False))
+            fr = [(st[i][0] + st[i][2] / 2.0 - x0) / float(x1 - x0) for i in members if i in bars]
+            new = _put_underscores(text, fr, faces)
+            if new != text:
+                fig.reg_fixes.append((text, new))
+                text = new
+        add_word(members, text)
+
+    # the ruler: the cells between the ticks (and the short vertical rules) number their bits in a run
+    # the ruler row lies between the first two full-width rules; its cell walls are the vertical rules
+    # and tick marks that start at or above the top of that row (the border lines and the ticks, not the
+    # upright strokes of the type below it)
+    full = sorted([(y0, y1) for horiz, x0, y0, x1, y1 in fig.rules if horiz and x1 - x0 > 0.9 * W])
+    xs, ry0, ry1 = [], None, None
+    if len(full) >= 2:
+        ry0, ry1 = full[0][1], full[1][0]
+        xs = sorted(set([round(x + w / 2.0, 1) for _, x, y, w, h in ticks if y <= ry0 + 3]
+                        + [round((x0 + x1) / 2.0, 1) for horiz, x0, y0, x1, y1 in fig.rules if not horiz and y0 <= ry0 + 3]))
+    ded = []
+    for x in xs:
+        if not ded or x - ded[-1] > 3:
+            ded.append(x)
+    xs = ded
+    cells = []
+    if len(xs) >= 9:
+        med = float(np.median(np.diff(xs)))
+        cells = [(xs[j], xs[j + 1]) for j in range(len(xs) - 1) if 0.75 * med <= xs[j + 1] - xs[j] <= 1.25 * med]
+    if len(cells) >= 8:
+        info = []
+        for xa, xb in cells:
+            members = [i for i in ids if i not in bars and xa <= st[i][0] + st[i][2] / 2.0 < xb
+                       and st[i][1] >= ry0 - 2 and st[i][1] + st[i][3] <= ry1 + 2]
+            in_cell = [k for k, nd in enumerate(nodes) if nd["rotate"] == 0 and xa <= nd["x"] < xb and ry0 - 4 <= nd["y"] <= ry1 + 4]
+            info.append((xa, xb, members, in_cell))
+        for direction in (-1, 1):                 # bits numbered down to the right (31 .. 0), or up
+            votes, nd = {}, 0
+            for j, (xa, xb, members, in_cell) in enumerate(info):
+                if len(in_cell) == 1 and nodes[in_cell[0]]["text"].isdigit():
+                    nd += 1
+                    key = int(nodes[in_cell[0]]["text"]) - direction * j
+                    votes[key] = votes.get(key, 0) + 1
+            if votes and max(votes.values()) >= max(3, 0.6 * nd):   # the digits the OCR read mostly agree
+                a0 = max(votes, key=votes.get)
+                break
+        else:
+            direction, a0 = 0, 0
+        if direction:
+            fig.ruler = (a0, a0 + direction * (len(info) - 1))
+            for j, (xa, xb, members, in_cell) in enumerate(info):
+                if not 0 <= a0 + direction * j <= 511:
+                    continue
+                want = str(a0 + direction * j)
+                if in_cell:
+                    k = in_cell[0]
+                    if nodes[k]["text"] != want:              # the run of bits settles a misread digit
+                        fig.reg_fixes.append((nodes[k]["text"], want))
+                        nodes[k]["text"] = labels[k]["text"] = want
+                        labels[k]["nglyph"] = len(want)
+                    labels[k]["ruler"] = True
+                elif members and sum(int(st[i][4]) for i in members) >= 20:
+                    add_word(members, want, ruler=True)       # a cell the OCR read nothing into
+    return nodes, labels, tmask, prims
+
+
+def _ruled_reading(path, unit, work2, work_root, reader, verbose):
+    """a ruled bitmap read the deterministic way: the rules taken out and put back as exact line
+    primitives (on top), the text read by `reader` (register_nodes or strip_nodes).  Returns the candidate
+    (fig, nodes, rep, verdict); its files are in work2."""
+    os.makedirs(work2, exist_ok=True)
+    fig2 = F.Fig(path, unit_pt=unit)
+    strip_rules(fig2, work_root)
+    extra = []
+    if reader is register_nodes:
+        nodes2, labels, tmask = reader(fig2, work2)
+    else:
+        nodes2, labels, tmask, extra = reader(fig2, work2)
+    fig2.labels = labels
+    orig = fig2.img
+    fig2.img, fig2.lab, fig2.T, fig2.prims = fig2.clean, F.assign(fig2.clean, fig2.cen), tmask, []
+    fig2.decompose()
+    fig2.img, fig2.lab = orig, F.assign(orig, fig2.cen)
+    fig2.prims = extra + fig2.prims + rule_prims(fig2, fig2.rules)   # the rules go on top: they overlie the fills in the source
+    fig2.stats["rules"] = len(fig2.rules)
+    fig2.text_changes = []
+    nodes2, rep2 = build_svg(fig2, work2, nodes=nodes2, verbose=verbose)
+    return (fig2, nodes2, rep2, T.verdict(fig2, rep2))
+
+
+def _adopt(cand, best, work, work2):
+    """keep the ruled reading when it passes, or when neither passes and its shapes line up better"""
+    if cand[3] or not best[3] and cand[2]["ink"]["iou"] > best[2]["ink"]["iou"] + 0.005:
+        for f in os.listdir(work2):                   # the ruled reading is the figure: its files are the record
+            os.replace(os.path.join(work2, f), os.path.join(work, f))
+        return cand
+    return best
+
+
 def process(path, unit=None, verbose=True, work_root=WORK, rules=True):
-    """one bitmap end to end: decompose -> calibrate -> SVG -> render -> compare.  The probe calibration
-    comes first; when it loses its footing on a ruled register figure (the shapes do not line up, or
-    the labels are set wild), the figure is read the register way and the better result is kept."""
+    """one bitmap end to end: decompose -> calibrate -> SVG -> render -> compare.  A bit-field strip is
+    read the deterministic strip way first.  Otherwise the probe calibration comes first; when it loses
+    its footing on a ruled register figure (the shapes do not line up, or the labels are set wild), the
+    figure is read the register way and the better result is kept."""
     name = os.path.splitext(os.path.basename(path))[0]
     fig = F.Fig(path, unit_pt=unit if unit is not None else T.unit_for(path))
     work = os.path.join(work_root, name)
     os.makedirs(work, exist_ok=True)
     nrules = len(long_rules(fig.img)[0]) if rules else 0        # counted only: the generic reading keeps its rules
+    if os.environ.get("SVGBUILD_NO_REGISTER"):        # debugging: the generic reading alone
+        plain_decompose(fig, work_root)
+        nodes, rep = build_svg(fig, work, verbose=verbose)
+        return (fig, nodes, rep, T.verdict(fig, rep))
+    if fig.W > STRIP_ASPECT * fig.H and nrules >= 3:
+        work2 = work + "_strip"
+        cand = _ruled_reading(path, fig.unit, work2, work_root, strip_nodes, verbose)
+        if cand[3]:
+            for f in os.listdir(work2):
+                os.replace(os.path.join(work2, f), os.path.join(work, f))
+            shutil.rmtree(work2, ignore_errors=True)
+            return cand
     plain_decompose(fig, work_root)
     nodes, rep = build_svg(fig, work, verbose=verbose)
     best = (fig, nodes, rep, T.verdict(fig, rep))
-    if os.environ.get("SVGBUILD_NO_REGISTER"):        # debugging: the generic reading alone
-        return best
-    if nrules >= 4 and not best[3] and (rep["ink"]["iou"] < T.INK_IOU or _wild(rep)):
+    if fig.W > STRIP_ASPECT * fig.H and nrules >= 3:
+        best = _adopt(cand, best, work, work2)
+        shutil.rmtree(work2, ignore_errors=True)
+    if nrules >= 4 and not best[3] and (best[2]["ink"]["iou"] < T.INK_IOU or _wild(best[2])):
         if verbose:
             print("  register reading (the calibration lost its footing: ink %.3f, %d of %d labels without glyphs)"
-                  % (rep["ink"]["iou"], sum(1 for r in rep["labels"] if r["iou"] < 0.3), len(rep["labels"])))
+                  % (best[2]["ink"]["iou"], sum(1 for r in best[2]["labels"] if r["iou"] < 0.3), len(best[2]["labels"])))
         work2 = work + "_reg"
-        os.makedirs(work2, exist_ok=True)
-        fig2 = F.Fig(path, unit_pt=fig.unit)
-        strip_rules(fig2, work_root)
-        nodes2, labels, tmask = register_nodes(fig2, work2)
-        fig2.labels = labels
-        orig = fig2.img
-        fig2.img, fig2.lab, fig2.T, fig2.prims = fig2.clean, F.assign(fig2.clean, fig2.cen), tmask, []
-        fig2.decompose()
-        fig2.img, fig2.lab = orig, F.assign(orig, fig2.cen)
-        fig2.prims = fig2.prims + rule_prims(fig2, fig2.rules)   # the rules go on top: they overlie the fills in the source
-        fig2.stats["rules"] = len(fig2.rules)
-        fig2.text_changes = []
-        nodes2, rep2 = build_svg(fig2, work2, nodes=nodes2, verbose=verbose)
-        cand = (fig2, nodes2, rep2, T.verdict(fig2, rep2))
-        if cand[3] or not best[3] and rep2["ink"]["iou"] > rep["ink"]["iou"] + 0.005:
-            best = cand
-            for f in os.listdir(work2):                   # the register reading is the figure: its files are the record
-                os.replace(os.path.join(work2, f), os.path.join(work, f))
+        cand = _ruled_reading(path, fig.unit, work2, work_root, register_nodes, verbose)
+        best = _adopt(cand, best, work, work2)
         shutil.rmtree(work2, ignore_errors=True)
     return best
 
@@ -1396,6 +1716,100 @@ def process_tikz(tex, png, verbose=True, work_root=WORK):
     return fig, nodes, rep, T.verdict(fig, rep)
 
 
+# ------------------------------------------------------------------ fragments that are bitmaps
+def fragment_image(pdf):
+    """the bitmap a clipped fragment (figures/<ch>/<name>.pdf, a page cut out of the source) shows: its page
+    rect, the bitmap's rect in bp and the image dict.  Everything else of the clipped page lies outside the
+    fragment page or under the bitmap."""
+    d = pymupdf.open(pdf)
+    p = d[0]
+    page = p.rect
+    best = None
+    for im in p.get_images(full=True):
+        for r in p.get_image_rects(im[0]):
+            a = (r & page).get_area()
+            if best is None or a > best[0]:
+                best = (a, im[0], r)
+    if best is None or best[0] <= 0:
+        raise RuntimeError("%s shows no bitmap" % pdf)
+    info = d.extract_image(best[1])
+    d.close()
+    return page, best[2], info
+
+
+def process_fragment(pdf, verbose=True, work_root=WORK):
+    """figures/<ch>/<name>.pdf, a clipped fragment whose visible content is one embedded bitmap: the bitmap is
+    redrawn like any other figure, in its own pixels (unit = its scale in the fragment).  The bitmap is taken
+    as the fragment shows it (the JPEG may carry an SMask that turns it into black-on-white), i.e. rendered
+    at one pixel per bitmap pixel.  The fragment page and the bitmap's place in it are recorded
+    (<name>_frag.json) so that install() composes a fragment-sized SVG."""
+    name = os.path.splitext(os.path.basename(pdf))[0]
+    page, r, info = fragment_image(pdf)
+    unit = r.width / info["width"] * 72.27 / 72.0
+    d = pymupdf.open(pdf)
+    s = r.width / info["width"]                                  # bp per bitmap pixel
+    pm = d[0].get_pixmap(matrix=pymupdf.Matrix(1.0 / s, 1.0 / s), clip=r, alpha=False)
+    d.close()
+    os.makedirs("/tmp/svgpilot/frag", exist_ok=True)
+    png = "/tmp/svgpilot/frag/%s.png" % name
+    rgb = np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width, 3)
+    cv2.imwrite(png, cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+    os.makedirs(os.path.join(work_root, name), exist_ok=True)
+    json.dump({"pdf": pdf, "page": list(page), "rect": list(r), "W": info["width"], "H": info["height"]},
+              open(os.path.join(work_root, name, name + "_frag.json"), "w"), indent=1)
+    fig, nodes, rep, ok = process(png, unit=unit, verbose=verbose, work_root=work_root)
+    return fig, nodes, rep, ok
+
+
+def fragment_svg(ch, base, work_root, frag):
+    """the installed SVG of a fragment figure as text: the canvas is the clipped fragment page (coordinates in
+    bp), the redrawn bitmap sits in a nested <svg> at the bitmap's rect and keeps its own pixel coordinates."""
+    lines = [ln for ln in open(os.path.join(work_root, base, base + ".svg"), encoding="utf-8").read().split("\n")
+             if not ln.startswith("<!--")]
+    k = 72.27 / 72.0                                            # bp -> CSS pt
+    page, r = pymupdf.Rect(frag["page"]), pymupdf.Rect(frag["rect"])
+    head = header(ch, base, work_root)
+    head[0] = ("<!-- 图 %s/%s 的 SVG 重绘。画布 = 矢量片段 figures/%s/%s.pdf 的页面 (%.2f x %.2f bp), 坐标单位 bp, "
+               "viewBox 0 0 %.2f %.2f, 1 px = %.5f pt (TeX pt); 片段里可见的只有一张内嵌位图 (%d x %d px, 放在 "
+               "(%.2f, %.2f)-(%.2f, %.2f) bp), 位图部分在嵌套 <svg> 里按源像素坐标绘制。-->" % (
+                   ch, base, ch, base, page.width, page.height, page.width, page.height, k, frag["W"], frag["H"],
+                   r.x0, r.y0, r.x1, r.y1))
+    # a CSS pt is a PostScript point: the page in bp is the width in pt, so one user unit is one bp
+    return "\n".join([lines[0]] + head + [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="%.3fpt" height="%.3fpt" viewBox="0 0 %.2f %.2f">' % (
+            page.width, page.height, page.width, page.height),
+        '  <svg x="%.3f" y="%.3f" width="%.3f" height="%.3f" viewBox="0 0 %d %d">' % (
+            r.x0, r.y0, r.width, r.height, frag["W"], frag["H"]),
+    ] + ["    " + ln for ln in lines[2:-1]] + ["  </svg>", "</svg>"]) + "\n"
+
+
+def fragment_check(pdf_old, pdf_new):
+    """the printed fragment against the clipped fragment it replaces, both at 6x: the ink IoU (within a sixth of a
+    bp) at the best shift of up to a bp, and that shift (dx, dy in bp).  The shapes should coincide; the text is
+    set in substitute fonts, so the IoU need not be high, but the shift must be small."""
+    def ink(path):
+        d = pymupdf.open(path)
+        pm = d[0].get_pixmap(matrix=pymupdf.Matrix(6, 6), colorspace=pymupdf.csGRAY)
+        d.close()
+        return np.frombuffer(pm.samples, np.uint8).reshape(pm.height, pm.width) < 128
+    A, B = ink(pdf_old), ink(pdf_new)
+    h, w = min(A.shape[0], B.shape[0]), min(A.shape[1], B.shape[1])
+    A, B = A[:h, :w], B[:h, :w]
+    ker = np.ones((3, 3), np.uint8)
+    Ad = cv2.dilate(A.astype(np.uint8), ker).astype(bool)
+    Bd = cv2.dilate(B.astype(np.uint8), ker).astype(bool)
+    best = (0.0, 0, 0)
+    for dy in range(-6, 7):
+        for dx in range(-6, 7):
+            a_ = Ad[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)]
+            b_ = Bd[max(0, -dy):h - max(0, dy), max(0, -dx):w - max(0, dx)]
+            u_ = A[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)] | B[max(0, -dy):h - max(0, dy), max(0, -dx):w - max(0, dx)]
+            iou = ((a_ & B[max(0, -dy):h - max(0, dy), max(0, -dx):w - max(0, dx)]) | (b_ & A[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)])).sum() / max(1, u_.sum())
+            if iou > best[0]:
+                best = (float(iou), dx / 6.0, dy / 6.0)
+    return best
+
+
 # ------------------------------------------------------------------ install
 def header(ch, base, work_root=WORK):
     """the comment lines written above <svg> of an installed figure (read by make_compare.py, tikz_check.py)"""
@@ -1419,20 +1833,36 @@ def header(ch, base, work_root=WORK):
 
 def install(repo, ch, base, work_root=WORK):
     """verified figure -> figures/svg/<ch>/<base>.svg (with header) and figures/svgpdf/<ch>/<base>.pdf;
-    a TikZ version of the same figure is removed."""
+    a TikZ version of the same figure is removed.  A figure redrawn from a clipped fragment (a
+    <name>_frag.json in the work record) becomes a fragment-sized SVG whose bitmap part is the redraw."""
     d = os.path.join(work_root, base)
     svg = os.path.join(d, base + ".svg")
     if not os.path.exists(svg):
         print("no work file for %s/%s" % (ch, base))
         return False
-    head = header(ch, base, work_root)
     os.makedirs(os.path.join(repo, "figures", "svg", ch), exist_ok=True)
     os.makedirs(os.path.join(repo, "figures", "svgpdf", ch), exist_ok=True)
-    body = [ln for ln in open(svg, encoding="utf-8").read().split("\n") if not ln.startswith("<!--")]   # the work file's own comment goes
+    frag = None
+    if os.path.exists(os.path.join(d, base + "_frag.json")):
+        frag = json.load(open(os.path.join(d, base + "_frag.json")))
+        text = fragment_svg(ch, base, work_root, frag)
+    else:
+        head = header(ch, base, work_root)
+        body = [ln for ln in open(svg, encoding="utf-8").read().split("\n") if not ln.startswith("<!--")]   # the work file's own comment goes
+        text = body[0] + "\n" + "\n".join(head) + "\n" + "\n".join(body[1:]) + "\n"
     dst = os.path.join(repo, "figures", "svg", ch, base + ".svg")
     with open(dst, "w", encoding="utf-8") as f:
-        f.write(body[0] + "\n" + "\n".join(head) + "\n" + "\n".join(body[1:]) + "\n")
-    make_pdf(dst, os.path.join(repo, "figures", "svgpdf", ch, base + ".pdf"))
+        f.write(text)
+    out = os.path.join(repo, "figures", "svgpdf", ch, base + ".pdf")
+    make_pdf(dst, out)
+    if frag:
+        # the clipped fragment the SVG replaces is no longer included: the converter takes figures/svgpdf/... instead
+        old = os.path.join(repo, "figures", ch, base + ".pdf")
+        if os.path.exists(old):
+            iou, off = fragment_check(old, out)
+            print("fragment check: ink IoU %.3f at 6x, ink centroid offset (%.2f, %.2f) bp" % (iou, off[1], off[0]))
+            os.remove(old)
+            print("removed figures/%s/%s.pdf" % (ch, base))
     old = os.path.join(repo, "figures", "tikz", ch, base + ".tex")
     if os.path.exists(old):
         os.remove(old)
@@ -1467,6 +1897,21 @@ if __name__ == "__main__":
                    if os.path.basename(d) != "svgpdf" and fn.endswith(".svg")
                    and os.path.basename(os.path.dirname(d)) == "svg" else None)
             print(make_pdf(s, out))
+    elif args and args[0] == "--fragment":
+        # clipped fragments (figures/<ch>/<name>.pdf) that are bitmaps: redraw the bitmap, compose the fragment-sized SVG
+        for nm in args[2:]:
+            if not nm.strip():
+                continue
+            ch, base = nm.strip().split("/")
+            t0 = time.time()
+            try:
+                fig, nodes, rep, ok = process_fragment(os.path.join(args[1], "figures", ch, base + ".pdf"), verbose=not quiet)
+                if quiet:
+                    _quiet(base, fig, rep, ok, t0)
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                print("%-22s FAILED: %s" % (base, e), flush=True)
     elif args and args[0] == "--from-tikz":
         for nm in args[2:]:
             if not nm.strip():

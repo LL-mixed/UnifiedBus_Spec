@@ -89,6 +89,38 @@ def unit_of_source(repo, ch, name):
     raise SystemExit("no unit header in %s" % source_of(repo, ch, name))
 
 
+FRAG_ZOOM = 4.0          # pixels per bp when the source of a fragment figure is rasterised for the left column
+
+
+def is_fragment(repo, ch, name):
+    """the SVG is the composite canvas of a clipped fragment page (the fragment showed one embedded bitmap only)"""
+    if not is_svg(repo, ch, name):
+        return False
+    with open(source_of(repo, ch, name), encoding="utf-8") as f:
+        head = "".join(f.readline() for _ in range(3))  # <?xml …?> line first, the header comment second
+        return "嵌套 <svg>" in head
+
+
+def fragment_source(repo, ch, name, orig):
+    """the left column of a fragment figure: the replaced fragment page, taken from git and rasterised.  The
+    canvas is the page in bp, so the pixel unit is FRAG_ZOOM pixels per bp."""
+    if os.path.exists(orig) and os.path.getsize(orig) > 0:  # a failed run may leave an empty file behind
+        return True
+    old = os.path.join(CMP, "orig", "%s__%s_old.pdf" % (ch, name))
+    if not os.path.exists(old):
+        for rev in ("HEAD", "c061743"):
+            with open(old, "wb") as f:
+                r = subprocess.run(GIT + ["-C", repo, "show", "%s:figures/%s/%s.pdf" % (rev, ch, name)], stdout=f, env=C.git_env())
+            if r.returncode == 0 and os.path.getsize(old) > 0:
+                break
+        if r.returncode != 0:
+            raise SystemExit("replaced fragment of %s/%s not found in git" % (ch, name))
+    d = pymupdf.open(old)
+    d[0].get_pixmap(matrix=pymupdf.Matrix(FRAG_ZOOM, FRAG_ZOOM), colorspace=pymupdf.csRGB).save(orig)
+    d.close()
+    return True
+
+
 def main():
     repo, out = sys.argv[1], sys.argv[2]
     names = sys.argv[3:]
@@ -121,6 +153,9 @@ def main():
     for nm in names:
         ch, name = nm.split("/")
         orig = os.path.join(CMP, "orig", "%s__%s.png" % (ch, name))
+        frag = is_fragment(repo, ch, name)
+        if not os.path.exists(orig) and frag:
+            fragment_source(repo, ch, name, orig)
         if not os.path.exists(orig):
             # the bitmap a figure replaces is deleted from the working tree; look for it in the current commit first,
             # then in the commits that hold the earlier batches
@@ -131,7 +166,10 @@ def main():
                     break
             if r.returncode != 0:
                 raise SystemExit("source bitmap of %s/%s not found in git" % (ch, name))
-        fig = T.F.Fig(orig, unit_pt=unit_of_source(repo, ch, name))
+        u_src = unit_of_source(repo, ch, name)
+        if frag:                                                  # the header's px is a bp; the raster has 4 per bp
+            u_src /= FRAG_ZOOM
+        fig = T.F.Fig(orig, unit_pt=u_src)
         natw, nath = fig.W * fig.unit, fig.H * fig.unit          # pt
         u = fig.unit
         # crop region around the longest label
@@ -158,7 +196,7 @@ def main():
         parts.append(r"\vspace{2pt}")
         # a table file holds \par and \noindent: it goes in a \vbox wherever a box is wanted
         table = is_table(repo, ch, name)
-        kind = "SVG 重绘" if svg else ("LaTeX 表格" if table else "TikZ 重绘")
+        kind = ("SVG 重绘 (片段页)" if frag else "SVG 重绘") if svg else ("LaTeX 表格" if table else "TikZ 重绘")
 
         def body(mag):
             if svg:                                   # the printed SVG: an ordinary PDF page of the figure's size
@@ -167,8 +205,8 @@ def main():
             if table:                                   # the table source holds \par and \noindent: it goes in a \vbox
                 return r"\resizebox{%.2fpt}{!}{\vbox{\hsize=%.3fpt\relax%s\par}}" % (natw * mag, natw, inner)
             return r"\resizebox{%.2fpt}{!}{%s}" % (natw * mag, inner)
-        parts.append(r"\noindent\begin{minipage}[t]{%.1fpt}\centering\sub{源位图 (PNG, %d×%d px)}\includegraphics[width=%.1fpt]{%s}\end{minipage}\hfill"
-                     % (HALF, fig.W, fig.H, natw * scale, orig))
+        parts.append(r"\noindent\begin{minipage}[t]{%.1fpt}\centering\sub{%s}\includegraphics[width=%.1fpt]{%s}\end{minipage}\hfill"
+                     % (HALF, ("原矢量片段 (内嵌位图, %d×%d px)" % (fig.W, fig.H)) if frag else ("源位图 (PNG, %d×%d px)" % (fig.W, fig.H)), natw * scale, orig))
         parts.append(r"\begin{minipage}[t]{%.1fpt}\centering\sub{%s (矢量, 文字为真文本)}%s\end{minipage}\par" % (HALF, kind, body(scale)))
         parts.append(r"\vspace{10pt}")
         # zoomed crops (same region, 3x natural size).  The crops are made outside TeX: a cut-out of the bitmap and

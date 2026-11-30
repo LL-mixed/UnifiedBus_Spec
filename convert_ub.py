@@ -2069,6 +2069,19 @@ def svg_source(key, pno, n):
     rel = os.path.join("figures", "svgpdf", key, "p%03d_f%d.pdf" % (pno + 1, n))
     return rel if os.path.exists(os.path.join(OUT, rel)) else None
 
+
+def svg_fragment_source(key, pno, n):
+    """SVG redraw of a clipped fragment (figures/svgpdf/<chapter>/<name>.pdf, same name as the fragment PDF
+    would have; tools/tikz_redraw/svgbuild.py --fragment): when it exists it takes the place of the
+    fragment and no fragment PDF is written.  Returns (path, width of its page in bp) like save_region()."""
+    rel = svg_source(key, pno, n)
+    if not rel:
+        return None
+    d = pymupdf.open(os.path.join(OUT, rel))
+    w = d[0].rect.width
+    d.close()
+    return rel, w
+
 def save_heading_rule():
     """Chapter-heading ornament strip (very wide, thin image placed under
     every chapter title in the source) -> figures/heading_rule.png."""
@@ -2322,8 +2335,13 @@ def render_page(page, doc, key, pno, stats):
                             [pno + 1, e.kind, Q["text"][:24],
                              [round(v, 1) for v in rect]])
             figcounter[0] += 1
-            path, eff_w = save_region(page, key, pno, figcounter[0] - 1,
-                                      rect, stats, redact=redact_lines(rect))
+            svgf = svg_fragment_source(key, pno, figcounter[0] - 1)
+            if svgf:
+                path, eff_w = svgf
+                stats["fig_svg"] = stats.get("fig_svg", 0) + 1
+            else:
+                path, eff_w = save_region(page, key, pno, figcounter[0] - 1,
+                                          rect, stats, redact=redact_lines(rect))
             if path is None:
                 continue        # nothing left once the body lines are clipped out
             cap = cap_tex(cap_el) if want_cap else None
@@ -2338,8 +2356,13 @@ def render_page(page, doc, key, pno, stats):
             if rect.height < 25:
                 continue
             figcounter[0] += 1
-            path, eff_w = save_region(page, key, pno, figcounter[0] - 1,
-                                      rect, stats, redact=redact_lines(rect))
+            svgf = svg_fragment_source(key, pno, figcounter[0] - 1)
+            if svgf:
+                path, eff_w = svgf
+                stats["fig_svg"] = stats.get("fig_svg", 0) + 1
+            else:
+                path, eff_w = save_region(page, key, pno, figcounter[0] - 1,
+                                          rect, stats, redact=redact_lines(rect))
             if path is None:
                 continue
             cap = cap_tex(cap_el) if cap_el is not None else None

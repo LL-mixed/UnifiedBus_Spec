@@ -9,9 +9,12 @@
 - **SVG**（目前是第 9 章的全部位图）：`svgbuild.py` 把同一套分解/文字标定的结果发射为 **SVG**（真文本，
   坐标 = 源位图像素），用 headless Google Chrome 打印成 PDF（`figures/svgpdf/`，字体子集嵌入）后与源位图
   逐像素核对；已入库的 TikZ 图可以用 `--from-tikz` 原样转成 SVG（不重新标定文字）。
+  “矢量片段”里可见内容只是一张内嵌位图的（位域条），用 `--fragment` 以片段页为画布重绘：位图部分
+  以嵌套 `<svg>` 放回原位，入库时与原片段比对并删掉原片段。
 
 `convert_ub.py` 只做一件事：如果 `figures/svgpdf/<章>/pNNN_fM.pdf` 存在，该位图就用 `\includegraphics`
 嵌入它；否则如果 `figures/tikz/<章>/pNNN_fM.tex` 存在，就用这个图源（`\input`）；两种情况都不再写 PNG。
+裁剪出的矢量片段若 `figures/svgpdf/` 里有同名的 `.pdf`，同样改用嵌入它，不再写出片段。
 **本目录的脚本不参与文档构建**（SVG 的打印版随 SVG 一起入库）。
 
 两种图源都是普通文本，可直接编辑。文件头的注释记录来源、坐标约定和核对数字；表格文件头的
@@ -27,9 +30,10 @@
 | 线条图：重绘并核对 | `python tikzbuild.py [-q] <png...>` | 分解图形 + 文字标定（用系统字体的渲染探针做字形匹配，OCR 文本按字形和文档词汇修正错字/空格）+ XeLaTeX 编译 + 与源位图比较，给出 `RESULT: OK/REVIEW` |
 | 线条图：批处理 | `python pbatch.py <out> <进程数> <png...>` | 并行跑上一步（`-q` 式每图一行摘要） |
 | 线条图：入库 | `python install_tikz.py <repo> <章>/<name>...` | 只在核对通过（`OK`）时把图源写入 `figures/tikz/` |
-| SVG：重绘并核对 | `python svgbuild.py [-q] <png...>` | 通用路径（分解 + 标签整理：并入被截断的字形、把贴着文字的箭头/横线交回图形、拆开被并成一行的两行文字 + 文字标定）不通过时再试寄存器路径（先剥离规则线再确定性取字）；发射 SVG → Chrome 打印 → 与源位图比较，给出 `RESULT: OK/REVIEW` |
+| SVG：重绘并核对 | `python svgbuild.py [-q] <png...>` | 很宽的位域条先走条带读法（剥离规则线，按连通片聚成词逐词 OCR，位号标尺按等差序列补齐/纠错），不通过再走通用路径（分解 + 标签整理：并入被截断的字形、把贴着文字的箭头/横线交回图形、拆开被并成一行的两行文字 + 文字标定），再不通过时试寄存器路径；发射 SVG → Chrome 打印 → 与源位图比较，给出 `RESULT: OK/REVIEW` |
+| SVG：片段里的位图 | `python svgbuild.py [-q] --fragment <repo> <章>/<name>...` | 把 `figures/<章>/<name>.pdf` 这类“矢量片段”（可见内容只是一张内嵌位图）重绘为以片段页为画布的 SVG（位图部分嵌套其中）并核对 |
 | SVG：由 TikZ 转换 | `python svgbuild.py [-q] --from-tikz <repo> <章>/<name>...` | 把已入库的 TikZ 图原样转成 SVG（文字以 `.tex` 为准）并核对 |
-| SVG：入库 | `python svgbuild.py --install <repo> <章>/<name>...` | 把工作目录里核对通过的图写入 `figures/svg/` + `figures/svgpdf/`（删除同名 TikZ 源） |
+| SVG：入库 | `python svgbuild.py --install <repo> <章>/<name>...` | 把工作目录里核对通过的图写入 `figures/svg/` + `figures/svgpdf/`（删除同名 TikZ 源；片段类的图与原片段比对后删除原片段） |
 | SVG：重新打印 | `python svgbuild.py --pdf <svg>...` | 手工修改 SVG 后重新生成 `figures/svgpdf/` 里的打印版 |
 | 线条图：离线复核 | `python rejudge.py <repo> <清单> <out>... [--dry]` | 批处理跑完后不重跑管线，按放宽判据（见下）重新判定每张图，写出接受清单（每行 `章/name`）与拒收原因 |
 | 线条图：批量入库 | `python install_from_work.py <repo> (--list <清单> \| <out>...)` | 把批处理验证过的图源（`RESULT=OK` 的行，或复核清单里的图）从工作目录复制到 `figures/tikz/`，并写文件头 |

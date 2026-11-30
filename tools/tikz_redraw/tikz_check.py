@@ -56,8 +56,9 @@ def metrics(rel, kind):
     txt = open(rel, encoding="utf-8").read()
     m = re.search(r"1 px = ([0-9.]+) pt", txt)
     if kind == "svg":
-        v = re.search(r"viewBox=\"0 0 (\d+) (\d+)\"", txt)
-        return int(v.group(1)), int(v.group(2)), float(m.group(1))
+        # integers = source pixels; decimals = a fragment-sized canvas in bp (a clipped fragment redrawn as SVG)
+        v = re.search(r"viewBox=\"0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)\"", txt)
+        return float(v.group(1)), float(v.group(2)), float(m.group(1))
     h = re.search(r"\((\d+) x (\d+) px\); .*?1 px = ([0-9.]+) pt", txt)
     return int(h.group(1)), int(h.group(2)), float(h.group(3))
 

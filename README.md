@@ -22,7 +22,8 @@ figures/tikz/<chapter>/
   pNNN_fM.tex           由上述位图重绘的图源，可直接编辑：TikZ 线条图（矢量，文字为真文本）
                         或普通 LaTeX 表格（tabular，网格类的位域/寄存器表）
 figures/svg/<chapter>/
-  pNNN_fM.svg           由上述位图重绘的 SVG（矢量，文字为真文本；坐标 = 源位图像素，目前为第 9 章）
+  pNNN_fM.svg           由上述位图重绘的 SVG（矢量，文字为真文本；坐标 = 源位图像素，目前为第 9 章）。
+                        个别图的画布是“矢量片段”的页（单位 bp），位图部分以嵌套 <svg> 放回原位
 figures/svgpdf/<chapter>/
   pNNN_fM.pdf           上述 SVG 的打印版（headless Chrome 生成，随 SVG 一起入库；文档里嵌入的是它）
 convert_ub.py       转换脚本（PyMuPDF）：源 PDF → chapters/*.tex + figures/
@@ -35,6 +36,8 @@ CMakeLists.txt      cmake 构建（pdf 目标）
 若 `figures/svgpdf/<chapter>/` 里有与某张位图同名的 `.pdf`，转换时该图改用 `\includegraphics`
 嵌入它；否则若 `figures/tikz/<chapter>/` 里有同名的 `.tex`，改用 `\input` 这个图源
 （过宽的图包在 `\resizebox{0.95\textwidth}{!}{…}` 里）。两种情况下原位图都不再写出。
+裁剪出的“矢量片段”若可见内容只是一张内嵌位图、且 `figures/svgpdf/` 里有同名的 `.pdf`，
+同样改用嵌入它，而不再写出片段。
 修改了 `figures/svg/` 里的 SVG 后，运行 `python tools/tikz_redraw/svgbuild.py --pdf <svg>` 重新生成
 对应的 `figures/svgpdf/` 打印版（需要安装 Google Chrome；只构建文档不需要）。
 
@@ -78,7 +81,9 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
   2. 源 PDF 本身以位图存储的图（JPEG）共 216 张，其中 114 张已重绘为可编辑的矢量图：**SVG**
      （第 9 章全部 26 张：线条图、框图、位域图；矢量，文字可搜索可编辑，在 `figures/svg/`，
      文档里嵌入其打印版 `figures/svgpdf/`）、**TikZ 图**（85 张，在 `figures/tikz/`）或**普通 LaTeX
-     表格**（有完整格线的位域/寄存器表；3 张）。每张都与源位图核对后才入库：图形墨迹逐像素比对；
+     表格**（有完整格线的位域/寄存器表；3 张）。第 9 章另有 2 个“矢量片段”的可见内容只是一条
+     内嵌位图（位域条），也已重绘为 SVG（`p313_f0`、`p316_f1`：画布 = 片段页，位图部分嵌套其中）。
+     每张都与源位图核对后才入库：图形墨迹逐像素比对；
      文字按字形相似度或文字证据（把源图该处放大重读、把渲染结果重读、文档词汇、逐字形模板匹配、
      对照源像素逐字确认）确认内容，数字与依据记在文件头注释里。图内字体取最接近源图的系统字体，
      字形与原图有差异；靠文字证据入库的图，个别标签的位置/宽度与原图略有出入，需要人工过目。
