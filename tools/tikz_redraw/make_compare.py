@@ -98,7 +98,7 @@ def is_fragment(repo, ch, name):
         return False
     with open(source_of(repo, ch, name), encoding="utf-8") as f:
         head = "".join(f.readline() for _ in range(3))  # <?xml …?> line first, the header comment second
-        return "嵌套 <svg>" in head
+        return "嵌套 <svg>" in head or "画布 = 片段页" in head
 
 
 def fragment_source(repo, ch, name, orig):
@@ -108,12 +108,13 @@ def fragment_source(repo, ch, name, orig):
         return True
     old = os.path.join(CMP, "orig", "%s__%s_old.pdf" % (ch, name))
     if not os.path.exists(old):
-        for rev in ("HEAD", "c061743"):
+        r = None
+        for rev in ("HEAD", "187a197", "c061743"):   # last commits that still hold the fragments
             with open(old, "wb") as f:
                 r = subprocess.run(GIT + ["-C", repo, "show", "%s:figures/%s/%s.pdf" % (rev, ch, name)], stdout=f, env=C.git_env())
             if r.returncode == 0 and os.path.getsize(old) > 0:
                 break
-        if r.returncode != 0:
+        if r is None or r.returncode != 0:
             raise SystemExit("replaced fragment of %s/%s not found in git" % (ch, name))
     d = pymupdf.open(old)
     d[0].get_pixmap(matrix=pymupdf.Matrix(FRAG_ZOOM, FRAG_ZOOM), colorspace=pymupdf.csRGB).save(orig)
@@ -206,7 +207,7 @@ def main():
                 return r"\resizebox{%.2fpt}{!}{\vbox{\hsize=%.3fpt\relax%s\par}}" % (natw * mag, natw, inner)
             return r"\resizebox{%.2fpt}{!}{%s}" % (natw * mag, inner)
         parts.append(r"\noindent\begin{minipage}[t]{%.1fpt}\centering\sub{%s}\includegraphics[width=%.1fpt]{%s}\end{minipage}\hfill"
-                     % (HALF, ("原矢量片段 (内嵌位图, %d×%d px)" % (fig.W, fig.H)) if frag else ("源位图 (PNG, %d×%d px)" % (fig.W, fig.H)), natw * scale, orig))
+                     % (HALF, ("原片段 PDF 页面 (%d×%d px @4 px/bp)" % (fig.W, fig.H)) if frag else ("源位图 (PNG, %d×%d px)" % (fig.W, fig.H)), natw * scale, orig))
         parts.append(r"\begin{minipage}[t]{%.1fpt}\centering\sub{%s (矢量, 文字为真文本)}%s\end{minipage}\par" % (HALF, kind, body(scale)))
         parts.append(r"\vspace{10pt}")
         # zoomed crops (same region, 3x natural size).  The crops are made outside TeX: a cut-out of the bitmap and

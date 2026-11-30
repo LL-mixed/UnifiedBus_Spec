@@ -837,6 +837,12 @@ TEXT_FIX.update({
                 "@714,50": ("L2TCTPtr[51:32]", (640, 41, 788, 56))},   # L2TCTPtr [51:32], x 640..787
 })
 
+# ---- the chapter-by-chapter pass over the whole library (ch02 ... appI); every entry was read from
+# the source glyphs and checked against the words of its chapter
+TEXT_FIX.update({
+    "p020_f0": {"多Entity协办同": "多Entity协同"},      # ch02: two glyphs after Entity (x 335-360 协, 362-400 同), 协同 is the chapter's word
+})
+
 
 def apply_text_fix(fig, nodes):
     """settle the readings listed in TEXT_FIX; returns [(old, new)] applied"""
@@ -956,6 +962,7 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     rep = T.judge(fig, nodes, rep, work)
     json.dump(rep, open(os.path.join(work, fig.name + "_rep.json"), "w"), ensure_ascii=False, default=str)
     json.dump(fig.labels, open(os.path.join(work, fig.name + "_labels.json"), "w"), ensure_ascii=False, default=str)
+    json.dump([[round(float(v), 2) for v in c] for c in fig.cen], open(os.path.join(work, fig.name + "_cen.json"), "w"))
     if verbose:
         T.report(fig, nodes, rep)
         T.report_text_changes(fig, getattr(fig, "text_changes", []))
@@ -1702,6 +1709,103 @@ def strip_nodes(fig, work):
     return nodes, labels, tmask, prims
 
 
+def _palette_index(cen, mean, min_dist=16.0):
+    """index of the palette colour nearest to `mean`, appending it when nothing is within min_dist
+    (near-duplicate centres would scatter the noisy source pixels over several layers)"""
+    d = np.sqrt(((np.asarray(cen, np.float32) - np.asarray(mean, np.float32)) ** 2).sum(axis=1))
+    i = int(d.argmin()) if len(d) else -1
+    if i >= 0 and d[i] < min_dist:
+        return i
+    cen.append(np.asarray(mean, np.float32))
+    return len(cen) - 1
+
+
+def recolor_fills(fig, min_lum=150, min_dist=10.0, min_px=200):
+    """Pale fills get their own colour.  The k-means palette (palette(): clusters nearer than 40 merge)
+    folds pale tints - a pink band, a mint band - into one light grey, so the figure is drawn with bands
+    of the wrong colour.  Every light fill whose source pixels are a tint of its palette colour gets that
+    tint (appended to the palette; the source is labelled again so that the comparison sees the same
+    layers on both sides)."""
+    H, W = fig.img.shape[:2]
+    cen = [c.copy() for c in fig.cen]
+    extra = {}
+    light = fig.img.min(axis=2) >= min_lum
+    for p in fig.prims:
+        k = p.get("t") or p.get("kind")
+        if k not in ("fill", "poly", "rect", "rrect", "ellipse"):
+            continue
+        c = fig.cen[p["col"]]
+        if c.min() < min_lum:
+            continue
+        m = np.zeros((H, W), np.uint8)
+        if k == "fill":
+            cv2.fillPoly(m, [np.asarray(p["outer"], np.int32).reshape(-1, 1, 2)], 1)
+            for h in p["holes"]:
+                cv2.fillPoly(m, [np.asarray(h, np.int32).reshape(-1, 1, 2)], 0)
+        elif k == "poly":
+            cv2.fillPoly(m, [np.asarray(p["pts"], np.int32).reshape(-1, 1, 2)], 1)
+        elif k in ("rect", "rrect"):
+            x0, y0, x1, y1 = [int(round(v)) for v in p["rect"]]
+            cv2.rectangle(m, (x0, y0), (x1, y1), 1, -1)
+        else:
+            cx, cy = p["c"]
+            cv2.ellipse(m, (int(round(cx)), int(round(cy))), (int(round(p["rx"])), int(round(p["ry"]))), 0, 0, 360, 1, -1)
+        sel = (m > 0) & (fig.lab == p["col"]) & light
+        if int(sel.sum()) < min_px:
+            continue
+        mean = fig.img[sel].mean(axis=0)
+        if float(np.sqrt(((mean - c) ** 2).sum())) < min_dist:
+            continue
+        i = _palette_index(cen, mean)
+        if i >= len(fig.cen):
+            extra[i] = True
+        p["col"] = i
+    if extra:
+        fig.cen = np.stack(cen).astype(np.float32)
+        fig.lab = F.assign(fig.img, fig.cen)
+        fig.stats["recolor"] = len(extra)
+    return len(extra)
+
+
+def tint_fills(fig, min_lum=150, min_area=400):
+    """Pale bands of the source that the decomposition left out.  A tint the palette folds into light
+    grey yields thin, broken colour layers once the text is taken out, and the fills traced from those
+    layers cover only part of a band.  Every light region (darkest channel 150..235) that is thick
+    becomes one filled polygon of its mean colour, drawn underneath everything else."""
+    H, W = fig.img.shape[:2]
+    dark = fig.img.min(axis=2)
+    pal = [i for i, c in enumerate(fig.cen) if c.min() >= min_lum]
+    if not pal:
+        return 0
+    mask = (dark >= min_lum) & (dark < 236) & np.isin(fig.lab, pal)
+    n, cc, st, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), 8)
+    cen = [c.copy() for c in fig.cen]
+    adds = []
+    k5 = np.ones((5, 5), np.uint8)
+    for i in range(1, n):
+        if st[i, 4] < min_area:
+            continue
+        comp = cc == i
+        thick = F.thick_map(comp) > T.FILL_MIN_THICK
+        if int(thick.sum()) < 0.4 * int(comp.sum()):
+            continue                                   # a fringe around glyphs, not a band
+        mean = fig.img[comp & thick].mean(axis=0)
+        grown = cv2.morphologyEx((cv2.dilate(thick.astype(np.uint8), k5) & comp.astype(np.uint8)), cv2.MORPH_CLOSE, k5)
+        cnts, _ = cv2.findContours(grown, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        ci = _palette_index(cen, mean)
+        for c in cnts:
+            if cv2.contourArea(c) < min_area:
+                continue
+            pts = cv2.approxPolyDP(c, 1.0, True).reshape(-1, 2).astype(float) + 0.5
+            adds.append(dict(t="poly", pts=[tuple(p) for p in pts], col=ci))
+    if adds:
+        fig.cen = np.stack(cen).astype(np.float32)
+        fig.lab = F.assign(fig.img, fig.cen)
+        fig.prims = adds + fig.prims
+        fig.stats["tint_fills"] = len(adds)
+    return len(adds)
+
+
 def _ruled_reading(path, unit, work2, work_root, reader, verbose):
     """a ruled bitmap read the deterministic way: the rules taken out and put back as exact line
     primitives (on top), the text read by `reader` (register_nodes or strip_nodes).  Returns the candidate
@@ -1722,6 +1826,8 @@ def _ruled_reading(path, unit, work2, work_root, reader, verbose):
     fig2.prims = extra + fig2.prims + rule_prims(fig2, fig2.rules)   # the rules go on top: they overlie the fills in the source
     fig2.stats["rules"] = len(fig2.rules)
     fig2.text_changes = []
+    recolor_fills(fig2)
+    tint_fills(fig2)
     nodes2, rep2 = build_svg(fig2, work2, nodes=nodes2, verbose=verbose)
     return (fig2, nodes2, rep2, T.verdict(fig2, rep2))
 
@@ -1747,6 +1853,8 @@ def process(path, unit=None, verbose=True, work_root=WORK, rules=True):
     nrules = len(long_rules(fig.img)[0]) if rules else 0        # counted only: the generic reading keeps its rules
     if os.environ.get("SVGBUILD_NO_REGISTER"):        # debugging: the generic reading alone
         plain_decompose(fig, work_root)
+        recolor_fills(fig)
+        tint_fills(fig)
         nodes, rep = build_svg(fig, work, verbose=verbose)
         return (fig, nodes, rep, T.verdict(fig, rep))
     if fig.W > STRIP_ASPECT * fig.H and nrules >= 3:
@@ -1758,6 +1866,8 @@ def process(path, unit=None, verbose=True, work_root=WORK, rules=True):
             shutil.rmtree(work2, ignore_errors=True)
             return cand
     plain_decompose(fig, work_root)
+    recolor_fills(fig)
+    tint_fills(fig)
     nodes, rep = build_svg(fig, work, verbose=verbose)
     best = (fig, nodes, rep, T.verdict(fig, rep))
     if fig.W > STRIP_ASPECT * fig.H and nrules >= 3:

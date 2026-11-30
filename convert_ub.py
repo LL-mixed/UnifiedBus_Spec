@@ -2642,8 +2642,10 @@ def main():
         save_heading_rule()
         report["front"] = "ok"
     os.makedirs(os.path.join(OUT, "front"), exist_ok=True)
-    with open(os.path.join(OUT, "front", "colors.tex"), "w") as f:
-        f.write(color_preamble() + "\n")
+    pre = color_preamble()
+    if pre:      # a single-chapter run may meet no revision colour; keep the definitions of the full run
+        with open(os.path.join(OUT, "front", "colors.tex"), "w") as f:
+            f.write(pre + "\n")
     orphans = clean_orphans()
     report["orphans_removed"] = orphans
     for rel in orphans:
