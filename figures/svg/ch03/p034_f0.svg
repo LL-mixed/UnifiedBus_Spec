@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 ch03/p034_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.52519 pt (TeX pt); 画布宽高 = 自然尺寸。-->
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.998; 文字 18 处, 最小 IoU 0.38; 字体 Helvetica, Latin Modern Roman, Optima Regular, Tahoma。-->
+<!-- 其中 5 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="318.120pt" height="53.892pt" viewBox="0 0 608 103">
+<polyline points="6,0.5 599,0.5" fill="none" stroke="#A1A1A1" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="6,33.52 599,33.52" fill="none" stroke="#A1A1A1" stroke-width="1.05" stroke-linejoin="round"/>
+<polyline points="6,66.47 599,66.47" fill="none" stroke="#A1A1A1" stroke-width="1.05" stroke-linejoin="round"/>
+<polyline points="6.52,0 6.52,67" fill="none" stroke="#A1A1A1" stroke-width="1.03" stroke-linejoin="round"/>
+<polyline points="43.5,33 43.5,67" fill="none" stroke="#A1A1A1" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="80.5,33 80.5,67" fill="none" stroke="#A1A1A1" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="117.5,32.98 117.5,67" fill="none" stroke="#A1A1A1" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="154.5,32.98 154.5,67" fill="none" stroke="#A1A1A1" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="191.5,33 191.5,67" fill="none" stroke="#A1A1A1" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="228.5,33 228.5,67" fill="none" stroke="#A1A1A1" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="265.5,32.96 265.5,67" fill="none" stroke="#A1A1A1" stroke-width="1.01" stroke-linejoin="round"/>
+<polyline points="302.49,0 302.49,67" fill="none" stroke="#A1A1A1" stroke-width="1.05" stroke-linejoin="round"/>
+<polyline points="339.5,33 339.5,67" fill="none" stroke="#A1A1A1" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="376.5,33 376.5,67" fill="none" stroke="#A1A1A1" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="413.5,32.98 413.5,67" fill="none" stroke="#A1A1A1" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="450.5,32.98 450.5,67" fill="none" stroke="#A1A1A1" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="487.5,33 487.5,67" fill="none" stroke="#A1A1A1" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="524.5,33 524.5,67" fill="none" stroke="#A1A1A1" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="561.5,32.96 561.5,67" fill="none" stroke="#A1A1A1" stroke-width="1.03" stroke-linejoin="round"/>
+<polyline points="598.49,0 598.49,67" fill="none" stroke="#A1A1A1" stroke-width="1.02" stroke-linejoin="round"/>
+<polyline points="320.5,47.5 321.5,49.5" fill="none" stroke="#A1A1A1" stroke-width="0.87" stroke-linejoin="round"/>
+<polyline points="319.5,49.5 320.5,52.5" fill="none" stroke="#A1A1A1" stroke-width="0.86" stroke-linejoin="round"/>
+<polygon points="544,43 544,54 545,54 545.18,43" fill="#F2F4E7"/>
+
+
+
+
+
+
+
+
+<circle cx="321" cy="54" r="0.93" fill="#F2F4E7"/>
+
+<polyline points="543.36,42.99 543.36,55.04" fill="none" stroke="#171617" stroke-width="1.46" stroke-linejoin="round"/>
+<polyline points="322.51,44.47 319.49,54.53" fill="none" stroke="#171617" stroke-width="1.06" stroke-linejoin="round"/>
+<polyline points="317.47,43.5 321.53,43.5" fill="none" stroke="#171617" stroke-width="1.06" stroke-linejoin="round"/>
+<polyline points="542.63,45.44 540.37,46.56" fill="none" stroke="#171617" stroke-width="1.29" stroke-linejoin="round"/>
+<text x="153.24" y="21.43" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.55" fill="#171617" text-anchor="middle">Byte_A</text>
+<text x="24.03" y="90.01" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.72" fill="#171617" text-anchor="middle">msb</text>
+<text x="448.88" y="21.22" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.28" font-weight="bold" fill="#171617" text-anchor="middle">Byte_B</text>
+<text x="504.92" y="53.84" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.71" fill="#171617" text-anchor="middle">2</text>
+<text x="578.84" y="53.92" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#171617" text-anchor="middle">0</text>
+<text x="581.33" y="90.28" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.49" fill="#171617" text-anchor="middle">lsb</text>
+<text x="282.76" y="53.95" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#171617" text-anchor="middle">0</text>
+<text x="356.75" y="53.78" font-family="'Latin Modern Roman', 'Times New Roman', 'Songti SC', STSong, serif" font-size="17.08" fill="#171617" text-anchor="middle">6</text>
+<text x="25.23" y="51.93" font-family="'Latin Modern Roman', 'Times New Roman', 'Songti SC', STSong, serif" font-size="17.71" fill="#171617" text-anchor="middle">7</text>
+<text x="61" y="53.18" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#171617" text-anchor="middle">6</text>
+<text x="97.66" y="53.95" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#171617" text-anchor="middle">5</text>
+<text x="134.74" y="54.54" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.39" fill="#171617" text-anchor="middle">4</text>
+<text x="172.01" y="53.77" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#171617" text-anchor="middle">3</text>
+<text x="208.94" y="53.86" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.71" fill="#171617" text-anchor="middle">2</text>
+<text x="246.04" y="53.97" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#171617" text-anchor="middle">1</text>
+<text x="393.69" y="53.96" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#171617" text-anchor="middle">5</text>
+<text x="430.75" y="54.52" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.39" fill="#171617" text-anchor="middle">4</text>
+<text x="467.99" y="53.76" font-family="'Optima Regular', Optima, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#171617" text-anchor="middle">3</text>
+</svg>
+
