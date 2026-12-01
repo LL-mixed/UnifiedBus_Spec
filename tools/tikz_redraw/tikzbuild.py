@@ -784,8 +784,23 @@ def _part_known(p):
 
 def _token_known(tk):
     """a token the labels may contain: a document token, an English word, a (hex) number, a short capital
-    run, or known parts with short capitals / digits ('ByteA', 'Flit0'); '_' joins known parts."""
-    return all(not _BAD_HEX.fullmatch(p) and _part_known(p) for p in tk.split("_"))   # 'OxFF' is not a word
+    run, or known parts with short capitals / digits ('ByteA', 'Flit0'); '_' joins known parts.
+    An identifier of the document (joined with '_', or with a digit or a capital inside: 'Write_with',
+    'TAOpcode', 'Flit0_Field') is only known as the document spells it: 'Wite_with' is a misreading even
+    though 'wite' is a word of the language, and a text set from it would read wrong while looking right."""
+    parts = tk.split("_")
+    ident = len(parts) > 1 or any(ch.isdigit() for ch in tk) or re.search(r"[a-z][A-Z]", tk) is not None
+    if not ident:
+        return all(not _BAD_HEX.fullmatch(p) and _part_known(p) for p in parts)   # 'OxFF' is not a word
+    V = _vocab()[0]
+    for p in parts:
+        if _BAD_HEX.fullmatch(p):
+            return False
+        m = _INDEXED.fullmatch(p)
+        if not (p in V or p.isdigit() or _HEX.fullmatch(p) or (len(p) <= 2 and p.isupper())
+                or (m and m.group(1) in V) or (len(p) <= 3 and p.isupper() and p not in ("ODQ",))):
+            return False
+    return True
 
 
 _CJK = None
@@ -1569,14 +1584,16 @@ def label_support(r, L):
     near = abs(r["dx"]) <= max(8.0, 0.25 * w) and abs(r["dy"]) <= max(8.0, 0.35 * h)
     r["_h"] = h
     tag = "" if not _box_off(r, w) else " (imperfect: %s)" % _box_off(r, w)
-    if L.get("manual"):                             # a reading settled against the source pixels by hand
-        return True, "read from the source pixels by hand" + tag
-    if L.get("ruler"):                              # a digit of a register ruler, settled by its run of bit numbers
-        return True, "bit number of a ruler cell" + tag
-    if L.get("vocab_read"):                         # re-read at a higher magnification; every word is a word of the document
-        return True, "re-read against the document's words" + tag
-    if L.get("vocab_fit"):                          # a document spelling whose glyphs match the label's ink clearly better
-        return True, "document spelling chosen by the match of its glyphs" + tag
+    for key, why, floor in (("manual", "read from the source pixels by hand", 0.30),
+                            ("ruler", "bit number of a ruler cell", 0.30),
+                            ("vocab_read", "re-read against the document's words", RELAX_IOU),
+                            ("vocab_fit", "document spelling chosen by the match of its glyphs", RELAX_IOU)):
+        # the reading is settled, but the type must still sit on the glyphs: a line set sideways on, or a
+        # box that holds a few glyphs of a long line, is traced instead (its reading is right, its place is not)
+        if L.get(key):
+            if r["iou"] >= floor:
+                return True, why + tag
+            return False, "reading settled (%s) but the type does not sit on the glyphs (IoU %.2f)" % (why, r["iou"])
     if L.get("force_outline"):                      # listed in OUTLINE: its reading is in doubt, it is traced
         return False, "its reading is in doubt; traced as outlines"
     unk = [tk for tk in _unknown_tokens(text) if tk not in VERIFIED_TERMS] + _odd_chars(text)

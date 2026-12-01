@@ -1196,6 +1196,65 @@ def reclaim_orphans(fig, nodes, ren, min_px=3):
     return [(int(st2[k, 0]), int(st2[k, 1]), int(st2[k, 0] + st2[k, 2]), int(st2[k, 1] + st2[k, 3])) for k in range(1, n2) if st2[k, 4] >= min_px]
 
 
+def dedupe_labels(fig, overlap=0.7):
+    """one line of type found twice: the first OCR pass boxes a slanted line loosely, the slanted pass and
+    the re-reads box it again, each with a reading of its own -- the line would be set twice, or set once and
+    traced once more over it.  Of two labels whose boxes cover each other (the smaller lies mostly in the
+    larger), the larger gives way when it merely contains the smaller; otherwise the label whose box is the
+    tighter about the ink in the frame of its own angle stays.  Returns [(dropped label, its text)]."""
+    L = list(fig.labels)
+    val = (255 - fig.img.min(axis=2)).astype(np.float32)
+
+    def dens(a):
+        x0, y0, x1, y1 = a["tight"]
+        X0, Y0 = int(max(0, x0 - 4)), int(max(0, y0 - 4))
+        X1, Y1 = int(min(fig.W, x1 + 4)), int(min(fig.H, y1 + 4))
+        if X1 - X0 < 2 or Y1 - Y0 < 2:
+            return 0.0
+        sub = val[Y0:Y1, X0:X1]
+        best = 0.0
+        angs = (0.0,) if abs(a.get("rot") or 0.0) < 0.5 else (abs(a["rot"]), -abs(a["rot"]))
+        for ang in angs:                       # the tighter of the two senses of the angle (the sign convention differs)
+            fr = sub if not ang else cv2.warpAffine(sub, cv2.getRotationMatrix2D(((X1 - X0) / 2.0, (Y1 - Y0) / 2.0), ang, 1.0),
+                                                    (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR, borderValue=0.0)
+            ink = fr > 40
+            if ink.any():
+                ys, xs = np.nonzero(ink)
+                best = max(best, float(ink.sum()) / float((xs.max() - xs.min() + 1) * (ys.max() - ys.min() + 1)))
+        return best
+
+    def plausible(a):                           # can the box hold what it is said to read? (a line of n glyphs is
+        w, h = a["tight"][2] - a["tight"][0], a["tight"][3] - a["tight"][1]     # at least 0.3 n heights long)
+        n = sum(1 for ch in str(a.get("text", "")) if not ch.isspace())
+        return n <= 2 or w >= 0.3 * h * n
+    pl = [plausible(a) for a in L]
+    drop = {}
+    for i in range(len(L)):
+        for j in range(i + 1, len(L)):
+            if i in drop or j in drop:
+                continue
+            a, b = L[i]["tight"], L[j]["tight"]
+            inter = max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+            ai, aj = (a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])
+            small = min(ai, aj)
+            if inter < overlap * small:
+                continue
+            if pl[i] != pl[j]:
+                k = j if not pl[j] else i                    # a box too small for what it is said to read is a piece
+                if inter < 0.5 * (aj if not pl[j] else ai):   # of the other's line of type, not a label of its own
+                    continue
+            elif inter >= 0.9 * small and max(ai, aj) >= 1.5 * small:
+                k = i if ai > aj else j                      # the larger box merely holds the smaller: the line of type wins
+            else:
+                di, dj = dens(L[i]), dens(L[j])
+                k = i if di > dj + 1e-6 else j               # equal: the later one
+            drop[k] = L[k].get("text", "")
+    if drop:
+        fig.labels = [q for q in L if q is not None and id(q) not in {id(L[k]) for k in drop}]
+        return [(k, t) for k, t in sorted(drop.items())]
+    return []
+
+
 def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     """complete pipeline: probe -> nodes -> SVG -> Chrome render -> compare.  Like tikzbuild.build_fig with
     Chrome instead of xelatex; the labels stand where their calibrated centres are, their baselines from the
@@ -1204,6 +1263,9 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     os.makedirs(work, exist_ok=True)
     fresh = body is None and (nodes is None or bool(getattr(fig, "outlined", False)) or bool(getattr(fig, "ruled", False)))
     if nodes is None:
+        dup = [] if fig.name in SCRIPTS else dedupe_labels(fig)
+        if verbose and dup:
+            print("  lines of type found twice; the looser box of each is dropped:", dup)
         nodes = T.calibrate_text(fig, work) if (do_text and fig.labels) else []
         if fig.name in SCRIPTS:
             set_script_type(fig, nodes)
@@ -1217,8 +1279,11 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
             fig.text_changes = list(fig.text_changes) + reread
             if verbose:
                 print("  re-read against the document's words:", reread)
+    def _holds(L):                                          # the box can hold what the label is said to read
+        n = sum(1 for ch in str(L.get("text", "")) if not ch.isspace())
+        return n <= 2 or (L["tight"][2] - L["tight"][0]) >= 0.3 * (L["tight"][3] - L["tight"][1]) * n
     odd = [i for i, L in enumerate(fig.labels) if not L.get("outline") and len(L.get("text", "")) > 1
-           and (L["tight"][2] - L["tight"][0] < 8 or L["tight"][3] - L["tight"][1] < 6)]
+           and (L["tight"][2] - L["tight"][0] < 8 or L["tight"][3] - L["tight"][1] < 6 or not _holds(L))]
     for i in odd:                                      # a box of a few pixels for a line of type: its glyphs were lost
         fig.labels[i]["force_outline"] = True
     manual, nodes = apply_text_fix(fig, nodes)
@@ -1237,6 +1302,8 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     rep = T.compare(fig, ren)
     rep["outline_cov"] = outline_coverage(fig, ren)
     rep["gaps"] = near_label_gaps(fig, ren)
+    if getattr(fig, "soft", False):
+        rep["soft"] = True                           # the drawing is traced band by band, not made of strokes
     if verbose and rep["gaps"]:
         print("  ink near labels: missing/excess px", [(fig.labels[i]["text"], a, b) for i, a, b in rep["gaps"]])
     json.dump(nodes, open(os.path.join(work, fig.name + "_nodes.json"), "w"), ensure_ascii=False)
@@ -1302,6 +1369,18 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
             recolor_fills(fig)
             tint_fills(fig)
             return build_svg(fig, work, nodes=nodes, verbose=verbose)
+    if fresh and not getattr(fig, "soft", False) and not getattr(fig, "rules", None) \
+            and not os.environ.get("SVGBUILD_NO_SOFT") and rep.get("bad") \
+            and any(str(b).startswith(("shape", "fill", "outline")) for b in rep["bad"]):
+        # the strokes, heads and shapes of the generic reading do not make up the original faithfully enough,
+        # or the traced outlines of its type came out incomplete: every colour layer is then traced exactly,
+        # band by band of darkness, and the type stands as it was settled above (text, or traced outlines)
+        if verbose:
+            print("  the drawing is not made up faithfully of strokes: every colour layer is traced band by band of darkness")
+        fig.soft = True
+        fig.prims = []
+        redecompose(fig)
+        return build_svg(fig, work, nodes=nodes, verbose=verbose)
     if verbose:
         T.report(fig, nodes, rep)
         T.report_text_changes(fig, getattr(fig, "text_changes", []))
@@ -2067,6 +2146,8 @@ def recolor_fills(fig, min_lum=150, min_dist=10.0, min_px=200):
     of the wrong colour.  Every light fill whose source pixels are a tint of its palette colour gets that
     tint (appended to the palette; the source is labelled again so that the comparison sees the same
     layers on both sides)."""
+    if getattr(fig, "soft", False):                  # traced band by band from the source itself: its colours are exact
+        return 0
     H, W = fig.img.shape[:2]
     cen = [c.copy() for c in fig.cen]
     extra = {}
@@ -2113,6 +2194,8 @@ def tint_fills(fig, min_lum=150, min_area=400):
     grey yields thin, broken colour layers once the text is taken out, and the fills traced from those
     layers cover only part of a band.  Every light region (darkest channel 150..235) that is thick
     becomes one filled polygon of its mean colour, drawn underneath everything else."""
+    if getattr(fig, "soft", False):                  # traced band by band from the source itself: its colours are exact
+        return 0
     H, W = fig.img.shape[:2]
     dark = fig.img.min(axis=2)
     pal = [i for i, c in enumerate(fig.cen) if c.min() >= min_lum]
@@ -2709,6 +2792,8 @@ def header(ch, base, work_root=WORK):
     if n_script:
         head.append("<!-- 其中 %d 处文字是带下标的数学符号 (主字母斜体, 下标小号偏下), 由人工按字形与章节记号逐项排入: "
                     "读法不是 OCR 的结果, 位置是各自字形的墨迹中心。-->" % n_script)
+    if rep.get("soft"):
+        head.append("<!-- 图形未按笔画分解: 每个颜色层按暗度分成嵌套的色阶带, 逐带精确描摹(与源位图的墨迹逐像素一致, 缩放不失真)。-->")
     n_orph = sum(1 for i in outl if 0 <= i < len(ol) and ol[i].get("orphan"))
     if outl:
         head.append("<!-- 其中 %d 处文字的读法无法核实(原图文字过小或斜排): 按源位图逐笔描成矢量轮廓, 不出文字%s。-->" % (

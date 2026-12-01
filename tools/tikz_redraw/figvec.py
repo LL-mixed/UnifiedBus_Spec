@@ -190,7 +190,7 @@ def thick_map(mask):
 
 INK_MAX = 222        # a pixel whose darkest channel is at least this bright carries no ink
 SOFT = {"p027_f0"}              # line art whose strokes are soft (a re-sampled bitmap): drawn as nested bands of tone
-SOFT_LEVELS = (222, 150, 85)    # darkest-channel thresholds of the bands, rim to core
+SOFT_LEVELS = (0.87, 0.62, 0.42, 0.27)     # soft strokes: bands of distance towards white (0 = the colour, 1 = white)    # darkest-channel thresholds of the bands, rim to core
 
 def assign(img, cen):
     flat = img.reshape(-1, 3).astype(np.float32)
@@ -1582,7 +1582,13 @@ class Fig:
         merged from stroke chains, then the remaining components as shapes / polylines."""
         H, W = self.H, self.W
         prims = self.prims
-        # thin or light strokes (a hairline drawn at a slant covers a third of each pixel): their pixels are
+        soft = self.name in SOFT or getattr(self, "soft", False)
+        if soft:
+            if getattr(self, "cen0", None) is None:
+                self.cen0 = self._soft_palette()               # one colour per family of the figure
+            if len(self.cen) != len(self.cen0) or not np.array_equal(np.asarray(self.cen, np.float32), self.cen0):
+                self.cen = np.array(self.cen0, np.float32)     # tones a former pass left are not colours of the source
+                self.lab = assign(self.img, self.cen)          # (nor are labels to be sorted by them)        # thin or light strokes (a hairline drawn at a slant covers a third of each pixel): their pixels are
         # nearer to white than to any palette colour, so the assignment left them out - and nothing drew them.
         # They are ink all the same (as dark as the comparison's own definition of ink) and go with the
         # palette colour nearest to them.
@@ -1608,18 +1614,23 @@ class Fig:
                 fs = np.asarray(ndimage.mean(sol, ccu, idx))
                 drop = np.zeros(nu, bool)
                 drop[1:] = (fr > 0.5) & (nbv < 0.6 * mv) & (fs > 0.5)
-                if self.name in SOFT:                # the pale rim of a soft stroke is part of the stroke
+                if self.name in SOFT or getattr(self, "soft", False):   # the pale rim of a soft stroke is part of the stroke
                     drop[:] = False
                 inkU &= ~drop[ccu]
         if inkU.any():
             flat = self.img.reshape(-1, 3).astype(np.float32)
             dist = ((flat[:, None, :] - self.cen[None, :, :]) ** 2).sum(axis=2)
             nearU = dist.argmin(axis=1).reshape(self.H, self.W)
+        self._near = nearU
+        soft = self.name in SOFT or getattr(self, "soft", False)
         ncol0 = len(self.cen)
         for ci in range(ncol0):
             col = self.cen[ci]
             M = ((self.lab == ci) | (inkU & (nearU == ci))) & ~self.T
             if M.sum() < 6:
+                continue
+            if soft:                    # not heads, strokes and shapes: the mask itself, in bands of tone - every pixel
+                self._soft(M, prims, ci)
                 continue
             n, cc, stats, _ = cv2.connectedComponentsWithStats(M.astype(np.uint8), connectivity=8)
             small = stats[:, 4] < 3
@@ -1632,9 +1643,6 @@ class Fig:
                 hy, hx = divmod(int(np.flatnonzero(hci.ravel() == k)[0]), W)
                 if 0 < hx < W - 1 and 0 < hy < H - 1:
                     M[hy, hx] = True                      # isolated missing pixel inside a stroke
-            if self.name in SOFT:                       # not heads, strokes and shapes: the mask itself, in bands of tone
-                self._soft(M, prims)
-                continue
             cv_pre = cov(self.img, col)
             head_used = np.zeros((H, W), bool)
             for hd in find_heads(M, cv_pre):
@@ -1768,8 +1776,27 @@ class Fig:
                 if w <= 7 and h <= 7 and a >= 3:
                     sh = dict(t="dot", col=ci, c=(x + w / 2.0, y + h / 2.0), r=math.sqrt(a / math.pi) * 0.95)
                 prims.append(sh)
-        if len(self.cen) != ncol0:                     # the bands of tone added colours to the palette
-            self.lab = assign(self.img, self.cen)
+        if len(self.cen) != ncol0:                     # the bands of tone added colours to the palette (the source is
+            self.lab = assign(self.img, self.cen)  # labelled with them too, so that both sides count the same ink)
+
+    def _soft_palette(self):
+        """the colours a figure is traced in when its strokes are soft: colours that differ only in lightness
+        (the greys anti-aliasing and thin strokes leave) are one layer - the bands of darkness tell them apart -,
+        and so are near colours; the darkest of a family stands for it (paler pixels lie nearer to it than to any
+        other family, or are left unassigned and go with the nearest)"""
+        cen = np.asarray(self.cen, np.float32)
+        fams = []                                   # [[representative colour]]
+        for c in cen:
+            for f in fams:
+                r = f[0]
+                grey = float(c.max() - c.min()) < 45.0 and float(r.max() - r.min()) < 45.0
+                if grey or float(np.abs(c - r).max()) < 55.0:
+                    if c.mean() < r.mean():
+                        f[0] = c
+                    break
+            else:
+                fams.append([c])
+        return np.asarray([f[0] for f in fams], np.float32)
 
     def _tone(self, rgb):
         """the palette colour nearest to `rgb`; added to the palette when every colour is farther than 6"""
@@ -1780,33 +1807,65 @@ class Fig:
         self.cen = np.vstack([self.cen, rgb[None, :].astype(np.float32)])
         return len(self.cen) - 1
 
-    def _soft(self, M, prims):
-        """line art of soft strokes (SOFT): the layer's mask cut into nested bands by darkness - rim, body, core -
-        each traced exactly (outer rings and holes) and filled with the mean colour of the pixels of its own
-        darkness.  A stroke keeps its softness and its darkness; junctions, ends and symbols keep their shape."""
-        val = self.img.min(axis=2)
-        for j, thr in enumerate(SOFT_LEVELS):
-            Mk = M & (val < thr)                     # the whole of the ink this dark: the bands lie one over the other
+    def _bands(self, mask, ci, prims, eps=None):
+        """every component of the mask, traced exactly (outer ring and holes, pushed half a pixel out) and filled"""
+        n, cc, st, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=8)
+        if eps is None:                                     # large drawings get coarser contours: the file stays of a size
+            eps = 0.5 if self.W * self.H <= 1500000 else 0.8
+        for k in range(1, n):
+            x, y, w, h, a = st[k]
+            comp = (cc[y:y + h, x:x + w] == k).astype(np.uint8)
+            outers, holes = outline(comp, 0.5, ss=4, eps=eps)
+            for oi, ring in outers:
+                pts = [(float(px + x), float(py + y)) for px, py in ring]
+                if len(pts) >= 3:
+                    prims.append(dict(kind="fill", col=ci, outer=pts,
+                                      holes=[[(float(qx + x), float(qy + y)) for qx, qy in hole] for hole in holes[oi] if len(hole) >= 3]))
+
+    def _soft(self, M, prims, ci):
+        """line art of soft strokes.  The ink of the layer lies between the layer's own colour and white; it is cut
+        into nested bands by how far it lies towards white (SOFT_LEVELS), each band traced exactly (outer rings and
+        holes) and filled with the mean colour of the pixels of its own band, the palest first and the darker ones
+        over them; the innermost band is filled with the layer's colour itself.  A stroke keeps its softness and its
+        darkness; junctions, ends and symbols keep their shape.  The bands are cut where the source itself would
+        change its label (half-way between two band colours), so that source and render read the same palette."""
+        C = self.cen[ci].astype(np.float32)
+        w = 255.0 - C
+        img = self.img.astype(np.float32)
+        t = ((img - C) * w).sum(axis=2) / max(1.0, float((w * w).sum()))   # 0: the layer's colour; 1: white
+        val = img.min(axis=2)
+        M = M & (val < INK_MAX)
+        t0 = 0.5 * SOFT_LEVELS[-1]
+        for _ in range(3):                                  # the innermost band ends where its colour and the next band's are equally near
+            first = M & (t >= t0) & (t < SOFT_LEVELS[-1])
+            if first.sum() < 4:
+                break
+            m1 = img[first].mean(axis=0)
+            t0 = 0.5 * float(((m1 - C) * w).sum() / max(1.0, float((w * w).sum())))
+        self._bands(M & (t < t0), ci, prims)
+        rest = M & (t >= t0)
+        if not rest.any():
+            return
+        # a small piece (a glyph of traced type, a dot): its paler ink in one band of its own mean colour - the
+        # nested bands would cost four polygons where the eye cannot tell
+        n, cc, st, _ = cv2.connectedComponentsWithStats(M.astype(np.uint8), connectivity=8)
+        tiny = np.zeros(n, bool)
+        tiny[1:] = (st[1:, 2] <= 18) & (st[1:, 3] <= 18)
+        if tiny.any():
+            piece = rest & tiny[cc]
+            if piece.sum() >= 4:
+                self._bands(piece, self._tone(img[piece].mean(axis=0)), prims)
+            rest &= ~tiny[cc]
+        for j, thr in enumerate(SOFT_LEVELS):               # the palest band first, the darker ones over it
+            band = rest & (t < thr)
             if j + 1 < len(SOFT_LEVELS):
-                excl = Mk & (val >= SOFT_LEVELS[j + 1])   # the pixels of this darkness alone give the band its colour
+                excl = band & (t >= SOFT_LEVELS[j + 1])      # the pixels of this band alone give it its colour
             else:
-                excl = Mk
+                excl = band & (t >= t0)
             if excl.sum() < 4:
-                continue                             # nothing of this darkness alone: the darker bands are the same ink
-            ci = self._tone(self.img[excl].astype(np.float32).mean(axis=0))
-            ci = self._tone(self.img[excl].astype(np.float32).mean(axis=0))
-            n, cc, st, _ = cv2.connectedComponentsWithStats(Mk.astype(np.uint8), connectivity=8)
-            for k in range(1, n):
-                x, y, w, h, a = st[k]
-                if a < 3:
-                    continue
-                comp = (cc[y:y + h, x:x + w] == k).astype(np.uint8)
-                for oi, ring in outline(comp, 0.5, ss=4, eps=0.4)[0]:
-                    pts = [(float(px + x), float(py + y)) for px, py in ring]
-                    if len(pts) >= 3:
-                        prims.append(dict(kind="fill", col=ci, outer=pts,
-                                          holes=[[(float(qx + x), float(qy + y)) for qx, qy in hole] for hole in outline(comp, 0.5, ss=4, eps=0.4)[1][oi]
-                                                 if len(hole) >= 3]))
+                continue                                 # nothing of this band alone: the darker bands are the same ink
+            cj = self._tone(img[excl].mean(axis=0))
+            self._bands(band, cj, prims)
 
     def merge_dashes(self, S):
         out, used = [], [False] * len(S)
