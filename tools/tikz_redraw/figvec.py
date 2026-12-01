@@ -5,7 +5,7 @@ solid shapes (opening) -> H/V strokes (run grouping) -> residual (skeleton paths
 contour shapes) -> TikZ; text calibrated from a probe render; verify vs original.
 Coordinates: source pixels (x right, y down -> emitted as -y).
 """
-import json, math, os, re, shutil, subprocess, sys
+import json, math, os, re, shutil, subprocess, sys, unicodedata
 import numpy as np
 import cv2
 from scipy import ndimage
@@ -190,7 +190,8 @@ def thick_map(mask):
 
 INK_MAX = 222        # a pixel whose darkest channel is at least this bright carries no ink
 SOFT = {"p027_f0"}              # line art whose strokes are soft (a re-sampled bitmap): drawn as nested bands of tone
-SOFT_LEVELS = (0.87, 0.62, 0.42, 0.27)     # soft strokes: bands of distance towards white (0 = the colour, 1 = white)    # darkest-channel thresholds of the bands, rim to core
+SOFT_DARK = (-0.75, -0.5, -0.25)         # soft strokes: zones darker than the colour itself (type over a tint)
+SOFT_LEVELS = (0.87, 0.62, 0.42, 0.27)     # soft strokes: zones of distance towards white (0 = the colour, 1 = white), rim to core
 
 def assign(img, cen):
     flat = img.reshape(-1, 3).astype(np.float32)
@@ -1204,8 +1205,8 @@ class Fig:
             side = int(math.ceil(math.hypot(w, h))) + 4
             D = int(scale * side)
             M = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), ang, scale)
-            M[0, 2] += D / 2.0 - scale * w / 2.0
-            M[1, 2] += D / 2.0 - scale * h / 2.0
+            M[0, 2] += D / 2.0 - w / 2.0            # the centre of the crop goes to the centre of the canvas
+            M[1, 2] += D / 2.0 - h / 2.0            # (getRotationMatrix2D keeps the centre where it is, unscaled)
             return cv2.warpAffine(src, M, (D, D), flags=cv2.INTER_CUBIC,
                                   borderMode=cv2.BORDER_CONSTANT, borderValue=[float(c) for c in bgc_]), D
 
@@ -1396,6 +1397,175 @@ class Fig:
             taken.update(c[5] for c in cs)
             self.warn.append("label %r set along a line at %.0f degrees" % (text, pt["ang"]))
         return (out, mask_all, taken) if out else None
+
+    def slant_pass(self, keep=None, min_ang=4.0):
+        """type set along a slanted line (labels on the diagonal arrows of a timing diagram, or a line of type the
+        OCR cut into pieces): every glyph no kept label accounts for is joined with its neighbours along their
+        common line.  The lines are found one after the other, the one with most glyphs first: for every direction
+        in a sweep the glyphs are cut into bands across it and into runs along it.  Every line becomes a label of
+        its own - its angle, and a reading of its crop turned upright and enlarged.
+        keep: mask of the glyphs that are not to be looked at (none: all).  Returns ([label records], mask of
+        their ink) or None."""
+        img = self.img.astype(np.float32)
+        dist = np.sqrt(((img - 255.0) ** 2).sum(axis=2))
+        ink = (dist > 70)
+        if keep is not None:
+            ink &= ~keep
+        n, cc, stats, cent = cv2.connectedComponentsWithStats(ink.astype(np.uint8), connectivity=8)
+        comps = []
+        for ci in range(1, n):
+            x, y, w, h, a = (int(v) for v in stats[ci])
+            if a >= 4 and 2 <= w <= 80 and 5 <= h <= 80:
+                comps.append((x, y, w, h, a, ci))
+        if len(comps) < 3:
+            return None
+        pts = np.array([cent[c[5]] for c in comps], np.float64)
+        hs = sorted(c[3] for c in comps)
+        GH = float(np.median(hs[len(hs) // 2:]))               # the pitch of the type: the taller half of the glyphs
+        lines, free = [], set(range(len(comps)))
+        sweep = [float(a_) for a_ in range(-80, 81) if abs(a_) >= min_ang and (abs(a_) <= 30 or a_ % 2 == 0)]   # a degree near upright, two further off
+
+        def pieces_of(pc, v):                                # the glyphs of a band, cut where they leave the line
+            out, stack = [], [pc]
+            while stack:
+                q = stack.pop()
+                vv = v[q]
+                if len(q) < 3 or vv.max() - vv.min() <= 0.9 * GH:
+                    out.append(q)
+                    continue
+                sv = np.sort(vv)
+                o = q[np.argsort(vv)]
+                gaps = np.diff(sv)
+                j = int(np.argmax(gaps))
+                if gaps[j] > 0.3 * GH:                       # two lines (or a straggler) in one band
+                    stack.append(o[:j + 1])
+                    stack.append(o[j + 1:])
+                else:                                        # a drift: the line is not quite the swept direction - trim the far end
+                    med = float(np.median(sv))
+                    stack.append(o[1:] if abs(sv[0] - med) >= abs(sv[-1] - med) else o[:-1])
+            return out
+
+        while len(free) >= 3:
+            best = None
+            idx = np.array(sorted(free))
+            for ang in sweep:
+                c_, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+                u = pts[idx, 0] * c_ + pts[idx, 1] * s_             # along the line
+                v = -pts[idx, 0] * s_ + pts[idx, 1] * c_            # across it
+                order = np.argsort(v)
+                cuts = np.nonzero(np.diff(v[order]) > 0.8 * GH)[0] + 1
+                for band in pieces_of(order, v) if len(cuts) == 0 else [pc for part in np.split(order, cuts) for pc in pieces_of(part, v)]:
+                    su = np.argsort(u[band])
+                    for run in np.split(band[su], np.nonzero(np.diff(u[band][su]) > 2.6 * GH)[0] + 1):
+                        if len(run) < 3:
+                            continue
+                        key = (len(run), float(u[run].max() - u[run].min()))
+                        if best is None or key > best[0]:
+                            best = (key, idx[run], float(ang))
+            if best is None:
+                break
+            run = list(best[1])
+            ang, e = best[2], None
+            for _ in range(4):                                     # the line's own angle, and its stragglers left out
+                q = pts[run]
+                mean = q.mean(axis=0)
+                _, _, vt = np.linalg.svd(q - mean, full_matrices=False)
+                e = vt[0] if vt[0][0] >= 0 else -vt[0]
+                ang = math.degrees(math.atan2(e[1], e[0]))
+                res = np.abs((q - mean) @ np.array([-e[1], e[0]]))
+                if res.max() <= 0.5 * GH or len(run) <= 3:
+                    break
+                run.pop(int(np.argmax(res)))
+            for _ in range(3):                                     # the glyphs of the line beyond the ends of the run
+                q = pts[run]
+                mean = q.mean(axis=0)
+                d, nv = e, np.array([-e[1], e[0]])
+                along = (q - mean) @ d
+                more = [k for k in free if k not in run and abs((pts[k] - mean) @ nv) <= 0.6 * GH
+                        and along.min() - 2.6 * GH <= (pts[k] - mean) @ d <= along.max() + 2.6 * GH]
+                if not more:
+                    break
+                run += more
+                q = pts[run]
+                mean = q.mean(axis=0)
+                _, _, vt = np.linalg.svd(q - mean, full_matrices=False)
+                e = vt[0] if vt[0][0] >= 0 else -vt[0]
+                ang = math.degrees(math.atan2(e[1], e[0]))
+            taken = set(int(k) for k in best[1]) | set(int(k) for k in run)
+            free -= taken
+            if os.environ.get("SLANT_DEBUG"):
+                q = pts[run]
+                print("   line cand: sweep %.0f deg -> %.1f deg, %d glyphs, span %.0f" % (best[2], ang, len(run), float(np.hypot(*(q.max(axis=0) - q.min(axis=0))))))
+            span = float(np.hypot(*(pts[run].max(axis=0) - pts[run].min(axis=0))))
+            if len(run) < 3 or abs(ang) < min_ang or abs(ang) > 85.0 or abs(math.sin(math.radians(ang))) * span < 0.6 * GH:
+                continue                                   # not a line of type: its glyphs are left to the labels and the shapes
+            cs = [comps[k] for k in run]
+            x0, y0 = min(c[0] for c in cs), min(c[1] for c in cs)
+            x1, y1 = max(c[0] + c[2] for c in cs), max(c[1] + c[3] for c in cs)
+            ix0, iy0 = max(0, x0 - 3), max(0, y0 - 3)
+            ix1, iy1 = min(self.W, x1 + 3), min(self.H, y1 + 3)
+            def read(pad, scale, interp):                      # the line's crop turned upright, enlarged, and read
+                jx0, jy0, jx1, jy1 = max(0, x0 - pad), max(0, y0 - pad), min(self.W, x1 + pad), min(self.H, y1 + pad)
+                src = self.img[jy0:jy1, jx0:jx1]
+                h, w = src.shape[:2]
+                side = int(math.ceil(math.hypot(w, h))) + 4
+                D = int(scale * side)
+                M = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), ang, scale)
+                M[0, 2] += D / 2.0 - w / 2.0         # the centre of the crop goes to the centre of the canvas
+                M[1, 2] += D / 2.0 - h / 2.0
+                B = cv2.warpAffine(src, M, (D, D), flags=interp, borderMode=cv2.BORDER_CONSTANT, borderValue=[255, 255, 255])
+                fn = os.path.join(TMPDIR, "_slant_%d.png" % os.getpid())
+                cv2.imwrite(fn, cv2.cvtColor(B, cv2.COLOR_RGB2BGR))
+                rows = [r for r in ocr(fn) if r["conf"] >= 0.3 and r["text"].strip()
+                        and abs(0.5 * (r["y0"] + r["y1"]) - D / 2.0) <= 0.12 * D]
+                os.remove(fn)
+                if not rows or max(0.5 * (r["y0"] + r["y1"]) for r in rows) - min(0.5 * (r["y0"] + r["y1"]) for r in rows) > 1.5 * GH:
+                    return ""
+                rows.sort(key=lambda r: r["x0"])
+                out = ""
+                for r in rows:
+                    if out and not (out[-1].isspace() or r["text"][0].isspace()) and (
+                            not any("\\u4e00" <= ch <= "\\u9fff" for ch in out[-1] + r["text"][0])):
+                        out += " "
+                    out += r["text"]
+                return out
+
+            def stream(t):                                   # the letters and digits of a reading, folds full width forms
+                return "".join(ch for ch in unicodedata.normalize("NFKC", t) if ch.isalnum())
+
+            reads = []
+            for pad, scale, interp in ((3, 3.0, cv2.INTER_CUBIC), (6, 4.0, cv2.INTER_CUBIC), (3, 2.0, cv2.INTER_LINEAR)):
+                try:
+                    reads.append(read(pad, scale, interp))
+                except Exception:
+                    reads.append("")
+            votes = {}
+            for t in reads:
+                if stream(t):
+                    votes.setdefault(stream(t), []).append(t)
+            text, conf = "", 0.0
+            if votes:                                        # the reading met with in at least two crops, the longest such first
+                pick = max(votes.items(), key=lambda kv: (min(2, len(kv[1])), len(kv[0])))
+                text = pick[1][0]
+                conf = 0.5
+            agree = len(votes.get(stream(text), [])) if text else 0
+            if os.environ.get("SLANT_DEBUG"):
+                print("   line cand: %d glyphs at %.1f deg, read %r (agreed in %d of 3 crops: %r)" % (len(run), ang, text, agree, reads))
+            kp = np.zeros(cc.max() + 1, bool)
+            for c in cs:
+                kp[c[5]] = True
+            m = kp[cc]
+            med = np.median(img[m], axis=0)
+            col = self.cen[self.nearest_col(med)].copy()
+            if np.sqrt(((col - 255.0) ** 2).sum()) < 20.0 and np.sqrt(((med - 255.0) ** 2).sum()) > 50.0:
+                col = np.asarray(med, np.float64).copy()
+            tight = (float(x0), float(y0), float(x1), float(y1))
+            lines.append((dict(text=text, conf=conf, bg=-1, bgc=np.full(3, 255.0, np.float32), col=col, ink=int(m.sum()), tight=tight,
+                               nglyph=len(run), obox=(tight[0], tight[1], tight[2], tight[3]), rot=float(ang), rots=[float(ang)],
+                               gmask=[tuple(int(v) for v in c[:4]) for c in cs], rr_slant=[text] if text else [],
+                               alt="", rr_rot=[], extra=False, slanted=True, rr_slant_crops=reads, slant_agree=agree), m))
+            self.warn.append("line of type %r set at %.0f degrees, found from its %d glyphs" % (text, ang, len(run)))
+        return ([l for l, m in lines], np.logical_or.reduce([m for l, m in lines])) if lines else None
 
     def text_glyphs(self):
         H, W = self.H, self.W
@@ -1823,49 +1993,52 @@ class Fig:
                                       holes=[[(float(qx + x), float(qy + y)) for qx, qy in hole] for hole in holes[oi] if len(hole) >= 3]))
 
     def _soft(self, M, prims, ci):
-        """line art of soft strokes.  The ink of the layer lies between the layer's own colour and white; it is cut
-        into nested bands by how far it lies towards white (SOFT_LEVELS), each band traced exactly (outer rings and
-        holes) and filled with the mean colour of the pixels of its own band, the palest first and the darker ones
-        over them; the innermost band is filled with the layer's colour itself.  A stroke keeps its softness and its
-        darkness; junctions, ends and symbols keep their shape.  The bands are cut where the source itself would
-        change its label (half-way between two band colours), so that source and render read the same palette."""
+        """line art of soft strokes.  The ink of the layer lies around the layer's own colour: between it and white,
+        or (type set over a light tint) darker than it.  It is cut into zones by its place on the axis colour → white
+        (SOFT_LEVELS / SOFT_DARK), each zone traced exactly (outer rings and holes) and filled with the mean colour of
+        its own pixels, the palest first and the darker ones over them; the zone of the colour itself is filled with
+        the colour.  A stroke keeps its softness and its darkness; junctions, ends and symbols keep their shape.  That
+        zone ends where its colour and the next zone's are equally near, so that source and render read alike."""
         C = self.cen[ci].astype(np.float32)
         w = 255.0 - C
         img = self.img.astype(np.float32)
-        t = ((img - C) * w).sum(axis=2) / max(1.0, float((w * w).sum()))   # 0: the layer's colour; 1: white
-        val = img.min(axis=2)
-        M = M & (val < INK_MAX)
-        t0 = 0.5 * SOFT_LEVELS[-1]
-        for _ in range(3):                                  # the innermost band ends where its colour and the next band's are equally near
-            first = M & (t >= t0) & (t < SOFT_LEVELS[-1])
-            if first.sum() < 4:
-                break
-            m1 = img[first].mean(axis=0)
-            t0 = 0.5 * float(((m1 - C) * w).sum() / max(1.0, float((w * w).sum())))
-        self._bands(M & (t < t0), ci, prims)
-        rest = M & (t >= t0)
+        wn = max(1.0, float((w * w).sum()))
+
+        def tt(rgb):
+            return float(((rgb - C) * w).sum() / wn)
+
+        t = ((img - C) * w).sum(axis=2) / wn                  # 0: the layer's colour; 1: white; below 0: darker
+        M = M & (img.min(axis=2) < INK_MAX)
+        up, dn = 0.5 * SOFT_LEVELS[0], 0.5 * SOFT_DARK[0]
+        for _ in range(3):                                     # half-way to the colour of the next zone, on both sides
+            f = M & (t >= up) & (t < SOFT_LEVELS[0])
+            if f.sum() >= 4:
+                up = 0.5 * tt(img[f].mean(axis=0))
+            g = M & (t < dn) & (t >= SOFT_DARK[0])
+            if g.sum() >= 4:
+                dn = 0.5 * tt(img[g].mean(axis=0))
+        own = M & (t >= dn) & (t < up)
+        if own.any():
+            self._bands(own, ci, prims)
+        rest = M & ~own
         if not rest.any():
             return
-        # a small piece (a glyph of traced type, a dot): its paler ink in one band of its own mean colour - the
-        # nested bands would cost four polygons where the eye cannot tell
+        # a small piece (a glyph of traced type, a dot): its ink of one side of the colour in one zone of its own mean
+        # colour - the nested zones would cost four polygons where the eye cannot tell
         n, cc, st, _ = cv2.connectedComponentsWithStats(M.astype(np.uint8), connectivity=8)
         tiny = np.zeros(n, bool)
         tiny[1:] = (st[1:, 2] <= 18) & (st[1:, 3] <= 18)
         if tiny.any():
-            piece = rest & tiny[cc]
-            if piece.sum() >= 4:
-                self._bands(piece, self._tone(img[piece].mean(axis=0)), prims)
+            for side in (rest & (t < 0) & tiny[cc], rest & (t >= 0) & tiny[cc]):
+                if side.sum() >= 4:
+                    self._bands(side, self._tone(img[side].mean(axis=0)), prims)
             rest &= ~tiny[cc]
-        for j, thr in enumerate(SOFT_LEVELS):               # the palest band first, the darker ones over it
-            band = rest & (t < thr)
-            if j + 1 < len(SOFT_LEVELS):
-                excl = band & (t >= SOFT_LEVELS[j + 1])      # the pixels of this band alone give it its colour
-            else:
-                excl = band & (t >= t0)
-            if excl.sum() < 4:
-                continue                                 # nothing of this band alone: the darker bands are the same ink
-            cj = self._tone(img[excl].mean(axis=0))
-            self._bands(band, cj, prims)
+        cuts = [SOFT_DARK[2], SOFT_DARK[1], dn, up] + list(SOFT_LEVELS)
+        for j in range(len(cuts) - 1):                         # the palest zone first, the darker ones over it
+            zone = rest & (t < cuts[j + 1]) & (t >= cuts[j])
+            if zone.sum() < 4:
+                continue
+            self._bands(zone, self._tone(img[zone].mean(axis=0)), prims)
 
     def merge_dashes(self, S):
         out, used = [], [False] * len(S)

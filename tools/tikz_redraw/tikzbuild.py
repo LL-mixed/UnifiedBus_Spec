@@ -828,6 +828,55 @@ def _odd_chars(text):
     return sorted(set(ch for ch in unicodedata.normalize("NFKC", text) if "\u4e00" <= ch <= "\u9fff" and ch not in cs))
 
 
+_STREAM = None
+
+
+def _doc_stream():
+    """the document's own text as one string without spaces or TeX marks, full width forms folded, so that a
+    phrase set along a slanted line is looked up as it reads ('PSN=m+1', 'TPACK')"""
+    global _STREAM
+    if _STREAM is None:
+        import glob
+        parts = []
+        for fn in glob.glob(os.path.join(F.REPO, "chapters/*.tex")) + glob.glob(os.path.join(F.REPO, "front/*.tex")):
+            try:
+                with open(fn, encoding="utf-8") as fh:
+                    t = fh.read()
+            except OSError:
+                continue
+            t = re.sub(r"\\allowbreak\{\}", "", t)
+            t = re.sub(r"\\([_%$#&])", r"\1", t)              # \_ and the like stand for the character
+            t = re.sub(r"\\[A-Za-z]+\*?(\[[^\]]*\])?", "", t)   # control words
+            t = re.sub(r"[{}~^$\\]", "", t)
+            parts.append(re.sub(r"\s+", "", unicodedata.normalize("NFKC", t)))
+        _STREAM = "\n".join(parts)
+    return _STREAM
+
+
+def _slant_unsupported(text):
+    """what of a line of type found along a slanted line is not the document's own wording.  Such a line is
+    read by the OCR alone (alike in enlarged crops), so every term of it has to stand in the document as it
+    reads - 'Write_with_atomic_store_add', 'INI_TASSN', 'TPACK'; an 'M+1' the document only knows as 'm+1'
+    is not - and its brackets have to close: a line whose last glyph is joined to an arrow of the drawing is
+    cut short by the OCR ('PSN=m+2' for 'PSN=m+2)')."""
+    t = unicodedata.normalize("NFKC", text)
+    bad = []
+    if any(ch in t for ch in ":;|") or t.count("(") != t.count(")") or t.count("[") != t.count("]") or t.count("{") != t.count("}"):
+        bad.append("(punctuated or bracketed amiss)")
+    doc, low = _doc_stream(), _doc_stream().lower()
+    for x in re.findall(r"[A-Za-z0-9_]+=[A-Za-z0-9_]+(?:[+\-][A-Za-z0-9_]+)*", t):
+        if x not in doc and x.lower() in low:                  # 'PSN=M+1': the document sets 'PSN=m+1'
+            bad.append(x)
+    for w in re.findall(r"[A-Za-z0-9_]+", t):
+        n = sum(ch.isalnum() for ch in w)
+        if n >= 4:
+            if w not in doc and not ("_" in w and all(p in doc for p in w.split("_") if p)):
+                bad.append(w)
+        elif n and w not in doc and w.lower() in low:         # the document has the word, in another case
+            bad.append(w)
+    return bad
+
+
 # identifiers that the vocabulary of the document does not contain but that were confirmed by hand,
 # each against the table or the text it belongs to (table 9-1 of chapter 9, table B-1, appendix E)
 VERIFIED_TERMS = set("""dport Eth EthType INST_SEL MEM_ATTR MTMC_PTR MTMC NS_S2_TSZ PRIV_SEL S2_VMID
@@ -1088,13 +1137,25 @@ def calibrate_text(fig, work):
                 om &= gmask
             if gmask is not None:
                 cvr = np.where(gmask, cvr, 0.0)
-            om2 = cv2.resize(om.astype(np.float32), (2 * src.shape[1], 2 * src.shape[0]), interpolation=cv2.INTER_AREA) > 0.5
+            slant = isinstance(rot, float)
+            if slant:                                        # the turned canvas holds much beside the line of
+                ys_, xs_ = np.nonzero(om)                    # type (the corners of the slanted box): only its ink
+                if len(xs_):                                 # is compared, in coordinates of the turned canvas
+                    bx0, bx1 = max(0, int(xs_.min()) - 1), min(om.shape[1], int(xs_.max()) + 2)
+                    by0, by1 = max(0, int(ys_.min()) - 1), min(om.shape[0], int(ys_.max()) + 2)
+                    om = np.ascontiguousarray(om[by0:by1, bx0:bx1])
+                    cvr = np.ascontiguousarray(cvr[by0:by1, bx0:bx1])
+                    ox, oy = float(bx0), float(by0)
+                else:
+                    ox, oy = 0.0, 0.0
+            else:
+                ox, oy = (x0, y0) if not rot else (0.0, 0.0)   # upright frame of the crop for a vertical label
+            om2 = cv2.resize(om.astype(np.float32), (2 * om.shape[1], 2 * om.shape[0]), interpolation=cv2.INTER_AREA) > 0.5
             wsum = float(cvr.sum())
-            ox, oy = (0.0, 0.0) if rot else (x0, y0)        # upright frame of the crop for a vertical label
             ocx = ox + float((cvr.sum(axis=0) * np.arange(cvr.shape[1], dtype=np.float32)).sum() / wsum) if wsum > 0 else ox
             ocy = oy + float((cvr.sum(axis=1) * np.arange(cvr.shape[0], dtype=np.float32)).sum() / wsum) if wsum > 0 else oy
             orig[(i, rot)] = dict(om=om, omd=cv2.dilate(om.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0, om2=om2, d=float(om.sum()) / max(1.0, om.size), ocx=ocx, ocy=ocy,
-                                  tw=src.shape[1] * ubp, th=src.shape[0] * ubp, rot=rot, diag=diag,
+                                  tw=(om.shape[1] if slant else src.shape[1]) * ubp, th=(om.shape[0] if slant else src.shape[0]) * ubp, rot=rot, diag=diag,
                                   crop=(x0, y0, x1 - x0, y1 - y0))
 
     # stage 1: the OCR text as read, every family and weight.  A label whose glyphs are small is read again from
@@ -1363,7 +1424,7 @@ def calibrate_text(fig, work):
             nx, ny = cx0 + cw / 2.0 + dx, cy0 + ch / 2.0 + dy
         if c["text"] != L["text"]:
             fig.warn.append("label %r -> %r (chosen by glyph match, IoU %.2f)" % (L["text"], c["text"], c["iou"]))
-        nodes.append(dict(text=c["text"], col=fig.col_name(L["col"]), x=nx, y=ny,
+        nodes.append(dict(text=c["text"], col=fig.col_name(L["col"]), colrgb=[float(v) for v in np.asarray(L["col"], float).ravel()[:3]], x=nx, y=ny,
                           size=REF_SIZE * k, bold=c["bold"], fam=c["fam"], famname=FONTS[c["fam"]][1],
                           setup=FONTS[c["fam"]][2], hr=c["hr"], giou=c["iou"], i=i, d_orig=O["d"], d_probe=c["d"],
                           rotate=(-float(c["r"]) if isinstance(c["r"], float) else {0: 0, 1: -90, 3: 90}[c["r"]])))
@@ -1574,6 +1635,14 @@ def label_support(r, L):
     and its reading has independent support.  Returns (accepted, how); 'imperfect' in `how` means the
     reading is verified but the substitute font's box is off (a local blemish, not a wrong word)."""
     text = r.get("text") or L.get("text", "")          # the reading as it stands (the node's text)
+    if L.get("slanted") and L.get("slant_agree", 0) < 2:
+        # type set along a slanted line is read from its turned crops only: a reading met with in two of the
+        # three crops at least is type, whatever its glyph IoU (one letter misread still overlaps the rest)
+        return False, "the line does not read alike in two of its three enlarged crops"
+    if L.get("slanted"):
+        bad = _slant_unsupported(text)
+        if bad:
+            return False, "read along the slanted line, but not a wording of the document: " + ",".join(bad)
     if label_ok(r):
         return True, "pixel"
     if not RELAX_TEXT:
@@ -1686,10 +1755,15 @@ def compare(fig, ren):
         A = (fig.lab == ci) & out
         B = (lab_r == ci) & out            # the same nearest-palette labelling on both sides
         thick = F.thick_map(A) > FILL_MIN_THICK
-        Aq, Bq = A & cv2.dilate(thick.astype(np.uint8), k5).astype(bool), B & cv2.dilate(thick.astype(np.uint8), k5).astype(bool)
+        soft = bool(getattr(fig, "soft", False))
+        if soft:                           # traced band by band of darkness: a fill is drawn in the tones of its bands, not in the layer's own colour
+            B = ink_r.copy()
+        mq = cv2.dilate(thick.astype(np.uint8), k5).astype(bool)
+        Aq, Bq = A & mq, B & mq
+        mass = (float((255 - ren.min(axis=2))[mq].sum()) / max(1.0, float((255 - fig.img.min(axis=2))[mq].sum())) if soft else 1.0)
         rep["colours"].append(dict(col=ci, px=int(A.sum()), px_r=int(B.sum()), iou=tol_iou(A, B), iou2=tol_iou(A, B, 2),
                                    strict=float((A & B).sum()) / max(1.0, float((A | B).sum())),
-                                   thick_px=int(Aq.sum()), thick_iou=tol_iou(Aq, Bq)))
+                                   thick_px=int(Aq.sum()), thick_iou=tol_iou(Aq, Bq), thick_mass=mass))
     # everything not accounted for by palette colours / labels in the render
     unk = (lab_r < 0) & (ren.min(axis=2) < INK_MAX) & out
     rep["extra_ink"] = float(unk.sum())
@@ -1786,7 +1860,8 @@ def verdict(fig, rep, relax=False, labels=True):
     # the thick parts of every visible colour layer are compared; a palette colour at or above INK_MAX is the
     # halo of the JPEG original and is not redrawn
     bad += ["fill %d" % c["col"] for c in rep["colours"]
-            if c["thick_px"] > 200 and c["thick_iou"] < FILL_IOU and min(fig.cen[c["col"]]) < INK_MAX]
+            if c["thick_px"] > 200 and (c["thick_iou"] < FILL_IOU or not 0.80 <= c.get("thick_mass", 1.0) <= 1.25)
+            and min(fig.cen[c["col"]]) < INK_MAX]
     # labels=False: the readings are not judged here (a figure whose text is that of the TikZ version already
     # in the document; its parity with that version is what admits it)
     bad += ["label %d" % i for i, r in enumerate(rep["labels"])

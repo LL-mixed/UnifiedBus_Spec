@@ -304,7 +304,11 @@ def node_colour(fig, n):
             return fig.svgcols[c]
         m = re.match(r"fc(\d+)$", c)
         if m:
-            return _hex(fig.cen[int(m.group(1))])
+            i = int(m.group(1))
+            if i < len(fig.cen):
+                return _hex(fig.cen[i])
+            rgb = n.get("colrgb")                      # the palette was traced afresh; the colour itself stands
+            return _hex(rgb if rgb else fig.cen[-1])
         m = re.match(r"ft(\d+)$", c)
         if m:
             return _hex(fig.extra_cols[int(m.group(1))]["rgb"])
@@ -774,6 +778,9 @@ def settle_boxes(fig, ren, nodes, verbose=False):
         if i >= len(fig.labels):
             break
         L = fig.labels[i]
+        if isinstance(L.get("rot"), float):
+            n["d"] = None                           # a line of type set along a slant: its ink box is not the box of its advance
+            continue
         excl = np.zeros((fig.H, fig.W), bool)
         for j, (ax0, ay0, ax1, ay1) in enumerate(boxes):
             if j != i:
@@ -1255,17 +1262,69 @@ def dedupe_labels(fig, overlap=0.7):
     return []
 
 
+def holds(L):
+    """the box can hold what the label is said to read (a line of n glyphs is at least 0.3 letter heights wide
+    for each of them)"""
+    n = sum(1 for ch in str(L.get("text", "")) if not ch.isspace())
+    w, h = L["tight"][2] - L["tight"][0], L["tight"][3] - L["tight"][1]
+    rot = L.get("rot")
+    if isinstance(rot, float) and abs(rot) > 20.0:       # a steep line of type: its box is as tall as it is long
+        gm = L.get("gmask") or []
+        gh = float(sorted(g[3] for g in gm)[len(gm) // 2]) if gm else 14.0
+        return math.hypot(w, h) >= 0.3 * gh * n
+    return n <= 2 or w >= 0.3 * h * n
+
+
+def slant_recover(fig, verbose=True):
+    """lines of type set along slanted lines, which the OCR had cut into pieces or taken for one big upright
+    block: the glyphs are joined along their lines (Fig.slant_pass), the line with most glyphs first; a label
+    whose glyphs lie for the most part on such a line gives way to it."""
+    if fig.name in SCRIPTS or not fig.labels:
+        return []
+    res = fig.slant_pass()
+    if not res or not res[0]:
+        return []
+    infos, mask = res
+    H, W = fig.T.shape
+    drop, found = [], []
+    for i, L in enumerate(fig.labels):
+        if L.get("outline"):
+            continue
+        x0, y0, x1, y1 = (int(round(v)) for v in L["tight"])
+        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        own = int(fig.T[y0:y1, x0:x1].sum())
+        if own < 6:                                  # a sliver of a box without a glyph of its own: a phantom of the OCR
+            drop.append(i)
+            continue
+        on = int(cv2.dilate(mask.astype(np.uint8), np.ones((3, 3), np.uint8))[y0:y1, x0:x1].sum())   # as broad as the mask of the type
+        if on and on >= 0.6 * max(1, own):
+            drop.append(i)
+    found = [(i, fig.labels[i]["text"]) for i in drop]
+    fig.labels = [L for i, L in enumerate(fig.labels) if i not in set(drop)] + list(infos)
+    fig.T |= mask
+    if verbose:
+        print("  lines of type set along slanted lines, found from their glyphs: %d (%d loose labels gave way: %s)" % (len(infos), len(drop), found))
+        for l in infos:
+            print("     %6.1f deg  %r  at %s" % (l["rot"], l["text"], [int(round(v)) for v in l["tight"]]))
+    return found
+
+
 def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     """complete pipeline: probe -> nodes -> SVG -> Chrome render -> compare.  Like tikzbuild.build_fig with
     Chrome instead of xelatex; the labels stand where their calibrated centres are, their baselines from the
     glyph outlines of the fonts that draw them (as XeTeX places a node with anchor=center).  Nodes and body
     may be given (a figure whose text is already settled, e.g. read from its TikZ version)."""
     os.makedirs(work, exist_ok=True)
-    fresh = body is None and (nodes is None or bool(getattr(fig, "outlined", False)) or bool(getattr(fig, "ruled", False)))
+    fresh = (body is None and (nodes is None or bool(getattr(fig, "outlined", False)) or bool(getattr(fig, "ruled", False))
+                                or getattr(fig, "orphan_rounds", 0) > 0 or bool(getattr(fig, "labels_pending", False))))
     if nodes is None:
         dup = [] if fig.name in SCRIPTS else dedupe_labels(fig)
         if verbose and dup:
             print("  lines of type found twice; the looser box of each is dropped:", dup)
+        if do_text:
+            slant_recover(fig, verbose=verbose)
         nodes = T.calibrate_text(fig, work) if (do_text and fig.labels) else []
         if fig.name in SCRIPTS:
             set_script_type(fig, nodes)
@@ -1279,9 +1338,7 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
             fig.text_changes = list(fig.text_changes) + reread
             if verbose:
                 print("  re-read against the document's words:", reread)
-    def _holds(L):                                          # the box can hold what the label is said to read
-        n = sum(1 for ch in str(L.get("text", "")) if not ch.isspace())
-        return n <= 2 or (L["tight"][2] - L["tight"][0]) >= 0.3 * (L["tight"][3] - L["tight"][1]) * n
+    _holds = holds
     odd = [i for i, L in enumerate(fig.labels) if not L.get("outline") and len(L.get("text", "")) > 1
            and (L["tight"][2] - L["tight"][0] < 8 or L["tight"][3] - L["tight"][1] < 6 or not _holds(L))]
     for i in odd:                                      # a box of a few pixels for a line of type: its glyphs were lost
@@ -1312,6 +1369,19 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     json.dump(fig.labels, open(os.path.join(work, fig.name + "_labels.json"), "w"), ensure_ascii=False, default=str)
     json.dump([[round(float(v), 2) for v in c] for c in fig.cen], open(os.path.join(work, fig.name + "_cen.json"), "w"))
     T.verdict(fig, rep)                               # sets rep["bad"]
+    if (fresh and not getattr(fig, "soft", False) and not getattr(fig, "rules", None)
+            and not os.environ.get("SVGBUILD_NO_SOFT") and rep.get("bad")
+            and any(str(b).startswith(("shape", "fill", "colour")) for b in rep["bad"])):
+        # the drawing is not made up of strokes faithfully (shape, a fill, or a colour region): before any line
+        # of type is given up, the drawing is traced band by band of darkness, pixel for pixel as the original;
+        # the labels are then judged on their own merits
+        if verbose:
+            print("  the drawing is not made up faithfully of strokes: every colour layer is traced band by band of darkness")
+        fig.soft = True
+        fig.prims = []
+        fig.labels_pending = True                      # the labels are judged again on the traced drawing
+        redecompose(fig)
+        return build_svg(fig, work, nodes=nodes, verbose=verbose)
     if fresh and (not getattr(fig, "rules", None) or getattr(fig, "ruled", False)) \
             and not os.environ.get("SVGBUILD_NO_OUTLINE") \
             and getattr(fig, "outline_rounds", 0) < 6:
@@ -1379,6 +1449,8 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
             print("  the drawing is not made up faithfully of strokes: every colour layer is traced band by band of darkness")
         fig.soft = True
         fig.prims = []
+        if any(not str(b).startswith(("shape", "fill", "outline")) for b in rep["bad"]):
+            fig.outlined = True          # type still unsettled gets its rounds as outlines in the traced drawing
         redecompose(fig)
         return build_svg(fig, work, nodes=nodes, verbose=verbose)
     if verbose:
