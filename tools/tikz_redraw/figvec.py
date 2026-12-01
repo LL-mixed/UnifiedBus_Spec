@@ -192,6 +192,7 @@ INK_MAX = 222        # a pixel whose darkest channel is at least this bright car
 SOFT = {"p027_f0"}              # line art whose strokes are soft (a re-sampled bitmap): drawn as nested bands of tone
 SOFT_DARK = (-0.75, -0.5, -0.25)         # soft strokes: zones darker than the colour itself (type over a tint)
 SOFT_LEVELS = (0.87, 0.62, 0.42, 0.27)     # soft strokes: zones of distance towards white (0 = the colour, 1 = white), rim to core
+SOFT_OWN = 0.12                            # soft strokes: the zone of a family's own colour, +/- this far on the axis colour -> white
 
 def assign(img, cen):
     flat = img.reshape(-1, 3).astype(np.float32)
@@ -1787,6 +1788,12 @@ class Fig:
                 if self.name in SOFT or getattr(self, "soft", False):   # the pale rim of a soft stroke is part of the stroke
                     drop[:] = False
                 inkU &= ~drop[ccu]
+        if self.name in SOFT or getattr(self, "soft", False):
+            mn_ = self.img.min(axis=2)
+            pale = (self.lab < 0) & ~self.T & (mn_ >= INK_MAX) & (mn_ < 236)     # a tint of the drawing: too pale for ink,
+            if pale.any():                                                     # and too far from the family's colour to be assigned
+                k5 = np.ones((5, 5), np.uint8)                                # (solid, unlike the halo a JPEG leaves around ink)
+                inkU |= cv2.dilate(cv2.erode(pale.astype(np.uint8), k5), k5).astype(bool)
         if inkU.any():
             flat = self.img.reshape(-1, 3).astype(np.float32)
             dist = ((flat[:, None, :] - self.cen[None, :, :]) ** 2).sum(axis=2)
@@ -1993,38 +2000,26 @@ class Fig:
                                       holes=[[(float(qx + x), float(qy + y)) for qx, qy in hole] for hole in holes[oi] if len(hole) >= 3]))
 
     def _soft(self, M, prims, ci):
-        """line art of soft strokes.  The ink of the layer lies around the layer's own colour: between it and white,
-        or (type set over a light tint) darker than it.  It is cut into zones by its place on the axis colour → white
-        (SOFT_LEVELS / SOFT_DARK), each zone traced exactly (outer rings and holes) and filled with the mean colour of
-        its own pixels, the palest first and the darker ones over them; the zone of the colour itself is filled with
-        the colour.  A stroke keeps its softness and its darkness; junctions, ends and symbols keep their shape.  That
-        zone ends where its colour and the next zone's are equally near, so that source and render read alike."""
+        """line art traced band by band.  The ink of the layer (a family of colours that differ in lightness only,
+        its darkest member standing for it) lies on the axis colour -> white: at the family's own colour, paler
+        (anti-aliasing, thin strokes, a pale tint of the family), or darker (type set over a light tint).  It is
+        cut into zones by its place on that axis, each zone traced exactly (outer rings and holes) and filled with
+        the mean colour of its own pixels, the palest first and the darker ones over them; a solid fill inside a
+        zone is filled in its own colour.  A stroke keeps its softness and its darkness; junctions, ends and
+        symbols keep their shape."""
         C = self.cen[ci].astype(np.float32)
         w = 255.0 - C
         img = self.img.astype(np.float32)
         wn = max(1.0, float((w * w).sum()))
-
-        def tt(rgb):
-            return float(((rgb - C) * w).sum() / wn)
-
-        t = ((img - C) * w).sum(axis=2) / wn                  # 0: the layer's colour; 1: white; below 0: darker
-        M = M & (img.min(axis=2) < INK_MAX)
-        up, dn = 0.5 * SOFT_LEVELS[0], 0.5 * SOFT_DARK[0]
-        for _ in range(3):                                     # half-way to the colour of the next zone, on both sides
-            f = M & (t >= up) & (t < SOFT_LEVELS[0])
-            if f.sum() >= 4:
-                up = 0.5 * tt(img[f].mean(axis=0))
-            g = M & (t < dn) & (t >= SOFT_DARK[0])
-            if g.sum() >= 4:
-                dn = 0.5 * tt(img[g].mean(axis=0))
-        own = M & (t >= dn) & (t < up)
-        if own.any():
-            self._bands(own, ci, prims)
-        rest = M & ~own
-        if not rest.any():
+        t = ((img - C) * w).sum(axis=2) / wn                  # 0: the family's colour; 1: white; below 0: darker
+        g = img.mean(axis=2)
+        M = M & (img.min(axis=2) < 236)
+        if not M.any():
             return
-        # a small piece (a glyph of traced type, a dot): its ink of one side of the colour in one zone of its own mean
-        # colour - the nested zones would cost four polygons where the eye cannot tell
+        own = M & (np.abs(t) <= SOFT_OWN)
+        rest = M & ~own
+        # a small piece (a glyph of traced type, a dot): its ink on either side of the colour in one zone of its
+        # own mean colour - the nested zones would cost several polygons where the eye cannot tell
         n, cc, st, _ = cv2.connectedComponentsWithStats(M.astype(np.uint8), connectivity=8)
         tiny = np.zeros(n, bool)
         tiny[1:] = (st[1:, 2] <= 18) & (st[1:, 3] <= 18)
@@ -2033,12 +2028,20 @@ class Fig:
                 if side.sum() >= 4:
                     self._bands(side, self._tone(img[side].mean(axis=0)), prims)
             rest &= ~tiny[cc]
-        cuts = [SOFT_DARK[2], SOFT_DARK[1], dn, up] + list(SOFT_LEVELS)
-        for j in range(len(cuts) - 1):                         # the palest zone first, the darker ones over it
+        cuts = [-1e9, -0.5, -SOFT_OWN, SOFT_OWN, 0.27, 0.42, 0.62, 0.87, 1.0]
+        for j in range(len(cuts) - 1):                         # the darkest zone first?  no: pale zones lie under the darker ones
             zone = rest & (t < cuts[j + 1]) & (t >= cuts[j])
             if zone.sum() < 4:
                 continue
             self._bands(zone, self._tone(img[zone].mean(axis=0)), prims)
+            core = cv2.erode(zone.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+            if core.sum() >= 24:                              # a solid fill inside the zone: in its own colour, not the zone's mean
+                mc = float(np.median(g[core]))
+                solid = zone & (np.abs(g - mc) <= 6.0)
+                if solid.sum() >= 24 and abs(float(g[zone].mean()) - mc) > 6.0:
+                    self._bands(solid, self._tone(img[solid].mean(axis=0)), prims)
+        if own.any():
+            self._bands(own, ci, prims)
 
     def merge_dashes(self, S):
         out, used = [], [False] * len(S)

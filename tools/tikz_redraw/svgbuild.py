@@ -887,6 +887,8 @@ TEXT_FIX.update({
 # ---- the chapter-by-chapter pass over the whole library (ch02 ... appI); every entry was read from
 # the source glyphs and checked against the words of its chapter
 TEXT_FIX.update({
+    "p402_f1": {"UTE|": "UTEI", "UTEl": "UTEI", "UTE1": "UTEI", "UTEO": "UTEI",
+                  "可信护展组件": "可信扩展组件"},      # 图 11-5: the chapter writes UTEI / HTEI and 可信扩展组件;
     "p020_f0": {"多Entity协办同": "多Entity协同"},      # ch02: two glyphs after Entity (x 335-360 协, 362-400 同), 协同 is the chapter's word
     # ch04, figure 4-3 (DLLDP / DLLDB / Flit): small type of ~9 px; the words follow ch04.tex:115-120 - "每个
     # Flit 大小固定为 20 Bytes", "每个 DLLDB 的最大长度为 32 Flits", "切分为最多 16 个 DLLDB"
@@ -1262,6 +1264,31 @@ def dedupe_labels(fig, overlap=0.7):
     return []
 
 
+def rebox_fragments(fig):
+    """a label whose glyphs fill only a corner of what its reading needs - the box the OCR gave holds far more
+    type than was read, or far fewer glyphs than the reading takes were found in it (two letters of a word of
+    light type over a dark ground) - is a fragment of a line of type: whatever it was spelled as, it is traced."""
+    out = []
+    for i, L in enumerate(fig.labels):
+        if L.get("outline") or L.get("orphan") or L.get("manual") or isinstance(L.get("rot"), float):
+            continue
+        chars = [c for c in unicodedata.normalize("NFKC", L.get("text") or "") if c.isalnum()]
+        n = max(1, len(chars))
+        x0, y0, x1, y1 = L["tight"]
+        h = max(1.0, float(y1 - y0))
+        ob = L.get("obox") or L["tight"]
+        wide = max(float(x1 - x0), float(ob[2] - ob[0]))
+        # the width n characters of this height take: a CJK character a full em, a Latin one about half
+        need = sum((1.0 if ord(c) > 0x2E7F else 0.55) * h for c in chars)
+        more = wide > 1.6 * need and n <= 4                   # the OCR box holds well over twice the reading
+        fewer = float(x1 - x0) < 0.6 * need                   # the glyphs found cover too little for the reading
+        part = (float(ob[2] - ob[0]) > 1.35 * float(x1 - x0) + 4.0 and wide > 1.1 * need)   # ... and they fill only part of its box
+        if more or fewer or part:
+            L["force_outline"] = True
+            out.append((i, L.get("text")))
+    return out
+
+
 def holds(L):
     """the box can hold what the label is said to read (a line of n glyphs is at least 0.3 letter heights wide
     for each of them)"""
@@ -1325,6 +1352,9 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
             print("  lines of type found twice; the looser box of each is dropped:", dup)
         if do_text:
             slant_recover(fig, verbose=verbose)
+            frag = rebox_fragments(fig)
+            if verbose and frag:
+                print("  fragments of lines of type (their box does not match their reading), traced:", frag)
         nodes = T.calibrate_text(fig, work) if (do_text and fig.labels) else []
         if fig.name in SCRIPTS:
             set_script_type(fig, nodes)
@@ -1369,7 +1399,8 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     json.dump(fig.labels, open(os.path.join(work, fig.name + "_labels.json"), "w"), ensure_ascii=False, default=str)
     json.dump([[round(float(v), 2) for v in c] for c in fig.cen], open(os.path.join(work, fig.name + "_cen.json"), "w"))
     T.verdict(fig, rep)                               # sets rep["bad"]
-    if (fresh and not getattr(fig, "soft", False) and not getattr(fig, "rules", None)
+    if (fresh and not getattr(fig, "soft", False)
+            and not (getattr(fig, "rules", None) and not getattr(fig, "ruled", False))
             and not os.environ.get("SVGBUILD_NO_SOFT") and rep.get("bad")
             and any(str(b).startswith(("shape", "fill", "colour")) for b in rep["bad"])):
         # the drawing is not made up of strokes faithfully (shape, a fill, or a colour region): before any line
@@ -1403,6 +1434,47 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
                 print("  the labels do not make up the original together: all type is traced as outlines")
         if verbose and (rep["bad"] or bad):
             print("  outline round %d: bad %s -> outlining %s" % (getattr(fig, "outline_rounds", 0) + 1, rep["bad"], bad))
+        # a label to be traced that lies over a line of type kept as text is the same line read otherwise
+        # (the OCR gave the word twice): nothing is traced for it, the kept text stands for both
+        def _bx(q):
+            a_ = q.get("tight", (0, 0, 0, 0))
+            return (min(a_[0], a_[2]), min(a_[1], a_[3]), max(a_[0], a_[2]), max(a_[1], a_[3]))
+        if fig.name in TRACE_ALL and any(not L.get("outline") for L in fig.labels):
+            # all type of the figure is traced; a line the OCR gave twice is traced once
+            bad, kept = [], []
+            for i, L in enumerate(fig.labels):
+                if L.get("outline"):
+                    continue
+                bx_ = _bx(L)
+                twice = False
+                for kb in kept:
+                    inter = max(0.0, min(bx_[2], kb[2]) - max(bx_[0], kb[0])) * max(0.0, min(bx_[3], kb[3]) - max(bx_[1], kb[1]))
+                    if inter >= 0.7 * max(1.0, min((bx_[2] - bx_[0]) * (bx_[3] - bx_[1]), (kb[2] - kb[0]) * (kb[3] - kb[1]))):
+                        twice = True
+                        break
+                if twice:
+                    L.update(outline=True, same_as=True)
+                else:
+                    kept.append(bx_)
+                    bad.append(i)
+            fig.trace_all = True
+            if verbose:
+                print("  the type of this figure is not attributed to its boxes line by line: all of it is traced as outlines")
+        for k in list(bad):
+            if not (0 <= k < len(fig.labels)) or fig.labels[k].get("orphan"):
+                continue
+            ax0, ay0, ax1, ay1 = _bx(fig.labels[k])
+            for j, M in enumerate(fig.labels):
+                if j == k or j in bad or M.get("outline") or M.get("orphan") or M.get("tight") is None:
+                    continue
+                bx0, by0, bx1, by1 = _bx(M)
+                inter = max(0.0, min(ax1, bx1) - max(ax0, bx0)) * max(0.0, min(ay1, by1) - max(ay0, by0))
+                if inter >= 0.7 * max(1.0, min((ax1 - ax0) * (ay1 - ay0), (bx1 - bx0) * (by1 - by0))):
+                    fig.labels[k].update(outline=True, same_as=j)
+                    bad.remove(k)
+                    if verbose:
+                        print("  label %d lies under the kept text of label %d: not traced twice" % (k, j))
+                    break
         done = outline_labels(fig, nodes, bad, force=bool(getattr(fig, "trace_all", False)))
         if done:
             if verbose:
@@ -2558,6 +2630,10 @@ def _adopt(cand, best, work, work2):
 # components whose centre lies in it).  The readings rest on the glyphs themselves (the five top-row letters are
 # one glyph, normalized correlation >= 0.93, which the OCR read g twice; K against N likewise), on the OCR of the
 # enlarged runs (N-K-1, N-K-2, K-1, 2T-1) and on the notation of the chapter (g_i, p_j, m_k, N-K).
+TRACE_ALL = {"p402_f1"}        # figures whose type could not be attributed to its boxes line by line (the OCR gave the
+                              # words of several boxes in each): every line of type is traced, no reading is claimed
+
+
 SCRIPTS = {
     "p027_f0": [                                            # 图 3-4 RS FEC 编码电路 (ch03.tex:189)
         (60, 50, 85, 90, "g", 1), (85, 56, 103, 82, "0", 0),

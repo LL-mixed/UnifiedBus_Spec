@@ -822,6 +822,43 @@ def _doc_cjk():
     return _CJK
 
 
+_CJK_RUN = re.compile(r"[\u4e00-\u9fff]+")
+_PAIRS = None
+
+
+def _cjk_pairs():
+    """the pairs of Chinese characters that sit side by side anywhere in the document"""
+    global _PAIRS
+    if _PAIRS is None:
+        pa = set()
+        for run in _CJK_RUN.findall(_doc_stream()):
+            pa.update(a + b for a, b in zip(run, run[1:]))
+        _PAIRS = (pa, set(p[0] for p in pa), set(p[1] for p in pa))
+    return _PAIRS
+
+
+def _off_by_one_cjk(text):
+    """pairs of Chinese characters of a reading that never sit side by side in the document, while changing
+    either one of the two gives a wording the document does use on both sides of it: one of the two is misread
+    ('护展' for '扩展': 信扩展 is the document's wording)"""
+    pa, first, second = _cjk_pairs()
+    bad = []
+    for run in _CJK_RUN.findall(unicodedata.normalize("NFKC", text or "")):
+        for k in range(len(run) - 1):
+            a, b = run[k], run[k + 1]
+            if a + b in pa:
+                continue
+            prev = run[k - 1] if k > 0 else ""
+            nxt = run[k + 2] if k + 2 < len(run) else ""
+            for c in first | second:
+                if c in (a, b):
+                    continue
+                if ((not prev or prev + c in pa) and c + b in pa) or ((not nxt or c + nxt in pa) and a + c in pa):
+                    bad.append(a + b)
+                    break
+    return bad
+
+
 def _odd_chars(text):
     """characters of the document's script that the document itself never uses ('香' read for '否')"""
     cs = _doc_cjk()
@@ -1639,10 +1676,15 @@ def label_support(r, L):
         # type set along a slanted line is read from its turned crops only: a reading met with in two of the
         # three crops at least is type, whatever its glyph IoU (one letter misread still overlaps the rest)
         return False, "the line does not read alike in two of its three enlarged crops"
+    off = _off_by_one_cjk(text) if not L.get("manual") else []      # a Chinese character misread for a like one
+    if off:
+        return False, "characters that never sit side by side in the document (one of them misread): " + ",".join(off)
     if L.get("slanted"):
         bad = _slant_unsupported(text)
         if bad:
             return False, "read along the slanted line, but not a wording of the document: " + ",".join(bad)
+    if L.get("force_outline"):                      # listed in OUTLINE, or a fragment of a line of type: its reading
+        return False, "its reading is in doubt; traced as outlines"      # is in doubt whatever its glyphs match
     if label_ok(r):
         return True, "pixel"
     if not RELAX_TEXT:
@@ -1663,8 +1705,10 @@ def label_support(r, L):
             if r["iou"] >= floor:
                 return True, why + tag
             return False, "reading settled (%s) but the type does not sit on the glyphs (IoU %.2f)" % (why, r["iou"])
-    if L.get("force_outline"):                      # listed in OUTLINE: its reading is in doubt, it is traced
-        return False, "its reading is in doubt; traced as outlines"
+    if L.get("wide_read"):                         # a fragment read again over the whole of its OCR box
+        if r["iou"] >= RELAX_IOU:
+            return True, "read at 5x over the whole of its box"
+        return False, "read over the whole of its box, but the type does not sit on the glyphs (IoU %.2f)" % r["iou"]
     unk = [tk for tk in _unknown_tokens(text) if tk not in VERIFIED_TERMS] + _odd_chars(text)
     if unk:
         if L.get("font_px", 99.0) < TINY_TYPE:
@@ -1729,8 +1773,23 @@ def compare(fig, ren):
     lab_r = F.assign(ren, fig.cen)
     wins, Twin = label_windows(fig)
     out = ~Twin
-    ink_o = (fig.lab >= 0) & (fig.img.min(axis=2) < INK_MAX) & out
-    ink_r = (lab_r >= 0) & (ren.min(axis=2) < INK_MAX) & out
+    if getattr(fig, "soft", False):
+        # traced band by band of darkness: a pixel is ink with its band (a tint paler than ink on either side,
+        # whatever single pixel of it the JPEG made a shade darker), not with its own shade
+        tone_ink = np.asarray(fig.cen, np.float64).min(axis=1) < INK_MAX
+        ink_o = (fig.lab >= 0) & tone_ink[np.clip(fig.lab, 0, None)] & out
+        ink_r = (lab_r >= 0) & tone_ink[np.clip(lab_r, 0, None)] & out
+    else:
+        ink_o = (fig.lab >= 0) & (fig.img.min(axis=2) < INK_MAX) & out
+        ink_r = (lab_r >= 0) & (ren.min(axis=2) < INK_MAX) & out
+    if getattr(fig, "soft", False):
+        # ... and a pixel the other side leaves out counts as missing or extra only where it is visibly darker
+        # (the chroma noise of the JPEG, a shade of the tint, is not ink the drawing lost)
+        dk_o = (255 - fig.img.min(axis=2)).astype(np.int16)
+        dk_r = (255 - ren.min(axis=2)).astype(np.int16)
+        k1 = np.ones((3, 3), np.uint8)
+        ink_o &= ~(~cv2.dilate(ink_r.astype(np.uint8), k1).astype(bool) & (dk_o <= dk_r + SOFT_CONTRAST))
+        ink_r &= ~(~cv2.dilate(ink_o.astype(np.uint8), k1).astype(bool) & (dk_r <= dk_o + SOFT_CONTRAST))
     ni = int(ink_o.sum())
     if ni < 30:                                  # (nearly) every label is traced as outlines: no shape left to compare,
         i1 = i2 = 1.0                            # each outline is judged by outline_coverage instead
@@ -1827,6 +1886,7 @@ FILL_IOU = 0.85
 
 
 RELAX_INK_IOU = 0.975      # relaxed tier: the shape is still the original's, a few hairlines differ in weight
+SOFT_CONTRAST = 40                         # band-traced figure: a pixel counts as missing ink only where it is this much darker
 RELAX_COLOUR_FRAC = 0.25  #              ... and thin strokes may differ in lightness, but no solid area is of the wrong colour
 
 
