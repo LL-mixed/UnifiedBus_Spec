@@ -616,6 +616,8 @@ def emit_svg(fig, nodes, out_svg, head=None, body=None):
         a = ' transform="translate(%s %s) rotate(%s)"' % (_fmt(n["x"]), _fmt(n["y"]), _fmt(-rot)) if rot else ""
         tx, ty = ("0", _fmt(yb - n["y"])) if rot else (_fmt(n["x"]), _fmt(yb))     # in the text's own frame
         b = ' font-weight="bold"' if n["bold"] else ""
+        if fig.labels[n["i"]].get("italic") if (n.get("i") is not None and n["i"] < len(fig.labels)) else False:
+            b += ' font-style="italic"'
         L.append('<text x="%s" y="%s" font-family="%s" font-size="%.2f"%s fill="%s" text-anchor="middle"%s>%s</text>' % (
             tx, ty, css_family(n), size, b, node_colour(fig, n), a, _esc(text)))
     L.append("</svg>")
@@ -1203,9 +1205,12 @@ def build_svg(fig, work, nodes=None, body=None, do_text=True, verbose=True):
     fresh = body is None and (nodes is None or bool(getattr(fig, "outlined", False)) or bool(getattr(fig, "ruled", False)))
     if nodes is None:
         nodes = T.calibrate_text(fig, work) if (do_text and fig.labels) else []
-        fig.text_changes = T.final_text(fig, nodes, work) if (T.SPELL_FIX and nodes) else []
-        reread = vocab_relabel(fig, nodes, work) + vocab_fit(fig, nodes, work)
-        tiny = settle_tiny(fig, nodes)
+        if fig.name in SCRIPTS:
+            set_script_type(fig, nodes)
+        auto = [n for n in nodes if not fig.labels[n["i"]].get("manual")]       # a reading settled by hand is not re-spelled
+        fig.text_changes = T.final_text(fig, auto, work) if (T.SPELL_FIX and auto) else []
+        reread = vocab_relabel(fig, auto, work) + vocab_fit(fig, auto, work)
+        tiny = settle_tiny(fig, auto)
         if tiny:
             reread = reread + [(i, a, b) for i, a, b in tiny]
         if reread:
@@ -1427,6 +1432,8 @@ def tidy_labels(fig, work=WORK):
     changed.  Runs after text_glyphs and before decompose, so both see the cut."""
     os.makedirs(work, exist_ok=True)
     out, changed = [], 0
+    if fig.name in SCRIPTS:                                   # every item is a line of its own already
+        return 0
     cuts = LABEL_CUT.get(fig.name, [])
     for (cx0, cy0, cx1, cy1) in cuts:                 # an arrow head and the like welded into a label: a shape
         fig.T[max(0, cy0):cy1, max(0, cx0):cx1] = False
@@ -2359,7 +2366,10 @@ def _ruled_reading(path, unit, work2, work_root, reader, verbose):
     fig2 = F.Fig(path, unit_pt=unit)
     strip_rules(fig2, work_root)
     extra = []
-    if reader is register_nodes:
+    if fig2.name in SCRIPTS:                      # its type is set by hand: no reader, but the mask of the hand-set items
+        script_labels(fig2, img=fig2.clean)
+        nodes2, labels, tmask, extra = None, fig2.labels, fig2.T, []
+    elif reader is register_nodes:
         nodes2, labels, tmask = reader(fig2, work2)
     else:
         nodes2, labels, tmask, extra = reader(fig2, work2)
@@ -2387,6 +2397,114 @@ def _adopt(cand, best, work, work2):
     return best
 
 
+# Figures whose type is mathematics with subscripts: a full-size italic letter and a smaller run below the line
+# (g0, gN-K-1, "m0, ..., mK-2, mK-1").  The OCR reads such a label as one line ('9N-K-1', 'Po'), so every item is
+# set down by hand: (x0, y0, x1, y1, text, italic) -- the box holds the item's glyphs and nothing else (the dark
+# components whose centre lies in it).  The readings rest on the glyphs themselves (the five top-row letters are
+# one glyph, normalized correlation >= 0.93, which the OCR read g twice; K against N likewise), on the OCR of the
+# enlarged runs (N-K-1, N-K-2, K-1, 2T-1) and on the notation of the chapter (g_i, p_j, m_k, N-K).
+SCRIPTS = {
+    "p027_f0": [                                            # 图 3-4 RS FEC 编码电路 (ch03.tex:189)
+        (60, 50, 85, 90, "g", 1), (85, 56, 103, 82, "0", 0),
+        (389, 50, 413, 90, "g", 1), (413, 56, 429, 82, "1", 0),
+        (719, 50, 743, 90, "g", 1), (743, 56, 761, 82, "2", 0),
+        (1193, 50, 1218, 88, "g", 1), (1219, 56, 1286, 82, "N-K-1", 1),
+        (1627, 50, 1652, 90, "g", 1), (1652, 56, 1702, 82, "N-K", 1),
+        (356, 250, 376, 284, "p", 1), (376, 262, 392, 286, "0", 0),
+        (689, 250, 710, 284, "p", 1), (710, 262, 721, 286, "1", 0),
+        (1189, 250, 1211, 284, "p", 1), (1211, 262, 1270, 284, "N-K-2", 1),
+        (1518, 250, 1539, 284, "p", 1), (1539, 262, 1600, 284, "N-K-1", 1),
+        (1330, 364, 1366, 391, "m", 1), (1366, 370, 1392, 396, "0,", 0), (1404, 381, 1413, 391, ".", 0), (1413, 381, 1422, 391, ".", 0),
+        (1423, 381, 1431, 391, ".", 0), (1431, 381, 1442, 396, ",", 0),
+        (1454, 364, 1490, 391, "m", 1), (1490, 370, 1546, 396, "K-2,", 1),
+        (1552, 364, 1587, 391, "m", 1), (1587, 370, 1624, 396, "K-1", 1),
+        (1930, 395, 1953, 432, "p", 1), (1953, 400, 1979, 428, "0,", 0), (1990, 412, 1999, 423, ".", 0), (1999, 412, 2008, 423, ".", 0),
+        (2009, 412, 2021, 423, ".", 0),
+        (2032, 395, 2056, 432, "p", 1), (2056, 400, 2137, 427, "N-K-1,", 1),
+        (2149, 395, 2185, 422, "m", 1), (2185, 400, 2204, 426, "0", 0), (2213, 412, 2222, 423, ".", 0), (2222, 412, 2231, 423, ".", 0),
+        (2232, 412, 2243, 423, ".", 0),
+        (2255, 395, 2291, 422, "m", 1), (2291, 400, 2328, 423, "K-1", 1),
+        (1700, 512, 1724, 549, "p", 1), (1724, 518, 1749, 545, "0,", 0),
+        (1761, 512, 1786, 549, "p", 1), (1784, 518, 1797, 545, "1", 0), (1800, 529, 1809, 540, ".", 0), (1809, 529, 1818, 540, ".", 0),
+        (1818, 529, 1830, 540, ".", 0),
+        (1842, 512, 1867, 549, "p", 1), (1867, 518, 1935, 542, "N-K-1", 1),
+        (1693, 598, 1715, 633, "p", 1), (1715, 607, 1738, 631, "0,", 0),
+        (1753, 598, 1776, 633, "p", 1), (1774, 606, 1787, 632, "1", 0), (1787, 616, 1797, 627, ".", 0), (1798, 616, 1809, 627, ".", 0),
+        (1810, 616, 1822, 627, ".", 0),
+        (1837, 598, 1859, 633, "p", 1), (1859, 607, 1909, 630, "2T-1", 1),
+    ],
+}
+
+
+SCRIPT_FONT = {"p027_f0": ["Times New Roman", "Times", "serif"]}     # the face of the hand-set type
+
+
+def set_script_type(fig, nodes):
+    """the hand-set items (svgbuild.SCRIPTS) are set in the figure's serif face, at the size whose ink is as tall
+    as the item's own ink (the calibration probes the sans-serif faces; their height is not the serif's)."""
+    n_set = 0
+    for n in nodes:
+        L = fig.labels[n["i"]]
+        if not L.get("script"):
+            continue
+        n["family"] = list(SCRIPT_FONT[fig.name])
+        faces = _node_faces(n)
+        A, D = ink_extents(str(n["text"]), faces) if faces else (0.0, 0.0)
+        h = float(L["tight"][3] - L["tight"][1] - 2)
+        if A + D > 1e-6 and h > 0.0:
+            n["size"] = h / (A + D) * fig.unit
+        # 'middle' anchors the string by its advance; the item was placed by the centre of its ink: move the anchor
+        # by the distance between the two in the face that draws it
+        pen, x0, x1 = 0.0, None, None
+        for ch in str(n["text"]):
+            for face in faces:
+                gs, cmap, upem, _ = face
+                g = cmap.get(ord(ch))
+                if g is None:
+                    continue
+                b = _bounds(face, g)
+                if b:
+                    x0 = pen + b[0] / upem if x0 is None else min(x0, pen + b[0] / upem)
+                    x1 = pen + b[2] / upem if x1 is None else max(x1, pen + b[2] / upem)
+                pen += gs[g].width / float(upem)
+                break
+        if x0 is not None and x1 is not None:
+            n["x"] += ((x0 + x1) / 2.0 - pen / 2.0) * n["size"] / fig.unit
+        n_set += 1
+    return n_set
+
+
+def script_labels(fig, img=None):
+    """the type of a figure set by hand (SCRIPTS): the glyph mask of its items and their labels in place of the
+    OCR's labels, so that no glyph of them is left to the decomposition and every item is calibrated on its own
+    ink (a full-size letter and its subscript apart, at their own sizes).  `img` is the image to read the glyphs
+    on (the one with the rules taken out, in the ruled reading)."""
+    img = fig.img if img is None else img
+    dark = (img.min(axis=2) < 150).astype(np.uint8)
+    n, cc, st, cen = cv2.connectedComponentsWithStats(dark, connectivity=8)
+    ker = np.ones((3, 3), np.uint8)
+    T = np.zeros((fig.H, fig.W), bool)
+    labels = []
+    for (x0, y0, x1, y1, text, ital) in SCRIPTS[fig.name]:
+        # a glyph is small; a wire of the drawing crossing the box has a centre in it too, and is not type
+        ids = [k for k in range(1, n) if x0 <= cen[k][0] < x1 and y0 <= cen[k][1] < y1 and st[k][4] >= 3
+               and st[k][2] <= 60 and st[k][3] <= 45]
+        assert ids, "no glyph of %r lies in %s of %s" % (text, (x0, y0, x1, y1), fig.name)
+        m = np.isin(cc, ids)
+        grown = cv2.dilate(m.astype(np.uint8), ker).astype(bool)
+        T |= grown
+        ys, xs = np.nonzero(m)
+        tight = [int(xs.min()) - 1, int(ys.min()) - 1, int(xs.max()) + 2, int(ys.max()) + 2]
+        inkpx = grown & (img.min(axis=2) < 222)
+        colr = img[inkpx].astype(np.float32).mean(axis=0) if inkpx.any() else np.zeros(3, np.float32)
+        labels.append(dict(text=text, conf=1.0, bg=-1, bgc=np.full(3, 255.0, np.float32), col=colr, ink=int(m.sum()),
+                           tight=tight, nglyph=len(ids), obox=tuple(tight), rot=0, rr_rot=[], italic=bool(ital), script=True,
+                           manual="set down by hand from the glyphs and the notation of the chapter", evidence=[]))
+    fig.T = T
+    fig.labels = labels
+    return len(labels)
+
+
 def process(path, unit=None, verbose=True, work_root=WORK, rules=True):
     """one bitmap end to end: decompose -> calibrate -> SVG -> render -> compare.  A bit-field strip is
     read the deterministic strip way first.  Otherwise the probe calibration comes first; when it loses
@@ -2396,14 +2514,17 @@ def process(path, unit=None, verbose=True, work_root=WORK, rules=True):
     fig = F.Fig(path, unit_pt=unit if unit is not None else T.unit_for(path))
     work = os.path.join(work_root, name)
     os.makedirs(work, exist_ok=True)
+    if fig.name in SCRIPTS:                                   # mathematics with subscripts: its type is set by hand
+        script_labels(fig)
     nrules = len(long_rules(fig.img)[0]) if rules else 0        # counted only: the generic reading keeps its rules
     if os.environ.get("SVGBUILD_NO_REGISTER"):        # debugging: the generic reading alone
         plain_decompose(fig, work_root)
-        recolor_fills(fig)
-        tint_fills(fig)
+        if fig.name not in F.SOFT:
+            recolor_fills(fig)
+            tint_fills(fig)
         nodes, rep = build_svg(fig, work, verbose=verbose)
         return (fig, nodes, rep, T.verdict(fig, rep))
-    if fig.W > STRIP_ASPECT * fig.H and nrules >= 3:
+    if fig.W > STRIP_ASPECT * fig.H and nrules >= 3 and fig.name not in SCRIPTS:
         work2 = work + "_strip"
         cand = _ruled_reading(path, fig.unit, work2, work_root, strip_nodes, verbose)
         if cand[3]:
@@ -2412,14 +2533,15 @@ def process(path, unit=None, verbose=True, work_root=WORK, rules=True):
             shutil.rmtree(work2, ignore_errors=True)
             return cand
     plain_decompose(fig, work_root)
-    recolor_fills(fig)
-    tint_fills(fig)
+    if fig.name not in F.SOFT:                        # bands of tone already carry the colour of their own pixels
+        recolor_fills(fig)
+        tint_fills(fig)
     nodes, rep = build_svg(fig, work, verbose=verbose)
     best = (fig, nodes, rep, T.verdict(fig, rep))
     if fig.W > STRIP_ASPECT * fig.H and nrules >= 3:
         best = _adopt(cand, best, work, work2)
         shutil.rmtree(work2, ignore_errors=True)
-    if nrules >= 4 and not best[3] and (best[2]["ink"]["iou"] < T.INK_IOU or _wild(best[2])):
+    if nrules >= 4 and fig.name not in SCRIPTS and not best[3] and (best[2]["ink"]["iou"] < T.INK_IOU or _wild(best[2])):
         if verbose:
             print("  register reading (the calibration lost its footing: ink %.3f, %d of %d labels without glyphs)"
                   % (best[2]["ink"]["iou"], sum(1 for r in best[2]["labels"] if r["iou"] < 0.3), len(best[2]["labels"])))
@@ -2578,10 +2700,15 @@ def header(ch, base, work_root=WORK):
         "<!-- 与源位图逐像素核对: 图形墨迹 IoU %.3f; 文字 %d 处, 最小 IoU %.2f; 字体 %s。-->" % (
             rep["ink"]["iou"], len(li), (min(li) if li else 1.0), ", ".join(fams)),
     ]
-    ev = [r for r in kept if r.get("how") and r.get("how") != "pixel"]
+    script = {i for i, L in enumerate(ol) if L.get("script")}       # mathematics with subscripts, set down by hand
+    ev = [r for i, r in enumerate(rep["labels"]) if i not in outl and i not in script and r.get("how") and r.get("how") != "pixel"]
     if ev:
         head.append("<!-- 其中 %d 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, "
                     "且拼写属于文档词汇或与字形逐一吻合。-->" % len(ev))
+    n_script = sum(1 for i in script if i not in outl)
+    if n_script:
+        head.append("<!-- 其中 %d 处文字是带下标的数学符号 (主字母斜体, 下标小号偏下), 由人工按字形与章节记号逐项排入: "
+                    "读法不是 OCR 的结果, 位置是各自字形的墨迹中心。-->" % n_script)
     n_orph = sum(1 for i in outl if 0 <= i < len(ol) and ol[i].get("orphan"))
     if outl:
         head.append("<!-- 其中 %d 处文字的读法无法核实(原图文字过小或斜排): 按源位图逐笔描成矢量轮廓, 不出文字%s。-->" % (

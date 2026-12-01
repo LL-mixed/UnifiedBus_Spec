@@ -109,7 +109,7 @@ def fragment_source(repo, ch, name, orig):
     old = os.path.join(CMP, "orig", "%s__%s_old.pdf" % (ch, name))
     if not os.path.exists(old):
         r = None
-        for rev in ("HEAD", "187a197", "c061743"):   # last commits that still hold the fragments
+        for rev in ("HEAD", "ee0d7de", "187a197", "c061743"):   # last commits that still hold the fragments
             with open(old, "wb") as f:
                 r = subprocess.run(GIT + ["-C", repo, "show", "%s:figures/%s/%s.pdf" % (rev, ch, name)], stdout=f, env=C.git_env())
             if r.returncode == 0 and os.path.getsize(old) > 0:

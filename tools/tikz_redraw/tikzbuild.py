@@ -1092,6 +1092,8 @@ def calibrate_text(fig, work):
         except Exception:                      # the OCR is an external tool
             reads.append([])
     texts = [[L["text"]] for L in labels]
+    fixed = [bool(L.get("script")) for L in labels]       # set down by hand (svgbuild.SCRIPTS): its text is not re-spelled
+    reads = [r if not fx else [] for r, fx in zip(reads, fixed)]
     cells = [(i, f, b, 0) for i in range(len(labels)) for f in range(nf) for b in (False, True)]
     boxes, ink = _probe(fig, work, FONTS, [(c, texts[c[0]][c[3]], c[1], c[2]) for c in cells], "")
 
@@ -1264,9 +1266,10 @@ def calibrate_text(fig, work):
     fams2 = sorted(tot, key=lambda f: (round(tot[f], 3), f))[:3]     # further spellings: best three families only
 
     def weak_labels(limit):
-        return [i for i in range(len(labels)) if (i, fbest) not in best or best[(i, fbest)]["iou"] < limit
+        return [i for i in range(len(labels)) if not fixed[i]
+                and ((i, fbest) not in best or best[(i, fbest)]["iou"] < limit
                 or not (0.85 <= best[(i, fbest)]["hr"] <= 1.18) or not (0.80 <= best[(i, fbest)]["wr"] <= 1.25)
-                or _unknown_tokens(best[(i, fbest)]["text"])]         # not a word of the document: try to correct it
+                or _unknown_tokens(best[(i, fbest)]["text"]))]        # not a word of the document: try to correct it
 
     # stage 2: labels that do not match well -> trimmed / re-spaced / re-read spellings
     weak = weak_labels(0.9) if SPELL_FIX else []
@@ -1754,8 +1757,9 @@ def verdict(fig, rep, relax=False, labels=True):
     col = rep["colour"]
     at = col.get("at") or [0, 0, 1, 1]
     solid = col["blob"] / float(max(1.0, at[2] * at[3])) if col["blob"] else 0.0     # how much of its box the largest error region fills
-    if relax:
-        if col["frac"] > RELAX_COLOUR_FRAC or (col["blob"] > COLOUR_BLOB and solid > 0.5):
+    area = min(at[2], at[3]) >= 12.0        # an error region is a solid area only when it is thick both ways; a long
+    if relax:                               # strip a few pixels tall or wide is a rule drawn lighter or heavier
+        if col["frac"] > RELAX_COLOUR_FRAC or (col["blob"] > COLOUR_BLOB and solid > 0.5 and area):
             bad.append("colour")
         elif col["frac"] > COLOUR_FRAC or col["blob"] > COLOUR_BLOB:
             relaxed.append("thin strokes of another lightness: %.1f%% of the ink (<= %.0f%%), largest strip %d px" % (
@@ -1776,7 +1780,7 @@ def verdict(fig, rep, relax=False, labels=True):
     rep["source_typos"] = []
     for i, r in enumerate(rep["labels"]):
         if labels and _unknown_words(r.get("text") or "") and _vocab_variants(r["text"]) \
-                and not (i < len(fig.labels) and fig.labels[i].get("outline")) \
+                and not (i < len(fig.labels) and (fig.labels[i].get("outline") or fig.labels[i].get("manual"))) \
                 and not (i < len(fig.labels) and fig.labels[i].get("font_px", 99.0) < TINY_TYPE):
             ev = (fig.labels[i].get("evidence") if i < len(fig.labels) else None) or []
             if "reread" in ev and "glyph" in ev:

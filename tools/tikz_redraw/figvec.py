@@ -189,6 +189,8 @@ def thick_map(mask):
 
 
 INK_MAX = 222        # a pixel whose darkest channel is at least this bright carries no ink
+SOFT = {"p027_f0"}              # line art whose strokes are soft (a re-sampled bitmap): drawn as nested bands of tone
+SOFT_LEVELS = (222, 150, 85)    # darkest-channel thresholds of the bands, rim to core
 
 def assign(img, cen):
     flat = img.reshape(-1, 3).astype(np.float32)
@@ -1606,12 +1608,15 @@ class Fig:
                 fs = np.asarray(ndimage.mean(sol, ccu, idx))
                 drop = np.zeros(nu, bool)
                 drop[1:] = (fr > 0.5) & (nbv < 0.6 * mv) & (fs > 0.5)
+                if self.name in SOFT:                # the pale rim of a soft stroke is part of the stroke
+                    drop[:] = False
                 inkU &= ~drop[ccu]
         if inkU.any():
             flat = self.img.reshape(-1, 3).astype(np.float32)
             dist = ((flat[:, None, :] - self.cen[None, :, :]) ** 2).sum(axis=2)
             nearU = dist.argmin(axis=1).reshape(self.H, self.W)
-        for ci in range(len(self.cen)):
+        ncol0 = len(self.cen)
+        for ci in range(ncol0):
             col = self.cen[ci]
             M = ((self.lab == ci) | (inkU & (nearU == ci))) & ~self.T
             if M.sum() < 6:
@@ -1627,6 +1632,9 @@ class Fig:
                 hy, hx = divmod(int(np.flatnonzero(hci.ravel() == k)[0]), W)
                 if 0 < hx < W - 1 and 0 < hy < H - 1:
                     M[hy, hx] = True                      # isolated missing pixel inside a stroke
+            if self.name in SOFT:                       # not heads, strokes and shapes: the mask itself, in bands of tone
+                self._soft(M, prims)
+                continue
             cv_pre = cov(self.img, col)
             head_used = np.zeros((H, W), bool)
             for hd in find_heads(M, cv_pre):
@@ -1760,6 +1768,45 @@ class Fig:
                 if w <= 7 and h <= 7 and a >= 3:
                     sh = dict(t="dot", col=ci, c=(x + w / 2.0, y + h / 2.0), r=math.sqrt(a / math.pi) * 0.95)
                 prims.append(sh)
+        if len(self.cen) != ncol0:                     # the bands of tone added colours to the palette
+            self.lab = assign(self.img, self.cen)
+
+    def _tone(self, rgb):
+        """the palette colour nearest to `rgb`; added to the palette when every colour is farther than 6"""
+        d = np.sqrt(((self.cen - rgb[None, :].astype(np.float32)) ** 2).sum(axis=1))
+        i = int(d.argmin())
+        if d[i] <= 6.0:
+            return i
+        self.cen = np.vstack([self.cen, rgb[None, :].astype(np.float32)])
+        return len(self.cen) - 1
+
+    def _soft(self, M, prims):
+        """line art of soft strokes (SOFT): the layer's mask cut into nested bands by darkness - rim, body, core -
+        each traced exactly (outer rings and holes) and filled with the mean colour of the pixels of its own
+        darkness.  A stroke keeps its softness and its darkness; junctions, ends and symbols keep their shape."""
+        val = self.img.min(axis=2)
+        for j, thr in enumerate(SOFT_LEVELS):
+            Mk = M & (val < thr)                     # the whole of the ink this dark: the bands lie one over the other
+            if j + 1 < len(SOFT_LEVELS):
+                excl = Mk & (val >= SOFT_LEVELS[j + 1])   # the pixels of this darkness alone give the band its colour
+            else:
+                excl = Mk
+            if excl.sum() < 4:
+                continue                             # nothing of this darkness alone: the darker bands are the same ink
+            ci = self._tone(self.img[excl].astype(np.float32).mean(axis=0))
+            ci = self._tone(self.img[excl].astype(np.float32).mean(axis=0))
+            n, cc, st, _ = cv2.connectedComponentsWithStats(Mk.astype(np.uint8), connectivity=8)
+            for k in range(1, n):
+                x, y, w, h, a = st[k]
+                if a < 3:
+                    continue
+                comp = (cc[y:y + h, x:x + w] == k).astype(np.uint8)
+                for oi, ring in outline(comp, 0.5, ss=4, eps=0.4)[0]:
+                    pts = [(float(px + x), float(py + y)) for px, py in ring]
+                    if len(pts) >= 3:
+                        prims.append(dict(kind="fill", col=ci, outer=pts,
+                                          holes=[[(float(qx + x), float(qy + y)) for qx, qy in hole] for hole in outline(comp, 0.5, ss=4, eps=0.4)[1][oi]
+                                                 if len(hole) >= 3]))
 
     def merge_dashes(self, S):
         out, used = [], [False] * len(S)
