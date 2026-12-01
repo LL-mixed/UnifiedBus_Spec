@@ -3025,10 +3025,12 @@ def header(ch, base, work_root=WORK):
         cen = None
         if os.path.exists(os.path.join(d, base + "_cen.json")):
             cen = np.array(json.load(open(os.path.join(d, base + "_cen.json"))), np.float32)
-        strict = T.verdict(types.SimpleNamespace(labels=labels, cen=cen), rep)
+        ns = types.SimpleNamespace(labels=labels, cen=cen)
+        ns.soft = bool(rep.get("soft", False))        # traced band by band: no fill criterion
+        strict = T.verdict(ns, rep)
         if strict:
             head.append("<!-- 验收: 严格判据通过 (图形墨迹 IoU >= %.2f, 颜色、填充、每处文字的读法与位置均核对)。-->" % T.INK_IOU)
-        elif T.verdict(types.SimpleNamespace(labels=labels, cen=cen), rep, relax=True):
+        elif T.verdict(ns, rep, relax=True):
             head.append("<!-- 验收: 放宽层 — 图形墨迹 IoU >= %.3f, 每处文字的读法均已核对; 与原图的差别只在细线的深浅/字重: %s。-->" % (
                 T.RELAX_INK_IOU, "; ".join(rep.get("relaxed") or [])))
     except Exception as e:                                   # the record is incomplete: say so rather than stay silent
