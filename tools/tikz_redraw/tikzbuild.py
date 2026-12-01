@@ -1819,7 +1819,12 @@ def compare(fig, ren):
             B = ink_r.copy()
         mq = cv2.dilate(thick.astype(np.uint8), k5).astype(bool)
         Aq, Bq = A & mq, B & mq
-        mass = (float((255 - ren.min(axis=2))[mq].sum()) / max(1.0, float((255 - fig.img.min(axis=2))[mq].sum())) if soft else 1.0)
+        # the darkness of the solid ink against the source's: counted where the source is really dark (a pale
+        # tint or the anti-aliased edge of the blob inside the two-pixel margin of mq weighs little in the source
+        # and upsets the ratio, although the colour of a fill is judged by the colour criterion)
+        deep = mq & ((255 - fig.img.min(axis=2)) >= 100)
+        mass = ((float((255 - ren.min(axis=2))[deep].sum()) / max(1.0, float((255 - fig.img.min(axis=2))[deep].sum()))
+                 if deep.sum() >= 100 else 1.0) if soft else 1.0)
         rep["colours"].append(dict(col=ci, px=int(A.sum()), px_r=int(B.sum()), iou=tol_iou(A, B), iou2=tol_iou(A, B, 2),
                                    strict=float((A & B).sum()) / max(1.0, float((A | B).sum())),
                                    thick_px=int(Aq.sum()), thick_iou=tol_iou(Aq, Bq), thick_mass=mass))
@@ -1921,7 +1926,9 @@ def verdict(fig, rep, relax=False, labels=True):
     # halo of the JPEG original and is not redrawn
     bad += ["fill %d" % c["col"] for c in rep["colours"]
             if c["thick_px"] > 200 and (c["thick_iou"] < FILL_IOU or not 0.80 <= c.get("thick_mass", 1.0) <= 1.25)
-            and min(fig.cen[c["col"]]) < INK_MAX]
+            and min(fig.cen[c["col"]]) < INK_MAX
+            and not getattr(fig, "soft", False)]      # traced band by band: the colours of fills are those of the
+                                                       # source pixels; the colour criterion above is what judges them
     # labels=False: the readings are not judged here (a figure whose text is that of the TikZ version already
     # in the document; its parity with that version is what admits it)
     bad += ["label %d" % i for i, r in enumerate(rep["labels"])

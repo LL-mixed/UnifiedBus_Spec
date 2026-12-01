@@ -468,6 +468,25 @@ def trace_paths(sk):
     return paths
 
 
+def rare_colours(img, cen, min_px=120, far=45.0):
+    """centres of the colours the palette has no place for: the ink pixels farther than `far` from every
+    palette colour (a small badge, a narrow tinted band - too few pixels for a cluster of their own), grouped
+    in up to 6 clusters; those with fewer than min_px pixels are left out"""
+    flat = img.reshape(-1, 3).astype(np.float32)
+    ink = flat[flat.min(axis=1) < 236]
+    if not len(ink) or not len(cen):
+        return np.zeros((0, 3), np.float32)
+    d = np.sqrt(((ink[:, None, :] - np.asarray(cen, np.float32)[None]) ** 2).sum(axis=2)).min(axis=1)
+    px = ink[d > far]
+    if len(px) < min_px:
+        return np.zeros((0, 3), np.float32)
+    k = int(min(6, max(1, len(px) // 400)))
+    cv2.setRNGSeed(1)
+    _, lab_, c2 = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 20, 2.0), 3, cv2.KMEANS_PP_CENTERS)
+    keep = np.bincount(lab_.ravel(), minlength=k) >= min_px
+    return c2[keep].astype(np.float32)
+
+
 def prune(paths, minlen):
     """remove short spurs at junctions (paths with a junction end and short length)."""
     changed = True
@@ -1756,10 +1775,14 @@ class Fig:
         soft = self.name in SOFT or getattr(self, "soft", False)
         if soft:
             if getattr(self, "cen0", None) is None:
+                self.cen_full = np.vstack([self.cen, rare_colours(self.img, self.cen)]).astype(np.float32)   # the palette as found, and the
+                self.cen = self.cen_full                       # colours it had no place for (a small badge, a narrow band): traced in their own colour
                 self.cen0 = self._soft_palette()               # one colour per family of the figure
             if len(self.cen) != len(self.cen0) or not np.array_equal(np.asarray(self.cen, np.float32), self.cen0):
                 self.cen = np.array(self.cen0, np.float32)     # tones a former pass left are not colours of the source
-                self.lab = assign(self.img, self.cen)          # (nor are labels to be sorted by them)        # thin or light strokes (a hairline drawn at a slant covers a third of each pixel): their pixels are
+                # a pixel belongs to the family of the palette colour it is nearest to: the darkest grey stands for
+                # all the greys, and a mid-grey is nearer to a dark colour of another hue than to it
+                self.lab = self._fam_lab(assign(self.img, self.cen_full))        # thin or light strokes (a hairline drawn at a slant covers a third of each pixel): their pixels are
         # nearer to white than to any palette colour, so the assignment left them out - and nothing drew them.
         # They are ink all the same (as dark as the comparison's own definition of ink) and go with the
         # palette colour nearest to them.
@@ -1796,11 +1819,15 @@ class Fig:
                 inkU |= cv2.dilate(cv2.erode(pale.astype(np.uint8), k5), k5).astype(bool)
         if inkU.any():
             flat = self.img.reshape(-1, 3).astype(np.float32)
-            dist = ((flat[:, None, :] - self.cen[None, :, :]) ** 2).sum(axis=2)
+            ref = self.cen_full if soft else self.cen
+            dist = ((flat[:, None, :] - ref[None, :, :]) ** 2).sum(axis=2)
             nearU = dist.argmin(axis=1).reshape(self.H, self.W)
+            if soft:
+                nearU = self._fam_of[nearU]
         self._near = nearU
         soft = self.name in SOFT or getattr(self, "soft", False)
         ncol0 = len(self.cen)
+        self._tone_fam = list(range(ncol0))            # the family each colour added by the bands belongs to
         for ci in range(ncol0):
             col = self.cen[ci]
             M = ((self.lab == ci) | (inkU & (nearU == ci))) & ~self.T
@@ -1953,8 +1980,16 @@ class Fig:
                 if w <= 7 and h <= 7 and a >= 3:
                     sh = dict(t="dot", col=ci, c=(x + w / 2.0, y + h / 2.0), r=math.sqrt(a / math.pi) * 0.95)
                 prims.append(sh)
-        if len(self.cen) != ncol0:                     # the bands of tone added colours to the palette (the source is
-            self.lab = assign(self.img, self.cen)  # labelled with them too, so that both sides count the same ink)
+        if len(self.cen) != ncol0:
+            # the bands of tone added colours to the palette: the source is labelled with them too (so that both
+            # sides count the same ink) - but only with tones of its own family
+            lt = assign(self.img, self.cen)
+            if getattr(self, "_fam_of", None) is not None and len(self._tone_fam) == len(self.cen):
+                fam_t = np.asarray(self._tone_fam)[np.clip(lt, 0, None)]
+                fam_f = self._fam_lab(assign(self.img, self.cen_full))
+                self.lab = np.where((lt >= 0) & (fam_t == np.clip(fam_f, 0, None)), lt, fam_f)
+            else:
+                self.lab = lt
 
     def _soft_palette(self):
         """the colours a figure is traced in when its strokes are soft: colours that differ only in lightness
@@ -1963,41 +1998,57 @@ class Fig:
         other family, or are left unassigned and go with the nearest)"""
         cen = np.asarray(self.cen, np.float32)
         fams = []                                   # [[representative colour]]
-        for c in cen:
-            for f in fams:
+        self._fam_of = np.zeros(len(cen), int)      # the family of every palette colour
+        for k_, c in enumerate(cen):
+            for fi, f in enumerate(fams):
                 r = f[0]
                 grey = float(c.max() - c.min()) < 45.0 and float(r.max() - r.min()) < 45.0
                 if grey or float(np.abs(c - r).max()) < 55.0:
                     if c.mean() < r.mean():
                         f[0] = c
+                    self._fam_of[k_] = fi
                     break
             else:
                 fams.append([c])
+                self._fam_of[k_] = len(fams) - 1
         return np.asarray([f[0] for f in fams], np.float32)
 
-    def _tone(self, rgb):
-        """the palette colour nearest to `rgb`; added to the palette when every colour is farther than 6"""
+    def _fam_lab(self, lab):
+        """palette labels -> family labels (a pixel left unassigned stays so)"""
+        return np.where(lab >= 0, self._fam_of[np.clip(lab, 0, None)], -1)
+
+    def _tone(self, rgb, fam=None):
+        """the palette colour nearest to `rgb`; added to the palette (as a colour of family `fam`) when every
+        colour is farther than 6"""
         d = np.sqrt(((self.cen - rgb[None, :].astype(np.float32)) ** 2).sum(axis=1))
         i = int(d.argmin())
         if d[i] <= 6.0:
             return i
         self.cen = np.vstack([self.cen, rgb[None, :].astype(np.float32)])
+        if getattr(self, "_tone_fam", None) is not None:
+            self._tone_fam.append(-1 if fam is None else fam)
         return len(self.cen) - 1
 
     def _bands(self, mask, ci, prims, eps=None):
         """every component of the mask, traced exactly (outer ring and holes, pushed half a pixel out) and filled"""
         n, cc, st, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=8)
         if eps is None:                                     # large drawings get coarser contours: the file stays of a size
-            eps = 0.5 if self.W * self.H <= 1500000 else 0.8
+            # the tolerance is a third of a pixel: a larger one lets the outline of a line one or two pixels thick wander
+            # by most of its thickness (table rules came out grey)
+            eps = 0.3
         for k in range(1, n):
             x, y, w, h, a = st[k]
-            comp = (cc[y:y + h, x:x + w] == k).astype(np.uint8)
+            # a margin of one pixel round the component: the outline is pushed half a pixel outwards, and at the
+            # edge of a canvas that margin would be cut off (a row of pixels came out three quarters of one thick)
+            comp = np.pad((cc[y:y + h, x:x + w] == k).astype(np.uint8), 1)
+            # a thin piece (a hairline, the row of pixels of a rule) keeps a finer contour: the usual tolerance would let its
+            # outline wander by most of its thickness
             outers, holes = outline(comp, 0.5, ss=4, eps=eps)
             for oi, ring in outers:
-                pts = [(float(px + x), float(py + y)) for px, py in ring]
+                pts = [(float(px + x - 1), float(py + y - 1)) for px, py in ring]
                 if len(pts) >= 3:
                     prims.append(dict(kind="fill", col=ci, outer=pts,
-                                      holes=[[(float(qx + x), float(qy + y)) for qx, qy in hole] for hole in holes[oi] if len(hole) >= 3]))
+                                      holes=[[(float(qx + x - 1), float(qy + y - 1)) for qx, qy in hole] for hole in holes[oi] if len(hole) >= 3]))
 
     def _soft(self, M, prims, ci):
         """line art traced band by band.  The ink of the layer (a family of colours that differ in lightness only,
@@ -2026,22 +2077,31 @@ class Fig:
         if tiny.any():
             for side in (rest & (t < 0) & tiny[cc], rest & (t >= 0) & tiny[cc]):
                 if side.sum() >= 4:
-                    self._bands(side, self._tone(img[side].mean(axis=0)), prims)
+                    self._bands(side, self._tone(img[side].mean(axis=0), ci), prims)
             rest &= ~tiny[cc]
         cuts = [-1e9, -0.5, -SOFT_OWN, SOFT_OWN, 0.27, 0.42, 0.62, 0.87, 1.0]
-        for j in range(len(cuts) - 1):                         # the darkest zone first?  no: pale zones lie under the darker ones
+        bands = []                                              # [(lightness of its colour, mask, colour index)]
+        for j in range(len(cuts) - 1):
             zone = rest & (t < cuts[j + 1]) & (t >= cuts[j])
             if zone.sum() < 4:
                 continue
-            self._bands(zone, self._tone(img[zone].mean(axis=0)), prims)
+            ci_ = self._tone(img[zone].mean(axis=0), ci)
+            bands.append((float(g[zone].mean()), zone, ci_))
             core = cv2.erode(zone.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
             if core.sum() >= 24:                              # a solid fill inside the zone: in its own colour, not the zone's mean
                 mc = float(np.median(g[core]))
                 solid = zone & (np.abs(g - mc) <= 6.0)
                 if solid.sum() >= 24 and abs(float(g[zone].mean()) - mc) > 6.0:
-                    self._bands(solid, self._tone(img[solid].mean(axis=0)), prims)
+                    bands.append((float(g[solid].mean()), solid, self._tone(img[solid].mean(axis=0), ci)))
         if own.any():
-            self._bands(own, ci, prims)
+            # in the mean colour of its own pixels: the family stands for colours that differ a little in
+            # lightness, and its darkest member painted a solid fill a quarter darker than the source
+            bands.append((float(g[own].mean()), own, self._tone(img[own].mean(axis=0), ci)))
+        # the outlines of neighbouring zones overlap by half a pixel each way: the lighter zones go first, so that
+        # the darker ones lie on top and a dark stroke keeps its full weight (traced darkest first, a line two
+        # pixels thick came out one pixel thick)
+        for _, mask_, ci_ in sorted(bands, key=lambda b_: -b_[0]):
+            self._bands(mask_, ci_, prims)
 
     def merge_dashes(self, S):
         out, used = [], [False] * len(S)

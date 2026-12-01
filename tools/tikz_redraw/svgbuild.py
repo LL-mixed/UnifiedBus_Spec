@@ -54,19 +54,43 @@ def chrome(args, timeout=120):
     return subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=timeout).returncode
 
 
-def _wrapper(svg, w_css, h_css, extra=""):
+def _wrapper(svg, w_css, h_css, extra="", box=None):
     """an HTML page holding the SVG *inline* (an <img> reference would be resampled by Chrome and shift the
-    far edge of a figure by up to 1 px): <html><head><style>…</style></head><body><svg …/></body></html>"""
+    far edge of a figure by up to 1 px): <html><head><style>…</style></head><body><svg …/></body></html>.
+    `box` = (width, height) in whole CSS px: the SVG is laid out in a box of that size with its viewBox enlarged
+    by the same ratios (the drawing keeps its scale and sits at the top left)."""
     d, name = os.path.split(svg)
     vd = os.path.join(WORK, "_views")                     # never next to the SVG: that may be the repository
     os.makedirs(vd, exist_ok=True)
     html = os.path.join(vd, hashlib.md5(os.path.abspath(d).encode()).hexdigest()[:8] + "_" + name[:-4] + "_view.html")
     txt = re.sub(r'^<\?xml[^>]*>\s*', "", open(svg, encoding="utf-8").read())
+    if box:
+        txt = _enlarged(txt, box)
     open(html, "w", encoding="utf-8").write(
         '<!doctype html><html><head><meta charset="utf-8"><style>%shtml,body{margin:0;padding:0;background:#fff}'
         'body>svg{display:block;width:%s;height:%s;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
         '</style></head><body>%s</body></html>' % (extra, w_css, h_css, txt))
     return html
+
+
+def _natural(txt):
+    """the natural size of an SVG (in CSS pt) as its root element declares it"""
+    m = re.search(r'width="([0-9.]+)pt" height="([0-9.]+)pt"', txt)
+    return float(m.group(1)), float(m.group(2))
+
+
+def _enlarged(txt, box):
+    """the SVG text with its viewBox enlarged so that it fills a box of `box` = (w, h) whole CSS px at the
+    scale of its natural size.  Chrome clips an SVG to a box of whole CSS px, whatever fraction its CSS size
+    has: laid out at 306.23 pt it dropped everything below 306 pt -- the last row of a figure 1466 px tall
+    (up to a pixel of 4.8 source px for a figure printed at its natural size), and the last column likewise."""
+    wpt, hpt = _natural(txt)
+    bw, bh = float(box[0]) * 0.75, float(box[1]) * 0.75                 # CSS px -> pt
+    m = re.search(r'viewBox="([\-\d.]+) ([\-\d.]+) ([\d.]+) ([\d.]+)"', txt)
+    if m is None or bw < wpt - 1e-6 or bh < hpt - 1e-6:
+        return txt
+    x, y, w, h = (float(v) for v in m.groups())
+    return txt[:m.start()] + 'viewBox="%s %s %.6f %.6f"' % (m.group(1), m.group(2), w * bw / wpt, h * bh / hpt) + txt[m.end():]
 
 
 def render_screen(svg, W, H):
@@ -108,7 +132,8 @@ def make_pdf(svg, out_pdf=None):
     m = re.search(r'width="([0-9.]+)pt" height="([0-9.]+)pt"', txt)
     wpt, hpt = float(m.group(1)), float(m.group(2))
     pw, ph = math.ceil(wpt) + 2, math.ceil(hpt) + 2
-    html = _wrapper(svg, "%.4fpt" % wpt, "%.4fpt" % hpt, "@page{size:%dpt %dpt;margin:0;}" % (pw, ph))
+    box = (math.ceil(wpt * 4.0 / 3.0 + 1e-6), math.ceil(hpt * 4.0 / 3.0 + 1e-6))   # whole CSS px, never smaller
+    html = _wrapper(svg, "%dpx" % box[0], "%dpx" % box[1], "@page{size:%dpt %dpt;margin:0;}" % (pw, ph), box=box)
     out_pdf = out_pdf or svg[:-4] + ".pdf"
     tmp = out_pdf + ".tmp.pdf"
     for f in (tmp,):
@@ -918,6 +943,10 @@ TEXT_FIX.update({
                 "M ax16 Q DLLDB": "Max 16 DLLDB", "M ax0 LL0 B S ze 32 F 1its": "Max DLLDB Size 32 Flits",
                 "0 DLLDB Sie 32 F bits": "DLLDB Size 32 Flits", "D LL0 B Sie 32 F bits": "DLLDB Size 32 Flits",
                 "D LL0 B Sze3Flis": "DLLDB Size 3 Flits"},
+    # words the document writes otherwise (found by the label audit once identifiers had to be words of the document):
+    "p318_f1": {"TokenVall": "TokenValue"}, "p321_f1": {"TokenVall": "TokenValue"},      # ch09: TokenValue, 15 times
+    "p321_f2": {"TokenVall": "TokenValue"},
+    "p334_f0": {"128-bit ElD": "128-bit EID", "20-bit ElD": "20-bit EID"},               # ch10: EID, 20 times
 })
 
 
@@ -1015,6 +1044,11 @@ def apply_text_fix(fig, nodes):
 
 def redecompose(fig):
     """decompose again, over the rule-free bitmap when the figure's rules were taken out (plain_decompose)"""
+    if getattr(fig, "soft", False):
+        # traced band by band over the bitmap as it is: its rules are part of it, soft edges and all (a rule put
+        # back as a line of its core thickness lost the lighter rows along it)
+        fig.decompose()
+        return
     if getattr(fig, "clean", None) is None:
         fig.decompose()
         return
@@ -1043,6 +1077,8 @@ def soften_outlines(fig, work, max_px=12.0):
     lightening the colours of the shapes that lie in it.  Returns the number of labels scaled."""
     # (labels of larger type too: the traced strokes of a bitmap's anti-aliased glyphs are usually fainter
     # than the glyphs, and are given back their weight by a stroke of their own colour - see body_from_fig)
+    if getattr(fig, "soft", False):
+        return 0            # traced band by band, the glyphs already carry the lightness of the source pixels
     idxs = [i for i, L in enumerate(fig.labels) if L.get("outline") and not L.get("sliver")]
     if not idxs:
         return 0
@@ -1132,17 +1168,27 @@ def outline_labels(fig, nodes, ks, force=False):
 def outline_coverage(fig, ren, pad=2):
     """[(label index, share, ink px)] of every label traced as outlines (not a sliver of a neighbour): the
     share of the original's ink inside the label's box that the render shows.  The shape comparison leaves
-    the boxes of the labels out, so this is what tells that the outlines were drawn at all."""
+    the boxes of the labels out, so this is what tells that the outlines were drawn at all.  The boxes of the
+    lines of type kept as text are left out of the reckoning: there the text stands for the original's ink."""
     out = []
     srcd = (255 - fig.img.min(axis=2)).astype(np.float64)          # ink as darkness mass: anti-aliased strokes
     rend = (255 - ren.min(axis=2)).astype(np.float64)               # of a bitmap count by what they darken
+    kept = np.zeros((fig.H, fig.W), bool)
+    for L in fig.labels:
+        if not L.get("outline") and not L.get("orphan") and L.get("tight") is not None:
+            x0, y0, x1, y1 = (int(math.floor(v)) for v in L["tight"])
+            kept[max(0, y0 - 2):y1 + 2, max(0, x0 - 2):x1 + 2] = True       # the box the label's masked pixels may reach to
     for i, L in enumerate(fig.labels):
         if not L.get("outline") or L.get("sliver"):
             continue
         x0, y0, x1, y1 = (int(math.floor(v)) for v in L["tight"])
         x0, y0, x1, y1 = max(0, x0 - pad), max(0, y0 - pad), min(fig.W, x1 + pad), min(fig.H, y1 + pad)
-        a = float(srcd[y0:y1, x0:x1].sum()) / 255.0
-        out.append((i, round(float(rend[y0:y1, x0:x1].sum()) / max(1.0, 255.0 * a), 2), int(a)))
+        win = ~kept[y0:y1, x0:x1]
+        if not L.get("orphan"):
+            win[:] = True
+        a = float((srcd[y0:y1, x0:x1] * win).sum()) / 255.0
+        share = float((rend[y0:y1, x0:x1] * win).sum()) / max(1.0, 255.0 * a)
+        out.append((i, round(share, 2), int(a)))
     return out
 
 
@@ -1174,7 +1220,9 @@ def colour_suspects(fig, ren, min_px=150):
 def reclaim_orphans(fig, nodes, ren, min_px=3):
     """Text pixels of the original that no label of the drawing accounts for any more (a fragment cut off a
     slanted line of type, a reading that was dropped as a duplicate): they are masked as text, so nothing
-    draws them.  Where the render lacks them they are given back to the shapes, which trace them."""
+    draws them.  Where the render lacks them they are given back to the shapes, which trace them.
+    Inside the box of a line of type kept as text, a stroke that runs right across the box (the arrow a
+    slanted line of type sits on, which joins its glyphs into one piece) is given back as well."""
     cov = np.zeros((fig.H, fig.W), bool)
     for n in nodes:
         i = n.get("i")
@@ -1185,13 +1233,35 @@ def reclaim_orphans(fig, nodes, ren, min_px=3):
     if not fig.T.any():
         return 0
     src = (fig.lab >= 0) & (fig.img.min(axis=2) < T.INK_MAX)
-    got = cv2.dilate((ren.min(axis=2) < T.INK_MAX).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    # drawn, to the eye, means as dark as the pixel of the original: a pale zone of the background may close
+    # over the place of a masked glyph (its hole is traced away), and such a wash must not pass for the glyph
+    ds = (255 - fig.img.min(axis=2)).astype(np.int16)
+    dr = (255 - ren.min(axis=2)).astype(np.int16)
+    got = cv2.dilate(dr, np.ones((3, 3), np.uint8)) >= np.maximum(24, (0.6 * ds).astype(np.int16))
+    got5 = cv2.dilate(dr, np.ones((5, 5), np.uint8)) >= np.maximum(24, (0.6 * ds).astype(np.int16))
     orph = (fig.T & src & ~got & ~cov).astype(np.uint8)
     # the rest of the released glyphs too (the pixels the tolerance counts as drawn): all the masked ink
     # that joins them, short of the labels that are drawn as text
     for _ in range(4):
         orph = (orph | (cv2.dilate(orph, np.ones((3, 3), np.uint8)) & fig.T & ~cov).astype(np.uint8)).astype(np.uint8)
     orph = orph & (fig.T & ~cov).astype(np.uint8)
+    # strokes crossing the box of a kept line of type (they join its glyphs in the original)
+    cross = (fig.T & src & cov & ~got5).astype(np.uint8)
+    n, cc, st, _ = cv2.connectedComponentsWithStats(cross, connectivity=8)
+    for k in range(1, n):
+        w, h, a_ = int(st[k, 2]), int(st[k, 3]), int(st[k, 4])
+        if a_ < 6 or min(w, h) > 6:
+            continue
+        cx, cy = st[k, 0] + w / 2.0, st[k, 1] + h / 2.0
+        for n_ in nodes:
+            i = n_.get("i")
+            if i is None or not (0 <= i < len(fig.labels)) or fig.labels[i].get("outline"):
+                continue
+            x0, y0, x1, y1 = (int(math.floor(v)) for v in fig.labels[i]["tight"])
+            if x0 <= cx <= x1 and y0 <= cy <= y1 and (x1 - x0) >= 20 and (y1 - y0) >= 8 \
+                    and (w >= 0.7 * (x1 - x0) or h >= 0.7 * (y1 - y0)):
+                orph[cc == k] = 1
+                break
     n, cc, st, _ = cv2.connectedComponentsWithStats(orph, connectivity=8)
     ks = [k for k in range(1, n) if st[k, 4] >= min_px]
     for k in ks:
