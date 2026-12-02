@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import svgbuild as S  # noqa: E402
 
 REPO = "/Volumes/repos/docs/ub_spec2.1"
-SRC = "/Volumes/repos/docs/UB-Base-Specification-2.1.0-zh-marked.pdf"
+SRC = os.path.join(REPO, "UB-Base-Specification-2.1.0-zh-marked.pdf")   # kept in the repository root
 OLD_DIR = "/tmp/svgpilot/fragv"       # copies of replaced fragments
 HAIRLINE = 0.25                       # PDF zero-width stroke = 1 device px
 ZOOM = 4.0

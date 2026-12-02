@@ -6,8 +6,9 @@ Usage: python3 convert_ub.py [ch01 ch02 ... appA ... front]
 """
 import pymupdf, re, os, sys, json, collections
 
-SRC = "/Volumes/repos/docs/UB-Base-Specification-2.1.0-zh-marked.pdf"
-OUT = "/Volumes/repos/docs/ub_spec2.1"
+# the source PDF is kept in the repository root, next to this script
+OUT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(OUT, "UB-Base-Specification-2.1.0-zh-marked.pdf")
 FIGDIR = os.path.join(OUT, "figures")
 
 PUA = {0xF028: "(", 0xF029: ")", 0xF02B: "+", 0xF03D: "=", 0xF061: "\u03b1"}

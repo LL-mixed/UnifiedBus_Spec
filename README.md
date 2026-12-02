@@ -1,11 +1,14 @@
 # UB 基础规范 2.1.0（中文 marked 版）— TeX 项目
 
-本项目由 `UB-Base-Specification-2.1.0-zh-marked.pdf`（611 页 A4）自动转换而来，
-按章节拆分为独立的 `.tex` 文件，基于 **XeLaTeX** 构建为 PDF。
+本项目是对 `UB-Base-Specification-2.1.0-zh-marked.pdf` 的逆向：这份 611 页 A4 的源文件取自
+unifiedbus.com，随仓库放在根目录。仓库把它的正文还原成可编辑的 TeX（`chapters/`、`front/`，
+按章节拆分），把插图还原成矢量（SVG，另有少量 TikZ 图与 LaTeX 表格），基于 **XeLaTeX** 构建。
 
 ## 目录结构
 
 ```
+UB-Base-Specification-2.1.0-zh-marked.pdf
+                       源文件（611 页 A4，取自 unifiedbus.com）；全部 TeX 与 SVG 都是从它逆向出来的
 main.tex            主文件（ctexbook，zihao=-5）
 chapters/           按章节拆分的 .tex 文件
   ch01.tex … ch11.tex    第 1–11 章

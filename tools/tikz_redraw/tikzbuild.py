@@ -1999,7 +1999,9 @@ def report(fig, nodes, rep):
     return ok
 
 
-SRC = "/Volumes/repos/docs/UB-Base-Specification-2.1.0-zh-marked.pdf"
+# the source PDF is kept in the repository root (three levels up from this file)
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                   "UB-Base-Specification-2.1.0-zh-marked.pdf")
 WORK = "/tmp/svgpilot/fkwork"
 _srcdoc = None
 
