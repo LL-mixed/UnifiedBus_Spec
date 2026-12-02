@@ -7,10 +7,12 @@ all: pdf
 
 pdf: main.pdf
 
-# bitmaps (figures/<chapter>/*.png), vector fragments cut from the source PDF (figures/<chapter>/*.pdf),
-# SVG redraws with the PDFs Chrome printed from them (figures/svg/<chapter>/*.svg, figures/svgpdf/<chapter>/*.pdf)
-# and TikZ redraws (figures/tikz/<chapter>/*.tex)
-FIGURES  = $(wildcard figures/*/*.png) $(wildcard figures/*/*.pdf) $(wildcard figures/svg/*/*.svg) $(wildcard figures/tikz/*/*.tex)
+# figures: SVG redraws with the PDFs Chrome printed from them (figures/svg/<chapter>/*.svg,
+# figures/svgpdf/<chapter>/*.pdf), TikZ redraws and LaTeX tables (figures/tikz/<chapter>/*.tex),
+# the chapter-heading ornament (figures/tikz/heading_rule.tex), and -- should the converter still
+# write any -- bitmaps and vector fragments cut from the source PDF (figures/<chapter>/*.{png,pdf})
+FIGURES  = $(wildcard figures/svg/*/*.svg) $(wildcard figures/svgpdf/*/*.pdf) figures/tikz/heading_rule.tex \
+           $(wildcard figures/tikz/*/*.tex) $(wildcard figures/*/*.png) $(wildcard figures/*/*.pdf)
 
 main.pdf: main.tex $(wildcard chapters/*.tex) $(wildcard front/*.tex) $(FIGURES)
 	$(XELATEX) $(TEXFLAGS) main.tex

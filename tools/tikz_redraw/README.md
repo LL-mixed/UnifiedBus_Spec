@@ -41,6 +41,7 @@
 | SVG：入库 | `python svgbuild.py --install <repo> <章>/<name>...` | 把工作目录里核对通过的图写入 `figures/svg/` + `figures/svgpdf/`（删除同名 TikZ 源；片段类的图与原片段比对后删除原片段） |
 | SVG：矢量片段改写 | `python vecfrag.py [--install] <repo> <章>/<name>...` | 把 `figures/<章>/<name>.pdf` 这类矢量片段页原样改写为 SVG（文字取自源页面的文字层），Chrome 打印后与旧片段按 4 倍渲染核对；`--install` 时入库并删除旧片段。不给出名字则处理全部片段 |
 | SVG：重新打印 | `python svgbuild.py --pdf <svg>...` | 手工修改 SVG 后重新生成 `figures/svgpdf/` 里的打印版。打印时 SVG 以**整 CSS 像素的盒**排版（viewBox 等比放大，图贴左上）：Chrome 会把内联 SVG 裁到整像素的盒，否则图的右/下边缘不足一个像素的内容会丢 |
+| 章标题装饰横线 | `python heading_rule.py <heading_rule.png> <out.tex>` | 把源 PDF 里 4016×138 的装饰横线位图描成 TikZ（`figures/tikz/heading_rule.tex`：左端徽记的轮廓与水平渐变、红色主线、右端小方块；坐标 = 源位图像素，1 px = `\textwidth/4016`），并打印 `main.tex` 需要的 `\definecolor` 行。位图已不在仓库里，可用 `git show 191dcca:figures/heading_rule.png` 取回 |
 | 线条图：离线复核 | `python rejudge.py <repo> <清单> <out>... [--dry]` | 批处理跑完后不重跑管线，按放宽判据（见下）重新判定每张图，写出接受清单（每行 `章/name`）与拒收原因 |
 | 线条图：批量入库 | `python install_from_work.py <repo> (--list <清单> \| <out>...)` | 把批处理验证过的图源（`RESULT=OK` 的行，或复核清单里的图）从工作目录复制到 `figures/tikz/`，并写文件头 |
 | 重新入库 | `python reinstall.py <repo> <清单> [进程数]` | 对清单（每行 `章/name`）逐张重跑 `install_tikz.py`：PNG 不在工作树时先从 git 取回；未通过的图删除其 TikZ 源（该图保留 PNG） |

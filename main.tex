@@ -14,6 +14,7 @@
 \usepackage{rotating}
 \usepackage{graphicx}
 \usepackage{tikz}
+\usetikzlibrary{shadings}    % the gradient of the chapter-heading ornament
 \usepackage{url}
 \usepackage{caption}
 \usepackage{enumitem}
@@ -40,6 +41,12 @@
 % heading sizes: 22 / 16 / 14 / 12 / 11 pt
 \definecolor{ubred}{HTML}{C00000}
 \definecolor{ublink}{HTML}{00CCFF}
+% chapter-heading ornament (figures/tikz/heading_rule.tex): colours of the bitmap it replaces
+\definecolor{ubhrred}{HTML}{CE0007}
+\definecolor{ubhrpink}{HTML}{F2C9CA}
+\definecolor{ubhrstart}{HTML}{C7010B}
+\definecolor{ubhrmid}{HTML}{D5454D}
+\definecolor{ubhrend}{HTML}{FDFAF9}
 % contents / list-of typography, as in the source document:
 % chapter entries 12pt cyan with black page numbers, section entries
 % 9.9pt, no number indent; list-of entries flush left
@@ -71,7 +78,7 @@
     afterskip = {20.9pt},
     pagestyle = {fancy},
     aftertitle = {\par\nobreak\vspace{-8.8pt}\noindent
-      \includegraphics[width=\textwidth]{figures/heading_rule.png}\par},
+      \input{figures/tikz/heading_rule.tex}\par},
   },
   section = {
     format = {\fontsize{16}{19}\selectfont\bfseries},

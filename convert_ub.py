@@ -2082,20 +2082,6 @@ def svg_fragment_source(key, pno, n):
     d.close()
     return rel, w
 
-def save_heading_rule():
-    """Chapter-heading ornament strip (very wide, thin image placed under
-    every chapter title in the source) -> figures/heading_rule.png."""
-    target = os.path.join(FIGDIR, "heading_rule.png")
-    for pno in range(12, min(30, len(doc))):
-        for im in doc[pno].get_images(full=True):
-            if im[2] > 3000 and im[3] < 300 and im[2] / max(1, im[3]) > 20:
-                pix = flatten_white(doc, im[0])
-                if pix is not None:
-                    os.makedirs(FIGDIR, exist_ok=True)
-                    pix.save(target)
-                    return True
-    return False
-
 def fig_wrap(texs, cap=None):
     out = ["\\begin{center}", "\\vspace{2pt}"]
     out += texs
@@ -2639,7 +2625,6 @@ def main():
         print("  %s done: %d chars, %s" % (key, len(tex), stats), flush=True)
     if "front" in only or not only:
         convert_front()
-        save_heading_rule()
         report["front"] = "ok"
     os.makedirs(os.path.join(OUT, "front"), exist_ok=True)
     pre = color_preamble()

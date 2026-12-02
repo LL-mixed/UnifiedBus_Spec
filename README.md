@@ -15,19 +15,17 @@ front/              前置部分
   copyright.tex       版权页
   revision.tex        修订历史（longtable）
   colors.tex          标记色定义（\textcolor{ubcN}）
-figures/<chapter>/  从 PDF 裁剪/提取的图片
-  pNNN_fM.pdf           矢量片段（源第 NNN 页的区域，缩放不失真）
-  pNNN_fM.png           源 PDF 内嵌的位图（原始分辨率）
-figures/tikz/<chapter>/
-  pNNN_fM.tex           由上述位图重绘的图源，可直接编辑：TikZ 线条图（矢量，文字为真文本）
-                        或普通 LaTeX 表格（tabular，网格类的位域/寄存器表）
 figures/svg/<chapter>/
   pNNN_fM.svg           SVG 图源（矢量），共三类：由位图或 TikZ 图重绘（坐标 = 源位图像素）、
-                         只含一条内嵌位图的矢量片段（画布 = 片段页，位图部分以嵌套 <svg> 放回原位）、
-                         矢量片段页的原样改写（画布 = 片段页，单位 bp；文字与图形取自源页面本身）。
-                         文件头注释写明核对结果、验收类别，以及有多少处文字描成了矢量轮廓
+                        只含一条内嵌位图的矢量片段（画布 = 片段页，位图部分以嵌套 <svg> 放回原位）、
+                        矢量片段页的原样改写（画布 = 片段页，单位 bp；文字与图形取自源页面本身）。
+                        文件头注释写明核对结果、验收类别，以及有多少处文字描成了矢量轮廓
 figures/svgpdf/<chapter>/
   pNNN_fM.pdf           上述 SVG 的打印版（headless Chrome 生成，随 SVG 一起入库；文档里嵌入的是它）
+figures/tikz/<chapter>/
+  pNNN_fM.tex           保留的 20 张 TikZ 图源（矢量，文字为真文本）与 3 张普通 LaTeX 表格（tabular）
+figures/tikz/heading_rule.tex
+                       章标题下的装饰横线（TikZ，由源 PDF 里的位图重绘；坐标 = 源位图像素）
 convert_ub.py       转换脚本（PyMuPDF）：源 PDF → chapters/*.tex + figures/
 tools/tikz_redraw/  位图 → TikZ/表格/SVG 的重绘与核对脚本（不参与构建，见其 README）
 Makefile            make 构建（xelatex ×3）
@@ -38,7 +36,8 @@ CMakeLists.txt      cmake 构建（pdf 目标）
 对每张图，转换时依次看 `figures/svgpdf/<chapter>/` 里有没有与它同名的 `.pdf`（有则用
 `\includegraphics` 嵌入）、`figures/tikz/<chapter>/` 里有没有同名的 `.tex`（有则用 `\input`
 这个图源）；过宽的图包在 `\resizebox{0.95\textwidth}{!}{…}` 里。两种情况下原来的位图或
-“矢量片段”都不再写出。
+“矢量片段”都不再写出（目前全部插图都已是 SVG 或 TikZ，转换器按需创建 `figures/<chapter>/`
+目录来放尚未重绘的位图与片段，仓库里已没有这样的目录）。
 修改了 `figures/svg/` 里的 SVG 后，运行 `python tools/tikz_redraw/svgbuild.py --pdf <svg>` 重新生成
 对应的 `figures/svgpdf/` 打印版（需要安装 Google Chrome；只构建文档不需要）。
 
@@ -106,6 +105,8 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
   仍**保留 TikZ 图源**的 20 张（`figures/tikz/`）：它们本来就是矢量、文字为真文本；重绘成 SVG 后
   不比已入库的 TikZ 版更好，或个别标签未达判据，故没有转换。描成矢量轮廓的文字如果要改成真文本，
   可以逐张人工重打字后入库（工具见 `tools/tikz_redraw/`）。
+  章标题下的装饰横线也是矢量：`figures/tikz/heading_rule.tex`（TikZ，从源 PDF 第 12–30 页的
+  4016×138 位图描出，按 597 dpi 与位图逐像素核对；生成脚本 `tools/tikz_redraw/heading_rule.py`）。
 - **标记色**：原 PDF 中的彩色修订标记（青色系）保留为
   `\textcolor{ubcN}{...}`，颜色定义见 `front/colors.tex`。
 - **公式**：源文档第 3 章（RS FEC / eBCH 编码）的排版公式由 `convert_ub.py`

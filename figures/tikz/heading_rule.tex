@@ -1,0 +1,25 @@
+% Chapter-heading ornament: the rule under a chapter title, with an emblem at its
+% left end and a small square at its right end.
+% Redrawn as vector graphics from the 4016 x 138 px bitmap the source PDF carries
+% (tools/tikz_redraw/heading_rule.py).  Coordinates are source pixels, y downwards,
+% 1 px = \textwidth/4016 -- the scale the bitmap was printed at -- so the picture
+% is \textwidth wide and 138 px (16.6 pt) high with its baseline on the bottom edge.
+% The emblem is its traced silhouette: light pink left of the pink/red boundary,
+% a horizontal red-to-white gradient (a function of x only, as in the bitmap) right of it.
+% The colours (ubhr...) are defined in main.tex.
+\pgfmathsetlengthmacro{\hrunit}{\textwidth/4016}%
+\begin{tikzpicture}[x=\hrunit, y=-\hrunit]
+\useasboundingbox (0,0) rectangle (4016,138);
+\begin{scope}
+  \clip (-0.5,53.7) -- (-0.5,84.3) -- (1.5,85.3) -- (1.5,88.1) -- (4.5,94.1) -- (4.5,96.1) -- (10.6,107.3) -- (25.7,123.4) -- (38.9,131.5) -- (40.9,131.5) -- (46.8,134.5) -- (53.7,135.5) -- (54.7,137.5) -- (81.3,137.5) -- (82.3,135.5) -- (89.1,134.5) -- (104.3,127.4) -- (114.2,119.5) -- (116.8,119.5) -- (121.7,124.4) -- (127.7,128.4) -- (135.9,132.5) -- (137.9,132.5) -- (144.9,135.5) -- (147.7,135.5) -- (149.3,136.5) -- (177.3,137.5) -- (178.3,135.5) -- (181.2,135.5) -- (182.2,134.5) -- (187.2,133.5) -- (202.3,125.4) -- (215.4,113.3) -- (221.5,104.2) -- (221.5,33.9) -- (214.4,22.7) -- (203.3,12.6) -- (191.1,5.5) -- (189.1,5.5) -- (183.2,2.5) -- (176.3,1.5) -- (175.3,-0.5) -- (150.7,-0.5) -- (150.3,2.5) -- (145.8,1.5) -- (144.7,2.5) -- (136.8,4.5) -- (126.7,9.6) -- (115.8,18.5) -- (114.3,18.5) -- (113.4,16.7) -- (98.2,6.5) -- (96.2,6.5) -- (93.2,4.5) -- (91.1,4.5) -- (84.1,1.5) -- (80.3,1.5) -- (79.3,-0.5) -- (56.7,-0.5) -- (55.7,1.5) -- (47.8,2.5) -- (44.8,4.5) -- (37.8,6.5) -- (23.7,15.6) -- (14.6,24.7) -- (9.6,31.7) -- (3.5,43.9) -- (3.5,45.9) -- (1.5,49.9) -- (1.5,52.7) -- cycle;
+  \fill[ubhrpink] (0,0) rectangle (229,138);
+  \begin{scope}
+    \clip (150.5,0) -- (150.5,1) -- (136.5,5) -- (126.5,10) -- (116.5,18) -- (105.7,32) -- (99.6,44) -- (96,57) -- (95.1,67) -- (95.5,77) -- (98.4,90) -- (103.6,102) -- (109.7,111) -- (121.5,124) -- (135.5,132) -- (148.5,136) -- (148.5,137) -- (260,137) -- (260,0) -- cycle;
+    \fill[ubhrstart] (90,0) rectangle (96,138);
+    \shade[left color=ubhrstart, right color=ubhrmid, shading=axis] (96,0) rectangle (136,138);
+    \shade[left color=ubhrmid, right color=ubhrend, shading=axis] (136,0) rectangle (229,138);
+  \end{scope}
+\end{scope}
+\fill[ubhrred] (231,66) rectangle (3985,72);
+\fill[ubhrred] (3981,52) rectangle (4015.25,86.5);
+\end{tikzpicture}%

@@ -15,8 +15,9 @@ set(TARGET ${CMAKE_SOURCE_DIR}/main.pdf)
 
 file(GLOB CHAPTER_SOURCES ${CMAKE_SOURCE_DIR}/chapters/*.tex)
 file(GLOB FRONT_SOURCES ${CMAKE_SOURCE_DIR}/front/*.tex)
-# bitmaps (figures/<chapter>/*.png), vector fragments cut from the source PDF (figures/<chapter>/*.pdf),
-# SVG redraws and the PDFs Chrome printed from them (figures/svg, figures/svgpdf), TikZ redraws (figures/tikz)
+# SVG redraws and the PDFs Chrome printed from them (figures/svg, figures/svgpdf), TikZ redraws and
+# LaTeX tables (figures/tikz), the chapter-heading ornament (figures/tikz/heading_rule.tex), and --
+# should the converter still write any -- bitmaps and vector fragments cut from the source PDF
 file(GLOB_RECURSE FIGURE_SOURCES
   ${CMAKE_SOURCE_DIR}/figures/*.png
   ${CMAKE_SOURCE_DIR}/figures/*.pdf
