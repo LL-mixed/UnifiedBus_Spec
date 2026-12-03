@@ -1,37 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 6-21，按源 PDF 第 199 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="306.120pt" height="190.181pt" viewBox="0 0 903 561">
-  <g transform="scale(1.0033333333333334)">
-    <defs>
-      <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" markerWidth="13" markerHeight="13" refX="13" refY="6.5" viewBox="0 0 13 13">
-        <path d="M0 0 L13 6.5 L0 13 Z" fill="#1b1a19" stroke="none"/>
-      </marker>
-    </defs>
-    <defs><marker id="lost" markerUnits="userSpaceOnUse" orient="auto" markerWidth="12" markerHeight="12" refX="12" refY="6" viewBox="0 0 12 12"><path d="M0 0L12 6L0 12Z" fill="#b92327" stroke="none"/></marker></defs>
-    <g fill="none" stroke="#1b1a19" stroke-width="1.25">
-      <path d="M284 52V547" marker-end="url(#arrow)"/>
-      <path d="M804 52V547" marker-end="url(#arrow)"/>
-      <path d="M284 78L804 130" marker-end="url(#arrow)"/>
-      <path d="M284 118L804 170" marker-end="url(#arrow)"/>
-      <path d="M284 159L804 211" marker-end="url(#arrow)"/>
-      <path d="M804 130L284 357" marker-end="url(#arrow)"/>
-      <path d="M804 170L402 345" stroke="#b92327" marker-end="url(#lost)"/>
-      <path d="M804 211L284 438" marker-end="url(#arrow)"/>
-    </g>
-    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="25" fill="#1b1a19" text-anchor="middle">
-      <text x="284" y="33">TP Sender</text>
-      <text x="804" y="33">TP Receiver</text>
-    </g>
-    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="22" fill="#1b1a19" text-anchor="middle">
-      <text x="498" y="104" font-size="23" transform="rotate(6 498 104)">TP Packet(PSN=m)</text>
-      <text x="498" y="144" font-size="23" transform="rotate(6 498 144)">TP Packet(PSN=m+1)</text>
-      <text x="498" y="184" font-size="23" transform="rotate(6 498 184)">TP Packet(PSN=m+2)</text>
-      <text x="503" y="244" font-size="23" transform="rotate(-23 503 244)">TPACK(PSN=m)</text>
-      <text x="503" y="285" font-size="23" transform="rotate(-23 503 285)">TPACK(PSN=m+1)</text>
-      <text x="503" y="326" font-size="23" transform="rotate(-23 503 326)">TPACK(PSN=m+2)</text>
-      <text x="399" y="355" fill="#b92327" font-weight="700">X</text>
-      <text x="270" y="438" text-anchor="end">PSN&lt;=m+2的TP Packet</text>
-      <text x="270" y="464" text-anchor="end">均确认已被接收</text>
+  <g transform="scale(1.0033333333)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="23" fill="#171717" text-anchor="middle" transform="translate(-10 -29)">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12.65" markerHeight="10.35" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#171717"/>
+        </marker>
+        <marker id="error-arrow" markerUnits="userSpaceOnUse" markerWidth="12.65" markerHeight="10.35" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#bc252b"/>
+        </marker>
+      </defs>
+      <g id="tp-lifelines">
+        <g id="tp-sender">
+          <text x="294" y="55" font-size="25">TP Sender</text>
+          <path id="sender-time" d="M294 80V573" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1.05" stroke-linejoin="round"/>
+        </g>
+        <g id="tp-receiver">
+          <text x="814" y="55" font-size="25">TP Receiver</text>
+          <path id="receiver-time" d="M814 80V573" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1.05" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g id="message-1">
+        <path id="message-1-connector" d="M294 107L814 160" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="507.2" y="120.73" transform="rotate(5.82 507.2 120.73)" fill="#171717">TP Packet(PSN=m)</text>
+      </g>
+      <g id="message-2">
+        <path id="message-2-connector" d="M294 147L814 200" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="517.6" y="161.79" transform="rotate(5.82 517.6 161.79)" fill="#171717">TP Packet(PSN=m+1)</text>
+      </g>
+      <g id="message-3">
+        <path id="message-3-connector" d="M294 187L814 240" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="517.6" y="201.79" transform="rotate(5.82 517.6 201.79)" fill="#171717">TP Packet(PSN=m+2)</text>
+      </g>
+      <g id="message-4">
+        <path id="message-4-connector" d="M814 160L294 386" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="512.4" y="283.08" transform="rotate(-23.491 512.4 283.08)" fill="#171717">TPACK(PSN=m)</text>
+      </g>
+      <g id="message-5">
+        <path id="message-5-connector" d="M814 200L412 375" marker-end="url(#error-arrow)" fill="none" stroke="#bc252b" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="532.6" y="314.5" transform="rotate(-23.525 532.6 314.5)" fill="#171717">TPACK(PSN=m+1)</text>
+        <path d="M396.36 369.02l11.96 11.96m0 -11.96l-11.96 11.96" fill="none" stroke="#bc252b" stroke-width="2.4" stroke-linejoin="round"/>
+      </g>
+      <g id="message-6">
+        <path id="message-6-connector" d="M814 240L294 468" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="538.4" y="352.84" transform="rotate(-23.676 538.4 352.84)" fill="#171717">TPACK(PSN=m+2)</text>
+      </g>
+      <g id="event-note-1">
+        <text x="271" y="467" text-anchor="end" font-size="22.31">PSN&lt;=m+2的TP Packet</text>
+        <text x="271" y="492.77" text-anchor="end" font-size="22.31">均确认已被接收</text>
+      </g>
     </g>
   </g>
 </svg>

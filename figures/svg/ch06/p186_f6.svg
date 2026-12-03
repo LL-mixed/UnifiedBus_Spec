@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch06/p186_f6：矢量片段 figures/ch06/p186_f6.pdf 的页面原样改写为 SVG。画布 = 片段页 (51.93 x 22.24 bp), 坐标单位 bp, viewBox 0 0 51.93 22.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.995 (容差 1 像素: 1.000); 文字 1 段, 各段墨迹中心最大偏移 0.03 bp; 图形路径 6 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="51.93pt" height="22.24pt" viewBox="0 0 51.93 22.24">
-<path d="M-222.46 0.8L259.97 0.8" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-222.46 21.4L259.97 21.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M10.23 -19.99L10.23 0.56" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M25.63 -40.59L25.63 0.56" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M25.63 21.16L25.63 41.71" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M40.28 -19.99L40.28 0.56" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 6.96 12.24 17.52 23.28 30.24 36.12" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 14.86)">Ack_Seq</text>
+<!-- 图 6-12，按源 PDF 第 186 页重绘。字段及标注同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="20.6pt" viewBox="0 0 495 20.6">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="6.525" y="0" width="14.55" height="20.6" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="13.8" y="13.836" font-size="10.4">0</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="21.075" y="0" width="467.4" height="20.6" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="254.775" y="13.836" font-size="10.4">Ack_Seq</text>
+      </g>
+    </g>
+  </g>
 </svg>

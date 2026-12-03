@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch06/p180_f2：矢量片段 figures/ch06/p180_f2.pdf 的页面原样改写为 SVG。画布 = 片段页 (282.24 x 20.27 bp), 坐标单位 bp, viewBox 0 0 282.24 20.27, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.970 (容差 1 像素: 1.000); 文字 2 段, 各段墨迹中心最大偏移 0.09 bp; 图形路径 2 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="282.24pt" height="20.27pt" viewBox="0 0 282.24 20.27">
-<path d="M-48.58 19.48L433.85 19.48" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M82.31 -62.76L82.31 19.24" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 6.48 11.52 16.08 21 24 28.44 33.48" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="9" fill="#000000" transform="translate(5 13.35)">Reserved</text>
-<text x="0 6.48 11.52 15.96 21 24 28.44 33.48" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="9" fill="#000000" transform="translate(238.76 13.35)">Reserved</text>
+<!-- 图 6-9，按源 PDF 第 180 页重绘。字段及标注同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="20.5pt" viewBox="0 0 495 20.5">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="6.525" y="0" width="14.5" height="20.5" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="13.775" y="13.786" font-size="10.4">4</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="21.025" y="0" width="116.15" height="20.5" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="79.1" y="13.786" font-size="10.4">Reserved</text>
+      </g>
+      <g id="row-1-field-3">
+        <rect x="137.175" y="0" width="351.3" height="20.5" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="312.825" y="13.786" font-size="10.4">Reserved</text>
+      </g>
+    </g>
+  </g>
 </svg>

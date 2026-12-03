@@ -1,10 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch06/p186_f7：矢量片段 figures/ch06/p186_f7.pdf 的页面原样改写为 SVG。画布 = 片段页 (196.61 x 22.24 bp), 坐标单位 bp, viewBox 0 0 196.61 22.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.986 (容差 1 像素: 1.000); 文字 2 段, 各段墨迹中心最大偏移 0.27 bp; 图形路径 3 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="196.61pt" height="22.24pt" viewBox="0 0 196.61 22.24">
-<path d="M-182.74 0.88L299.69 0.88" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-182.74 21.43L299.69 21.43" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M65.35 0.64L65.35 21.19" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 14.86)">C</text>
-<text x="0 7.56 9.84 15.72" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(173 14.86)">Hint</text>
+<!-- 图 6-12，按源 PDF 第 186 页重绘。字段及标注同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="20.55pt" viewBox="0 0 495 20.55">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="6.525" y="0" width="14.55" height="20.55" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="13.8" y="13.811" font-size="10.4">4</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="21.075" y="0" width="84.8" height="20.55" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="63.475" y="13.811" font-size="10.4">Reserved</text>
+      </g>
+      <g id="row-1-field-3">
+        <rect x="105.875" y="0" width="21.3" height="20.55" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="116.525" y="13.471" font-size="9.4">Loc</text>
+      </g>
+      <g id="row-1-field-4">
+        <rect x="127.175" y="0" width="14.2" height="20.55" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="134.275" y="13.811" font-size="10.4">I</text>
+      </g>
+      <g id="row-1-field-5">
+        <rect x="141.375" y="0" width="113" height="20.55" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="197.875" y="13.811" font-size="10.4">C</text>
+      </g>
+      <g id="row-1-field-6">
+        <rect x="254.375" y="0" width="234.1" height="20.55" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="371.425" y="13.811" font-size="10.4">Hint</text>
+      </g>
+    </g>
+  </g>
 </svg>

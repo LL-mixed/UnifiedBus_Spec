@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch06/p186_f2：矢量片段 figures/ch06/p186_f2.pdf 的页面原样改写为 SVG。画布 = 片段页 (47.85 x 22.24 bp), 坐标单位 bp, viewBox 0 0 47.85 22.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.994 (容差 1 像素: 1.000); 文字 1 段, 各段墨迹中心最大偏移 0.03 bp; 图形路径 2 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="47.85pt" height="22.24pt" viewBox="0 0 47.85 22.24">
-<path d="M-230.14 0.77L263.09 0.77" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-230.14 21.37L263.09 21.37" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 7.56 13.32 19.2 26.16 32.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 14.86)">Ce_Seq</text>
+<!-- 图 6-11，按源 PDF 第 186 页重绘。字段及标注同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="20.6pt" viewBox="0 0 495 20.6">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="1.125" y="0" width="14.9" height="20.6" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="8.575" y="13.836" font-size="10.4">4</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="16.025" y="0" width="477.85" height="20.6" fill="#ffffff" stroke="#222" stroke-width="0.48"/>
+        <text x="254.95" y="13.836" font-size="10.4">Ce_Seq</text>
+      </g>
+    </g>
+  </g>
 </svg>

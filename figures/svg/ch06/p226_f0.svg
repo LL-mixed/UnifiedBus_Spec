@@ -1,40 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 6-35，按源 PDF 第 226 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="250.440pt" height="214.103pt" viewBox="0 0 703 601">
-  <g transform="scale(0.7811111111111111)">
-    <defs>
-      <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" markerWidth="14" markerHeight="14" refX="14" refY="7" viewBox="0 0 14 14">
-        <path d="M0 0 L14 7 L0 14 Z" fill="#1b1a19" stroke="none"/>
-      </marker>
-    </defs>
-    <g fill="none" stroke="#1b1a19" stroke-width="2.1">
-      <path d="M107 106V752 M292 106V752 M607 106V765 M791 106V765"/>
-      <path d="M107 212H292" marker-end="url(#arrow)"/>
-      <path d="M292 212L607 289" marker-end="url(#arrow)"/>
-      <path d="M607 289L292 378" marker-end="url(#arrow)"/>
-      <path d="M292 428L607 508" marker-end="url(#arrow)"/>
-      <path d="M607 508H791" marker-end="url(#arrow)"/>
-      <path d="M791 571H607" marker-end="url(#arrow)"/>
-      <path d="M607 571L292 658" marker-end="url(#arrow)"/>
-      <path d="M292 658H107" marker-end="url(#arrow)"/>
-    </g>
-    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="29" fill="#1b1a19" text-anchor="middle">
-      <text x="107" y="39">Initiator</text>
-      <text x="107" y="74">事务层</text>
-      <text x="292" y="39">Initiator</text>
-      <text x="292" y="74">传输层</text>
-      <text x="607" y="39">Target</text>
-      <text x="607" y="74">传输层</text>
-      <text x="791" y="39">Target</text>
-      <text x="791" y="74">事务层</text>
-      <text x="202" y="193">Write</text>
-      <text x="698" y="490">上送事务层</text>
-      <text x="700" y="556">通知响应结果</text>
-      <text x="201" y="644">上报事务完成</text>
-      <text x="442" y="234" font-size="29" transform="rotate(14 442 234)">TP Packet(PSN=m)</text>
-      <text x="421" y="332" font-size="29" transform="rotate(-16 421 332)">TPACK(PSN=m)</text>
-      <text x="460" y="461" font-size="29" transform="rotate(14 460 461)">TP Packet(PSN=m+1)</text>
-      <text x="448" y="598" font-size="29" transform="rotate(-16 448 598)">TPACK(PSN=m+1)</text>
+  <g transform="scale(0.7811111111)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="30" fill="#171717" text-anchor="middle" transform="translate(-10 -29)">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#171717"/>
+        </marker>
+      </defs>
+      <g id="initiator-transaction">
+        <text x="117" y="68">Initiator</text>
+        <text x="117" y="105">事务层</text>
+        <path id="initiator-transaction-lifeline" d="M117 135V793" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      </g>
+      <g id="initiator-transport">
+        <text x="302" y="68">Initiator</text>
+        <text x="302" y="105">传输层</text>
+        <path id="initiator-transport-lifeline" d="M302 135V793" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      </g>
+      <g id="target-transport">
+        <text x="617" y="68">Target</text>
+        <text x="617" y="105">传输层</text>
+        <path id="target-transport-lifeline" d="M617 135V793" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      </g>
+      <g id="target-transaction">
+        <text x="801" y="68">Target</text>
+        <text x="801" y="105">事务层</text>
+        <path id="target-transaction-lifeline" d="M801 135V793" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      </g>
+      <g id="message-1">
+        <path id="message-1-connector" d="M117 242L302 242" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="209.5" y="227" font-size="29" transform="rotate(0 209.5 227)">Write</text>
+      </g>
+      <g id="message-2">
+        <path id="message-2-connector" d="M302 241L617 318" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="456.35" y="263.73" font-size="29" transform="rotate(13.736 456.35 263.73)">TP Packet(PSN=m)</text>
+      </g>
+      <g id="message-3">
+        <path id="message-3-connector" d="M617 318L302 406" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="434.29999999999995" y="354.04" font-size="29" transform="rotate(-15.609 434.29999999999995 354.04)">TPACK(PSN=m)</text>
+      </g>
+      <g id="message-4">
+        <path id="message-4-connector" d="M302 457L617 537" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="468.95000000000005" y="484.4" font-size="28" transform="rotate(14.25 468.95000000000005 484.4)">TP Packet(PSN=m+1)</text>
+      </g>
+      <g id="message-5">
+        <path id="message-5-connector" d="M617 537L801 537" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="709" y="522" font-size="29" transform="rotate(0 709 522)">上送事务层</text>
+      </g>
+      <g id="message-6">
+        <path id="message-6-connector" d="M801 600L617 600" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="709" y="585" font-size="28" transform="rotate(0 709 585)">通知响应结果</text>
+      </g>
+      <g id="message-7">
+        <path id="message-7-connector" d="M617 600L302 687" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="459.5" y="628.5" font-size="28" transform="rotate(-15.44 459.5 628.5)">TPACK(PSN=m+1)</text>
+      </g>
+      <g id="message-8">
+        <path id="message-8-connector" d="M302 687L117 687" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="209.5" y="672" font-size="27" transform="rotate(0 209.5 672)">上报事务完成</text>
+      </g>
     </g>
   </g>
 </svg>
