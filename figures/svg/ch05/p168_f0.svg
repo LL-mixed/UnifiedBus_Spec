@@ -1021,6 +1021,8 @@
 <line x1="751.63" y1="718" x2="751.63" y2="815" stroke="#020202" stroke-width="1.14"/>
 <line x1="976.37" y1="718" x2="976.37" y2="815" stroke="#020202" stroke-width="1.14"/>
 <text x="39" y="43.61" font-family="'Avenir Next'" font-size="21.63" fill="#2A2A2A" text-anchor="middle">Offset</text>
+<rect x="142" y="16" width="93" height="42" fill="#ffffff"/>
+<text x="188.5" y="43.43" font-family="Avenir Next, Arial, sans-serif" font-size="23.21" fill="#424243" text-anchor="middle">Byte0</text>
 <text x="414" y="43.43" font-family="'Avenir Next'" font-size="23.21" fill="#424243" text-anchor="middle">Byte1</text>
 <text x="639.5" y="43.53" font-family="'Avenir Next'" font-size="22.77" fill="#292929" text-anchor="middle">Byte2</text>
 <text x="864.5" y="43.53" font-family="'Avenir Next'" font-size="22.77" fill="#424243" text-anchor="middle">Byte3</text>
@@ -1041,7 +1043,7 @@
 <text x="849" y="99" font-family="'Avenir Next'" font-size="21.19" fill="#020202" text-anchor="middle">4</text>
 <text x="905" y="99" font-family="'Avenir Next'" font-size="20.66" fill="#1A1A1A" text-anchor="middle">2</text>
 <text x="933" y="99" font-family="'Avenir Next'" font-size="21.19" fill="#252525" text-anchor="middle">1</text>
-<text x="525" y="160.35" font-family="'Avenir Next'" font-size="22.95" fill="#424243" text-anchor="middle">(bit翻转)</text>
+<text x="525" y="160.35" font-family="'Avenir Next', 'Heiti SC'" font-size="22.95" fill="#424243" text-anchor="middle">(bit翻转)</text>
 <text x="190" y="236.42" font-family="'Avenir Next'" font-size="19.08" fill="#282828" text-anchor="middle">input_data</text>
 <text x="415" y="236.42" font-family="'Avenir Next'" font-size="19.08" fill="#282828" text-anchor="middle">input_data</text>
 <text x="642" y="236.42" font-family="'Avenir Next'" font-size="19.08" fill="#282828" text-anchor="middle">input_data</text>
@@ -1051,13 +1053,13 @@
 <text x="415" y="275.66" font-family="'Avenir Next'" font-size="21.40" fill="#202020" text-anchor="middle">[23:16]</text>
 <text x="639" y="275.66" font-family="'Avenir Next'" font-size="21.40" fill="#212121" text-anchor="middle">[15:8]</text>
 <text x="864" y="275.66" font-family="'Avenir Next'" font-size="21.40" fill="#222222" text-anchor="middle">[7:0]</text>
-<text x="617.5" y="332.27" font-family="'Avenir Next'" font-size="23.49" fill="#242424" text-anchor="middle">(计算CRC)</text>
+<text x="617.5" y="332.27" font-family="'Avenir Next', 'Heiti SC'" font-size="23.49" fill="#242424" text-anchor="middle">(计算CRC)</text>
 <text x="38.5" y="424.64" font-family="'Avenir Next'" font-size="20.16" fill="#1E1E1E" text-anchor="middle">3-0</text>
 <text x="190" y="450.66" font-family="'Avenir Next'" font-size="21.40" fill="#202020" text-anchor="middle">[31:24]</text>
 <text x="415" y="450.66" font-family="'Avenir Next'" font-size="21.40" fill="#202020" text-anchor="middle">[23:16]</text>
 <text x="639" y="450.66" font-family="'Avenir Next'" font-size="21.40" fill="#212121" text-anchor="middle">[15:8]</text>
 <text x="864" y="450.66" font-family="'Avenir Next'" font-size="21.40" fill="#222222" text-anchor="middle">[7:0]</text>
-<text x="526" y="512.35" font-family="'Avenir Next'" font-size="22.95" fill="#424243" text-anchor="middle">(bit翻转)</text>
+<text x="526" y="512.35" font-family="'Avenir Next', 'Heiti SC'" font-size="22.95" fill="#424243" text-anchor="middle">(bit翻转)</text>
 <text x="38.5" y="598.64" font-family="'Avenir Next'" font-size="20.16" fill="#1E1E1E" text-anchor="middle">3-0</text>
 <text x="190" y="624.66" font-family="'Avenir Next'" font-size="21.40" fill="#202020" text-anchor="middle">[31:24]</text>
 <text x="415" y="624.66" font-family="'Avenir Next'" font-size="21.40" fill="#202020" text-anchor="middle">[23:16]</text>
