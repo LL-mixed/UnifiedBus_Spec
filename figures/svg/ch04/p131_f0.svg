@@ -8,56 +8,72 @@
       </marker>
     </defs>
     <g fill="none" stroke="#1b1b1b" stroke-width="1.25">
-      <path d="M291 6V109" marker-end="url(#arrow)"/>
-      <path d="M291 177V241" marker-end="url(#arrow)"/>
-      <path d="M291 310V353" marker-end="url(#arrow)"/>
-      <path d="M291 461V525" marker-end="url(#arrow)"/>
-      <path d="M291 618V641" marker-end="url(#arrow)"/>
-      <path d="M291 750V817" marker-end="url(#arrow)"/>
-      <path d="M291 910V976" marker-end="url(#arrow)"/>
-      <path d="M291 1045V1103" marker-end="url(#arrow)"/>
-      <path d="M679 695V1206" marker-end="url(#arrow)"/>
-      <path d="M291 1239V1271H16V863H104" marker-end="url(#arrow)"/>
-      <path d="M864 1240H894V275H477" marker-end="url(#arrow)"/>
-      <path d="M118 407H16V785H291 M464 695H679 M464 1171H679"/>
+      <path id="reset-to-wait" d="M291 6V109" marker-end="url(#arrow)"/>
+      <path id="wait-to-ack" d="M291 177V241" marker-end="url(#arrow)"/>
+      <path id="ack-to-fec-enabled" d="M291 310V353" marker-end="url(#arrow)"/>
+      <path id="fec-enabled-to-receive" d="M291 461V525" marker-end="url(#arrow)"/>
+      <path id="receive-to-fec-check" d="M291 618V641" marker-end="url(#arrow)"/>
+      <path id="fec-success-to-packet-length" d="M291 750V817" marker-end="url(#arrow)"/>
+      <path id="read-length-to-check-crc" d="M291 910V976" marker-end="url(#arrow)"/>
+      <path id="crc-check-to-decision" d="M291 1045V1103" marker-end="url(#arrow)"/>
+      <path id="failure-to-retry" d="M679 695V1206" marker-end="url(#arrow)"/>
+      <path id="crc-success-to-next" d="M291 1239V1271H16V863H104" marker-end="url(#arrow)"/>
+      <path id="retry-to-ack" d="M864 1240H894V275H477" marker-end="url(#arrow)"/>
+      <path id="fec-disabled-to-packet-length" d="M118 407H16V785H291"/>
+      <path id="fec-failure" d="M464 695H679"/>
+      <path id="crc-failure" d="M464 1171H679"/>
     </g>
     <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="19" fill="#1b1a19" text-anchor="middle">
-      <rect x="104" y="109" width="373" height="68" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
-      <text x="290.5" y="150">等待物理层建链</text>
-      <rect x="104" y="241" width="373" height="69" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
-      <text x="290.5" y="282.5">等待重传应答序列</text>
-      <path d="M291 353l173 54l-173 54l-173 -54Z" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
-      <text x="291" y="414">是否使能物理层 FEC？</text>
-      <rect x="104" y="525" width="373" height="93" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
-      <text x="290.5" y="566">接收物理层 FEC 解码后的 Flit 和 FEC</text>
-      <text x="290.5" y="591">解码是否成功的标志</text>
-      <path d="M291 640l173 55l-173 55l-173 -55Z" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
-      <text x="291" y="689.5">物理层 FEC 解码</text>
-      <text x="291" y="714.5">是否成功？</text>
-      <rect x="104" y="817" width="373" height="93" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
-      <text x="290.5" y="845.5">默认收到的第一个 Flit 为 SOP/SOB，</text>
-      <text x="290.5" y="870.5">根据 PLENGTH/CLENGTH 信息等</text>
-      <text x="290.5" y="895.5">待 EOP/EOB Flit</text>
-      <rect x="104" y="976" width="373" height="69" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
-      <text x="290.5" y="1017.5">对 DLLCB/DLLDB 做 CRC 校验</text>
-      <path d="M291 1103l173 68l-173 68l-173 -68Z" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
-      <text x="291" y="1178">CRC 校验是否成功？</text>
-      <rect x="491" y="1206" width="373" height="68" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
-      <text x="677.5" y="1247">丢弃整个 DLLCB/DLLDB 并发起重传</text>
+      <g id="wait-for-link">
+        <rect x="104" y="109" width="373" height="68" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
+        <text x="290.5" y="150">等待物理层建链</text>
+      </g>
+      <g id="wait-for-retry-ack">
+        <rect x="104" y="241" width="373" height="69" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
+        <text x="290.5" y="282.5">等待重传应答序列</text>
+      </g>
+      <g id="fec-enabled">
+        <path d="M291 353l173 54l-173 54l-173 -54Z" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
+        <text x="291" y="414">是否使能物理层 FEC？</text>
+      </g>
+      <g id="receive-decoded-flit">
+        <rect x="104" y="525" width="373" height="93" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
+        <text x="290.5" y="566">接收物理层 FEC 解码后的 Flit 和 FEC</text>
+        <text x="290.5" y="591">解码是否成功的标志</text>
+      </g>
+      <g id="fec-success">
+        <path d="M291 640l173 55l-173 55l-173 -55Z" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
+        <text x="291" y="689.5">物理层 FEC 解码</text>
+        <text x="291" y="714.5">是否成功？</text>
+      </g>
+      <g id="read-packet-length">
+        <rect x="104" y="817" width="373" height="93" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
+        <text x="290.5" y="845.5">默认收到的第一个 Flit 为 SOP/SOB，</text>
+        <text x="290.5" y="870.5">根据 PLENGTH/CLENGTH 信息等</text>
+        <text x="290.5" y="895.5">待 EOP/EOB Flit</text>
+      </g>
+      <g id="check-crc">
+        <rect x="104" y="976" width="373" height="69" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
+        <text x="290.5" y="1017.5">对 DLLCB/DLLDB 做 CRC 校验</text>
+      </g>
+      <g id="crc-success">
+        <path d="M291 1103l173 68l-173 68l-173 -68Z" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
+        <text x="291" y="1178">CRC 校验是否成功？</text>
+      </g>
+      <g id="discard-and-retry">
+        <rect x="491" y="1206" width="373" height="68" fill="white" stroke="#1b1b1b" stroke-width="1.25"/>
+        <text x="677.5" y="1247">丢弃整个 DLLCB/DLLDB 并发起重传</text>
+      </g>
       <text x="180" y="68">Reset 或物理层断链</text>
       <text x="376" y="219">物理层建链</text>
       <text x="457" y="346">成功收到重传应答序列</text>
       <text x="311" y="781">是</text>
       <text x="408" y="950">接收到 EOP/EOB Flit</text>
       <text x="176" y="1265">是</text>
-      <rect x="279" y="481" width="24" height="24" fill="white"/>
-      <text x="291" y="499">是</text>
-      <rect x="5" y="569" width="24" height="24" fill="white"/>
-      <text x="17" y="587">否</text>
-      <rect x="666" y="833" width="24" height="24" fill="white"/>
-      <text x="678" y="851">否</text>
-      <rect x="523" y="1160" width="24" height="24" fill="white"/>
-      <text x="535" y="1178">否</text>
+      <text x="309" y="499">是</text>
+      <text x="30" y="587">否</text>
+      <text x="695" y="851">否</text>
+      <text x="535" y="1160">否</text>
     </g>
   </g>
 </svg>

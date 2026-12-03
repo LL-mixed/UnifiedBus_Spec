@@ -1,82 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch04/p127_f2：矢量片段 figures/ch04/p127_f2.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 118 bp), 坐标单位 bp, viewBox 0 0 495 118, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.970 (容差 1 像素: 1.000); 文字 12 段, 各段墨迹中心最大偏移 0.06 bp; 图形路径 62 条; 裁剪掉的正文行区域 4 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="118pt" viewBox="0 0 495 118">
-<defs><clipPath id="page"><rect x="0" y="0" width="4.64" height="118"/><rect x="15.6" y="0" width="479.4" height="118"/><rect x="4.64" y="-0" width="10.96" height="19.63"/><rect x="4.64" y="35.88" width="10.96" height="82.12"/></clipPath></defs>
-<g clip-path="url(#page)">
-<path d="M1.45 -0L493.9 -0L493.9 18.3L1.45 18.3Z" fill="#D8D8D8" fill-rule="evenodd"/>
-<path d="M225.15 14.25L270 14.25" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M6.6 32.85L11.4 32.85" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M16.95 18.55L493.9 18.55L493.9 36.85L16.95 36.85Z" fill="#D8D8D8" fill-rule="evenodd"/>
-<path d="M232.8 32.85L277.8 32.85" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.45 37.15L251.15 37.15L251.15 67.5L1.45 67.5Z" fill="#D8D8D8" fill-rule="evenodd"/>
-<path d="M103.8 51.45L148.7 51.45" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M258.5 51.45L367 51.45" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M381 51.45L487.2 51.45" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M427.2 63.45L441.15 63.45" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.45 67.8L125.75 67.8L125.75 98.15L1.45 98.15Z" fill="#D8D8D8" fill-rule="evenodd"/>
-<path d="M41.05 82.05L85.95 82.05" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M133.35 82.05L243.6 82.05" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M170.2 94.2L206.9 94.2" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M251.4 67.8L493.9 67.8L493.9 98.15L251.4 98.15Z" fill="#D8D8D8" fill-rule="evenodd"/>
-<path d="M350.2 82.05L395.05 82.05" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M70 112.8L182.55 112.8" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M251.4 98.45L493.9 98.45L493.9 116.75L251.4 116.75Z" fill="#D8D8D8" fill-rule="evenodd"/>
-<path d="M350.2 112.8L395.05 112.8" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 -0.16L494.24 -0.16" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 18.44L494.24 18.44" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 36.99L494.24 36.99" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 67.64L494.24 67.64" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 98.29L494.24 98.29" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 116.89L494.24 116.89" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.3 -37.55L1.3 117.13" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M16.8 -18.95L16.8 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M16.8 18.2L16.8 36.75" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M32.1 -18.95L32.1 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M47.6 -18.95L47.6 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M62.95 -18.95L62.95 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M78.3 -18.95L78.3 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M93.55 -18.95L93.55 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M108.8 -18.95L108.8 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M125.85 -37.55L125.85 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M125.85 67.4L125.85 98.05" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M140.85 -18.95L140.85 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M156.2 -18.95L156.2 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M171.55 -18.95L171.55 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M186.9 -18.95L186.9 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M202.25 -18.95L202.25 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M217.6 -18.95L217.6 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M232.95 -18.95L232.95 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M251.25 -37.55L251.25 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M251.25 36.75L251.25 116.65" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M266.6 -18.95L266.6 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M281.95 -18.95L281.95 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M297.3 -18.95L297.3 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M312.65 -18.95L312.65 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M328 -18.95L328 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M343.45 -18.95L343.45 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M358.9 -18.95L358.9 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M374.45 -37.55L374.45 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M374.45 36.75L374.45 67.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M389.8 -18.95L389.8 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M405.15 -18.95L405.15 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M420.5 -18.95L420.5 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M435.85 -18.95L435.85 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M451.2 -18.95L451.2 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M466.55 -18.95L466.55 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M481.9 -18.95L481.9 -0.4" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M494 -37.07L494 117.13" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 7.56 13.32 18.6 24.36 27.96 33.12 39" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(225.16 12.89)">Reserved</text>
-<text x="0 7.56 13.32 18.6 24.48 27.96 33.12 39" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(232.84 31.49)">Reserved</text>
-<text x="0 7.56 13.32 18.6 24.36 27.84 33.12 39" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(103.84 50.09)">Reserved</text>
-<text x="0 7.56 14.52 21.48 24.48 32.04 39 44.88 52.44 60 65.88 71.76 78.72 86.27 94.43 100.91" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(258.52 50.09)">DEVICE_DU_LENGTH</text>
-<text x="0 6.96 13.92 21 28.56 35.52 43.68 50.76 56.52 64.08 71.76 77.52 83.39 90.35 97.91" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(381.04 50.09)">AVERAGE_DU_LENG</text>
-<text x="0 6.48" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(427.24 62.09)">TH</text>
-<text x="0 7.56 13.32 18.6 24.48 27.96 33.12 39" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(41.08 80.69)">Reserved</text>
-<text x="0 6.96 13.92 21 28.56 35.52 43.68 50.76 56.52 63.6 70.56 78.12 85.08 92.15 98.63 104.39" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(133.36 80.69)">AVERAGE_PACKET_L</text>
-<text x="0 6.96 14.52 22.68 29.16" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(170.2 92.69)">ENGTH</text>
-<text x="0 7.44 13.2 18.48 24.36 27.84 33 38.88" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(350.2 80.69)">Reserved</text>
-<text x="0 6.96 13.92 21.48 28.44 35.52 42 47.76 54.72 62.28 69.96 76.92 83.4 89.15 96.11 99.11 105.47" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(70 111.29)">PACKET_BURST_SIZE</text>
-<text x="0 7.44 13.2 18.48 24.36 27.84 33 38.88" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(350.2 111.29)">Reserved</text>
-</g>
+<!-- 图 4-34，源 PDF 第 127 页。按源 PDF 表格的完整行重新拆分，字段及标注同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="79.9pt" viewBox="0 0 495 79.9">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="1.15" y="0" width="249.95" height="30.65" fill="#d8d8d8" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="126.125" y="18.878" fill="#00ccff" font-size="10.45" text-decoration="underline">Reserved</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="251.1" y="0" width="123.2" height="30.65" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="312.7" y="18.878" fill="#00ccff" font-size="10.45" text-decoration="underline">DEVICE_DU_LENGTH</text>
+      </g>
+      <g id="row-1-field-3">
+        <rect x="374.3" y="0" width="119.55" height="30.65" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="434.075" y="12.878" fill="#00ccff" font-size="10.45" text-decoration="underline">AVERAGE_DU_<tspan x="434.075" dy="12">LENGTH</tspan></text>
+      </g>
+    </g>
+    <g id="row-2">
+      <g id="row-2-field-1">
+        <rect x="1.15" y="30.65" width="124.55" height="30.65" fill="#d8d8d8" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="63.425" y="49.528" fill="#00ccff" font-size="10.45" text-decoration="underline">Reserved</text>
+      </g>
+      <g id="row-2-field-2">
+        <rect x="125.7" y="30.65" width="125.4" height="30.65" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="188.4" y="43.528" fill="#00ccff" font-size="10.45" text-decoration="underline">AVERAGE_PACKET_<tspan x="188.4" dy="12">LENGTH</tspan></text>
+      </g>
+      <g id="row-2-field-3">
+        <rect x="251.1" y="30.65" width="242.75" height="30.65" fill="#d8d8d8" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="372.475" y="49.528" fill="#00ccff" font-size="10.45" text-decoration="underline">Reserved</text>
+      </g>
+    </g>
+    <g id="row-3">
+      <g id="row-3-field-1">
+        <rect x="1.15" y="61.3" width="249.95" height="18.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="126.125" y="74.153" fill="#00ccff" font-size="10.45" text-decoration="underline">PACKET_BURST_SIZE</text>
+      </g>
+      <g id="row-3-field-2">
+        <rect x="251.1" y="61.3" width="242.75" height="18.6" fill="#d8d8d8" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="372.475" y="74.153" fill="#00ccff" font-size="10.45" text-decoration="underline">Reserved</text>
+      </g>
+    </g>
+  </g>
 </svg>

@@ -1,84 +1,172 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch04/p122_f0：矢量片段 figures/ch04/p122_f0.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 102.44 bp), 坐标单位 bp, viewBox 0 0 495 102.44, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.992 (容差 1 像素: 1.000); 文字 39 段, 各段墨迹中心最大偏移 0.18 bp; 图形路径 40 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="102.44pt" viewBox="0 0 495 102.44">
-<path d="M6.3 61.61L489.05 61.61L489.05 81.91L6.3 81.91Z" fill="#D8D8D8" fill-rule="evenodd"/>
-<path d="M5.91 -0.25L489.39 -0.25" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M5.91 20.3L489.39 20.3" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M5.91 40.9L489.39 40.9" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M5.91 61.45L489.39 61.45" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M5.91 82.05L489.39 82.05" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M5.91 102.6L489.39 102.6" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M6.15 -0.49L6.15 102.84" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M21.25 20.06L21.25 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M36.35 20.06L36.35 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M51.45 20.06L51.45 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M66.55 20.06L66.55 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M81.65 20.06L81.65 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M98.5 20.06L98.5 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M113.6 20.06L113.6 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M129.95 -0.49L129.95 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M145.05 20.06L145.05 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M160.15 20.06L160.15 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M175.25 20.06L175.25 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M191.25 20.06L191.25 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M206.3 20.06L206.3 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M221.35 20.06L221.35 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M236.4 20.06L236.4 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M251.75 -0.49L251.75 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M266.8 20.06L266.8 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M281.85 20.06L281.85 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M296.9 20.06L296.9 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M311.95 20.06L311.95 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M327 20.06L327 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M342.05 20.06L342.05 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M357.1 20.06L357.1 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M372.35 -0.49L372.35 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M387.4 20.06L387.4 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M402.45 20.06L402.45 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M417.5 20.06L417.5 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M432.55 20.06L432.55 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M447.6 20.06L447.6 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M462.65 20.06L462.65 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M477.7 20.06L477.7 40.66" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M489.15 -0.01L489.15 102.84" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 6.96 12 15 20.88" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(54.64 13.86)">Byte0</text>
-<text x="0 6.96 12.12 15.12 21" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(177.4 13.86)">Byte1</text>
-<text x="0 6.96 12.12 15.12 21" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(298.6 13.86)">Byte2</text>
-<text x="0 6.96 12.12 15.12 21" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(417.28 13.86)">Byte3</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(10.72 34.38)">7</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(25.84 34.38)">6</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(40.96 34.38)">5</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(56.08 34.38)">4</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(71.2 34.38)">3</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(87.16 34.38)">2</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(103.12 34.38)">1</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(118.84 34.38)">0</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(134.56 34.38)">7</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(149.68 34.38)">6</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(164.8 34.38)">5</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(180.28 34.38)">4</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(195.88 34.38)">3</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(210.88 34.38)">2</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(226 34.38)">1</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(241.12 34.38)">0</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(256.36 34.38)">7</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(271.36 34.38)">6</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(286.48 34.38)">5</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(301.48 34.38)">4</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(316.6 34.38)">3</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(331.6 34.38)">2</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(346.6 34.38)">1</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(361.84 34.38)">0</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(376.96 34.38)">7</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(391.96 34.38)">6</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(407.08 34.38)">5</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(422.08 34.38)">4</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(437.2 34.38)">3</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(452.2 34.38)">2</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(467.2 34.38)">1</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(480.52 34.38)">0</text>
-<text x="0 7.56 16.2 23.88 26.76 32.64 38.4 41.4 47.16" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(222.52 54.9)">CMD[31:0]</text>
-<text x="0 7.56 13.32 18.6 24.36 27.96 33.12 39" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(225.16 75.54)">Reserved</text>
-<text x="0 7.08 14.64 22.2" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(232.72 96.06)">BCRC</text>
+<!-- 图 4-27，源 PDF 第 122 页。按源 PDF 表格重绘，字段及标注同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="102.44pt" viewBox="0 0 495 102.44">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="byte-indices">
+      <g id="byte-0">
+        <rect x="6" y="0.26" width="123.8" height="20.364" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="67.9" y="13.995" fill="#171717" font-size="10.45">Byte0</text>
+      </g>
+      <g id="byte-1">
+        <rect x="129.8" y="0.26" width="121.8" height="20.364" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="190.7" y="13.995" fill="#171717" font-size="10.45">Byte1</text>
+      </g>
+      <g id="byte-2">
+        <rect x="251.6" y="0.26" width="120.6" height="20.364" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="311.9" y="13.995" fill="#171717" font-size="10.45">Byte2</text>
+      </g>
+      <g id="byte-3">
+        <rect x="372.2" y="0.26" width="116.8" height="20.364" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="430.6" y="13.995" fill="#171717" font-size="10.45">Byte3</text>
+      </g>
+    </g>
+    <g id="bit-indices">
+      <g id="byte-0-bit-7">
+        <rect x="6" y="20.624" width="15.1" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="13.55" y="34.367" fill="#171717" font-size="10.4">7</text>
+      </g>
+      <g id="byte-0-bit-6">
+        <rect x="21.1" y="20.624" width="15.1" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="28.65" y="34.367" fill="#171717" font-size="10.4">6</text>
+      </g>
+      <g id="byte-0-bit-5">
+        <rect x="36.2" y="20.624" width="15.1" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="43.75" y="34.367" fill="#171717" font-size="10.4">5</text>
+      </g>
+      <g id="byte-0-bit-4">
+        <rect x="51.3" y="20.624" width="15.1" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="58.85" y="34.367" fill="#171717" font-size="10.4">4</text>
+      </g>
+      <g id="byte-0-bit-3">
+        <rect x="66.4" y="20.624" width="15.1" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="73.95" y="34.367" fill="#171717" font-size="10.4">3</text>
+      </g>
+      <g id="byte-0-bit-2">
+        <rect x="81.5" y="20.624" width="16.85" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="89.925" y="34.367" fill="#171717" font-size="10.4">2</text>
+      </g>
+      <g id="byte-0-bit-1">
+        <rect x="98.35" y="20.624" width="15.1" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="105.9" y="34.367" fill="#171717" font-size="10.4">1</text>
+      </g>
+      <g id="byte-0-bit-0">
+        <rect x="113.45" y="20.624" width="16.35" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="121.625" y="34.367" fill="#171717" font-size="10.4">0</text>
+      </g>
+      <g id="byte-1-bit-7">
+        <rect x="129.8" y="20.624" width="15.1" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="137.35" y="34.367" fill="#171717" font-size="10.4">7</text>
+      </g>
+      <g id="byte-1-bit-6">
+        <rect x="144.9" y="20.624" width="15.1" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="152.45" y="34.367" fill="#171717" font-size="10.4">6</text>
+      </g>
+      <g id="byte-1-bit-5">
+        <rect x="160" y="20.624" width="15.1" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="167.55" y="34.367" fill="#171717" font-size="10.4">5</text>
+      </g>
+      <g id="byte-1-bit-4">
+        <rect x="175.1" y="20.624" width="16" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="183.1" y="34.367" fill="#171717" font-size="10.4">4</text>
+      </g>
+      <g id="byte-1-bit-3">
+        <rect x="191.1" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="198.625" y="34.367" fill="#171717" font-size="10.4">3</text>
+      </g>
+      <g id="byte-1-bit-2">
+        <rect x="206.15" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="213.675" y="34.367" fill="#171717" font-size="10.4">2</text>
+      </g>
+      <g id="byte-1-bit-1">
+        <rect x="221.2" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="228.725" y="34.367" fill="#171717" font-size="10.4">1</text>
+      </g>
+      <g id="byte-1-bit-0">
+        <rect x="236.25" y="20.624" width="15.35" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="243.925" y="34.367" fill="#171717" font-size="10.4">0</text>
+      </g>
+      <g id="byte-2-bit-7">
+        <rect x="251.6" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="259.125" y="34.367" fill="#171717" font-size="10.4">7</text>
+      </g>
+      <g id="byte-2-bit-6">
+        <rect x="266.65" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="274.175" y="34.367" fill="#171717" font-size="10.4">6</text>
+      </g>
+      <g id="byte-2-bit-5">
+        <rect x="281.7" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="289.225" y="34.367" fill="#171717" font-size="10.4">5</text>
+      </g>
+      <g id="byte-2-bit-4">
+        <rect x="296.75" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="304.275" y="34.367" fill="#171717" font-size="10.4">4</text>
+      </g>
+      <g id="byte-2-bit-3">
+        <rect x="311.8" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="319.325" y="34.367" fill="#171717" font-size="10.4">3</text>
+      </g>
+      <g id="byte-2-bit-2">
+        <rect x="326.85" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="334.375" y="34.367" fill="#171717" font-size="10.4">2</text>
+      </g>
+      <g id="byte-2-bit-1">
+        <rect x="341.9" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="349.425" y="34.367" fill="#171717" font-size="10.4">1</text>
+      </g>
+      <g id="byte-2-bit-0">
+        <rect x="356.95" y="20.624" width="15.25" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="364.575" y="34.367" fill="#171717" font-size="10.4">0</text>
+      </g>
+      <g id="byte-3-bit-7">
+        <rect x="372.2" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="379.725" y="34.367" fill="#171717" font-size="10.4">7</text>
+      </g>
+      <g id="byte-3-bit-6">
+        <rect x="387.25" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="394.775" y="34.367" fill="#171717" font-size="10.4">6</text>
+      </g>
+      <g id="byte-3-bit-5">
+        <rect x="402.3" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="409.825" y="34.367" fill="#171717" font-size="10.4">5</text>
+      </g>
+      <g id="byte-3-bit-4">
+        <rect x="417.35" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="424.875" y="34.367" fill="#171717" font-size="10.4">4</text>
+      </g>
+      <g id="byte-3-bit-3">
+        <rect x="432.4" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="439.925" y="34.367" fill="#171717" font-size="10.4">3</text>
+      </g>
+      <g id="byte-3-bit-2">
+        <rect x="447.45" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="454.975" y="34.367" fill="#171717" font-size="10.4">2</text>
+      </g>
+      <g id="byte-3-bit-1">
+        <rect x="462.5" y="20.624" width="15.05" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="470.025" y="34.367" fill="#171717" font-size="10.4">1</text>
+      </g>
+      <g id="byte-3-bit-0">
+        <rect x="477.55" y="20.624" width="11.45" height="20.414" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="483.275" y="34.367" fill="#171717" font-size="10.4">0</text>
+      </g>
+    </g>
+    <g id="row-3">
+      <g id="row-3-field-1">
+        <rect x="6" y="41.038" width="483" height="20.364" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="247.5" y="54.773" fill="#171717" font-size="10.45">CMD[31:0]</text>
+      </g>
+    </g>
+    <g id="row-4">
+      <g id="row-4-field-1">
+        <rect x="6" y="61.402" width="483" height="20.414" fill="#d8d8d8" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="247.5" y="75.162" fill="#171717" font-size="10.45">Reserved</text>
+      </g>
+    </g>
+    <g id="row-5">
+      <g id="row-5-field-1">
+        <rect x="6" y="81.816" width="483" height="20.364" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="247.5" y="95.551" fill="#171717" font-size="10.45">BCRC</text>
+      </g>
+    </g>
+  </g>
 </svg>

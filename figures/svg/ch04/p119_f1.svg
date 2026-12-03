@@ -1,25 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch04/p119_f1：矢量片段 figures/ch04/p119_f1.pdf 的页面原样改写为 SVG。画布 = 片段页 (333.05 x 83.92 bp), 坐标单位 bp, viewBox 0 0 333.05 83.92, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.994 (容差 1 像素: 1.000); 文字 6 段, 各段墨迹中心最大偏移 0.01 bp; 图形路径 14 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="333.05pt" height="83.92pt" viewBox="0 0 333.05 83.92">
-<path d="M303.38 -42.95L393.43 -42.95L393.43 0.7L303.38 0.7Z" fill="#D8D8D8" fill-rule="evenodd"/>
-<path d="M167.73 62.7L404.13 62.7L404.13 83L167.73 83Z" fill="#D8D8D8" fill-rule="evenodd"/>
-<path d="M-79.01 0.84L404.47 0.84" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-79.01 21.39L404.47 21.39" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-79.01 41.99L404.47 41.99" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-79.01 62.54L404.47 62.54" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-79.01 83.14L404.47 83.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M13.98 -63.9L13.98 0.6" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M107.08 -63.9L107.08 0.6" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M167.58 -84.45L167.58 21.15" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M167.58 62.3L167.58 82.9" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M227.78 -63.9L227.78 0.6" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M288.18 -84.45L288.18 0.6" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M303.23 -63.9L303.23 0.6" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 7.08 14.64 21.6 27.36 35.04 42.6" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(18.68 14.86)">ACK_NUM</text>
-<text x="0 7.56 15.12 22.68 28.56 36.12 43.68 52.32 55.32 61.2 66.96 69.96 75.72 81.6" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(243.56 14.86)">CRD_NUM[95:80]</text>
-<text x="0 7.56 15.12 22.68 28.44 36.12 43.68 52.32 55.32 61.2 66.96 69.96 75.72 81.6" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(120.44 35.5)">CRD_NUM[79:48]</text>
-<text x="0 7.56 15.12 22.68 28.44 36.12 43.68 52.32 55.32 61.2 66.96 69.96 75.72 81.6" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(120.44 56.02)">CRD_NUM[47:16]</text>
-<text x="0 7.56 15.12 22.68 28.56 36.12 43.68 52.32 55.32 61.2 66.96 69.96 75.72" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 76.54)">CRD_NUM[15:0]</text>
-<text x="0 7.44 13.2 18.48 24.36 27.84 33 38.88" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(263.48 76.54)">Reserved</text>
+<!-- 图 4-22，源 PDF 第 119 页。按源 PDF 表格的完整行重新拆分，字段及标注同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="488pt" height="82.3pt" viewBox="0 0 488 82.3">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="2.5" y="0" width="246.35" height="20.55" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="125.675" y="13.828" fill="#171717" font-size="10.45">ACK_NUM</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="248.85" y="0" width="236.65" height="20.55" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="367.175" y="13.828" fill="#171717" font-size="10.45">CRD_NUM[95:80]</text>
+      </g>
+    </g>
+    <g id="row-2">
+      <g id="row-2-field-1">
+        <rect x="2.5" y="20.55" width="483" height="20.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="244" y="34.403" fill="#171717" font-size="10.45">CRD_NUM[79:48]</text>
+      </g>
+    </g>
+    <g id="row-3">
+      <g id="row-3-field-1">
+        <rect x="2.5" y="41.15" width="483" height="20.55" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="244" y="54.978" fill="#171717" font-size="10.45">CRD_NUM[47:16]</text>
+      </g>
+    </g>
+    <g id="row-4">
+      <g id="row-4-field-1">
+        <rect x="2.5" y="61.7" width="246.35" height="20.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="125.675" y="75.553" fill="#171717" font-size="10.45">CRD_NUM[15:0]</text>
+      </g>
+      <g id="row-4-field-2">
+        <rect x="248.85" y="61.7" width="236.65" height="20.6" fill="#d8d8d8" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="367.175" y="75.553" fill="#171717" font-size="10.45">Reserved</text>
+      </g>
+    </g>
+  </g>
 </svg>
