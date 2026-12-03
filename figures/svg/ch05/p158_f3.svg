@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch05/p158_f3：矢量片段 figures/ch05/p158_f3.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 55.45 bp), 坐标单位 bp, viewBox 0 0 495 55.45, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.910 (容差 1 像素: 1.000); 文字 4 段, 各段墨迹中心最大偏移 0.06 bp; 图形路径 12 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="55.45pt" viewBox="0 0 495 55.45">
-<path d="M1.45 -18.6L493.95 -18.6L493.95 -0.3L1.45 -0.3Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M1.45 0L493.95 0L493.95 18.3L1.45 18.3Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M1.45 18.55L247.55 18.55L247.55 36.85L1.45 36.85Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M247.8 18.55L493.95 18.55L493.95 36.85L247.8 36.85Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M1.45 37.15L493.95 37.15L493.95 55.45L1.45 55.45Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M1.06 -0.16L494.29 -0.16" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 18.44L494.29 18.44" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 36.99L494.29 36.99" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 55.59L494.29 55.59" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.3 -111.85L1.3 55.83" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M247.65 18.2L247.65 36.75" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M494.05 -111.37L494.05 55.83" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(242.44 12.93)">…</text>
-<text x="0 2.88 12.72 20.28 26.04 31.92 37.8 43.56" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(100.84 31.41)">IPHeader</text>
-<text x="0 7.56 15.12 22.08 25.08 31.56 39.12 46.08 48.96 51.84 59.4 68.04 75.12 78.24" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(326.44 31.41)">UDP/TCP/ICMP/…</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(242.44 50.01)">…</text>
+<!-- 图 5-4，按源 PDF 第 158 页重绘。字段及标注同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="37.15pt" viewBox="0 0 495 37.15">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="1.125" y="0" width="246.35" height="18.55" fill="#d9d9d9" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="124.3" y="12.811">IP Header</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="247.475" y="0" width="246.4" height="18.55" fill="#d9d9d9" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="370.675" y="12.811">UDP/TCP/ICMP/…</text>
+      </g>
+    </g>
+    <g id="row-2">
+      <g id="row-2-field-1">
+        <rect x="1.125" y="18.55" width="492.75" height="18.6" fill="#d9d9d9" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="247.5" y="31.386">…</text>
+      </g>
+    </g>
+  </g>
 </svg>

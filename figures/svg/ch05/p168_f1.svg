@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch05/p168_f1：矢量片段 figures/ch05/p168_f1.pdf 的页面原样改写为 SVG。画布 = 片段页 (255.89 x 22.24 bp), 坐标单位 bp, viewBox 0 0 255.89 22.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.855 (容差 1 像素: 0.988); 文字 5 段, 各段墨迹中心最大偏移 0.25 bp; 图形路径 1 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="255.89pt" height="22.24pt" viewBox="0 0 255.89 22.24">
-<path d="M-231.08 16.37L250.97 16.37" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 19.08 38.04 57.12" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(5 14.86)">）到对端</text>
-<text x="0 7.56 14.52 21.48" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(83.72 14.86)">UBPU</text>
-<text x="0 19.08 38.04" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(121.4 14.86)">；对端</text>
-<text x="0 7.56 14.52 21.48" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(181.16 14.86)">UBPU</text>
-<text x="0 19.08" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(221.36 14.86)">根据</text>
+<!-- 源 PDF 第 168 页的修订正文片段，文字和下划线同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="255.89pt" height="22.24pt" viewBox="0 0 255.89 22.24">
+  <g id="continued-paragraph" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.45" fill="#171717" text-anchor="middle">
+    <text y="14.8" fill="#00ccff" text-anchor="start"><tspan x="5 24.08 43.04 62.12">）到对端</tspan><tspan x="83.72">UBPU</tspan><tspan x="121.4 140.48 159.44">；对端</tspan><tspan x="181.16">UBPU</tspan><tspan x="221.36 240.44">根据</tspan></text>
+    <path id="revision-underline" d="M.2 16.4H255.7" fill="none" stroke="#00ccff" stroke-width="0.55" stroke-linejoin="round"/>
+  </g>
 </svg>

@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch05/p158_f0：矢量片段 figures/ch05/p158_f0.pdf 的页面原样改写为 SVG。画布 = 片段页 (487 x 28.5 bp), 坐标单位 bp, viewBox 0 0 487 28.5, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 1.000 (容差 1 像素: 1.000); 文字 0 段, 各段墨迹中心最大偏移 0.00 bp; 图形路径 9 条; 裁剪掉的正文行区域 4 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="487pt" height="28.5pt" viewBox="0 0 487 28.5">
-<defs><clipPath id="page"><rect x="0" y="0" width="5.59" height="28.5"/><rect x="135.12" y="0" width="351.88" height="28.5"/><rect x="5.59" y="-0" width="129.53" height="5.28"/><rect x="5.59" y="22.23" width="129.53" height="6.27"/></clipPath></defs>
-<g clip-path="url(#page)">
-<path d="M2.5 3L54.15 3L54.15 25L2.5 25Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M54.6 3L106.5 3L106.5 25L54.6 25Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M106.95 3L484 3L484 25L106.95 25Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M1.89 2.71L484.56 2.71" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.89 25.21L484.56 25.21" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M2.25 2.35L2.25 134.25" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M54.35 2.35L54.35 134.25" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M106.7 2.35L106.7 134.25" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M484.2 2.35L484.2 134.25" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-</g>
+<!-- 表 5-2，按源 PDF 第 158 页重绘。字段及标注同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="487pt" height="22.5pt" viewBox="0 0 487 22.5">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="2.405" y="0" width="52.22" height="22.5" fill="#d9d9d9" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="7.865" y="14.59" font-size="10.45" fill="#000000" text-anchor="start">域段名</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="54.625" y="0" width="52.35" height="22.5" fill="#d9d9d9" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="60.065" y="14.59" font-size="10.45" fill="#000000" text-anchor="start">位宽</text>
+        <text x="81.065" y="14.59" font-size="10.45" fill="#000000" text-anchor="start" font-weight="700">(bit)</text>
+      </g>
+      <g id="row-1-field-3">
+        <rect x="106.975" y="0" width="377.62" height="22.5" fill="#d9d9d9" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="112.384" y="14.59" font-size="10.45" fill="#000000" text-anchor="start">描述</text>
+      </g>
+    </g>
+  </g>
 </svg>

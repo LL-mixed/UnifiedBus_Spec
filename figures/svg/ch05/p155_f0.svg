@@ -1,68 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch05/p155_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.24155 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 12 处, 最小 IoU 0.82; 字体 Helvetica, Trebuchet MS。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 5-1，按源 PDF 第 155 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="221.400pt" height="211.533pt" viewBox="0 0 920 879">
-<polyline points="618,106.14 918,106.14" fill="none" stroke="#000000" stroke-width="2.29" stroke-dasharray="8 6" stroke-linejoin="round"/>
-<polyline points="623,178 911,178" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/>
-<polyline points="474,305 474,733" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="93.5 18" stroke-linejoin="round"/>
-<polyline points="619,114 619,178" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/>
-<polyline points="887,305 887,733" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="93.5 18" stroke-linejoin="round"/>
-<polyline points="917,114 917,177" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/>
-<polyline points="1,5 918,5" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1,77 918,77" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1,106 588,106" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="325,142 347.38,142" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1,178 588,178" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="0,220.5 920,220.5" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="490,249.75 512.38,249.75" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-<polyline points="31,306 446,306" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="473,306 888,306" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="473,397 888,397" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="473,417 888,417" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="31,437 446,437" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="32,453 447,453" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="473,509 888,509" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="473,529 888,529" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="32,585 447,585" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="32,600 448,600" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="473,620 888,620" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="473,640 888,640" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="32,732 448,732" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="473,732 888,732" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="0,774.5 920,774.5" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="1,797 918,797" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1,869 918,869" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="490,34.5 512.38,34.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="719.5,346.5 755.13,346.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="254,650.75 276,650.75" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
-<polyline points="528,832.5 550.38,832.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="2,4 2,78" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="2,105 2,179" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="2,796 2,870" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="2.5,218 2.5,777" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="32,305 32,438" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="33,452 33,586" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="33,599 33,733" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="303.81,140 303.81,153.5" fill="none" stroke="#000000" stroke-width="2.38" stroke-linejoin="round"/>
-<polyline points="445,305 445,438" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="446,452 446,586" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="447,599 447,733" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="587,105 587,179" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="917,4 917,78" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="917,796 917,870" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="917.5,218 917.5,777" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
-<text x="460.06" y="49.27" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.49" fill="#000000" text-anchor="middle">事务层</text>
-<text x="294.43" y="156.29" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.49" fill="#000000" text-anchor="middle">传输层</text>
-<text x="765.61" y="155.52" font-family="'Trebuchet MS', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.61" fill="#000000" text-anchor="middle">TP Bypass</text>
-<text x="460.24" y="264.01" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.49" fill="#000000" text-anchor="middle">网络层</text>
-<text x="236.87" y="383.24" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.54" fill="#000000" text-anchor="middle">网络地址管理</text>
-<text x="239.35" y="530.35" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.34" fill="#000000" text-anchor="middle">路由和多路径负载均衡</text>
-<text x="238.88" y="677.55" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.54" fill="#000000" text-anchor="middle">网络隔离</text>
-<text x="679.34" y="363.66" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.79" font-weight="bold" fill="#000000" text-anchor="middle">服务质量</text>
-<text x="680.67" y="475" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.54" fill="#000000" text-anchor="middle">拥塞标记</text>
-<text x="678.98" y="586.12" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.67" fill="#000000" text-anchor="middle">死锁避免</text>
-<text x="680.07" y="699.04" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.88" fill="#000000" text-anchor="middle">ICRC</text>
-<text x="458.96" y="847.4" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.33" fill="#000000" text-anchor="middle">数据链路层</text>
+  <g transform="scale(1.0222222222)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="39" fill="#171717" text-anchor="middle">
+      <g id="transaction-layer">
+        <rect x="4" y="4" width="892" height="70" fill="white" stroke="#252525" stroke-width="2"/>
+        <text x="450" y="52.260000000000005" font-size="39">事务层</text>
+      </g>
+      <g id="transport-layer">
+        <rect x="4" y="103" width="570" height="70" fill="white" stroke="#252525" stroke-width="2"/>
+        <text x="289" y="151.26" font-size="39">传输层</text>
+      </g>
+      <g id="tp-bypass">
+        <rect x="605" y="103" width="291" height="70" fill="white" stroke="#252525" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="750.5" y="151.26" font-size="39">TP Bypass</text>
+      </g>
+      <g id="network-layer">
+        <rect x="4" y="215" width="892" height="544" fill="white" stroke="#252525" stroke-width="4"/>
+        <text x="450" y="263" font-size="39">网络层</text>
+        <g id="address-management">
+          <rect x="33" y="300" width="403" height="128" fill="white" stroke="#252525" stroke-width="2"/>
+          <text x="234.5" y="375.9" font-size="35">网络地址管理</text>
+        </g>
+        <g id="routing-multipath">
+          <rect x="33" y="442" width="403" height="130" fill="white" stroke="#252525" stroke-width="2"/>
+          <text x="234.5" y="518.9" font-size="35">路由和多路径负载均衡</text>
+        </g>
+        <g id="network-isolation">
+          <rect x="33" y="588" width="403" height="126" fill="white" stroke="#252525" stroke-width="2"/>
+          <text x="234.5" y="662.9" font-size="35">网络隔离</text>
+        </g>
+        <g id="service-quality">
+          <rect x="463" y="300" width="403" height="90" fill="white" stroke="#252525" stroke-width="2"/>
+          <text x="664.5" y="356.9" font-size="35">服务质量</text>
+        </g>
+        <g id="congestion-marking">
+          <rect x="463" y="408" width="403" height="90" fill="white" stroke="#252525" stroke-width="2"/>
+          <text x="664.5" y="464.9" font-size="35">拥塞标记</text>
+        </g>
+        <g id="deadlock-avoidance">
+          <rect x="463" y="517" width="403" height="90" fill="white" stroke="#252525" stroke-width="2"/>
+          <text x="664.5" y="573.9" font-size="35">死锁避免</text>
+        </g>
+        <g id="icrc">
+          <rect x="463" y="624" width="403" height="90" fill="white" stroke="#252525" stroke-width="2"/>
+          <text x="664.5" y="680.9" font-size="35">ICRC</text>
+        </g>
+      </g>
+      <g id="data-link-layer">
+        <rect x="4" y="779" width="892" height="73" fill="white" stroke="#252525" stroke-width="2"/>
+        <text x="450" y="828.76" font-size="39">数据链路层</text>
+      </g>
+    </g>
+  </g>
 </svg>
-

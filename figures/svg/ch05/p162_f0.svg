@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch05/p162_f0 的 SVG 重绘。画布 = 矢量片段 figures/ch05/p162_f0.pdf 的页面 (197.20 x 42.32 bp), 坐标单位 bp, viewBox 0 0 197.20 42.32, 1 px = 1.00375 pt (TeX pt); 片段里可见的只有一张内嵌位图 (545 x 100 px, 放在 (5.00, 4.00)-(192.20, 38.32) bp), 位图部分在嵌套 <svg> 里按源像素坐标绘制。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 4 处, 最小 IoU 0.67; 字体 Gill Sans。-->
-<!-- 其中 3 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 5-8，按源 PDF 第 162 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="197.200pt" height="42.320pt" viewBox="0 0 197.20 42.32">
-  <svg x="5.000" y="4.000" width="187.200" height="34.320" viewBox="0 0 545 100">
-    <line x1="1" y1="1.02" x2="545" y2="1.02" stroke="#040404" stroke-width="2.03"/>
-    <line x1="0" y1="94.96" x2="546" y2="94.96" stroke="#040404" stroke-width="2.08"/>
-    <line x1="1" y1="1" x2="1" y2="95" stroke="#040404" stroke-width="2.01"/>
-    <line x1="544.99" y1="0" x2="544.99" y2="96" stroke="#040404" stroke-width="2.01"/>
-    <line x1="192.69" y1="0" x2="192.69" y2="96" stroke="#040404" stroke-width="1.38"/>
-    <line x1="191.49" y1="2" x2="191.49" y2="94" stroke="#5A5A5A" stroke-width="1.01"/>
-    <text x="95.02" y="40.59" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="29.53" fill="#040404" text-anchor="middle">Permission</text>
-    <text x="96.2" y="75.96" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="29.62" fill="#040404" text-anchor="middle">1-bit</text>
-    <text x="368.18" y="40.79" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="30.35" fill="#040404" text-anchor="middle">ID</text>
-    <text x="366.53" y="76.05" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="29.45" fill="#040404" text-anchor="middle">24-bit</text>
-  </svg>
+  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="permission">
+      <rect x="2" y="4" width="69" height="34" fill="white" stroke="#252525" stroke-width="0.65"/>
+      <text x="36.5" y="17.336000000000002" font-size="10.4">Permission</text>
+      <text x="36.5" y="31.736" font-size="10.4">1-bit</text>
+    </g>
+    <g id="identifier">
+      <rect x="71" y="4" width="124" height="34" fill="white" stroke="#252525" stroke-width="0.65"/>
+      <text x="133" y="17.336000000000002" font-size="10.4">ID</text>
+      <text x="133" y="31.736" font-size="10.4">24-bit</text>
+    </g>
+  </g>
 </svg>

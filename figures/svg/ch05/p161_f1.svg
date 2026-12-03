@@ -1,291 +1,169 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch05/p161_f1 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.21400 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 36 处, 最小 IoU 0.49; 字体 Arial, Helvetica, Helvetica Neue, Lucida Grande, Verdana。-->
-<!-- 其中 9 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 5-7，按源 PDF 第 161 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="420.000pt" height="161.391pt" viewBox="0 0 1970 757">
-<polyline points="546.4,82.81 546.4,503.23" fill="none" stroke="#1E1E1D" stroke-width="3.21" stroke-dasharray="22.6 110" stroke-linejoin="round"/>
-<polyline points="22,70.5 526,70.5" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1457,70.5 1948,70.5" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="375,103.99 578,103.99" fill="none" stroke="#1E1E1D" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="889,121.5 1067,121.5" fill="none" stroke="#1E1E1D" stroke-width="3.01" stroke-linejoin="round"/>
-<polyline points="595,126 640,126" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="67,148 213,148" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1758,149 1903,149" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1384,153.99 1587,153.99" fill="none" stroke="#1E1E1D" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="576,160.5 892,160.5" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1089,169 1133,169" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="864,197 872,197" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1071,210.5 1386,210.5" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="379,216.01 578,216.01" fill="none" stroke="#1E1E1D" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="375,236.99 578,236.99" fill="none" stroke="#1E1E1D" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="1384,266.01 1587,266.01" fill="none" stroke="#1E1E1D" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="576,290.5 892.01,290.5" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1384,317.99 1587,317.99" fill="none" stroke="#1E1E1D" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="1089,340 1133,340" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="375,349.01 578,349.01" fill="none" stroke="#1E1E1D" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="375,368.99 578,368.99" fill="none" stroke="#1E1E1D" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="1071,374.5 1386,374.5" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="595,384 640,384" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="576,425.5 892.01,425.5" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1384,430 1587,430" fill="none" stroke="#1E1E1D" stroke-width="2.03" stroke-linejoin="round"/>
-<polyline points="72,437 208,437" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1758,437 1903,437" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="895,459.5 1074,459.5" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="854,460 862,460" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="375,481.01 578,481.01" fill="none" stroke="#1E1E1D" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="9.91,513.23 16,513.23" fill="none" stroke="#1E1E1D" stroke-width="2.45" stroke-linejoin="round"/>
-<polyline points="1444.91,513.23 1451,513.23" fill="none" stroke="#1E1E1D" stroke-width="2.45" stroke-linejoin="round"/>
-<polyline points="13.79,515.5 535.06,515.5" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1448.79,515.5 1957.06,515.5" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="343,579 880,579" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1249,579 1787,579" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="343,636 880,636" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1249,636 1787,636" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="343,683 880,683" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1249,683 1787,683" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="343,739 880,739" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1249,739 1787,739" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1.5,91 1.5,495" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="4.16,497.73 4.16,505" fill="none" stroke="#1E1E1D" stroke-width="2.32" stroke-linejoin="round"/>
-<polyline points="68.01,147 68.01,435" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="211.99,152 211.99,438" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="344,578 344,637" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="344,682 344,740" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="376,103 376,217" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="376,236 376,350" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="376,368 376,482" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="544.22,78.95 544.22,85" fill="none" stroke="#1E1E1D" stroke-width="2.43" stroke-linejoin="round"/>
-<polyline points="566,578 566,637" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="566,682 566,740" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="577.02,103 577.02,217" fill="none" stroke="#1E1E1D" stroke-width="2.03" stroke-linejoin="round"/>
-<polyline points="577.02,236 577.02,350" fill="none" stroke="#1E1E1D" stroke-width="2.03" stroke-linejoin="round"/>
-<polyline points="577.02,368 577.02,482" fill="none" stroke="#1E1E1D" stroke-width="2.03" stroke-linejoin="round"/>
-<polyline points="722,578 722,637" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="722,682 722,740" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="879,578 879,637" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="879,682 879,737" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="890.48,120 890.48,461" fill="none" stroke="#1E1E1D" stroke-width="3.03" stroke-linejoin="round"/>
-<polyline points="1072.51,120 1072.51,461" fill="none" stroke="#1E1E1D" stroke-width="3.02" stroke-linejoin="round"/>
-<polyline points="1250,578 1250,637" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1250,682 1250,740" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1384.98,153 1384.98,267" fill="none" stroke="#1E1E1D" stroke-width="2.03" stroke-linejoin="round"/>
-<polyline points="1384.98,317 1384.98,431" fill="none" stroke="#1E1E1D" stroke-width="2.03" stroke-linejoin="round"/>
-<polyline points="1407,578 1407,637" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1407,682 1407,737" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1436.5,91 1436.5,155.01" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1436.5,264.99 1436.5,319.01" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1436.5,428.98 1436.5,495" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1439.16,497.73 1439.16,505" fill="none" stroke="#1E1E1D" stroke-width="2.33" stroke-linejoin="round"/>
-<polyline points="1564,578 1564,637" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1564,682 1564,740" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1586,153 1586,267" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1586,317 1586,431" fill="none" stroke="#1E1E1D" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1759,148 1759,438" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1786,578 1786,637" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1786,682 1786,740" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1902,152 1902,438" fill="none" stroke="#1E1E1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1966.21,78.96 1966.21,85" fill="none" stroke="#1E1E1D" stroke-width="2.42" stroke-linejoin="round"/>
-<polyline points="1968.5,82.83 1968.5,503.22" fill="none" stroke="#1E1E1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="12.5,74.5 13.5,72.5 20.5,70.5" fill="none" stroke="#1E1E1D" stroke-width="2.34" stroke-linejoin="round"/>
-<polyline points="4.5,82.5 10.5,74.5" fill="none" stroke="#1E1E1D" stroke-width="2.34" stroke-linejoin="round"/>
-<polyline points="9.5,76.5 6.5,79.5" fill="none" stroke="#1E1E1D" stroke-width="2.34" stroke-linejoin="round"/>
-<polyline points="1.5,88.5 3.5,82.5" fill="none" stroke="#1E1E1D" stroke-width="2.34" stroke-linejoin="round"/>
-<polyline points="541.23,78.68 542.77,83.32" fill="none" stroke="#1E1E1D" stroke-width="2.72" stroke-linejoin="round"/>
-<polyline points="536.5,74.5 532.5,71.5 527.5,70.5" fill="none" stroke="#1E1E1D" stroke-width="2.72" stroke-linejoin="round"/>
-<polyline points="539.5,76.5 537.5,74.5 538.5,75.5" fill="none" stroke="#1E1E1D" stroke-width="2.72" stroke-linejoin="round"/>
-<polyline points="1446.5,74.5 1450.5,71.5 1455.5,70.5" fill="none" stroke="#1E1E1D" stroke-width="2.55" stroke-linejoin="round"/>
-<polyline points="1438.5,82.5 1445.5,74.5 1444.5,75.5" fill="none" stroke="#1E1E1D" stroke-width="2.55" stroke-linejoin="round"/>
-<polyline points="1437.5,85.5 1440.5,81.5" fill="none" stroke="#1E1E1D" stroke-width="2.55" stroke-linejoin="round"/>
-<polyline points="1441.5,79.5 1444.5,76.5" fill="none" stroke="#1E1E1D" stroke-width="2.55" stroke-linejoin="round"/>
-<polyline points="1963.23,78.68 1964.77,83.32" fill="none" stroke="#1E1E1D" stroke-width="2.72" stroke-linejoin="round"/>
-<polyline points="1958.5,74.5 1954.5,71.5 1949.5,70.5" fill="none" stroke="#1E1E1D" stroke-width="2.72" stroke-linejoin="round"/>
-<polyline points="1961.5,76.5 1959.5,74.5 1960.5,75.5" fill="none" stroke="#1E1E1D" stroke-width="2.72" stroke-linejoin="round"/>
-<polyline points="544.5,85.5 544.5,87.5" fill="none" stroke="#1E1E1D" stroke-width="0.92" stroke-linejoin="round"/>
-<polyline points="1966.5,85.5 1966.5,87.5" fill="none" stroke="#1E1E1D" stroke-width="0.92" stroke-linejoin="round"/>
-<circle cx="1069" cy="121.5" r="1.78" fill="#1E1E1D"/>
-<circle cx="212" cy="150.5" r="1.2" fill="#1E1E1D"/>
-<circle cx="1902" cy="151" r="0.93" fill="#1E1E1D"/>
-<circle cx="378" cy="216" r="0.93" fill="#1E1E1D"/>
-<polyline points="67.53,436.5 71.47,436.5" fill="none" stroke="#1E1E1D" stroke-width="2.93" stroke-linejoin="round"/>
-<circle cx="209.5" cy="437" r="1.07" fill="#1E1E1D"/>
-<circle cx="893.5" cy="459.5" r="1.52" fill="#1E1E1D"/>
-<polyline points="1.43,496.08 2.57,502.92" fill="none" stroke="#1E1E1D" stroke-width="1.84" stroke-linejoin="round"/>
-<polyline points="1436.43,496.08 1437.57,502.92" fill="none" stroke="#1E1E1D" stroke-width="1.85" stroke-linejoin="round"/>
-<polyline points="544.6,499.08 543.4,503.92" fill="none" stroke="#1E1E1D" stroke-width="1.86" stroke-linejoin="round"/>
-<polyline points="534.92,512.4 530.08,513.6" fill="none" stroke="#1E1E1D" stroke-width="1.86" stroke-linejoin="round"/>
-<polyline points="538.5,509.5 543.5,504.5 542.5,505.5" fill="none" stroke="#1E1E1D" stroke-width="1.86" stroke-linejoin="round"/>
-<polyline points="535.5,511.5 537.5,510.5" fill="none" stroke="#1E1E1D" stroke-width="1.86" stroke-linejoin="round"/>
-<polyline points="1966.61,499.08 1965.39,503.92" fill="none" stroke="#1E1E1D" stroke-width="1.87" stroke-linejoin="round"/>
-<polyline points="1956.92,512.39 1952.08,513.61" fill="none" stroke="#1E1E1D" stroke-width="1.87" stroke-linejoin="round"/>
-<polyline points="1960.5,509.5 1965.5,504.5 1964.5,505.5" fill="none" stroke="#1E1E1D" stroke-width="1.87" stroke-linejoin="round"/>
-<polyline points="1957.5,511.5 1959.5,510.5" fill="none" stroke="#1E1E1D" stroke-width="1.87" stroke-linejoin="round"/>
-<polyline points="10,510.33 14,511.67" fill="none" stroke="#1E1E1D" stroke-width="2.06" stroke-linejoin="round"/>
-<polyline points="7.5,507.5 6.5,506.5" fill="none" stroke="#1E1E1D" stroke-width="2.06" stroke-linejoin="round"/>
-<polyline points="9.5,509.5 8.5,508.5" fill="none" stroke="#1E1E1D" stroke-width="2.06" stroke-linejoin="round"/>
-<polyline points="1445,510.33 1449,511.67" fill="none" stroke="#1E1E1D" stroke-width="2.07" stroke-linejoin="round"/>
-<polyline points="1442.5,507.5 1441.5,506.5" fill="none" stroke="#1E1E1D" stroke-width="2.07" stroke-linejoin="round"/>
-<polyline points="1444.5,509.5 1443.5,508.5" fill="none" stroke="#1E1E1D" stroke-width="2.07" stroke-linejoin="round"/>
-<polyline points="1109.5,722.47 1109.5,731.53" fill="none" stroke="#1E1E1D" stroke-width="1.06" stroke-linejoin="round"/>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<polyline points="1110.58,722.93 1120.35,722.93" fill="none" stroke="#050302" stroke-width="2.92" stroke-linejoin="round"/>
-<polyline points="1107.81,704.79 1107.81,732.02" fill="none" stroke="#050302" stroke-width="2.38" stroke-linejoin="round"/>
-<polyline points="1122.19,707.66 1122.19,721.3" fill="none" stroke="#050302" stroke-width="2.39" stroke-linejoin="round"/>
-<text x="274.01" y="48.8" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.90" fill="#050302" text-anchor="middle">Initiator</text>
-<text x="138.7" y="306.19" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.69" fill="#1E1E1D" text-anchor="middle">Entity</text>
-<text x="0" y="9.81" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.57" fill="#050302" text-anchor="middle" transform="translate(330.54 290.87) rotate(-90)">Primary CNA 1</text>
-<text x="237.5" y="621.06" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.27" fill="#050302" text-anchor="middle">Request 1</text>
-<text x="238.89" y="724.21" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.76" fill="#050302" text-anchor="middle">Request 2</text>
-<text x="476.19" y="147.63" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.18" fill="#1E1E1D" text-anchor="middle">Port 0</text>
-<text x="476.38" y="192.88" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.94" fill="#050302" text-anchor="middle">CNA 3</text>
-<text x="476.55" y="280.61" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.13" fill="#1E1E1D" text-anchor="middle">Port 1</text>
-<text x="473.75" y="327.09" font-family="'Lucida Grande', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.35" fill="#050302" text-anchor="middle">CNA4</text>
-<text x="476.4" y="412.8" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.18" fill="#1E1E1D" text-anchor="middle">Port 2</text>
-<text x="476.19" y="457.87" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.80" fill="#050302" text-anchor="middle">CNA 5</text>
-<text x="454.81" y="621.17" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.55" fill="#1E1E1D" text-anchor="middle">payload</text>
-<text x="454.79" y="724.41" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.55" fill="#1E1E1D" text-anchor="middle">payload</text>
-<text x="748.02" y="138.79" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="35.89" fill="#050302" text-anchor="middle">- Request 1→&gt;</text>
-<text x="730.3" y="210.27" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.04" fill="#050302" text-anchor="middle">&lt;-Response 1--</text>
-<text x="758.27" y="396.81" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.90" fill="#050302" text-anchor="middle">Request 2→&gt;</text>
-<text x="715.56" y="472.66" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.10" fill="#050302" text-anchor="middle">&lt;--Response 2--</text>
-<text x="719.28" y="621.28" font-family="Verdana, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.71" fill="#1E1E1D" text-anchor="middle">SCNA 3 DCNA2</text>
-<text x="720.16" y="724.23" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.49" fill="#1E1E1D" text-anchor="middle">SCNA5 DCNA2</text>
-<text x="980.67" y="280.71" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.41" fill="#1E1E1D" text-anchor="middle">UB</text>
-<text x="980.48" y="325.71" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.46" fill="#1E1E1D" text-anchor="middle">Fabric</text>
-<text x="1241.86" y="181.05" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="35.89" fill="#050302" text-anchor="middle">- Request 1→&gt;</text>
-<text x="1223.77" y="264.76" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.24" fill="#050302" text-anchor="middle">&lt;--Response 1---</text>
-<text x="1244.45" y="352.97" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.60" fill="#050302" text-anchor="middle">•Request 2-&gt;</text>
-<text x="1224.31" y="422.58" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.24" fill="#050302" text-anchor="middle">&lt;--Response 2---</text>
-<text x="1485.15" y="197.61" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.18" fill="#1E1E1D" text-anchor="middle">Port 0</text>
-<text x="1485.04" y="242.86" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.94" fill="#050302" text-anchor="middle">CNA 6</text>
-<text x="1485.47" y="361.8" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.13" fill="#1E1E1D" text-anchor="middle">Port 1</text>
-<text x="1481.98" y="408.32" font-family="Verdana, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.74" fill="#050302" text-anchor="middle">CNA7</text>
-<text x="1286.87" y="621.18" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.63" fill="#1E1E1D" text-anchor="middle">Response 1 DCNA 3 SCNA6</text>
-<text x="1285.92" y="724.04" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.63" font-weight="bold" fill="#1E1E1D" text-anchor="middle">Response 2 DCNA5 SCNA7</text>
-<text x="1701.24" y="48.49" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.41" fill="#050302" text-anchor="middle">Target</text>
-<text x="0" y="10.21" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.44" fill="#050302" text-anchor="middle" transform="translate(1645.84 294.47) rotate(-90)">Primary CNA2</text>
-<text x="1829.35" y="306.65" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.69" fill="#1E1E1D" text-anchor="middle">Entity</text>
-<text x="1674.8" y="621.31" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.55" fill="#1E1E1D" text-anchor="middle">payload</text>
-<text x="1674.71" y="724.42" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.55" fill="#1E1E1D" text-anchor="middle">payload</text>
+  <g transform="scale(2.1888888889)">
+    <defs>
+      <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="6" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+        <path d="M0 0L10 5 0 10Z" fill="#171717"/>
+      </marker>
+    </defs>
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="16.5" fill="#171717" text-anchor="middle">
+      <g id="initiator">
+        <rect x="1" y="32" width="249" height="204" fill="white" stroke="#252525" rx="12" stroke-width="1.3"/>
+        <text x="126" y="23">Initiator</text>
+        <g id="initiator-entity">
+          <rect x="31" y="68" width="66" height="132" fill="white" stroke="#252525" stroke-width="1.4"/>
+          <text x="64" y="139.78" font-size="17">Entity</text>
+        </g>
+        <g id="initiator-primary-cna">
+          <rect x="139" y="68" width="20" height="132" fill="#fff0c8"/>
+          <text x="149" y="139" transform="rotate(-90 149 134)">Primary CNA 1</text>
+        </g>
+        <g id="initiator-port-0">
+          <rect x="172" y="47" width="92" height="51" fill="white" stroke="#252525" stroke-width="1.3"/>
+          <text x="218" y="67">Port 0</text>
+          <rect x="187" y="72" width="62" height="20" fill="#fff0c8"/>
+          <text x="218" y="88">CNA 3</text>
+        </g>
+        <g id="initiator-port-1">
+          <rect x="172" y="108" width="92" height="51" fill="white" stroke="#252525" stroke-width="1.3"/>
+          <text x="218" y="128">Port 1</text>
+          <rect x="187" y="133" width="62" height="20" fill="#fff0c8"/>
+          <text x="218" y="149">CNA 4</text>
+        </g>
+        <g id="initiator-port-2">
+          <rect x="172" y="169" width="92" height="51" fill="white" stroke="#252525" stroke-width="1.3"/>
+          <text x="218" y="189">Port 2</text>
+          <rect x="187" y="194" width="62" height="20" fill="#fff0c8"/>
+          <text x="218" y="210">CNA 5</text>
+        </g>
+      </g>
+      <g id="ub-fabric">
+        <rect x="406" y="56" width="84" height="154" fill="white" stroke="#252525" stroke-width="1.4"/>
+        <text x="448" y="128.44" font-size="16">UB</text>
+        <text x="448" y="148.44" font-size="16">Fabric</text>
+      </g>
+      <g id="target">
+        <rect x="656" y="32" width="243" height="204" fill="white" stroke="#252525" rx="12" stroke-width="1.3"/>
+        <text x="777" y="23">Target</text>
+        <g id="target-entity">
+          <rect x="803" y="68" width="66" height="132" fill="white" stroke="#252525" stroke-width="1.4"/>
+          <text x="836" y="139.78" font-size="17">Entity</text>
+        </g>
+        <g id="target-primary-cna">
+          <rect x="741" y="68" width="20" height="132" fill="#fff0c8"/>
+          <text x="751" y="139" transform="rotate(-90 751 134)">Primary CNA 2</text>
+        </g>
+        <g id="target-port-0">
+          <rect x="633" y="70" width="92" height="51" fill="white" stroke="#252525" stroke-width="1.3"/>
+          <text x="679" y="90">Port 0</text>
+          <rect x="648" y="95" width="62" height="20" fill="#fff0c8"/>
+          <text x="679" y="111">CNA 6</text>
+        </g>
+        <g id="target-port-1">
+          <rect x="633" y="145" width="92" height="51" fill="white" stroke="#252525" stroke-width="1.3"/>
+          <text x="679" y="165">Port 1</text>
+          <rect x="648" y="170" width="62" height="20" fill="#fff0c8"/>
+          <text x="679" y="186">CNA 7</text>
+        </g>
+      </g>
+      <path id="initiator-physical-port-0" d="M264 73H406" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+      <path id="initiator-physical-port-1" d="M264 133H406" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+      <path id="initiator-physical-port-2" d="M264 194H406" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+      <path id="target-physical-port-0" d="M490 96H633" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+      <path id="target-physical-port-1" d="M490 171H633" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+      <g id="request-route-1">
+        <path d="M272 66H397" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1" stroke-linejoin="round"/>
+        <text x="334.5" y="61">Request 1</text>
+      </g>
+      <g id="response-route-1">
+        <path d="M397 97H272" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3.5 3"/>
+        <text x="334.5" y="91">Response 1</text>
+      </g>
+      <g id="request-route-2">
+        <path d="M272 182H397" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1" stroke-linejoin="round"/>
+        <text x="334.5" y="177">Request 2</text>
+      </g>
+      <g id="response-route-2">
+        <path d="M397 213H272" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3.5 3"/>
+        <text x="334.5" y="207">Response 2</text>
+      </g>
+      <g id="request-route-3">
+        <path d="M498 85H623" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1" stroke-linejoin="round"/>
+        <text x="560.5" y="80">Request 1</text>
+      </g>
+      <g id="response-route-3">
+        <path d="M623 116H498" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3.5 3"/>
+        <text x="560.5" y="110">Response 1</text>
+      </g>
+      <g id="request-route-4">
+        <path d="M498 163H623" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1" stroke-linejoin="round"/>
+        <text x="560.5" y="158">Request 2</text>
+      </g>
+      <g id="response-route-4">
+        <path d="M623 194H498" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3.5 3"/>
+        <text x="560.5" y="188">Response 2</text>
+      </g>
+      <g id="request-1">
+        <text x="150" y="283" text-anchor="end">Request 1</text>
+        <g id="request-1-field-1">
+          <rect x="157" y="263" width="101" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="207.5" y="281.44" font-size="16">payload</text>
+        </g>
+        <g id="request-1-field-2">
+          <rect x="258" y="263" width="72" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="294" y="281.44" font-size="16">SCNA 3</text>
+        </g>
+        <g id="request-1-field-3">
+          <rect x="330" y="263" width="72" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="366" y="281.44" font-size="16">DCNA 2</text>
+        </g>
+      </g>
+      <g id="request-2">
+        <text x="150" y="331" text-anchor="end">Request 2</text>
+        <g id="request-2-field-1">
+          <rect x="157" y="311" width="101" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="207.5" y="329.44" font-size="16">payload</text>
+        </g>
+        <g id="request-2-field-2">
+          <rect x="258" y="311" width="72" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="294" y="329.44" font-size="16">SCNA 5</text>
+        </g>
+        <g id="request-2-field-3">
+          <rect x="330" y="311" width="72" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="366" y="329.44" font-size="16">DCNA 2</text>
+        </g>
+      </g>
+      <g id="response-1">
+        <text x="564" y="283" text-anchor="end">Response 1</text>
+        <g id="response-1-field-1">
+          <rect x="571" y="263" width="71" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="606.5" y="281.44" font-size="16">DCNA 3</text>
+        </g>
+        <g id="response-1-field-2">
+          <rect x="642" y="263" width="71" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="677.5" y="281.44" font-size="16">SCNA 6</text>
+        </g>
+        <g id="response-1-field-3">
+          <rect x="713" y="263" width="102" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="764" y="281.44" font-size="16">payload</text>
+        </g>
+      </g>
+      <g id="response-2">
+        <text x="564" y="331" text-anchor="end">Response 2</text>
+        <g id="response-2-field-1">
+          <rect x="571" y="311" width="71" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="606.5" y="329.44" font-size="16">DCNA 5</text>
+        </g>
+        <g id="response-2-field-2">
+          <rect x="642" y="311" width="71" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="677.5" y="329.44" font-size="16">SCNA 7</text>
+        </g>
+        <g id="response-2-field-3">
+          <rect x="713" y="311" width="102" height="26" fill="white" stroke="#252525" stroke-width="1.1"/>
+          <text x="764" y="329.44" font-size="16">payload</text>
+        </g>
+      </g>
+    </g>
+  </g>
 </svg>
-

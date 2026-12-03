@@ -1,105 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch05/p157_f1：矢量片段 figures/ch05/p157_f1.pdf 的页面原样改写为 SVG。画布 = 片段页 (487 x 248 bp), 坐标单位 bp, viewBox 0 0 487 248, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.923 (容差 1 像素: 0.981); 文字 62 段, 各段墨迹中心最大偏移 1.16 bp; 图形路径 35 条; 裁剪掉的正文行区域 4 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="487pt" height="248pt" viewBox="0 0 487 248">
-<defs><clipPath id="page"><rect x="0" y="0" width="6.04" height="248"/><rect x="139.89" y="0" width="347.11" height="248"/><rect x="6.04" y="0" width="133.85" height="3.23"/><rect x="6.04" y="20.19" width="133.85" height="227.81"/></clipPath></defs>
-<g clip-path="url(#page)">
-<path d="M2.95 -0L56.5 -0L56.5 24L2.95 24Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M56.95 -0L111.3 -0L111.3 24L56.95 24Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M111.75 -0L484.45 -0L484.45 24L111.75 24Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M116.85 60.9L196.8 60.9" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M131 79.25L137.85 79.25" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M137.85 80.85L349.65 80.85" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M131 99.2L137.85 99.2" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M137.85 100.65L235.3 100.65" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M341.4 160.05L351.95 160.05" fill="none" stroke="#00CCFF" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M351.95 155.95L362.4 155.95" fill="none" stroke="#00CCFF" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M169.4 179.95L179.85 179.95" fill="none" stroke="#00CCFF" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M179.85 176.35L182.75 176.35" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M182.75 176.35L185.6 176.35" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M230.6 179.95L241.2 179.95" fill="none" stroke="#00CCFF" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M213.7 216.05L216.6 216.05" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M216.6 216.05L221.85 216.05" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M221.85 215.45L245.5 215.45" fill="none" stroke="#00CCFF" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M245.5 216.05L266.5 216.05" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M266.5 215.45L276.95 215.45" fill="none" stroke="#00CCFF" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M276.95 216.05L294.45 216.05" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M294.45 216.05L304.65 216.05" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M304.65 215.45L317.85 215.45" fill="none" stroke="#00CCFF" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M317.85 216.05L335.4 216.05" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M335.4 216.05L342.8 216.05" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M169.4 239.6L179.85 239.6" fill="none" stroke="#00CCFF" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M179.85 235.85L182.75 235.85" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M182.75 235.85L185.6 235.85" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M230.6 239.6L241.2 239.6" fill="none" stroke="#00CCFF" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M2.34 -0.29L485.01 -0.29" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M2.34 24.21L485.01 24.21" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M2.34 247.41L485.01 247.41" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M2.7 -0.65L2.7 247.05" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M56.7 -0.65L56.7 247.05" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M111.5 -0.65L111.5 247.05" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M484.65 -0.65L484.65 247.05" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 7.56 13.32" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(8.04 38.42)">NLP</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(62.04 38.42)">3</text>
-<text x="0 7.56 13.32 18.6 24.48 30.24 36.12 41.28 47.16 53.64 60.6 64.08 69.96 72.84 78.72 84 89.76" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(116.88 39.74)">NextLayerProtocol</text>
-<text x="0 10.44 21" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(209.04 39.74)">，指示</text>
-<text x="0 7.56 14.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(243.24 39.74)">NTH</text>
-<text x="0 10.44 21 31.44 42 52.44 63 73.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(267.36 39.74)">后续的数据包格式</text>
-<text x="0 5.76 12.72 20.28 23.16 30.84 37.2 48.36 54.48 63.6" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(116.88 59.54)">LPH.CFG==5</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(186.24 59.54)">：</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(131.04 77.9)">●</text>
-<text x="0 5.76 7.8 13.68 19.44 25.32" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(137.88 79.34)">3'b110</text>
-<text x="0 10.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(169.08 79.34)">：为</text>
-<text x="0 7.56 13.32 15.72 18 23.88 29.64 32.04 37.8 45.48 51.24 54.72 60.6 66.48 69.36 71.76 77.51 83.39 89.27 95.03 100.91 106.19 109.07 116.03 121.31 126.59 135.23 140.51" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(192.72 79.34)">ReliableRerouting_LastAckMsg</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(339.24 79.34)">；</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(131.04 97.82)">●</text>
-<text x="0 8.16 11.04 16.92 22.68 26.16" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(137.88 99.26)">Others</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(169.44 99.26)">：</text>
-<text x="0 7.56 13.32 18.6 24.48 27.96 33.24 39" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(179.88 99.26)">Reserved</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(224.76 99.26)">。</text>
-<text x="0 5.76 12.72 20.28 23.16 30.84 37.2 48.36 54.48 63.6" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(116.88 119.18)">LPH.CFG==6</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(186.24 119.18)">：</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(131.04 137.54)">●</text>
-<text x="0 5.76 7.8 13.68 19.44 25.32" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(137.88 138.98)">3'b000</text>
-<text x="0 10.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(169.08 138.98)">：为</text>
-<text x="0 7.56 14.04 21" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(192.72 138.98)">CTPH</text>
-<text x="0 10.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(221.28 138.98)">，由</text>
-<text x="0 7.56 14.04 21 28.56 31.44 39 44.88" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(244.92 138.98)">CTPH.NLP</text>
-<text x="0 10.44 21 31.44 42 52.44 63" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(299.4 138.98)">指示后续格式；</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(131.04 157.34)">●</text>
-<text x="0 5.76 7.8 13.68 19.44 25.32" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(137.88 158.9)">3'b001</text>
-<text x="0 10.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(169.08 158.9)">：为</text>
-<text x="0 5.76 11.64 15.12 20.88 23.28 29.16 36.72 43.68 46.56" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(192.72 158.9)">16-bitUPIH</text>
-<text x="0 10.44 21 31.44 42 52.44 63 73.44 84" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(246.96 158.9)">，用于枚举管理命令</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(341.4 158.9)">；</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(351.96 158.9)">。</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(131.04 177.26)">●</text>
-<text x="0 8.16 11.04 16.92 22.68 26.16" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(137.88 178.82)">Others</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(169.44 178.82)">：</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(179.88 178.82)">:</text>
-<text x="0 7.56 13.32 18.6 24.48 27.96 33.24 39" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(185.64 178.82)">Reserved</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(230.64 178.82)">。</text>
-<text x="0 5.76 12.72 20.28 23.16 30.84 37.2 48.36 54.48 63.6" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(116.88 198.62)">LPH.CFG==9</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(186.24 198.62)">：</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(131.04 216.98)">●</text>
-<text x="0 5.76 7.8 13.68 19.44 25.32" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(137.88 218.54)">3'b000</text>
-<text x="0 10.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(169.08 218.54)">：为</text>
-<text x="0 6.48 13.44" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(192.72 218.54)">TAH</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(213.72 218.54)">,</text>
-<text x="0 10.44" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(221.88 218.54)">不带</text>
-<text x="0 6.48 13.44" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(245.52 218.54)">TPH</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(266.52 218.54)">、</text>
-<text x="0 6.96 9.84" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(276.96 218.54)">EID</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(294.48 218.54)">H</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(304.68 218.54)">和</text>
-<text x="0 7.56 14.52" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(317.88 218.54)">UPI</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(335.4 218.54)">H</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(342.84 218.54)">；</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(131.04 236.9)">●</text>
-<text x="0 8.16 11.04 16.92 22.68 26.16" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(137.88 238.34)">Others</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(169.44 238.34)">：</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(179.88 238.34)">:</text>
-<text x="0 7.56 13.32 18.6 24.48 27.96 33.24 39" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(185.64 238.34)">Reserved</text>
-<text x="0" y="0" font-family="'Heiti SC', 'PingFang HK', 'PingFang SC', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(230.64 238.34)">。</text>
-</g>
+<!-- 表 5-1，按源 PDF 第 157 页重绘。字段及标注同组。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="487pt" height="223.2pt" viewBox="0 0 487 223.2">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="2.405" y="0" width="54.12" height="223.2" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="7.865" y="14.21" font-size="10.45" fill="#000000" text-anchor="start">NLP</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="56.525" y="0" width="54.8" height="223.2" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="61.865" y="14.21" font-size="10.45" fill="#000000" text-anchor="start">3</text>
+      </g>
+      <g id="row-1-field-3">
+        <rect x="111.325" y="0" width="373.27" height="223.2" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.48"/>
+        <text x="116.705" y="15.53" font-size="10.45" fill="#000000" text-anchor="start">Next Layer Protocol</text>
+        <text x="208.865" y="15.53" font-size="10.45" fill="#000000" text-anchor="start">，指示</text>
+        <text x="243.065" y="15.53" font-size="10.45" fill="#000000" text-anchor="start">NTH</text>
+        <text x="264.649" y="15.53" font-size="10.45" fill="#000000" text-anchor="start">后续的数据包格式</text>
+        <text x="116.705" y="35.33" font-size="10.45" fill="#00ccff" text-anchor="start">LPH.CFG == 5</text>
+        <text x="186.065" y="35.33" font-size="10.45" fill="#00ccff" text-anchor="start">：</text>
+        <text x="130.865" y="53.69" font-size="10.45" fill="#00ccff" text-anchor="start">●3'b110</text>
+        <text x="168.905" y="55.13" font-size="10.45" fill="#00ccff" text-anchor="start">：为</text>
+        <text x="192.545" y="55.13" font-size="10.45" fill="#00ccff" text-anchor="start">ReliableRerouting_LastAckMsg</text>
+        <text x="339.065" y="55.13" font-size="10.45" fill="#00ccff" text-anchor="start">；</text>
+        <text x="130.865" y="73.61" font-size="10.45" fill="#00ccff" text-anchor="start">●Others</text>
+        <text x="169.265" y="75.049" font-size="10.45" fill="#00ccff" text-anchor="start">：</text>
+        <text x="179.705" y="75.049" font-size="10.45" fill="#00ccff" text-anchor="start">Reserved</text>
+        <text x="224.584" y="75.049" font-size="10.45" fill="#00ccff" text-anchor="start">。</text>
+        <text x="116.705" y="94.97" font-size="10.45" fill="#000000" text-anchor="start">LPH.CFG == 6</text>
+        <text x="186.065" y="94.97" font-size="10.45" fill="#000000" text-anchor="start">：</text>
+        <text x="130.865" y="113.33" font-size="10.45" fill="#000000" text-anchor="start">●3'b000</text>
+        <text x="168.905" y="114.77" font-size="10.45" fill="#000000" text-anchor="start">：为</text>
+        <text x="192.545" y="114.77" font-size="10.45" fill="#000000" text-anchor="start">CTPH</text>
+        <text x="221.105" y="114.77" font-size="10.45" fill="#000000" text-anchor="start">，由</text>
+        <text x="244.745" y="114.77" font-size="10.45" fill="#000000" text-anchor="start">CTPH.NLP</text>
+        <text x="296.582" y="114.77" font-size="10.45" fill="#000000" text-anchor="start">指示后续格式；</text>
+        <text x="130.865" y="133.13" font-size="10.45" fill="#000000" text-anchor="start">●3'b001</text>
+        <text x="168.905" y="134.69" font-size="10.45" fill="#000000" text-anchor="start">：为</text>
+        <text x="192.545" y="134.69" font-size="10.45" fill="#000000" text-anchor="start">16-bit UPIH</text>
+        <text x="246.784" y="134.69" font-size="10.45" fill="#000000" text-anchor="start">，用于枚举管理命令</text>
+        <text x="341.225" y="134.69" font-size="10.45" fill="#00ccff" text-anchor="start">；。</text>
+        <text x="130.865" y="153.049" font-size="10.45" fill="#000000" text-anchor="start">●Others</text>
+        <text x="169.265" y="154.61" font-size="10.45" fill="#00ccff" text-anchor="start">：</text>
+        <text x="179.705" y="154.61" font-size="10.45" fill="#00ccff" text-anchor="start">:</text>
+        <text x="182.6" y="154.61" font-size="10.45" fill="#000000" text-anchor="start">Reserved</text>
+        <text x="230.465" y="154.61" font-size="10.45" fill="#00ccff" text-anchor="start">。</text>
+        <text x="116.705" y="174.409" font-size="10.45" fill="#000000" text-anchor="start">LPH.CFG == 9</text>
+        <text x="186.065" y="174.409" font-size="10.45" fill="#000000" text-anchor="start">：</text>
+        <text x="130.865" y="192.77" font-size="10.45" fill="#000000" text-anchor="start">●3'b000</text>
+        <text x="168.905" y="194.33" font-size="10.45" fill="#000000" text-anchor="start">：为</text>
+        <text x="192.545" y="194.33" font-size="10.45" fill="#000000" text-anchor="start">TAH</text>
+        <text x="213.545" y="194.33" font-size="10.45" fill="#00ccff" text-anchor="start">,</text>
+        <text x="216.44" y="194.33" font-size="10.45" fill="#00ccff" text-anchor="start">不带</text>
+        <text x="245.345" y="194.33" font-size="10.45" fill="#00ccff" text-anchor="start">TPH</text>
+        <text x="266.345" y="194.33" font-size="10.45" fill="#00ccff" text-anchor="start">、</text>
+        <text x="276.784" y="194.33" font-size="10.45" fill="#00ccff" text-anchor="start">EIDH</text>
+        <text x="301.85" y="194.33" font-size="10.45" fill="#00ccff" text-anchor="start">和</text>
+        <text x="317.705" y="194.33" font-size="10.45" fill="#00ccff" text-anchor="start">UPIH</text>
+        <text x="342.665" y="194.33" font-size="10.45" fill="#000000" text-anchor="start">；</text>
+        <text x="130.865" y="212.69" font-size="10.45" fill="#000000" text-anchor="start">●Others</text>
+        <text x="169.265" y="214.13" font-size="10.45" fill="#00ccff" text-anchor="start">：</text>
+        <text x="179.705" y="214.13" font-size="10.45" fill="#00ccff" text-anchor="start">:</text>
+        <text x="182.6" y="214.13" font-size="10.45" fill="#000000" text-anchor="start">Reserved</text>
+        <text x="230.465" y="214.13" font-size="10.45" fill="#00ccff" text-anchor="start">。</text>
+        <g id="revision-marks" fill="none" stroke="#00ccff" stroke-width="0.62">
+          <path d="M116.705 36.69h79.95"/>
+          <path d="M130.865 56.64H349.515"/>
+          <path d="M130.865 76.44H235.165"/>
+          <path d="M341.225 135.84h10.55"/>
+          <path d="M351.775 131.74h10.45"/>
+          <path d="M169.265 155.74h10.45"/>
+          <path d="M179.715 152.14h5.75"/>
+          <path d="M230.465 155.74h10.6"/>
+          <path d="M213.545 191.6H342.645"/>
+          <path d="M169.265 215.39h10.45"/>
+          <path d="M179.715 211.64h5.75"/>
+          <path d="M230.465 215.39h10.6"/>
+        </g>
+      </g>
+    </g>
+  </g>
 </svg>
