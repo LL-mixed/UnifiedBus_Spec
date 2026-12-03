@@ -1,159 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch10/p344_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.19976 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 13 处, 最小 IoU 0.92; 字体 Helvetica。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 10-15，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="429.480pt" height="186.480pt" viewBox="0 0 2158 937">
-<polygon points="186.71,113.05 182.75,121.65 191.94,121.65" fill="#010101"/>
-<polygon points="474.71,113.05 470.75,121.65 479.94,121.65" fill="#010101"/>
-<polygon points="186.98,651.66 181.33,663 192.71,663" fill="#010101"/>
-<polygon points="764.02,651.66 758.29,663 769.67,663" fill="#010101"/>
-<polygon points="475.38,651.72 469.67,662.73 481.06,662.73" fill="#010101"/>
-<polygon points="602.01,699.56 596.38,710.99 607.57,710.99" fill="#010101"/>
-<polyline points="2,1 950,1" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="760.4,120 768,120" fill="none" stroke="#010101" stroke-width="4" stroke-linejoin="round"/>
-<polyline points="2,162 950,162" fill="none" stroke="#010101" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="0,238 952,238" fill="none" stroke="#010101" stroke-width="6.02" stroke-linejoin="round"/>
-<polyline points="56,284 319.02,284" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="341.97,284 608,284" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="630.92,284 897.08,284" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1297,320 1546,320" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="630.99,459.01 897.01,459.01" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1891,469 2158,469" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="630.99,507.01 897.01,507.01" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1054.5,540.95 1189,540.95" fill="none" stroke="#010101" stroke-width="2.39" stroke-linejoin="round"/>
-<polyline points="342,555.01 608,555.01" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="630.99,555.01 897.01,555.01" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1056,556.05 1189,556.05" fill="none" stroke="#010101" stroke-width="2.39" stroke-linejoin="round"/>
-<polyline points="946,580 1299.02,580" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1544,580.13 1897.01,580.13" fill="none" stroke="#010101" stroke-width="2.25" stroke-linejoin="round"/>
-<polyline points="630.99,602 897.01,602" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="54.99,603.01 319.03,603.01" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="342,603.01 608,603.01" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1054.56,602.87 1189,602.87" fill="none" stroke="#010101" stroke-width="2.25" stroke-linejoin="round"/>
-<polyline points="1661.56,603.87 1795,603.87" fill="none" stroke="#010101" stroke-width="2.25" stroke-linejoin="round"/>
-<polyline points="1054.56,618.13 1189,618.13" fill="none" stroke="#010101" stroke-width="2.25" stroke-linejoin="round"/>
-<polyline points="1661.56,619.13 1795,619.13" fill="none" stroke="#010101" stroke-width="2.25" stroke-linejoin="round"/>
-<polyline points="54.93,650 319.01,650" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="341.97,650 608,650" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="630.93,650 897.07,650" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1891,690 2158,690" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="473.99,697.5 766,697.5" fill="none" stroke="#010101" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1297,839 1546,839" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="0,921 952,921" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="1660.84,541.54 1795,541.54" fill="none" stroke="#010101" stroke-width="2.07" stroke-linejoin="round"/>
-<polyline points="1660.87,556.46 1795,556.46" fill="none" stroke="#010101" stroke-width="2.08" stroke-linejoin="round"/>
-<polyline points="3,0 3,163" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="3,235 3,924" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="56.98,283 56.98,651.06" fill="none" stroke="#010101" stroke-width="2.05" stroke-linejoin="round"/>
-<polyline points="187.5,653 187.5,767.52" fill="none" stroke="#010101" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="188.18,122 188.18,266.5" fill="none" stroke="#010101" stroke-width="2.37" stroke-linejoin="round"/>
-<polyline points="317.99,282.96 317.99,651" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="343.01,282.93 343.01,651.05" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="476.17,122 476.17,266.49" fill="none" stroke="#010101" stroke-width="2.34" stroke-linejoin="round"/>
-<polyline points="476.19,651.57 476.19,698" fill="none" stroke="#010101" stroke-width="2.38" stroke-linejoin="round"/>
-<polyline points="602.5,701 602.5,768" fill="none" stroke="#010101" stroke-width="3.15" stroke-linejoin="round"/>
-<polyline points="606.99,283 606.99,651.06" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="632.01,283 632.01,651.01" fill="none" stroke="#010101" stroke-width="2.05" stroke-linejoin="round"/>
-<polyline points="764.5,115 764.5,266.5" fill="none" stroke="#010101" stroke-width="3.13" stroke-linejoin="round"/>
-<polyline points="764.5,653 764.5,699.05" fill="none" stroke="#010101" stroke-width="3.31" stroke-linejoin="round"/>
-<polyline points="895.99,283 895.99,651.01" fill="none" stroke="#010101" stroke-width="2.05" stroke-linejoin="round"/>
-<polyline points="949,0 949,163" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="949,235 949,924" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="1187.88,539.76 1187.88,557.25" fill="none" stroke="#010101" stroke-width="2.23" stroke-linejoin="round"/>
-<polyline points="1187.95,601.75 1187.95,619.25" fill="none" stroke="#010101" stroke-width="2.1" stroke-linejoin="round"/>
-<polyline points="1298.01,319 1298.01,840" fill="none" stroke="#010101" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="1545,319 1545,840" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1661.86,534 1661.86,542" fill="none" stroke="#010101" stroke-width="2.64" stroke-linejoin="round"/>
-<polyline points="1661.88,556 1661.88,565.48" fill="none" stroke="#010101" stroke-width="2.56" stroke-linejoin="round"/>
-<polyline points="1793.9,540.51 1793.9,557.5" fill="none" stroke="#010101" stroke-width="2.21" stroke-linejoin="round"/>
-<polyline points="1793.95,602.75 1793.95,620.25" fill="none" stroke="#010101" stroke-width="2.1" stroke-linejoin="round"/>
-<polyline points="1894,466 1894,693" fill="none" stroke="#010101" stroke-width="6.02" stroke-linejoin="round"/>
-<polyline points="2155,466 2155,693" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="55.49,601.91 55.49,651.02" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="186.49,122 186.49,143" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="186.5,144 186.5,160" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="186.5,168 186.5,191" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="474.5,122 474.5,147" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="474.5,168 474.5,206" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="474.49,681 474.49,697" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="760.8,119.59 758.2,127.41" fill="none" stroke="#010101" stroke-width="2.93" stroke-linejoin="round"/>
-<polyline points="768.5,119.67 768.5,123.33" fill="none" stroke="#010101" stroke-width="2.66" stroke-linejoin="round"/>
-<polyline points="769.5,125.5 768.5,123.5 769.5,124.5" fill="none" stroke="#010101" stroke-width="2.66" stroke-linejoin="round"/>
-<polyline points="183.13,121.6 180.87,128.4" fill="none" stroke="#010101" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="191.9,122.29 195.1,128.71" fill="none" stroke="#010101" stroke-width="3.7" stroke-linejoin="round"/>
-<polyline points="471.13,121.6 468.87,128.4" fill="none" stroke="#010101" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="479.9,122.29 483.1,128.71" fill="none" stroke="#010101" stroke-width="3.7" stroke-linejoin="round"/>
-<polyline points="474.5,152.5 474.5,159.5" fill="none" stroke="#010101" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="186.5,164.5 186.5,166.5" fill="none" stroke="#010101" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="474.5,164.5 474.5,166.5" fill="none" stroke="#010101" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="1055.5,560.71 1055.5,556.29" fill="none" stroke="#010101" stroke-width="1.42" stroke-linejoin="round"/>
-<polyline points="1054.46,534.29 1055.54,539.71" fill="none" stroke="#010101" stroke-width="1.42" stroke-linejoin="round"/>
-<polyline points="1051.5,559.5 1043.5,551.5 1044.5,552.5" fill="none" stroke="#010101" stroke-width="1.42" stroke-linejoin="round"/>
-<polyline points="1044.5,553.5 1052.5,561.5 1051.5,560.5" fill="none" stroke="#010101" stroke-width="1.42" stroke-linejoin="round"/>
-<polyline points="1044.5,544.5 1051.5,536.5 1050.5,537.5" fill="none" stroke="#010101" stroke-width="1.42" stroke-linejoin="round"/>
-<polyline points="1041.5,546.5 1043.5,544.5 1042.5,545.5" fill="none" stroke="#010101" stroke-width="1.42" stroke-linejoin="round"/>
-<polyline points="1045.5,543.5 1050.5,538.5" fill="none" stroke="#010101" stroke-width="1.42" stroke-linejoin="round"/>
-<polyline points="1648.72,547.06 1647.5,549.5 1660.85,562.85" fill="none" stroke="#010101" stroke-width="1.99" stroke-linejoin="round"/>
-<polyline points="1648.72,547.06 1647.5,549.5 1660.85,562.85" fill="none" stroke="#010101" stroke-width="1.99" stroke-linejoin="round"/>
-<polyline points="1055.5,622.72 1055.5,619.28" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1054.46,596.28 1055.54,601.72" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1051.5,621.5 1043.5,613.5 1044.5,614.5" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1044.5,615.5 1052.5,623.5 1051.5,622.5" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1044.5,606.5 1051.5,598.5 1050.5,599.5" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1041.5,608.5 1043.5,606.5 1042.5,607.5" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1045.5,605.5 1050.5,600.5" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1662.5,623.72 1662.5,620.28" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1661.46,597.28 1662.54,602.72" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1658.5,622.5 1650.5,614.5 1651.5,615.5" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1651.5,616.5 1659.5,624.5 1658.5,623.5" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1651.5,607.5 1658.5,599.5 1657.5,600.5" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1648.5,609.5 1650.5,607.5 1649.5,608.5" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="1652.5,606.5 1657.5,601.5" fill="none" stroke="#010101" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="474.5,672.5 474.5,679.5" fill="none" stroke="#010101" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="1057,539.5 1189,539.5" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1057,557.5 1189,557.5" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1546,581.5 1891,581.5" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1057,601.5 1189,601.5" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1664,602.5 1795,602.5" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1057,619.5 1189,619.5" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1664,620.5 1795,620.5" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="189.53,123.48 189.53,161" fill="none" stroke="#DBDBDB" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="189.5,163 189.5,235" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="477.53,123.48 477.53,161" fill="none" stroke="#DBDBDB" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="477.5,163 477.5,235" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="477.52,244 477.52,265" fill="none" stroke="#DBDBDB" stroke-width="1.04" stroke-linejoin="round"/>
-<polyline points="477.52,667 477.52,696" fill="none" stroke="#DBDBDB" stroke-width="1.05" stroke-linejoin="round"/>
-<circle cx="183" cy="120" r="0.93" fill="#DBDBDB"/>
-<circle cx="471" cy="120" r="0.93" fill="#DBDBDB"/>
-<polyline points="196.5,127.5 195.5,129.5 193.5,129.5" fill="none" stroke="#DBDBDB" stroke-width="0.98" stroke-linejoin="round"/>
-<polyline points="484.5,127.5 483.5,129.5 481.5,129.5" fill="none" stroke="#DBDBDB" stroke-width="0.98" stroke-linejoin="round"/>
-<polyline points="1055.5,531.5 1038.5,548.5" fill="none" stroke="#DBDBDB" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="1055.5,531.5 1038.5,548.5" fill="none" stroke="#DBDBDB" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1041.56,547.94 1053.06,560.44 1054.44,560.06 1054.56,555.44 1187.44,555.06 1186.94,541.56 1054.56,541.56 1054.44,536.94 1053.06,536.56" fill="#DBDBDB"/>
-<polygon points="1648.56,547.94 1648.69,550.31 1660.06,561.44 1661.44,561.06 1661.56,555.44 1793.44,555.06 1792.94,542.56 1661.56,542.56 1661.44,536.94 1660.06,536.56 1654.44,543.56" fill="#DBDBDB"/>
-<polyline points="1645.5,549.5 1651.5,555.5" fill="none" stroke="#DBDBDB" stroke-width="0.85" stroke-linejoin="round"/>
-<polyline points="1653.5,557.5 1662.5,566.5" fill="none" stroke="#DBDBDB" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="1055.5,593.5 1038.5,610.5" fill="none" stroke="#DBDBDB" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="1055.5,593.5 1038.5,610.5" fill="none" stroke="#DBDBDB" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="1662.5,594.5 1645.5,611.5" fill="none" stroke="#DBDBDB" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="1662.5,594.5 1645.5,611.5" fill="none" stroke="#DBDBDB" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="1042.5,611.5 1053.5,622.5" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1649.5,612.5 1660.5,623.5" fill="none" stroke="#DBDBDB" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="481.5,661.5 482.5,662.5 478.5,663.5 477.5,665.5" fill="none" stroke="#DBDBDB" stroke-width="0.95" stroke-linejoin="round"/>
-<polyline points="469.46,663.5 473.54,663.5" fill="none" stroke="#DBDBDB" stroke-width="1.09" stroke-linejoin="round"/>
-<polyline points="606.5,705.5 607.5,707.5" fill="none" stroke="#DBDBDB" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="476.3" y="94.76" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.40" fill="#010101" text-anchor="middle">Software</text>
-<text x="186.59" y="327.58" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.84" fill="#010101" text-anchor="middle">Error Msg</text>
-<text x="187.51" y="372.63" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.20" fill="#010101" text-anchor="middle">Queue</text>
-<text x="475.78" y="327.52" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.15" fill="#010101" text-anchor="middle">Event Queue</text>
-<text x="764.65" y="327.66" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.50" fill="#010101" text-anchor="middle">Completion</text>
-<text x="764.16" y="372.54" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.99" fill="#010101" text-anchor="middle">Queue</text>
-<text x="178.07" y="810.3" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.69" fill="#010101" text-anchor="middle">Error Message</text>
-<text x="593.5" y="810.27" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.69" fill="#010101" text-anchor="middle">Inline Error</text>
-<text x="477.61" y="904.15" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.69" fill="#010101" text-anchor="middle">troubleshooting node</text>
-<text x="1420.5" y="592.79" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.59" fill="#010101" text-anchor="middle">UB Fabric</text>
-<text x="1718.94" y="514.21" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.69" fill="#010101" text-anchor="middle">Error Message</text>
-<text x="1719.63" y="671.77" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.35" fill="#010101" text-anchor="middle">Inline Error</text>
-<text x="2025.06" y="592.17" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.74" fill="#010101" text-anchor="middle">faulty node</text>
+  <g transform="scale(4.7955555556)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="8" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="3.8" markerHeight="3.268" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#222"/>
+        </marker>
+      </defs>
+      <g id="troubleshooting-node">
+        <g id="software">
+          <rect x="1" y="1" width="197" height="31" fill="white" stroke="#222" stroke-width="0.9"/>
+          <text x="99.5" y="19.125" font-size="7.5">Software</text>
+        </g>
+        <rect x="1" y="48" width="197" height="143" fill="white" stroke="#222" stroke-width="1.3"/>
+        <g id="queue-1">
+          <rect x="11" y="58" width="54" height="76" fill="white" stroke="#222" stroke-width="1.05"/>
+          <text x="38" y="67.585" font-size="7.1">Error Msg</text>
+          <text x="38" y="75.679" font-size="7.1">Queue</text>
+          <path id="queue-1-row-1" d="M11 124.12h54" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+        </g>
+        <g id="queue-2">
+          <rect x="74" y="58" width="54" height="76" fill="white" stroke="#222" stroke-width="1.05"/>
+          <text x="101" y="67.585" font-size="7.1">Event Queue</text>
+          <path id="queue-2-row-1" d="M74 124.12h54" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+          <path id="queue-2-row-2" d="M74 114.24h54" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+        </g>
+        <g id="queue-3">
+          <rect x="137" y="58" width="54" height="76" fill="white" stroke="#222" stroke-width="1.05"/>
+          <text x="164" y="67.585" font-size="7.1">Completion</text>
+          <text x="164" y="75.679" font-size="7.1">Queue</text>
+          <path id="queue-3-row-1" d="M137 124.12h54" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+          <path id="queue-3-row-2" d="M137 114.24h54" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+          <path id="queue-3-row-3" d="M137 104.36h54" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+          <path id="queue-3-row-4" d="M137 94.47999999999999h54" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+        </g>
+        <text x="99" y="187" font-size="8">troubleshooting node</text>
+        <path id="queue-report-1" d="M39 58V23" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.82" stroke-linejoin="round"/>
+        <path id="queue-report-2" d="M99 58V23" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.82" stroke-linejoin="round"/>
+        <path id="queue-report-3" d="M159 58V23" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.82" stroke-linejoin="round"/>
+        <g id="error-message-report">
+          <path id="error-message-report-connector" d="M39 159V134" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round"/>
+          <text x="39" y="168" font-size="7.65">Error Message</text>
+        </g>
+        <g id="inline-error-report">
+          <path id="inline-error-report-connector" d="M126 160V144H99V134" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round"/>
+          <text x="126" y="168" font-size="7.65">Inline Error</text>
+        </g>
+        <path id="completion-inline-branch" d="M126 144H159V134" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round"/>
+      </g>
+      <g id="ub-fabric">
+        <rect x="271" y="66" width="52" height="108" fill="white" stroke="#222" stroke-width="0.9"/>
+        <text x="297" y="123.01" font-size="8.6">UB Fabric</text>
+      </g>
+      <g id="faulty-node">
+        <rect x="396" y="97" width="53" height="46" fill="white" stroke="#222" stroke-width="1.35"/>
+        <text x="422.5" y="122.975" font-size="8.5">faulty node</text>
+      </g>
+      <g id="fault-propagation-1">
+        <path d="M218 114l4 -3v2h27v2h-27v2Z" fill="#e4e4e4" stroke="#666" stroke-width="0.6"/>
+      </g>
+      <g id="fault-propagation-2">
+        <path d="M218 127l4 -3v2h27v2h-27v2Z" fill="#e4e4e4" stroke="#666" stroke-width="0.6"/>
+      </g>
+      <g id="fault-propagation-3">
+        <path d="M345 114l4 -3v2h27v2h-27v2Z" fill="#e4e4e4" stroke="#666" stroke-width="0.6"/>
+        <text x="361" y="108" font-size="7.8">Error Message</text>
+      </g>
+      <g id="fault-propagation-4">
+        <path d="M345 127l4 -3v2h27v2h-27v2Z" fill="#e4e4e4" stroke="#666" stroke-width="0.6"/>
+        <text x="361" y="139" font-size="7.8">Inline Error</text>
+      </g>
+    </g>
+  </g>
 </svg>
-

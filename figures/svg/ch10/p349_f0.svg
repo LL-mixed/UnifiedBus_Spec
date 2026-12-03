@@ -1,104 +1,211 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch10/p349_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.48180 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.998; 文字 46 处, 最小 IoU 0.86; 字体 Arial, Helvetica Neue。-->
-<!-- 其中 11 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 10-18，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="481.920pt" height="154.080pt" viewBox="0 0 1004 321">
-<polyline points="0,0.52 1003.04,0.52" fill="none" stroke="#010101" stroke-width="1.04" stroke-linejoin="round"/>
-<polyline points="0,21.48 1003.04,21.48" fill="none" stroke="#010101" stroke-width="1.04" stroke-linejoin="round"/>
-<polyline points="869,43.5 1003.04,43.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="869,64.5 1003.04,64.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="869,85.5 1003.04,85.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,106.5 1003.04,106.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,128.5 1003.04,128.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="869,149.5 1003.04,149.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="869,170.5 1003.04,170.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="869,192.5 1003.04,192.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,213.5 1003.04,213.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,234.5 1003.04,234.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="869,256.5 1003.04,256.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="869,277.5 1003.04,277.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="869,298.5 1003.04,298.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,319.5 1003.04,319.5" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0.51,0 0.51,320" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="27.5,0 27.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="54.5,0 54.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="81.5,0 81.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="109.5,0 109.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="136.5,0 136.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="163.5,0 163.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="190.5,0 190.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="217.5,0 217.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="244.5,0 244.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="272.5,0 272.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="299.5,0 299.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="326.5,0 326.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="353.5,0 353.5,22" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="380.5,0 380.5,22" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="407.5,0 407.5,22" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="435.5,0 435.5,22" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="462.5,0 462.5,22" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="489.5,0 489.5,22" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="516.51,0 516.51,22" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="543.51,0 543.51,22" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="570.51,0 570.51,22" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="598.51,0 598.51,22" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="625.51,0 625.51,22" fill="none" stroke="#010101" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="652.51,0 652.51,22" fill="none" stroke="#010101" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="679.51,0 679.51,22" fill="none" stroke="#010101" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="706.51,0 706.51,22" fill="none" stroke="#010101" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="733.51,0 733.51,22" fill="none" stroke="#010101" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="761.51,0 761.51,22" fill="none" stroke="#010101" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="788.51,0 788.51,22" fill="none" stroke="#010101" stroke-width="1.03" stroke-linejoin="round"/>
-<polyline points="815.51,0 815.51,22" fill="none" stroke="#010101" stroke-width="1.03" stroke-linejoin="round"/>
-<polyline points="842.52,0 842.52,22" fill="none" stroke="#010101" stroke-width="1.03" stroke-linejoin="round"/>
-<polyline points="869.53,0 869.53,320" fill="none" stroke="#010101" stroke-width="1.09" stroke-linejoin="round"/>
-<polyline points="1002.5,0 1002.5,320" fill="none" stroke="#010101" stroke-width="1.09" stroke-linejoin="round"/>
-<text x="67.37" y="16.29" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.98" fill="#010101" text-anchor="middle">29</text>
-<text x="94.44" y="16.35" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#010101" text-anchor="middle">28</text>
-<text x="148.83" y="16.44" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.54" fill="#010101" text-anchor="middle">26</text>
-<text x="230.29" y="16.3" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.98" fill="#010101" text-anchor="middle">23</text>
-<text x="257.6" y="16.39" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.29" fill="#010101" text-anchor="middle">22</text>
-<text x="285" y="16.62" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.64" fill="#010101" text-anchor="middle">21</text>
-<text x="610.93" y="16.1" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.48" fill="#010101" text-anchor="middle">9</text>
-<text x="434.89" y="69.23" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.52" fill="#010101" text-anchor="middle">Resource Space0</text>
-<text x="434.96" y="122.42" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.60" fill="#010101" text-anchor="middle">Reserved</text>
-<text x="434.69" y="175.24" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.50" fill="#010101" text-anchor="middle">Resource Space1</text>
-<text x="434.96" y="229.42" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.60" fill="#010101" text-anchor="middle">Reserved</text>
-<text x="434.88" y="282.23" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.56" fill="#010101" text-anchor="middle">Resource Space2</text>
-<text x="637.99" y="16.04" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.94" fill="#010101" text-anchor="middle">S</text>
-<text x="665.02" y="16.32" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#010101" text-anchor="middle">7</text>
-<text x="691.75" y="16.26" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#010101" text-anchor="middle">6</text>
-<text x="718.95" y="15.78" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.48" fill="#010101" text-anchor="middle">5</text>
-<text x="746.94" y="16.31" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#010101" text-anchor="middle">4</text>
-<text x="774.16" y="16.12" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.48" fill="#010101" text-anchor="middle">3</text>
-<text x="801.05" y="16.32" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#010101" text-anchor="middle">2</text>
-<text x="827.98" y="16.58" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#010101" text-anchor="middle">1</text>
-<text x="855.01" y="16.37" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#010101" text-anchor="middle">0</text>
-<text x="935.78" y="16.13" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.44" fill="#010101" text-anchor="middle">Offset Address</text>
-<text x="935.96" y="37.63" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.04" fill="#010101" text-anchor="middle">ERS0_SA</text>
-<text x="937.09" y="59.12" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.87" fill="#010101" text-anchor="middle">ERS0_SA+0x4</text>
-<text x="936.53" y="123.45" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.73" fill="#010101" text-anchor="middle">Reserved</text>
-<text x="935.95" y="144.65" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.04" fill="#010101" text-anchor="middle">ERS1_SA</text>
-<text x="937.21" y="165.12" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.87" fill="#010101" text-anchor="middle">ERS1_SA+0x4</text>
-<text x="936.53" y="229.45" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.73" fill="#010101" text-anchor="middle">Reserved</text>
-<text x="935.96" y="250.63" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.04" fill="#010101" text-anchor="middle">ERS2_SA</text>
-<text x="937.15" y="272.1" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.87" fill="#010101" text-anchor="middle">ERS2_SA+0x4</text>
-<text x="13.36" y="16.5" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.33" fill="#010101" text-anchor="middle">31</text>
-<text x="40.46" y="16.47" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.46" fill="#010101" text-anchor="middle">30</text>
-<text x="393.55" y="16.63" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.23" fill="#010101" text-anchor="middle">17</text>
-<text x="420.19" y="16.33" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.00" fill="#010101" text-anchor="middle">16</text>
-<text x="447.78" y="16.45" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.41" fill="#010101" text-anchor="middle">15</text>
-<text x="475.06" y="16.57" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.50" fill="#010101" text-anchor="middle">14</text>
-<text x="501.78" y="16.53" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.41" fill="#010101" text-anchor="middle">13</text>
-<text x="529.06" y="16.65" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.73" fill="#010101" text-anchor="middle">12</text>
-<text x="556.46" y="16.57" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.00" fill="#010101" text-anchor="middle">11</text>
-<text x="583.43" y="16.5" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.23" fill="#010101" text-anchor="middle">10</text>
-<text x="122.12" y="16.66" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.77" fill="#010101" text-anchor="middle">27</text>
-<text x="175.79" y="16.38" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.46" fill="#010101" text-anchor="middle">25</text>
-<text x="203.1" y="16.47" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.54" fill="#010101" text-anchor="middle">24</text>
-<text x="312.07" y="16.58" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.77" fill="#010101" text-anchor="middle">20</text>
-<text x="338.87" y="16.53" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.41" fill="#010101" text-anchor="middle">19</text>
-<text x="365.97" y="16.59" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.50" fill="#010101" text-anchor="middle">18</text>
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="17" fill="#171717" text-anchor="middle">
+    <g id="bit-31">
+      <rect x="1" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="14.5625" y="17.45" font-size="17" text-anchor="middle">31</text>
+    </g>
+    <g id="bit-30">
+      <rect x="28.125" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="41.6875" y="17.45" font-size="17" text-anchor="middle">30</text>
+    </g>
+    <g id="bit-29">
+      <rect x="55.25" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="68.8125" y="17.45" font-size="17" text-anchor="middle">29</text>
+    </g>
+    <g id="bit-28">
+      <rect x="82.375" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="95.9375" y="17.45" font-size="17" text-anchor="middle">28</text>
+    </g>
+    <g id="bit-27">
+      <rect x="109.5" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="123.0625" y="17.45" font-size="17" text-anchor="middle">27</text>
+    </g>
+    <g id="bit-26">
+      <rect x="136.625" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="150.1875" y="17.45" font-size="17" text-anchor="middle">26</text>
+    </g>
+    <g id="bit-25">
+      <rect x="163.75" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="177.3125" y="17.45" font-size="17" text-anchor="middle">25</text>
+    </g>
+    <g id="bit-24">
+      <rect x="190.875" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="204.4375" y="17.45" font-size="17" text-anchor="middle">24</text>
+    </g>
+    <g id="bit-23">
+      <rect x="218" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="231.5625" y="17.45" font-size="17" text-anchor="middle">23</text>
+    </g>
+    <g id="bit-22">
+      <rect x="245.125" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="258.6875" y="17.45" font-size="17" text-anchor="middle">22</text>
+    </g>
+    <g id="bit-21">
+      <rect x="272.25" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="285.8125" y="17.45" font-size="17" text-anchor="middle">21</text>
+    </g>
+    <g id="bit-20">
+      <rect x="299.375" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="312.9375" y="17.45" font-size="17" text-anchor="middle">20</text>
+    </g>
+    <g id="bit-19">
+      <rect x="326.5" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="340.0625" y="17.45" font-size="17" text-anchor="middle">19</text>
+    </g>
+    <g id="bit-18">
+      <rect x="353.625" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="367.1875" y="17.45" font-size="17" text-anchor="middle">18</text>
+    </g>
+    <g id="bit-17">
+      <rect x="380.75" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="394.3125" y="17.45" font-size="17" text-anchor="middle">17</text>
+    </g>
+    <g id="bit-16">
+      <rect x="407.875" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="421.4375" y="17.45" font-size="17" text-anchor="middle">16</text>
+    </g>
+    <g id="bit-15">
+      <rect x="435" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="448.5625" y="17.45" font-size="17" text-anchor="middle">15</text>
+    </g>
+    <g id="bit-14">
+      <rect x="462.125" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="475.6875" y="17.45" font-size="17" text-anchor="middle">14</text>
+    </g>
+    <g id="bit-13">
+      <rect x="489.25" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="502.8125" y="17.45" font-size="17" text-anchor="middle">13</text>
+    </g>
+    <g id="bit-12">
+      <rect x="516.375" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="529.9375" y="17.45" font-size="17" text-anchor="middle">12</text>
+    </g>
+    <g id="bit-11">
+      <rect x="543.5" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="557.0625" y="17.45" font-size="17" text-anchor="middle">11</text>
+    </g>
+    <g id="bit-10">
+      <rect x="570.625" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="584.1875" y="17.45" font-size="17" text-anchor="middle">10</text>
+    </g>
+    <g id="bit-9">
+      <rect x="597.75" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="611.3125" y="17.45" font-size="17" text-anchor="middle">9</text>
+    </g>
+    <g id="bit-8">
+      <rect x="624.875" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="638.4375" y="17.45" font-size="17" text-anchor="middle">8</text>
+    </g>
+    <g id="bit-7">
+      <rect x="652" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="665.5625" y="17.45" font-size="17" text-anchor="middle">7</text>
+    </g>
+    <g id="bit-6">
+      <rect x="679.125" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="692.6875" y="17.45" font-size="17" text-anchor="middle">6</text>
+    </g>
+    <g id="bit-5">
+      <rect x="706.25" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="719.8125" y="17.45" font-size="17" text-anchor="middle">5</text>
+    </g>
+    <g id="bit-4">
+      <rect x="733.375" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="746.9375" y="17.45" font-size="17" text-anchor="middle">4</text>
+    </g>
+    <g id="bit-3">
+      <rect x="760.5" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="774.0625" y="17.45" font-size="17" text-anchor="middle">3</text>
+    </g>
+    <g id="bit-2">
+      <rect x="787.625" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="801.1875" y="17.45" font-size="17" text-anchor="middle">2</text>
+    </g>
+    <g id="bit-1">
+      <rect x="814.75" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="828.3125" y="17.45" font-size="17" text-anchor="middle">1</text>
+    </g>
+    <g id="bit-0">
+      <rect x="841.875" y="1" width="27.125" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="855.4375" y="17.45" font-size="17" text-anchor="middle">0</text>
+    </g>
+    <g id="address-heading">
+      <rect x="869" y="1" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="17.45" font-size="17" text-anchor="middle">Offset Address</text>
+    </g>
+    <g id="resource-space-0">
+      <rect x="1" y="22" width="868" height="84" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="435" y="70.3" font-size="18" text-anchor="middle">Resource Space0</text>
+    </g>
+    <g id="resource-space-0-offset-1">
+      <rect x="869" y="22" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="38.205" font-size="16.3" text-anchor="middle">ERS0_SA</text>
+    </g>
+    <g id="resource-space-0-offset-2">
+      <rect x="869" y="43" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="59.205" font-size="16.3" text-anchor="middle">ERS0_SA+0x4</text>
+    </g>
+    <g id="resource-space-0-offset-3">
+      <rect x="869" y="64" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="80.205" font-size="16.3" text-anchor="middle">…</text>
+    </g>
+    <g id="resource-space-0-offset-4">
+      <rect x="869" y="85" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+    </g>
+    <g id="resource-space-1">
+      <rect x="1" y="129" width="868" height="84" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="435" y="177.3" font-size="18" text-anchor="middle">Resource Space1</text>
+    </g>
+    <g id="resource-space-1-offset-1">
+      <rect x="869" y="129" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="145.205" font-size="16.3" text-anchor="middle">ERS1_SA</text>
+    </g>
+    <g id="resource-space-1-offset-2">
+      <rect x="869" y="150" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="166.205" font-size="16.3" text-anchor="middle">ERS1_SA+0x4</text>
+    </g>
+    <g id="resource-space-1-offset-3">
+      <rect x="869" y="171" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="187.205" font-size="16.3" text-anchor="middle">…</text>
+    </g>
+    <g id="resource-space-1-offset-4">
+      <rect x="869" y="192" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+    </g>
+    <g id="resource-space-2">
+      <rect x="1" y="235" width="868" height="84" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="435" y="283.3" font-size="18" text-anchor="middle">Resource Space2</text>
+    </g>
+    <g id="resource-space-2-offset-1">
+      <rect x="869" y="235" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="251.205" font-size="16.3" text-anchor="middle">ERS2_SA</text>
+    </g>
+    <g id="resource-space-2-offset-2">
+      <rect x="869" y="256" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="272.205" font-size="16.3" text-anchor="middle">ERS2_SA+0x4</text>
+    </g>
+    <g id="resource-space-2-offset-3">
+      <rect x="869" y="277" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="293.205" font-size="16.3" text-anchor="middle">…</text>
+    </g>
+    <g id="resource-space-2-offset-4">
+      <rect x="869" y="298" width="134" height="21" fill="white" stroke="#202020" stroke-width="1.55"/>
+    </g>
+    <g id="reserved-1">
+      <rect x="1" y="106" width="868" height="22" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="435" y="122.95" font-size="17" text-anchor="middle">Reserved</text>
+    </g>
+    <g id="reserved-1-offset">
+      <rect x="869" y="106" width="134" height="22" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="122.705" font-size="16.3" text-anchor="middle">Reserved</text>
+    </g>
+    <g id="reserved-2">
+      <rect x="1" y="213" width="868" height="22" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="435" y="229.95" font-size="17" text-anchor="middle">Reserved</text>
+    </g>
+    <g id="reserved-2-offset">
+      <rect x="869" y="213" width="134" height="22" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="936" y="229.705" font-size="16.3" text-anchor="middle">Reserved</text>
+    </g>
+  </g>
 </svg>
-

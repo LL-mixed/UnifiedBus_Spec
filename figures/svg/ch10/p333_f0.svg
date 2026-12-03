@@ -1,36 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 10-3，按源 PDF 第 333 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
+<!-- 图 10-3，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="152.160pt" height="223.606pt" viewBox="0 0 788 1158">
-  <g transform="scale(0.8755555555555555)">
-    <g fill="none" stroke="#1b1a19" stroke-width="2">
-      <rect x="3" y="14" width="894" height="1307" stroke-width="5"/>
-      <rect x="57" y="91" width="784" height="512"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="133">CFG0 Space</text>
-      <rect x="128" y="156" width="644" height="70"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="207">CFG0_BASIC</text>
-      <rect x="128" y="242" width="644" height="70"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="293">CFG0_CAP</text>
-      <rect x="128" y="328" width="644" height="70" stroke-dasharray="9 7"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="379">CFG0_PORT_BASIC</text>
-      <rect x="128" y="415" width="644" height="70" stroke-dasharray="9 7"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="466">CFG0_PORT_CAP</text>
-      <rect x="128" y="501" width="644" height="70" stroke-dasharray="9 7"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="552">CFG0_ROUTE_TABLE</text>
-      <rect x="57" y="636" width="784" height="251"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="678">CFG1 Space</text>
-      <rect x="128" y="701" width="644" height="70"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="752">CFG1_BASIC</text>
-      <rect x="128" y="787" width="644" height="70"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="838">CFG1_CAP</text>
-      <rect x="57" y="920" width="784" height="341"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="962">Resource Space</text>
-      <rect x="128" y="981" width="644" height="70" stroke-dasharray="9 7"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="1032">Resource Space 0</text>
-      <rect x="128" y="1069" width="644" height="70" stroke-dasharray="9 7"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="1120">Resource Space 1</text>
-      <rect x="128" y="1157" width="644" height="70" stroke-dasharray="9 7"/>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="1208">Resource Space 2</text>
-      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="55">Entity</text>
+  <g transform="scale(1.7511111111)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="22" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="4.4" markerHeight="3.7840000000000003" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#222"/>
+        </marker>
+      </defs>
+      <rect x="2" y="12" width="446" height="648" fill="white" stroke="#222" stroke-width="2.8"/>
+      <text x="225" y="35" font-size="22">Entity</text>
+      <g id="cfg0-space">
+        <rect x="28" y="45" width="394" height="255" fill="white" stroke="#222" stroke-width="1.1"/>
+        <text x="225" y="67" font-size="21.5">CFG0 Space</text>
+        <g id="cfg0_basic">
+          <rect x="63" y="77" width="323" height="35" fill="white" stroke="#222" stroke-width="1.15"/>
+          <text x="224.5" y="102.025" font-size="21.5">CFG0_BASIC</text>
+        </g>
+        <g id="cfg0_cap">
+          <rect x="63" y="120" width="323" height="35" fill="white" stroke="#222" stroke-width="1.15"/>
+          <text x="224.5" y="145.025" font-size="21.5">CFG0_CAP</text>
+        </g>
+        <g id="cfg0_port_basic">
+          <rect x="63" y="163" width="323" height="35" fill="white" stroke="#222" stroke-width="1.15" stroke-dasharray="5 3.2"/>
+          <text x="224.5" y="188.025" font-size="21.5">CFG0_PORT_BASIC</text>
+        </g>
+        <g id="cfg0_port_cap">
+          <rect x="63" y="206" width="323" height="35" fill="white" stroke="#222" stroke-width="1.15" stroke-dasharray="5 3.2"/>
+          <text x="224.5" y="231.025" font-size="21.5">CFG0_PORT_CAP</text>
+        </g>
+        <g id="cfg0_route_table">
+          <rect x="63" y="249" width="323" height="35" fill="white" stroke="#222" stroke-width="1.15" stroke-dasharray="5 3.2"/>
+          <text x="224.5" y="274.025" font-size="21.5">CFG0_ROUTE_TABLE</text>
+        </g>
+      </g>
+      <g id="cfg1-space">
+        <rect x="28" y="317" width="394" height="125" fill="white" stroke="#222" stroke-width="1.1"/>
+        <text x="225" y="339" font-size="21.5">CFG1 Space</text>
+        <g id="cfg1_basic">
+          <rect x="63" y="349" width="323" height="35" fill="white" stroke="#222" stroke-width="1.15"/>
+          <text x="224.5" y="374.025" font-size="21.5">CFG1_BASIC</text>
+        </g>
+        <g id="cfg1_cap">
+          <rect x="63" y="392" width="323" height="35" fill="white" stroke="#222" stroke-width="1.15"/>
+          <text x="224.5" y="417.025" font-size="21.5">CFG1_CAP</text>
+        </g>
+      </g>
+      <g id="resource-space">
+        <rect x="28" y="460" width="394" height="170" fill="white" stroke="#222" stroke-width="1.1"/>
+        <text x="225" y="482" font-size="21.5">Resource Space</text>
+        <g id="resource-space-0">
+          <rect x="63" y="492" width="323" height="35" fill="white" stroke="#222" stroke-width="1.15" stroke-dasharray="5 3.2"/>
+          <text x="224.5" y="517.025" font-size="21.5">Resource Space 0</text>
+        </g>
+        <g id="resource-space-1">
+          <rect x="63" y="535" width="323" height="35" fill="white" stroke="#222" stroke-width="1.15" stroke-dasharray="5 3.2"/>
+          <text x="224.5" y="560.025" font-size="21.5">Resource Space 1</text>
+        </g>
+        <g id="resource-space-2">
+          <rect x="63" y="578" width="323" height="35" fill="white" stroke="#222" stroke-width="1.15" stroke-dasharray="5 3.2"/>
+          <text x="224.5" y="603.025" font-size="21.5">Resource Space 2</text>
+        </g>
+      </g>
     </g>
   </g>
 </svg>

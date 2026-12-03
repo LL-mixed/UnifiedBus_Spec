@@ -1,101 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch10/p337_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.21716 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.998; 文字 11 处, 最小 IoU 0.64; 字体 Arial。-->
-<!-- 其中 2 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 10-10，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="353.520pt" height="188.010pt" viewBox="0 0 1634 869">
-<polyline points="660.98,127 1439,127" fill="none" stroke="#010101" stroke-width="2.44" stroke-dasharray="8 6" stroke-linejoin="round"/>
-<polyline points="1437.87,135.56 1437.87,451.44" fill="none" stroke="#010101" stroke-width="2.25" stroke-dasharray="7.88 6.12" stroke-linejoin="round"/>
-<polyline points="23,1 701,1" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="59,86 663,86" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="59,169 663,169" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="59,184 663,184" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="59,267 663,267" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="16.64,298 707.25,298" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="25,333 698,333" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="87,456 669,456" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1243,465.5 1634,465.5" fill="none" stroke="#010101" stroke-width="5.01" stroke-linejoin="round"/>
-<polyline points="338,533 641,533" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1461,554 1604,554" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1273,556 1416,556" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="338,588 641,588" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="338,643.5 641,643.5" fill="none" stroke="#010101" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="646,669 652.5,669" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="642,671 1248,671" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="642.81,673.29 652.5,673.29" fill="none" stroke="#010101" stroke-width="2.58" stroke-linejoin="round"/>
-<polyline points="338,698 641,698" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1461,733 1604,733" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1273,735 1416,735" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="338,753 641,753" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1243,773.5 1634,773.5" fill="none" stroke="#010101" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="338,809 641,809" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="87,833 669,833" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="18.69,868 704.34,868" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1,23 1,277" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1,357 1,844" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="60.01,85 60.01,170" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="60,183 60,268" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="88,455 88,834" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="339.02,532 339.02,810" fill="none" stroke="#010101" stroke-width="2.04" stroke-linejoin="round"/>
-<polyline points="639.98,532 639.98,810" fill="none" stroke="#010101" stroke-width="2.05" stroke-linejoin="round"/>
-<polyline points="662.01,85 662.01,170" fill="none" stroke="#010101" stroke-width="2.04" stroke-linejoin="round"/>
-<polyline points="662,183 662,268" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="668,455 668,834" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="722,16.69 722,283.24" fill="none" stroke="#010101" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="722,350.73 722,850.33" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="1245.5,463 1245.5,776" fill="none" stroke="#010101" stroke-width="5.01" stroke-linejoin="round"/>
-<polyline points="1274.01,555 1274.01,736" fill="none" stroke="#010101" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="1415,555 1415,736" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1438,451.83 1438,459" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="1462,553 1462,734" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1603,553 1603,734" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1631.5,463 1631.5,776" fill="none" stroke="#010101" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="2.53,16.33 1.47,22.67" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="22.67,1.47 16.33,2.53" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="9.62,6.38 6.38,9.62" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="4.5,12.5 5.5,10.5" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="12.5,4.5 15.5,2.5 14.5,3.5" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="2.5,15.5 4.5,13.5 3.5,14.5" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="700.96,1.35 709.04,3.65" fill="none" stroke="#010101" stroke-width="2.12" stroke-linejoin="round"/>
-<polyline points="718.32,11.97 720.68,19.03" fill="none" stroke="#010101" stroke-width="2.12" stroke-linejoin="round"/>
-<polyline points="711.5,4.5 709.5,3.5 710.5,4.5" fill="none" stroke="#010101" stroke-width="2.12" stroke-linejoin="round"/>
-<polyline points="1.39,277.17 4.61,286.83" fill="none" stroke="#010101" stroke-width="1.69" stroke-linejoin="round"/>
-<polyline points="9.21,292.31 15.5,296.5 18.85,296.5" fill="none" stroke="#010101" stroke-width="1.69" stroke-linejoin="round"/>
-<polyline points="7.5,291.5 6.5,290.5" fill="none" stroke="#010101" stroke-width="1.69" stroke-linejoin="round"/>
-<polyline points="720.5,280.31 720.5,283.69" fill="none" stroke="#010101" stroke-width="1.37" stroke-linejoin="round"/>
-<polyline points="716.5,290.5 720.5,284.5 719.5,285.5" fill="none" stroke="#010101" stroke-width="1.37" stroke-linejoin="round"/>
-<polyline points="713.5,292.5 715.5,290.5 714.5,291.5" fill="none" stroke="#010101" stroke-width="1.37" stroke-linejoin="round"/>
-<polyline points="709.5,295.5 714.5,292.5" fill="none" stroke="#010101" stroke-width="1.37" stroke-linejoin="round"/>
-<polyline points="3.66,347.87 1.34,357.13" fill="none" stroke="#010101" stroke-width="2.29" stroke-linejoin="round"/>
-<polyline points="25.13,333.34 15.87,335.66" fill="none" stroke="#010101" stroke-width="2.29" stroke-linejoin="round"/>
-<polyline points="13.5,336.5 15.5,335.5 14.5,336.5" fill="none" stroke="#010101" stroke-width="2.29" stroke-linejoin="round"/>
-<polyline points="698.33,333.47 704.67,334.53" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="718.45,346.34 720.55,352.66" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="709.5,336.5 707.5,335.5 708.5,336.5" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="718.5,345.5 709.5,337.5" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="716.5,342.5 712.5,338.5" fill="none" stroke="#010101" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="1433.4,452.11 1434.6,456.89" fill="none" stroke="#010101" stroke-width="1.8" stroke-linejoin="round"/>
-<polyline points="1441.5,453 1441.5,456" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1437.5,458.33 1437.5,462.67" fill="none" stroke="#010101" stroke-width="3.33" stroke-linejoin="round"/>
-<polyline points="648,667.5 651,667.5" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="647.15,674.41 651.85,675.59" fill="none" stroke="#010101" stroke-width="1.73" stroke-linejoin="round"/>
-<polyline points="1.5,844.34 1.5,848.5 4.57,854.64" fill="none" stroke="#010101" stroke-width="1.32" stroke-linejoin="round"/>
-<polyline points="12.36,863.42 17.5,866.5 20.66,866.5" fill="none" stroke="#010101" stroke-width="1.32" stroke-linejoin="round"/>
-<polyline points="11.5,862.5 4.5,855.5 5.5,856.5" fill="none" stroke="#010101" stroke-width="1.32" stroke-linejoin="round"/>
-<polyline points="9.5,861.5 5.5,857.5" fill="none" stroke="#010101" stroke-width="1.32" stroke-linejoin="round"/>
-<polyline points="710.86,863.29 705.5,866.5 702.08,866.5" fill="none" stroke="#010101" stroke-width="1.83" stroke-linejoin="round"/>
-<polyline points="720.5,848.08 720.5,851.5 717.29,856.86" fill="none" stroke="#010101" stroke-width="1.83" stroke-linejoin="round"/>
-<polyline points="711.5,863.5 712.5,861.5 711.5,862.5" fill="none" stroke="#010101" stroke-width="1.83" stroke-linejoin="round"/>
-<text x="361.03" y="51.04" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.45" fill="#010101" text-anchor="middle">OS</text>
-<text x="360.52" y="140.65" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.22" fill="#010101" text-anchor="middle">UB driver</text>
-<text x="361.59" y="238.6" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.68" fill="#010101" text-anchor="middle">Interrupt Management Subsystem</text>
-<text x="360.88" y="383.66" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.39" fill="#010101" text-anchor="middle">Processor</text>
-<text x="0" y="10.15" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.36" fill="#010101" text-anchor="middle" transform="translate(127.91 644.45) rotate(-90)">Interrupt Controller</text>
-<text x="490.13" y="509.75" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.71" fill="#010101" text-anchor="middle">Interrupt Table</text>
-<text x="963.74" y="104.32" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.36" fill="#010101" text-anchor="middle">Interrupt Configuration</text>
-<text x="984.58" y="647.99" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.36" fill="#010101" text-anchor="middle">Interrupt Information</text>
-<text x="1437.21" y="508.1" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.68" fill="#010101" text-anchor="middle">Entity</text>
-<text x="1344.19" y="598.99" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.36" fill="#010101" text-anchor="middle">CFG1</text>
-<text x="1532.24" y="596.6" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.36" fill="#010101" text-anchor="middle">RS0</text>
+  <g transform="scale(3.6311111111)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.3" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="4.1" markerHeight="3.526" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#222"/>
+        </marker>
+      </defs>
+      <g id="os">
+        <rect x="1" y="1" width="198" height="81" fill="white" stroke="#595959" stroke-width="0.9" rx="6"/>
+        <text x="100" y="14" font-size="10.7">OS</text>
+        <g id="ub-driver">
+          <rect x="17" y="24" width="165" height="23" fill="white" stroke="#222" stroke-width="0.9"/>
+          <text x="99.5" y="39.175" font-size="10.5">UB driver</text>
+        </g>
+        <g id="interrupt-management">
+          <rect x="17" y="50" width="165" height="22" fill="white" stroke="#222" stroke-width="0.9"/>
+          <text x="99.5" y="64.395" font-size="9.7">Interrupt Management Subsystem</text>
+        </g>
+      </g>
+      <g id="processor">
+        <rect x="1" y="91" width="198" height="147" fill="white" stroke="#595959" stroke-width="0.9" rx="6"/>
+        <text x="100" y="106" font-size="10.7">Processor</text>
+        <g id="interrupt-controller">
+          <rect x="25" y="126" width="160" height="103" fill="white" stroke="#222" stroke-width="0.9"/>
+          <text x="39" y="180" font-size="9.9" transform="rotate(-90 39 180)">Interrupt Controller</text>
+          <g id="interrupt-table">
+            <text x="135.5" y="142" font-size="10.2">Interrupt Table</text>
+            <g id="interrupt-table-entry-1">
+              <rect x="94" y="147" width="83" height="15" fill="white" stroke="#222" stroke-width="0.9"/>
+            </g>
+            <g id="interrupt-table-entry-2">
+              <rect x="94" y="162" width="83" height="15" fill="white" stroke="#222" stroke-width="0.9"/>
+            </g>
+            <g id="interrupt-table-entry-3">
+              <rect x="94" y="177" width="83" height="15" fill="white" stroke="#222" stroke-width="0.9"/>
+            </g>
+            <g id="interrupt-table-entry-4">
+              <rect x="94" y="192" width="83" height="15" fill="white" stroke="#222" stroke-width="0.9"/>
+            </g>
+            <g id="interrupt-table-entry-5">
+              <rect x="94" y="207" width="83" height="15" fill="white" stroke="#222" stroke-width="0.9"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="entity">
+        <rect x="343" y="128" width="106" height="85" fill="white" stroke="#222" stroke-width="1.4"/>
+        <text x="396" y="141" font-size="10.5">Entity</text>
+        <rect x="351" y="153" width="39" height="49" fill="white" stroke="#222" stroke-width="0.9"/>
+        <text x="370" y="166" font-size="10.5">CFG1</text>
+        <rect x="403" y="153" width="39" height="49" fill="white" stroke="#222" stroke-width="0.9"/>
+        <text x="422" y="166" font-size="10.5">RS0</text>
+      </g>
+      <g id="interrupt-configuration">
+        <path id="interrupt-configuration-connector" d="M182 36H396V128" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round" stroke-dasharray="2.2 2.4"/>
+        <text x="267" y="30" font-size="10.2">Interrupt Configuration</text>
+      </g>
+      <g id="interrupt-information">
+        <path id="interrupt-information-connector" d="M343 184H177" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round"/>
+        <text x="269" y="178" font-size="10.2">Interrupt Information</text>
+      </g>
+    </g>
+  </g>
 </svg>
-

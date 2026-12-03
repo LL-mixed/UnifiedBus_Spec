@@ -1,47 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 10-7，按源 PDF 第 335 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
+<!-- 图 10-7，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="307.440pt" height="121.063pt" viewBox="0 0 1318 519">
-  <g transform="scale(1.4644444444444444)">
-    <defs>
-      <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" markerWidth="9" markerHeight="8" refX="9" refY="4" viewBox="0 0 9 8">
-        <path d="M0 0 L9 4 L0 8 Z" fill="#1b1a19" stroke="none"/>
-      </marker>
-    </defs>
-    <g fill="none" stroke="#1b1a19" stroke-width="1.8">
-      <rect x="1" y="1" width="330" height="351" rx="17" fill="none"/>
-      <rect x="569" y="1" width="330" height="351" rx="17" fill="none"/>
-      <rect x="42" y="101" width="247" height="64"/>
-      <rect x="42" y="239" width="247" height="64"/>
-      <rect x="611" y="101" width="247" height="64"/>
-      <rect x="611" y="239" width="247" height="64"/>
-      <path d="M289 133L611 254" marker-end="url(#arrow)"/>
-      <path d="M289 271L611 132" marker-end="url(#arrow)"/>
-      <path d="M289 271H611" marker-end="url(#arrow)"/>
+  <g transform="scale(2.9288888889)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="12" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="4.7" markerHeight="4.042" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#222"/>
+        </marker>
+      </defs>
+      <g id="controller-1">
+        <rect x="1" y="1" width="164" height="175" fill="white" stroke="#222" stroke-width="1.1" rx="6"/>
+        <text x="84" y="18" font-size="12.1">UB Controller 1</text>
+        <text x="84" y="41" font-size="13">…</text>
+        <g id="entity-a">
+          <rect x="21" y="51" width="124" height="32" fill="white" stroke="#222" stroke-width="0.9"/>
+          <text x="47.04" y="71.16" font-size="12.5">Entity a</text>
+          <rect x="80.58" y="59" width="47" height="16" fill="#f9edc9" stroke="none" stroke-width="0.9"/>
+          <text x="104.08" y="71.8" font-size="12.5">UPI 1</text>
+        </g>
+        <text x="84" y="104" font-size="13">…</text>
+        <g id="entity-m">
+          <rect x="21" y="120" width="124" height="32" fill="white" stroke="#222" stroke-width="0.9"/>
+          <text x="47.04" y="140.16" font-size="12.5">Entity m</text>
+          <rect x="80.58" y="128" width="47" height="16" fill="#f9edc9" stroke="none" stroke-width="0.9"/>
+          <text x="104.08" y="140.8" font-size="12.5">UPI 4</text>
+        </g>
+        <text x="84" y="165" font-size="13">…</text>
+      </g>
+      <g id="controller-2">
+        <rect x="285" y="1" width="163" height="175" fill="white" stroke="#222" stroke-width="1.1" rx="6"/>
+        <text x="367.5" y="18" font-size="12.1">UB Controller 2</text>
+        <text x="367.5" y="41" font-size="13">…</text>
+        <g id="entity-b">
+          <rect x="305" y="51" width="124" height="32" fill="white" stroke="#222" stroke-width="0.9"/>
+          <text x="331.04" y="71.16" font-size="12.5">Entity b</text>
+          <rect x="364.58" y="59" width="47" height="16" fill="#f9edc9" stroke="none" stroke-width="0.9"/>
+          <text x="388.08" y="71.8" font-size="12.5">UPI 2</text>
+        </g>
+        <text x="367.5" y="104" font-size="13">…</text>
+        <g id="entity-n">
+          <rect x="305" y="120" width="124" height="32" fill="white" stroke="#222" stroke-width="0.9"/>
+          <text x="331.04" y="140.16" font-size="12.5">Entity n</text>
+          <rect x="364.58" y="128" width="47" height="16" fill="#f9edc9" stroke="none" stroke-width="0.9"/>
+          <text x="388.08" y="140.8" font-size="12.5">UPI 4</text>
+        </g>
+        <text x="367.5" y="165" font-size="13">…</text>
+      </g>
+      <g id="isolation-route-1">
+        <path id="isolation-route-1-connector" d="M145 67L305 121" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M289 113l9 9m0 -9l-9 9" stroke="#d72531" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="isolation-route-2">
+        <path id="isolation-route-2-connector" d="M145 136L305 69" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M289 61l9 9m0 -9l-9 9" stroke="#d72531" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="isolation-route-3">
+        <path id="isolation-route-3-connector" d="M145 136L305 136" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.9" stroke-linejoin="round"/>
+      </g>
     </g>
-    <g fill="#fff0c3">
-      <rect x="160" y="117" width="96" height="31"/>
-      <rect x="160" y="255" width="96" height="31"/>
-      <rect x="728" y="117" width="96" height="31"/>
-      <rect x="728" y="255" width="96" height="31"/>
-    </g>
-    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="26" fill="#1b1a19" text-anchor="middle">
-      <text x="165" y="35">UB Controller 1</text>
-      <text x="734" y="35">UB Controller 2</text>
-      <text x="96" y="142">Entity a</text>
-      <text x="96" y="280">Entity m</text>
-      <text x="665" y="142">Entity b</text>
-      <text x="665" y="280">Entity n</text>
-      <text x="208" y="142">UPI 1</text>
-      <text x="208" y="280">UPI 4</text>
-      <text x="776" y="142">UPI 2</text>
-      <text x="776" y="280">UPI 4</text>
-      <text x="159" y="76">…</text>
-      <text x="159" y="205">…</text>
-      <text x="159" y="329">…</text>
-      <text x="728" y="76">…</text>
-      <text x="728" y="205">…</text>
-      <text x="728" y="329">…</text>
-    </g>
-    <path d="M578 130l16 16 m0-16l-16 16 M578 234l16 16 m0-16l-16 16" fill="none" stroke="#db1d24" stroke-width="7" stroke-linecap="round"/>
   </g>
 </svg>

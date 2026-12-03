@@ -1,42 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 10-58，按源 PDF 第 375 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
+<!-- 图 10-58，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="298.800pt" height="172.121pt" viewBox="0 0 1394 803">
-  <g transform="scale(1.548888888888889)">
-    <defs>
-      <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="8" refY="4" viewBox="0 0 8 8">
-        <path d="M0 0 L8 4 L0 8 Z" fill="#1b1a19" stroke="none"/>
-      </marker>
-    </defs>
-    <g fill="none" stroke="#1b1a19" stroke-width="1.5">
-      <rect x="1" y="309" width="224" height="208" rx="12" fill="none"/>
-      <rect x="675" y="309" width="224" height="208" rx="12" fill="none"/>
-      <rect x="184" y="333" width="41" height="160" stroke-width="2.7"/>
-      <rect x="675" y="333" width="41" height="160" stroke-width="2.7"/>
-      <path d="M113 309L394 68" marker-end="url(#arrow)"/>
-      <path d="M396 91L143 307" marker-end="url(#arrow)"/>
-      <path d="M789 309L506 68" marker-end="url(#arrow)"/>
-      <path d="M508 92L756 305" marker-end="url(#arrow)"/>
-      <path d="M225 413H675" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-      <path d="M225 440H675" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-    </g>
-    <circle cx="451" cy="32" r="18" fill="#d9d9d9" stroke="#1b1a19" stroke-width="1.4"/>
-    <path d="M414 88V71C417 48 485 48 488 71V88Z" fill="#d9d9d9" stroke="#1b1a19" stroke-width="1.4"/>
-    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="23" fill="#1b1a19" text-anchor="middle">
-      <text x="451" y="120">UBFM</text>
-      <text x="113" y="421">UBPU a</text>
-      <text x="788" y="421">UBPU b</text>
-      <text x="450" y="394">3. TP Channel negotiate</text>
-      <text x="450" y="474">6. Communicate</text>
-      <text x="209" y="412" font-size="24" transform="rotate(-90 209 412)">UB Controller</text>
-      <text x="706" y="412" font-size="24" transform="rotate(-90 706 412)">UB Controller</text>
-      <text x="220" y="156" font-size="24" transform="rotate(-41 220 156)">1. Apply</text>
-      <text x="242" y="179" font-size="24" transform="rotate(-41 242 179)">4. Report</text>
-      <text x="286" y="216" font-size="24" transform="rotate(-41 286 216)">2. Authorize</text>
-      <text x="301" y="242" font-size="24" transform="rotate(-41 301 242)">5. Activate</text>
-      <text x="663" y="142" font-size="24" transform="rotate(41 663 142)">1. Apply</text>
-      <text x="649" y="174" font-size="24" transform="rotate(41 649 174)">4. Report</text>
-      <text x="624" y="222" font-size="24" transform="rotate(41 624 222)">2. Authorize</text>
-      <text x="603" y="245" font-size="24" transform="rotate(41 603 245)">5. Activate</text>
+  <g transform="scale(3.0977777778)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="12" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="5.1" markerHeight="4.385999999999999" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#222"/>
+        </marker>
+      </defs>
+      <g id="ubfm" transform="translate(226 27) scale(1.45)">
+        <circle cx="0" cy="-8" r="6" fill="#d5d5d5" stroke="#525252" stroke-width="0.65"/>
+        <path d="M-13 9V3C-10-4 10-4 13 3V9Z" fill="#d5d5d5" stroke="#525252" stroke-width="0.65"/>
+        <text x="0" y="20" font-size="9.2">UBFM</text>
+      </g>
+      <g id="ubpu-a">
+        <rect x="1" y="155" width="112" height="103" fill="white" stroke="#222" stroke-width="0.9" rx="6"/>
+        <text x="56" y="212" font-size="12">UBPU a</text>
+        <g id="ubpu-a-controller">
+          <rect x="93" y="167" width="20" height="79" fill="white" stroke="#222" stroke-width="1.5"/>
+          <text x="103" y="210.49" font-size="11.4" transform="rotate(-90 103 206.5)">UB Controller</text>
+        </g>
+      </g>
+      <g id="ubpu-b">
+        <rect x="338" y="155" width="111" height="103" fill="white" stroke="#222" stroke-width="0.9" rx="6"/>
+        <text x="393" y="212" font-size="12">UBPU b</text>
+        <g id="ubpu-b-controller">
+          <rect x="338" y="167" width="20" height="79" fill="white" stroke="#222" stroke-width="1.5"/>
+          <text x="348" y="210.49" font-size="11.4" transform="rotate(-90 348 206.5)">UB Controller</text>
+        </g>
+      </g>
+      <g id="a-apply-and-report">
+        <path id="a-apply-and-report-connector" d="M56 155L197 35" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round"/>
+        <text x="110" y="82" font-size="11.1" transform="rotate(-41 110 82)">1. Apply</text>
+        <text x="110" y="94.654" font-size="11.1" transform="rotate(-41 110 82)">4. Report</text>
+      </g>
+      <g id="a-authorize-and-activate">
+        <path id="a-authorize-and-activate-connector" d="M197 47L70 155" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round"/>
+        <text x="150" y="123" font-size="11.1" transform="rotate(-41 150 123)">2. Authorize</text>
+        <text x="150" y="135.654" font-size="11.1" transform="rotate(-41 150 123)">5. Activate</text>
+      </g>
+      <g id="b-apply-and-report">
+        <path id="b-apply-and-report-connector" d="M394 155L254 35" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round"/>
+        <text x="333" y="76" font-size="11.1" transform="rotate(41 333 76)">1. Apply</text>
+        <text x="333" y="88.654" font-size="11.1" transform="rotate(41 333 76)">4. Report</text>
+      </g>
+      <g id="b-authorize-and-activate">
+        <path id="b-authorize-and-activate-connector" d="M254 47L379 155" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round"/>
+        <text x="311" y="116" font-size="11.1" transform="rotate(41 311 116)">2. Authorize</text>
+        <text x="311" y="128.654" font-size="11.1" transform="rotate(41 311 116)">5. Activate</text>
+      </g>
+      <g id="negotiate-tp-channel">
+        <path id="negotiate-tp-channel-connector" d="M113 207H338" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round" marker-start="url(#arrow)"/>
+        <text x="225" y="197" font-size="12">3. TP Channel negotiate</text>
+      </g>
+      <g id="communicate">
+        <path id="communicate-connector" d="M113 220H338" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="0.85" stroke-linejoin="round" marker-start="url(#arrow)"/>
+        <text x="225" y="238" font-size="12">6. Communicate</text>
+      </g>
     </g>
   </g>
 </svg>

@@ -1,176 +1,282 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch10/p349_f1 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.23619 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 60 处, 最小 IoU 0.48; 字体 Arial, Arial Narrow, Avenir Next Regular, Helvetica, Helvetica Neue。-->
-<!-- 其中 10 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 10-19，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="481.920pt" height="205.192pt" viewBox="0 0 2048 872">
-<polyline points="1482.12,46 1482.12,161" fill="none" stroke="#000000" stroke-width="2.24" stroke-dasharray="19 13" stroke-linejoin="round"/>
-<polyline points="1482.12,219 1482.12,334" fill="none" stroke="#000000" stroke-width="2.24" stroke-dasharray="19 13" stroke-linejoin="round"/>
-<polyline points="1490.78,48 1490.78,153" fill="none" stroke="#000000" stroke-width="2.44" stroke-dasharray="9 23" stroke-linejoin="round"/>
-<polyline points="1490.78,221 1490.78,326" fill="none" stroke="#000000" stroke-width="2.44" stroke-dasharray="9 23" stroke-linejoin="round"/>
-<polyline points="0,0.51 2047,0.51" fill="none" stroke="#000000" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="0,32.49 2047,32.49" fill="none" stroke="#000000" stroke-width="1.03" stroke-linejoin="round"/>
-<polyline points="1403,64.5 2047,64.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,96.5 2047,96.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,128.5 2047,128.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,160.5 2047,160.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,205.5 2047,205.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,237.49 2047,237.49" fill="none" stroke="#000000" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="0,269.5 2047,269.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,301.5 2047,301.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,333.5 2047,333.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,365.5 2047,365.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,397.5 2047,397.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,429.5 2047,429.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,461.5 2047,461.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,493.5 2047,493.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,525.5 2047,525.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,615.5 2047,615.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,647.5 2047,647.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,679.5 2047,679.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1403,711.5 2047,711.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,743.5 2047,743.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,775.5 2047,775.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,807.5 2047,807.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,839.5 2047,839.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="0,871.5 2047,871.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="176,0 176,34" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="483,0 483,34" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="790,0 790,34" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1053,1.5 1053,34" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1097,0 1097,34" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1360,1.5 1360,34" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1404.01,0 1404.01,872" fill="none" stroke="#000000" stroke-width="2.04" stroke-linejoin="round"/>
-<polyline points="1411,41 1411,59" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1411,783 1411,801" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1763,15.5 1763,25.5" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1811.94,22 1811.94,31" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1843,220.5 1843,230.5" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1843,252.5 1843,262.5" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1845.85,13 1845.85,28" fill="none" stroke="#000000" stroke-width="2.31" stroke-linejoin="round"/>
-<polyline points="1891.85,218 1891.85,233" fill="none" stroke="#000000" stroke-width="2.31" stroke-linejoin="round"/>
-<polyline points="1891.85,250 1891.85,265" fill="none" stroke="#000000" stroke-width="2.31" stroke-linejoin="round"/>
-<polyline points="0.51,0 0.51,872" fill="none" stroke="#000000" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="44.5,0 44.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="88.5,0 88.5,34" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="132.5,0 132.5,34" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="219.5,0 219.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="263.5,0 263.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="307.5,0 307.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="351.5,0 351.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="395.5,0 395.5,34" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="439.5,0 439.5,34" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="526.5,0 526.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="570.5,0 570.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="614.5,0 614.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="658.5,0 658.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="702.5,0 702.5,34" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="746.5,0 746.5,34" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="833.5,0 833.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="877.5,0 877.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="921.5,0 921.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="965.5,0 965.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1009.5,0 1009.5,34" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1140.5,0 1140.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1184.5,0 1184.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1228.5,0 1228.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1272.5,0 1272.5,33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1316.5,0 1316.5,34" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="2046.49,0 2046.49,872" fill="none" stroke="#000000" stroke-width="1.03" stroke-linejoin="round"/>
-<polyline points="1843.42,10.09 1844.58,15.91" fill="none" stroke="#000000" stroke-width="1.83" stroke-linejoin="round"/>
-<polyline points="1763.1,25.7 1765.9,31.3" fill="none" stroke="#000000" stroke-width="2.8" stroke-linejoin="round"/>
-<polyline points="1844.58,25.09 1843.42,30.91" fill="none" stroke="#000000" stroke-width="1.83" stroke-linejoin="round"/>
-<circle cx="1809.5" cy="30.5" r="1.42" fill="#000000"/>
-<circle cx="693.5" cy="191.5" r="1.61" fill="#000000"/>
-<circle cx="701.5" cy="191.5" r="1.61" fill="#000000"/>
-<circle cx="709.5" cy="191.5" r="1.61" fill="#000000"/>
-<circle cx="1411.5" cy="191.5" r="1.61" fill="#000000"/>
-<circle cx="1419.5" cy="191.5" r="1.61" fill="#000000"/>
-<circle cx="1427.5" cy="191.5" r="1.61" fill="#000000"/>
-<polyline points="1843.1,230.7 1845.9,236.3" fill="none" stroke="#000000" stroke-width="2.8" stroke-linejoin="round"/>
-<polyline points="1890.58,230.09 1889.42,235.91" fill="none" stroke="#000000" stroke-width="1.83" stroke-linejoin="round"/>
-<polyline points="1843.1,262.7 1845.9,268.3" fill="none" stroke="#000000" stroke-width="2.8" stroke-linejoin="round"/>
-<polyline points="1890.58,262.09 1889.42,267.91" fill="none" stroke="#000000" stroke-width="1.83" stroke-linejoin="round"/>
-<circle cx="1411.5" cy="359.5" r="1.61" fill="#000000"/>
-<circle cx="1419.5" cy="359.5" r="1.61" fill="#000000"/>
-<circle cx="1427.5" cy="359.5" r="1.61" fill="#000000"/>
-<circle cx="1411.5" cy="486.5" r="1.61" fill="#000000"/>
-<circle cx="1419.5" cy="486.5" r="1.61" fill="#000000"/>
-<circle cx="1427.5" cy="486.5" r="1.61" fill="#000000"/>
-<circle cx="693.5" cy="579.5" r="1.61" fill="#000000"/>
-<circle cx="701.5" cy="579.5" r="1.61" fill="#000000"/>
-<circle cx="709.5" cy="579.5" r="1.61" fill="#000000"/>
-<circle cx="1411.5" cy="579.5" r="1.61" fill="#000000"/>
-<circle cx="1419.5" cy="579.5" r="1.61" fill="#000000"/>
-<circle cx="1427.5" cy="579.5" r="1.61" fill="#000000"/>
-<circle cx="1411.5" cy="704.5" r="1.61" fill="#000000"/>
-<circle cx="1419.5" cy="704.5" r="1.61" fill="#000000"/>
-<circle cx="1427.5" cy="704.5" r="1.61" fill="#000000"/>
-<circle cx="693.5" cy="831.5" r="1.61" fill="#000000"/>
-<circle cx="701.5" cy="831.5" r="1.61" fill="#000000"/>
-<circle cx="709.5" cy="831.5" r="1.61" fill="#000000"/>
-<circle cx="1411.5" cy="832.5" r="1.61" fill="#000000"/>
-<circle cx="1419.5" cy="832.5" r="1.61" fill="#000000"/>
-<circle cx="1427.5" cy="832.5" r="1.61" fill="#000000"/>
-<text x="285.47" y="26.18" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.49" fill="#000000" text-anchor="middle">25</text>
-<text x="703.63" y="73.15" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.43" fill="#000000" text-anchor="middle">Interrupt Vector O</text>
-<text x="702.36" y="136.56" font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.09" fill="#000000" text-anchor="middle">Interrupt Vector 1</text>
-<text x="986.14" y="26.09" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.73" fill="#000000" text-anchor="middle">9</text>
-<text x="1030.27" y="26.34" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.61" fill="#000000" text-anchor="middle">8</text>
-<text x="1118.44" y="26.17" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.61" fill="#000000" text-anchor="middle">6</text>
-<text x="1162.26" y="25.27" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.73" fill="#000000" text-anchor="middle">5</text>
-<text x="1206.45" y="26.37" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.61" fill="#000000" text-anchor="middle">4</text>
-<text x="702.99" y="246.49" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.98" fill="#000000" text-anchor="middle">Interrupt Vector N-1</text>
-<text x="703.12" y="342.53" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.77" fill="#000000" text-anchor="middle">Interrupt Address 0</text>
-<text x="702.65" y="470.42" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.94" fill="#000000" text-anchor="middle">Interrupt Address 1</text>
-<text x="1719.04" y="25.03" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.38" font-weight="bold" fill="#000000" text-anchor="middle">Start Address (4 Byte)</text>
-<text x="1613.26" y="57.32" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.63" font-weight="bold" fill="#000000" text-anchor="middle">Interrupt Vector Table Start Address</text>
-<text x="1641.46" y="91.12" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="28.37" font-weight="bold" fill="#000000" text-anchor="middle">Interrupt Vector Table Start Address + 0x1</text>
-<text x="1641.63" y="123.15" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="28.45" font-weight="bold" fill="#000000" text-anchor="middle">Interrupt Vector Table Start Address + 0x2</text>
-<text x="1641.94" y="154.31" font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.06" fill="#000000" text-anchor="middle">Interrupt Vector Table Start Address + 0x3</text>
-<text x="1683.31" y="228.64" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="20.03" font-weight="bold" fill="#000000" text-anchor="middle">Interrupt Vector Table Start Address + (N-1)*0x2</text>
-<text x="1715.82" y="261.23" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.57" font-weight="bold" fill="#000000" text-anchor="middle">Interrupt Vector Table Start Address +(N-1)*0x2 + 0x1</text>
-<text x="1617.95" y="295.98" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="27.94" font-weight="bold" fill="#000000" text-anchor="middle">Interrupt Address Table Start Address</text>
-<text x="1650.24" y="326.13" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.47" font-weight="bold" fill="#000000" text-anchor="middle">Interrupt Address Table Start Address + 0x1</text>
-<text x="1654.98" y="390.21" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.02" fill="#000000" text-anchor="middle">Interrupt Address Table Start Address +0x07</text>
-<text x="1662.88" y="422.14" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.81" fill="#000000" text-anchor="middle">Interrupt Address Table Start Address + 1*0x8</text>
-<text x="1697.28" y="454.14" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.81" fill="#000000" text-anchor="middle">Interrupt Address Table Start Address + 1*0x8 + 0x1</text>
-<text x="1696.93" y="518.15" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.85" fill="#000000" text-anchor="middle">Interrupt Address Table Start Address + 1*0x8 + 0x7</text>
-<text x="702.51" y="688.51" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.68" fill="#000000" text-anchor="middle">Interrupt Address M-1</text>
-<text x="702.31" y="767.21" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.85" fill="#000000" text-anchor="middle">Interrupt Pending Table (Vector31~0)</text>
-<text x="703.47" y="799.16" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.85" fill="#000000" text-anchor="middle">Interrupt Pending Table (Vector63~32)</text>
-<text x="702.53" y="863.18" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.68" fill="#000000" text-anchor="middle">Interrupt Pending Table (VectorN-1~N-32)</text>
-<text x="1685.3" y="640.15" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.81" fill="#000000" text-anchor="middle">Interrupt Address Table Start Address + (M-1)*0x8</text>
-<text x="1720.95" y="672.04" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.64" fill="#000000" text-anchor="middle">Interrupt Address Table Start Address + (M-1)*0x8 + 0x1</text>
-<text x="1719.4" y="736.14" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.81" fill="#000000" text-anchor="middle">Interrupt Address Table Start Address + (M-1)*0x8 + 0x7</text>
-<text x="1615.13" y="768.17" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.68" fill="#000000" text-anchor="middle">Interrupt Pending Table Start Address</text>
-<text x="1652.88" y="800.1" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.64" fill="#000000" text-anchor="middle">Interrupt Pending Table Start Address + 0x1</text>
-<text x="1719.55" y="864.13" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.81" fill="#000000" text-anchor="middle">Interrupt Pending Table Start Address + ((N+31)/32)*0x1</text>
-<text x="1074.4" y="25.51" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.61" fill="#000000" text-anchor="middle">7</text>
-<text x="22.05" y="26.08" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.45" fill="#000000" text-anchor="middle">31</text>
-<text x="65.52" y="26.01" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.02" fill="#000000" text-anchor="middle">30</text>
-<text x="109.8" y="26.28" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.02" fill="#000000" text-anchor="middle">29</text>
-<text x="153.63" y="26.3" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.15" fill="#000000" text-anchor="middle">28</text>
-<text x="197.94" y="26.18" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.45" fill="#000000" text-anchor="middle">27</text>
-<text x="241.94" y="26.21" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.15" fill="#000000" text-anchor="middle">26</text>
-<text x="329.89" y="26.49" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.61" fill="#000000" text-anchor="middle">24</text>
-<text x="372.79" y="26.15" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.02" fill="#000000" text-anchor="middle">23</text>
-<text x="417.07" y="26.54" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.45" fill="#000000" text-anchor="middle">22</text>
-<text x="461.02" y="26.34" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.32" fill="#000000" text-anchor="middle">21</text>
-<text x="504.77" y="26.39" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.45" fill="#000000" text-anchor="middle">20</text>
-<text x="548.2" y="26.18" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.15" fill="#000000" text-anchor="middle">19</text>
-<text x="591.68" y="26.33" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.74" fill="#000000" text-anchor="middle">18</text>
-<text x="635.76" y="26.23" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.08" fill="#000000" text-anchor="middle">17</text>
-<text x="679.37" y="26.07" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.28" fill="#000000" text-anchor="middle">16</text>
-<text x="723.33" y="25.85" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.15" fill="#000000" text-anchor="middle">15</text>
-<text x="767.73" y="26.24" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.28" fill="#000000" text-anchor="middle">14</text>
-<text x="811.19" y="25.98" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.15" fill="#000000" text-anchor="middle">13</text>
-<text x="855.52" y="26.43" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.57" fill="#000000" text-anchor="middle">12</text>
-<text x="898.77" y="26.44" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.08" fill="#000000" text-anchor="middle">11</text>
-<text x="942.75" y="26.45" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.08" fill="#000000" text-anchor="middle">10</text>
-<text x="1249.42" y="25.81" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.73" fill="#000000" text-anchor="middle">3</text>
-<text x="1293.97" y="26.59" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.61" fill="#000000" text-anchor="middle">2</text>
-<text x="1337.17" y="26.26" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.61" fill="#000000" text-anchor="middle">1</text>
-<text x="1381.26" y="26.32" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.61" fill="#000000" text-anchor="middle">0</text>
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="23" fill="#171717" text-anchor="middle">
+    <g id="bit-31">
+      <rect x="1" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="22.921875" y="24.549999999999997" font-size="23" text-anchor="middle">31</text>
+    </g>
+    <g id="bit-30">
+      <rect x="44.84375" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="66.765625" y="24.549999999999997" font-size="23" text-anchor="middle">30</text>
+    </g>
+    <g id="bit-29">
+      <rect x="88.6875" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="110.609375" y="24.549999999999997" font-size="23" text-anchor="middle">29</text>
+    </g>
+    <g id="bit-28">
+      <rect x="132.53125" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="154.453125" y="24.549999999999997" font-size="23" text-anchor="middle">28</text>
+    </g>
+    <g id="bit-27">
+      <rect x="176.375" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="198.296875" y="24.549999999999997" font-size="23" text-anchor="middle">27</text>
+    </g>
+    <g id="bit-26">
+      <rect x="220.21875" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="242.140625" y="24.549999999999997" font-size="23" text-anchor="middle">26</text>
+    </g>
+    <g id="bit-25">
+      <rect x="264.0625" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="285.984375" y="24.549999999999997" font-size="23" text-anchor="middle">25</text>
+    </g>
+    <g id="bit-24">
+      <rect x="307.90625" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="329.828125" y="24.549999999999997" font-size="23" text-anchor="middle">24</text>
+    </g>
+    <g id="bit-23">
+      <rect x="351.75" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="373.671875" y="24.549999999999997" font-size="23" text-anchor="middle">23</text>
+    </g>
+    <g id="bit-22">
+      <rect x="395.59375" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="417.515625" y="24.549999999999997" font-size="23" text-anchor="middle">22</text>
+    </g>
+    <g id="bit-21">
+      <rect x="439.4375" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="461.359375" y="24.549999999999997" font-size="23" text-anchor="middle">21</text>
+    </g>
+    <g id="bit-20">
+      <rect x="483.28125" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="505.203125" y="24.549999999999997" font-size="23" text-anchor="middle">20</text>
+    </g>
+    <g id="bit-19">
+      <rect x="527.125" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="549.046875" y="24.549999999999997" font-size="23" text-anchor="middle">19</text>
+    </g>
+    <g id="bit-18">
+      <rect x="570.96875" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="592.890625" y="24.549999999999997" font-size="23" text-anchor="middle">18</text>
+    </g>
+    <g id="bit-17">
+      <rect x="614.8125" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="636.734375" y="24.549999999999997" font-size="23" text-anchor="middle">17</text>
+    </g>
+    <g id="bit-16">
+      <rect x="658.65625" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="680.578125" y="24.549999999999997" font-size="23" text-anchor="middle">16</text>
+    </g>
+    <g id="bit-15">
+      <rect x="702.5" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="724.421875" y="24.549999999999997" font-size="23" text-anchor="middle">15</text>
+    </g>
+    <g id="bit-14">
+      <rect x="746.34375" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="768.265625" y="24.549999999999997" font-size="23" text-anchor="middle">14</text>
+    </g>
+    <g id="bit-13">
+      <rect x="790.1875" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="812.109375" y="24.549999999999997" font-size="23" text-anchor="middle">13</text>
+    </g>
+    <g id="bit-12">
+      <rect x="834.03125" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="855.953125" y="24.549999999999997" font-size="23" text-anchor="middle">12</text>
+    </g>
+    <g id="bit-11">
+      <rect x="877.875" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="899.796875" y="24.549999999999997" font-size="23" text-anchor="middle">11</text>
+    </g>
+    <g id="bit-10">
+      <rect x="921.71875" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="943.640625" y="24.549999999999997" font-size="23" text-anchor="middle">10</text>
+    </g>
+    <g id="bit-9">
+      <rect x="965.5625" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="987.484375" y="24.549999999999997" font-size="23" text-anchor="middle">9</text>
+    </g>
+    <g id="bit-8">
+      <rect x="1009.40625" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="1031.328125" y="24.549999999999997" font-size="23" text-anchor="middle">8</text>
+    </g>
+    <g id="bit-7">
+      <rect x="1053.25" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="1075.171875" y="24.549999999999997" font-size="23" text-anchor="middle">7</text>
+    </g>
+    <g id="bit-6">
+      <rect x="1097.09375" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="1119.015625" y="24.549999999999997" font-size="23" text-anchor="middle">6</text>
+    </g>
+    <g id="bit-5">
+      <rect x="1140.9375" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="1162.859375" y="24.549999999999997" font-size="23" text-anchor="middle">5</text>
+    </g>
+    <g id="bit-4">
+      <rect x="1184.78125" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="1206.703125" y="24.549999999999997" font-size="23" text-anchor="middle">4</text>
+    </g>
+    <g id="bit-3">
+      <rect x="1228.625" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="1250.546875" y="24.549999999999997" font-size="23" text-anchor="middle">3</text>
+    </g>
+    <g id="bit-2">
+      <rect x="1272.46875" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="1294.390625" y="24.549999999999997" font-size="23" text-anchor="middle">2</text>
+    </g>
+    <g id="bit-1">
+      <rect x="1316.3125" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="1338.234375" y="24.549999999999997" font-size="23" text-anchor="middle">1</text>
+    </g>
+    <g id="bit-0">
+      <rect x="1360.15625" y="1" width="43.84375" height="31" fill="white" stroke="#202020" stroke-width="1.55"/>
+      <text x="1382.078125" y="24.549999999999997" font-size="23" text-anchor="middle">0</text>
+    </g>
+    <g id="address-heading">
+      <rect x="1404" y="1" width="643" height="31" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1725.5" y="24.549999999999997" font-size="23" text-anchor="middle">Start Address (4 Byte)</text>
+    </g>
+    <g id="interrupt-entry-1">
+      <rect x="1" y="32" width="1403" height="64" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="72.4" font-size="24" text-anchor="middle">Interrupt Vector 0</text>
+    </g>
+    <g id="interrupt-entry-1-address-1">
+      <rect x="1404" y="32" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="56.05" font-size="23" text-anchor="start">Interrupt Vector Table Start Address</text>
+    </g>
+    <g id="interrupt-entry-1-address-2">
+      <rect x="1404" y="64" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="88.05" font-size="23" text-anchor="start">Interrupt Vector Table Start Address + 0x1</text>
+    </g>
+    <g id="interrupt-entry-2">
+      <rect x="1" y="96" width="1403" height="64" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="136.4" font-size="24" text-anchor="middle">Interrupt Vector 1</text>
+    </g>
+    <g id="interrupt-entry-2-address-1">
+      <rect x="1404" y="96" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="120.05" font-size="23" text-anchor="start">Interrupt Vector Table Start Address + 0x2</text>
+    </g>
+    <g id="interrupt-entry-2-address-2">
+      <rect x="1404" y="128" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="152.05" font-size="23" text-anchor="start">Interrupt Vector Table Start Address + 0x3</text>
+    </g>
+    <g id="interrupt-entry-3">
+      <rect x="1" y="160" width="1403" height="45" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="190.9" font-size="24" text-anchor="middle">…</text>
+    </g>
+    <g id="interrupt-entry-3-address-1">
+      <rect x="1404" y="160" width="643" height="45" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="190.55" font-size="23" text-anchor="start">…</text>
+    </g>
+    <g id="interrupt-entry-4">
+      <rect x="1" y="205" width="1403" height="64" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="245.4" font-size="24" text-anchor="middle">Interrupt Vector N-1</text>
+    </g>
+    <g id="interrupt-entry-4-address-1">
+      <rect x="1404" y="205" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="229.05" font-size="23" text-anchor="start">Interrupt Vector Table Start Address + (N-1)*0x2</text>
+    </g>
+    <g id="interrupt-entry-4-address-2">
+      <rect x="1404" y="237" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="260.35" font-size="21" text-anchor="start">Interrupt Vector Table Start Address + (N-1)*0x2 + 0x1</text>
+    </g>
+    <g id="interrupt-entry-5">
+      <rect x="1" y="269" width="1403" height="128" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="341.4" font-size="24" text-anchor="middle">Interrupt Address 0</text>
+    </g>
+    <g id="interrupt-entry-5-address-1">
+      <rect x="1404" y="269" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="293.05" font-size="23" text-anchor="start">Interrupt Address Table Start Address</text>
+    </g>
+    <g id="interrupt-entry-5-address-2">
+      <rect x="1404" y="301" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="325.05" font-size="23" text-anchor="start">Interrupt Address Table Start Address + 0x1</text>
+    </g>
+    <g id="interrupt-entry-5-address-3">
+      <rect x="1404" y="333" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="357.05" font-size="23" text-anchor="start">…</text>
+    </g>
+    <g id="interrupt-entry-5-address-4">
+      <rect x="1404" y="365" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="389.05" font-size="23" text-anchor="start">Interrupt Address Table Start Address + 0x07</text>
+    </g>
+    <g id="interrupt-entry-6">
+      <rect x="1" y="397" width="1403" height="128" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="469.4" font-size="24" text-anchor="middle">Interrupt Address 1</text>
+    </g>
+    <g id="interrupt-entry-6-address-1">
+      <rect x="1404" y="397" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="421.05" font-size="23" text-anchor="start">Interrupt Address Table Start Address + 1*0x8</text>
+    </g>
+    <g id="interrupt-entry-6-address-2">
+      <rect x="1404" y="429" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="452.7" font-size="22" text-anchor="start">Interrupt Address Table Start Address + 1*0x8 + 0x1</text>
+    </g>
+    <g id="interrupt-entry-6-address-3">
+      <rect x="1404" y="461" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="485.05" font-size="23" text-anchor="start">…</text>
+    </g>
+    <g id="interrupt-entry-6-address-4">
+      <rect x="1404" y="493" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="516.7" font-size="22" text-anchor="start">Interrupt Address Table Start Address + 1*0x8 + 0x7</text>
+    </g>
+    <g id="interrupt-entry-7">
+      <rect x="1" y="525" width="1403" height="90" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="578.4" font-size="24" text-anchor="middle">…</text>
+    </g>
+    <g id="interrupt-entry-7-address-1">
+      <rect x="1404" y="525" width="643" height="90" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="578.05" font-size="23" text-anchor="start">…</text>
+    </g>
+    <g id="interrupt-entry-8">
+      <rect x="1" y="615" width="1403" height="128" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="687.4" font-size="24" text-anchor="middle">Interrupt Address M-1</text>
+    </g>
+    <g id="interrupt-entry-8-address-1">
+      <rect x="1404" y="615" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="639.05" font-size="23" text-anchor="start">Interrupt Address Table Start Address + (M-1)*0x8</text>
+    </g>
+    <g id="interrupt-entry-8-address-2">
+      <rect x="1404" y="647" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="670" font-size="20" text-anchor="start">Interrupt Address Table Start Address + (M-1)*0x8 + 0x1</text>
+    </g>
+    <g id="interrupt-entry-8-address-3">
+      <rect x="1404" y="679" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="703.05" font-size="23" text-anchor="start">…</text>
+    </g>
+    <g id="interrupt-entry-8-address-4">
+      <rect x="1404" y="711" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="734" font-size="20" text-anchor="start">Interrupt Address Table Start Address + (M-1)*0x8 + 0x7</text>
+    </g>
+    <g id="interrupt-entry-9">
+      <rect x="1" y="743" width="1403" height="32" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="767.4" font-size="24" text-anchor="middle">Interrupt Pending Table (Vector31~0)</text>
+    </g>
+    <g id="interrupt-entry-9-address-1">
+      <rect x="1404" y="743" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="767.05" font-size="23" text-anchor="start">Interrupt Pending Table Start Address</text>
+    </g>
+    <g id="interrupt-entry-10">
+      <rect x="1" y="775" width="1403" height="32" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="799.4" font-size="24" text-anchor="middle">Interrupt Pending Table (Vector63~32)</text>
+    </g>
+    <g id="interrupt-entry-10-address-1">
+      <rect x="1404" y="775" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="799.05" font-size="23" text-anchor="start">Interrupt Pending Table Start Address + 0x1</text>
+    </g>
+    <g id="interrupt-entry-11">
+      <rect x="1" y="807" width="1403" height="32" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="831.4" font-size="24" text-anchor="middle">…</text>
+    </g>
+    <g id="interrupt-entry-11-address-1">
+      <rect x="1404" y="807" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="831.05" font-size="23" text-anchor="start">…</text>
+    </g>
+    <g id="interrupt-entry-12">
+      <rect x="1" y="839" width="1403" height="32" fill="white" stroke="#202020" stroke-width="3.2"/>
+      <text x="702.5" y="863.4" font-size="24" text-anchor="middle">Interrupt Pending Table (VectorN-1~N-32)</text>
+    </g>
+    <g id="interrupt-entry-12-address-1">
+      <rect x="1404" y="839" width="643" height="32" fill="white" stroke="#202020" stroke-width="2"/>
+      <text x="1412" y="862" font-size="20" text-anchor="start">Interrupt Pending Table Start Address + ((N+31)/32)*0x1</text>
+    </g>
+  </g>
 </svg>
-

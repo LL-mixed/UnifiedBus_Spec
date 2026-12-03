@@ -1,22 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch10/p350_f0：矢量片段 figures/ch10/p350_f0.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 20.24 bp), 坐标单位 bp, viewBox 0 0 495 20.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.976 (容差 1 像素: 1.000); 文字 7 段, 各段墨迹中心最大偏移 0.49 bp; 图形路径 10 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="20.24pt" viewBox="0 0 495 20.24">
-<path d="M1.06 -0.17L483.49 -0.17" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 20.38L483.49 20.38" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.3 -0.41L1.3 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M48.75 -0.41L48.75 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M97.95 -0.41L97.95 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M152.45 -0.41L152.45 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M227.4 -0.41L227.4 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M336.9 -0.41L336.9 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M427.8 -0.41L427.8 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M483.25 -0.41L483.25 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 5.76 12.84" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(14.8 13.86)">LPH</text>
-<text x="0 7.56 14.04" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(62.56 13.86)">NTH</text>
-<text x="0 7.56 14.52 17.52" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(112.6 13.86)">UPIH</text>
-<text x="0 6.96 12.72 18.6 24.36 26.76 32.64" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(170.68 13.86)">Padding</text>
-<text x="0 6.96 12.24 18 26.88 34.44 40.2 46.08 51.84 57.72" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(251.44 13.86)">ScanHeader</text>
-<text x="0 6.96 12.24 18 26.76 33.72 41.28" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(357.88 13.86)">ScanPDU</text>
-<text x="0 2.88 10.44 18" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(442.72 13.86)">ICRC</text>
+<!-- 依据源 PDF 第 350 页重建可独立编辑的表格单元格。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="20.55pt" viewBox="0 0 495 20.55">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="0" y="0" width="48.735" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="24.367" y="13.825">LPH</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="48.735" y="0" width="50.532" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="74.001" y="13.825">NTH</text>
+      </g>
+      <g id="row-1-field-3">
+        <rect x="99.267" y="0" width="55.976" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="127.255" y="13.825">UPIH</text>
+      </g>
+      <g id="row-1-field-4">
+        <rect x="155.243" y="0" width="76.979" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="193.732" y="13.825">Padding</text>
+      </g>
+      <g id="row-1-field-5">
+        <rect x="232.222" y="0" width="112.465" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="288.454" y="13.825">Scan Header</text>
+      </g>
+      <g id="row-1-field-6">
+        <rect x="344.687" y="0" width="93.361" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="391.368" y="13.825">Scan PDU</text>
+      </g>
+      <g id="row-1-field-7">
+        <rect x="438.049" y="0" width="56.951" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="466.524" y="13.825">ICRC</text>
+      </g>
+    </g>
+  </g>
 </svg>

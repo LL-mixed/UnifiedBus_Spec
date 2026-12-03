@@ -1,82 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch10/p342_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.23566 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 7 处, 最小 IoU 0.94; 字体 Arial。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 10-13，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="221.160pt" height="216.464pt" viewBox="0 0 942 922">
-<polygon points="192,665.56 186.35,677 197.65,677" fill="#010101"/>
-<polyline points="2,1 940,1" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="2,162 183.36,162" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="200.64,162 464.35,162" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="481.62,162 744.35,162" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="761.62,162 940,162" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="0,238 183.35,238" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="200.65,238 464.35,238" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="481.65,238 744.35,238" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="761.65,238 942,238" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="57,292 321,292" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="339,292 604,292" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="622,292 888,292" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="622,467 888,467" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="622,514.5 888,514.5" fill="none" stroke="#010101" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="622,562 888,562" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="339,563 604,563" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="57,610 321,610" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="339,610 604,610" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="622,610 888,610" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="622,657 888,657" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="57,657.5 321,657.5" fill="none" stroke="#010101" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="339,657.5 604,657.5" fill="none" stroke="#010101" stroke-width="3.01" stroke-linejoin="round"/>
-<polyline points="190.5,725.5 755.56,725.5" fill="none" stroke="#010101" stroke-width="3.01" stroke-linejoin="round"/>
-<polyline points="253,768 690,768" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="253,876 690,876" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="0,919 942,919" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="3,0 3,163" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="3,235 3,922" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="58.02,291 58.02,658.5" fill="none" stroke="#010101" stroke-width="2.05" stroke-linejoin="round"/>
-<polyline points="192.5,667 192.5,727" fill="none" stroke="#010101" stroke-width="3.16" stroke-linejoin="round"/>
-<polyline points="254,767 254,877" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="320,291 320,659" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="340.01,291 340.01,659" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="470,664 470,670" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="472.5,660 472.5,769" fill="none" stroke="#010101" stroke-width="3.07" stroke-linejoin="round"/>
-<polyline points="475.27,661.78 475.27,670" fill="none" stroke="#010101" stroke-width="2.55" stroke-linejoin="round"/>
-<polyline points="602.99,291 602.99,659" fill="none" stroke="#010101" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="623.02,291 623.02,658" fill="none" stroke="#010101" stroke-width="2.03" stroke-linejoin="round"/>
-<polyline points="689,767 689,877" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="753,664 753,670" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="755.5,660 755.5,727" fill="none" stroke="#010101" stroke-width="3.14" stroke-linejoin="round"/>
-<polyline points="758.27,661.78 758.27,670" fill="none" stroke="#010101" stroke-width="2.55" stroke-linejoin="round"/>
-<polyline points="886.98,291 886.98,658" fill="none" stroke="#010101" stroke-width="2.03" stroke-linejoin="round"/>
-<polyline points="939,0 939,163" fill="none" stroke="#010101" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="939,235 939,922" fill="none" stroke="#010101" stroke-width="6" stroke-linejoin="round"/>
-<polyline points="59.5,609 59.5,659" fill="none" stroke="#010101" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="468.5,666.03 468.5,668.97" fill="none" stroke="#010101" stroke-width="1.94" stroke-linejoin="round"/>
-<polyline points="476.5,666.03 476.5,668.97" fill="none" stroke="#010101" stroke-width="1.94" stroke-linejoin="round"/>
-<polyline points="751.5,666.03 751.5,668.97" fill="none" stroke="#010101" stroke-width="1.94" stroke-linejoin="round"/>
-<polyline points="759.5,666.03 759.5,668.97" fill="none" stroke="#010101" stroke-width="1.94" stroke-linejoin="round"/>
-<polyline points="181,142.44 181,149.06" fill="none" stroke="#A2A2A2" stroke-width="4" stroke-linejoin="round"/>
-<polyline points="203.24,139.96 203.24,149.06" fill="none" stroke="#A2A2A2" stroke-width="4.47" stroke-linejoin="round"/>
-<polyline points="462,143.46 462,150.01" fill="none" stroke="#A2A2A2" stroke-width="4" stroke-linejoin="round"/>
-<polyline points="484.24,140.96 484.24,150.05" fill="none" stroke="#A2A2A2" stroke-width="4.48" stroke-linejoin="round"/>
-<polyline points="742,150.42 742,157.01" fill="none" stroke="#A2A2A2" stroke-width="4" stroke-linejoin="round"/>
-<polyline points="764.23,147.98 764.23,157.08" fill="none" stroke="#A2A2A2" stroke-width="4.46" stroke-linejoin="round"/>
-<polygon points="191.06,130.56 179.56,141.94 179.69,143.31 182.56,143.56 182.56,279.06 200.94,279.44 201.44,138.94 193.31,130.69" fill="#A2A2A2"/>
-<polygon points="472.06,131.56 469.44,135.56 463.69,139.69 463.44,141.56 461.56,141.94 461.69,144.31 463.56,144.56 463.56,280.06 481.94,280.44 482.44,139.94 475.31,132.69" fill="#A2A2A2"/>
-<polygon points="752.06,138.56 740.56,149.94 740.69,151.31 743.56,151.56 743.56,287.06 761.94,287.44 762.44,146.94 755.31,139.69" fill="#A2A2A2"/>
-<polyline points="179.08,144.34 176.92,148.66" fill="none" stroke="#A2A2A2" stroke-width="3.59" stroke-linejoin="round"/>
-<circle cx="207" cy="146.5" r="2.01" fill="#A2A2A2"/>
-<polyline points="460.1,145.3 457.9,149.7" fill="none" stroke="#A2A2A2" stroke-width="3.68" stroke-linejoin="round"/>
-<polyline points="485.29,148.5 489.71,148.5" fill="none" stroke="#A2A2A2" stroke-width="3.43" stroke-linejoin="round"/>
-<polyline points="740.11,152.27 737.89,156.73" fill="none" stroke="#A2A2A2" stroke-width="3.74" stroke-linejoin="round"/>
-<polyline points="765.74,153.99 770.26,157.01" fill="none" stroke="#A2A2A2" stroke-width="2.82" stroke-linejoin="round"/>
-<polyline points="190.5,724.5 190.5,726.5" fill="none" stroke="#A2A2A2" stroke-width="1" stroke-linejoin="round"/>
-<circle cx="756" cy="726" r="0.93" fill="#A2A2A2"/>
-<text x="470.88" y="94.48" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.28" fill="#010101" text-anchor="middle">Software</text>
-<text x="188.49" y="335.17" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.23" fill="#010101" text-anchor="middle">Error Msg</text>
-<text x="189.4" y="379.9" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.00" fill="#010101" text-anchor="middle">Queue</text>
-<text x="471.52" y="334.67" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.06" fill="#010101" text-anchor="middle">Event Queue</text>
-<text x="754.84" y="334.65" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.98" fill="#010101" text-anchor="middle">Completion</text>
-<text x="754.61" y="379.72" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.19" fill="#010101" text-anchor="middle">Queue</text>
-<text x="471.32" y="834.95" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.38" fill="#010101" text-anchor="middle">Local Error Detection</text>
+  <g transform="scale(2.0933333333)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="18" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="5.3" markerHeight="4.558" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#222"/>
+        </marker>
+      </defs>
+      <g id="software">
+        <rect x="1" y="1" width="448" height="77" fill="white" stroke="#222" stroke-width="0.9"/>
+        <text x="225" y="46.15" font-size="19">Software</text>
+      </g>
+      <rect x="1" y="114" width="448" height="324" fill="white" stroke="#222" stroke-width="2.5"/>
+      <g id="queue-1">
+        <rect x="27" y="140" width="126" height="174" fill="white" stroke="#222" stroke-width="1.05"/>
+        <text x="90" y="162.95" font-size="17">Error Msg</text>
+        <text x="90" y="182.33" font-size="17">Queue</text>
+        <path id="queue-1-row-1" d="M27 291.38h126" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+      </g>
+      <g id="queue-2">
+        <rect x="162" y="140" width="126" height="174" fill="white" stroke="#222" stroke-width="1.05"/>
+        <text x="225" y="162.95" font-size="17">Event Queue</text>
+        <path id="queue-2-row-1" d="M162 291.38h126" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+        <path id="queue-2-row-2" d="M162 268.76h126" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+      </g>
+      <g id="queue-3">
+        <rect x="297" y="140" width="126" height="174" fill="white" stroke="#222" stroke-width="1.05"/>
+        <text x="360" y="162.95" font-size="17">Completion</text>
+        <text x="360" y="182.33" font-size="17">Queue</text>
+        <path id="queue-3-row-1" d="M297 291.38h126" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+        <path id="queue-3-row-2" d="M297 268.76h126" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+        <path id="queue-3-row-3" d="M297 246.14h126" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+        <path id="queue-3-row-4" d="M297 223.51999999999998h126" fill="none" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+      </g>
+      <g id="local-error-detection">
+        <rect x="121" y="368" width="208" height="51" fill="white" stroke="#222" stroke-width="0.9"/>
+        <text x="225" y="400.15" font-size="19">Local Error Detection</text>
+      </g>
+      <path id="report-to-software-1" d="M88 140V72H84L92 63 100 72H96V140Z" fill="#9a9a9a"/>
+      <path id="report-to-software-2" d="M221 140V72H217L225 63 233 72H229V140Z" fill="#9a9a9a"/>
+      <path id="report-to-software-3" d="M356 140V76H352L360 67 368 76H364V140Z" fill="#9a9a9a"/>
+      <path id="error-detection-trunk" d="M225 368V314" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="1.04" stroke-linejoin="round"/>
+      <path id="dispatch-to-error-message" d="M225 348H92V314" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="1.04" stroke-linejoin="round"/>
+      <path id="dispatch-to-completion" d="M225 348H360V314" marker-end="url(#arrow)" fill="none" stroke="#222" stroke-width="1.04" stroke-linejoin="round"/>
+    </g>
+  </g>
 </svg>
-
