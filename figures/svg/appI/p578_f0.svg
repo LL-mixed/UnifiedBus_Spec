@@ -1,78 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 appI/p578_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.38762 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 11 处, 最小 IoU 0.59; 字体 Arial。-->
-<!-- 其中 1 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 I-4，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="387.720pt" height="115.466pt" viewBox="0 0 1004 299">
-<polygon points="369,178 541,178.16 541,181.75 539,179.26 369,179.82" fill="#040406"/>
-<polygon points="783,181.73 783,178.26 955,178 955,179.83 785,179.25" fill="#040406"/>
-<polygon points="543,207.35 773,207.2 774,204 781,206.89 781,209.25 774,211.77 773,209.2 544,208.99 543,208.96" fill="#040406"/>
-<polygon points="540.43,207 540,237 541.85,237 542,207" fill="#040406"/>
-<polygon points="187,266.28 358,266.39 359,263 367,266.67 367,268.44 359,271.82 358,268.39 188,268.31 187,268.28" fill="#040406"/>
-<polygon points="783,270 783.36,297 785.83,297 784.49,295 784.51,270" fill="#040406"/>
-<polygon points="787,296.45 955,296 955,297.81 787,297.9" fill="#040406"/>
-<polyline points="16,237.48 179,237.48" fill="none" stroke="#040406" stroke-width="1.05" stroke-linejoin="round"/>
-<polyline points="540.44,267.53 784.58,267.53" fill="none" stroke="#040406" stroke-width="1.63" stroke-linejoin="round"/>
-<polyline points="15,297.25 185,297.25" fill="none" stroke="#040406" stroke-width="1.61" stroke-linejoin="round"/>
-<polyline points="374,297.25 541,297.25" fill="none" stroke="#040406" stroke-width="1.61" stroke-linejoin="round"/>
-<polyline points="546.55,21 546.55,30" fill="none" stroke="#040406" stroke-width="3.63" stroke-linejoin="round"/>
-<polyline points="626.56,15.75 626.56,36.18" fill="none" stroke="#040406" stroke-width="3.13" stroke-linejoin="round"/>
-<polyline points="775.5,264 775.5,271" fill="none" stroke="#040406" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="14.68,238 14.68,296" fill="none" stroke="#040406" stroke-width="1.59" stroke-linejoin="round"/>
-<polyline points="541.26,183 541.26,203" fill="none" stroke="#040406" stroke-width="1.65" stroke-linejoin="round"/>
-<polyline points="541.26,239 541.26,269" fill="none" stroke="#040406" stroke-width="1.66" stroke-linejoin="round"/>
-<polyline points="541.26,270 541.26,296" fill="none" stroke="#040406" stroke-width="1.65" stroke-linejoin="round"/>
-<polyline points="783.77,183 783.77,203" fill="none" stroke="#040406" stroke-width="1.65" stroke-linejoin="round"/>
-<polyline points="783.47,211 783.47,258" fill="none" stroke="#040406" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="623.46,13.23 624.54,19.77" fill="none" stroke="#040406" stroke-width="1.54" stroke-linejoin="round"/>
-<polyline points="546.93,31.37 550.07,37.63" fill="none" stroke="#040406" stroke-width="3.53" stroke-linejoin="round"/>
-<polyline points="624.55,32.27 623.45,37.73" fill="none" stroke="#040406" stroke-width="1.47" stroke-linejoin="round"/>
-<polyline points="783.5,206.5 783.5,208.5" fill="none" stroke="#040406" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="948.5,237.5 950.5,237.5" fill="none" stroke="#040406" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="783.5,259.5 783.5,266.5" fill="none" stroke="#040406" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="778.06,266.5 780.94,266.5" fill="none" stroke="#040406" stroke-width="1.89" stroke-linejoin="round"/>
-<polyline points="778.04,268.5 780.96,268.5" fill="none" stroke="#040406" stroke-width="1.93" stroke-linejoin="round"/>
-<polyline points="369.5,297.5 372.5,297.5" fill="none" stroke="#040406" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="384,237.98 535,237.98" fill="none" stroke="#45454B" stroke-width="2.07" stroke-linejoin="round"/>
-<polyline points="791,237.98 948,237.98" fill="none" stroke="#45454B" stroke-width="2.07" stroke-linejoin="round"/>
-<polyline points="542,207.49 774,207.49" fill="none" stroke="#45454B" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="15,238.5 186,238.5" fill="none" stroke="#45454B" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="13.8,296.5 186,296.5" fill="none" stroke="#45454B" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="368,296.5 542.12,296.5" fill="none" stroke="#45454B" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="784,296.5 955,296.5" fill="none" stroke="#45454B" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="187.01,239 187.01,296" fill="none" stroke="#45454B" stroke-width="2.07" stroke-linejoin="round"/>
-<polyline points="369.01,177.69 369.01,298.08" fill="none" stroke="#45454B" stroke-width="2.06" stroke-linejoin="round"/>
-<polyline points="956,179 956,237" fill="none" stroke="#45454B" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="540.49,179 540.49,237" fill="none" stroke="#45454B" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="540.49,238 540.49,297" fill="none" stroke="#45454B" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="784.5,179 784.5,237" fill="none" stroke="#45454B" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="784.5,238 784.5,297" fill="none" stroke="#45454B" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="624.5,29.5 624.5,31.5" fill="none" stroke="#45454B" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="547.41,36.44 550.59,38.56" fill="none" stroke="#45454B" stroke-width="1.21" stroke-linejoin="round"/>
-<polyline points="625.5,36.5 622.5,38.5" fill="none" stroke="#45454B" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="773.5,203.49 773.5,206.51" fill="none" stroke="#45454B" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="782.5,207.5 783.5,210.5" fill="none" stroke="#45454B" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="773.5,209.45 773.5,212.55" fill="none" stroke="#45454B" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="179.5,237.5 185.5,237.5" fill="none" stroke="#45454B" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="371.5,238.5 383.5,238.5" fill="none" stroke="#45454B" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="371.5,238.5 383.5,238.5" fill="none" stroke="#45454B" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="535.33,238.5 539.67,238.5" fill="none" stroke="#45454B" stroke-width="1.33" stroke-linejoin="round"/>
-<polyline points="785.14,238.5 789.86,238.5" fill="none" stroke="#45454B" stroke-width="1.72" stroke-linejoin="round"/>
-<polyline points="955.51,239.5 948.49,238.5" fill="none" stroke="#45454B" stroke-width="1.03" stroke-linejoin="round"/>
-<polyline points="955.5,240.49 956.5,297.51" fill="none" stroke="#45454B" stroke-width="1.03" stroke-linejoin="round"/>
-<polyline points="955.5,240.49 956.5,297.51" fill="none" stroke="#45454B" stroke-width="1.03" stroke-linejoin="round"/>
-<polyline points="773.5,263.5 773.5,266.5" fill="none" stroke="#45454B" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="773.5,268.5 773.5,271.5" fill="none" stroke="#45454B" stroke-width="1" stroke-linejoin="round"/>
-<text x="105.23" y="120.32" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="27.84" font-weight="bold" fill="#45454B" text-anchor="middle">Caller</text>
-<text x="453.64" y="31.46" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.10" font-weight="bold" fill="#040406" text-anchor="middle">Data Mode0: Send(Push)</text>
-<text x="454.99" y="120.37" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="27.97" font-weight="bold" fill="#45454B" text-anchor="middle">Client</text>
-<text x="100.82" y="276.03" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.88" fill="#040406" text-anchor="middle">REQ Data</text>
-<text x="281.44" y="250.57" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.57" fill="#040406" text-anchor="middle">Call Function</text>
-<text x="454.93" y="216.69" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.26" fill="#040406" text-anchor="middle">Head</text>
-<text x="455.17" y="276.03" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.88" fill="#040406" text-anchor="middle">REQ Data</text>
-<text x="656.84" y="240.98" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.63" fill="#040406" text-anchor="middle">Send</text>
-<text x="874.05" y="120.34" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="27.89" font-weight="bold" fill="#45454B" text-anchor="middle">Server</text>
-<text x="869.63" y="216.73" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.50" fill="#040406" text-anchor="middle">Head</text>
-<text x="869.79" y="276.03" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.88" fill="#040406" text-anchor="middle">REQ Data</text>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+      <path d="M0 0L10 5 0 10Z" fill="#171717"/>
+    </marker>
+  </defs>
+  <g id="diagram" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="22" fill="#171717" text-anchor="middle">
+    <g id="mode-0-labels">
+      <text x="459" y="33" font-size="27" font-weight="bold">Data Mode0:  Send(Push)</text>
+      <text x="106" y="121" font-size="27" font-weight="bold" fill="#333">Caller</text>
+      <text x="455" y="121" font-size="27" font-weight="bold" fill="#333">Client</text>
+      <text x="874" y="121" font-size="27" font-weight="bold" fill="#333">Server</text>
+    </g>
+    <g id="caller-request">
+      <rect x="14.5" y="238" width="172.5" height="58.8" fill="#fff" stroke="#191e31" stroke-width="1.65"/>
+      <text x="100.75" y="275.09999999999997" font-size="22">REQ Data</text>
+    </g>
+    <g id="client-request">
+      <rect x="369" y="178.5" width="172" height="118.3" fill="#fff" stroke="#191e31" stroke-width="1.65"/>
+      <text x="455" y="215.77499999999998" font-size="22">Head</text>
+      <path d="M369 237.65h172" fill="none" stroke="#191e31" stroke-width="1.65" stroke-linejoin="round"/>
+      <text x="455" y="274.925" font-size="22">REQ Data</text>
+    </g>
+    <g id="server-request">
+      <rect x="784" y="178.5" width="172" height="118.3" fill="#fff" stroke="#191e31" stroke-width="1.65"/>
+      <text x="870" y="215.77499999999998" font-size="22">Head</text>
+      <path d="M784 237.65h172" fill="none" stroke="#191e31" stroke-width="1.65" stroke-linejoin="round"/>
+      <text x="870" y="274.925" font-size="22">REQ Data</text>
+    </g>
+    <g id="call-function">
+      <path d="M187 267.4H369" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1.7" stroke-linejoin="round"/>
+      <text x="281" y="251.7" font-size="22">Call Function</text>
+    </g>
+    <path id="send-head" d="M541 208.1H784" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1.7" stroke-linejoin="round"/>
+    <path id="send-request-data" d="M541 267.2H784" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="1.7" stroke-linejoin="round"/>
+    <text x="657" y="241.7" font-size="22">Send</text>
+  </g>
 </svg>
-
