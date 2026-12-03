@@ -24,31 +24,36 @@ figures/svg/<chapter>/
                         矢量片段页的原样改写（画布 = 片段页，单位 bp；文字与图形取自源页面本身）。
                         文件头注释写明核对结果、验收类别，以及有多少处文字描成了矢量轮廓
 figures/svgpdf/<chapter>/
-  pNNN_fM.pdf           上述 SVG 的打印版（headless Chrome 生成，随 SVG 一起入库；文档里嵌入的是它）
+  pNNN_fM.pdf           上述 SVG 的打印版（构建时由 Inkscape 从 SVG 生成，不入库；文档里嵌入的是它）
 figures/tikz/<chapter>/
   pNNN_fM.tex           保留的 20 张 TikZ 图源（矢量，文字为真文本）与 3 张普通 LaTeX 表格（tabular）
 figures/tikz/heading_rule.tex
                        章标题下的装饰横线（TikZ，由源 PDF 里的位图重绘；坐标 = 源位图像素）
 convert_ub.py       转换脚本（PyMuPDF）：源 PDF → chapters/*.tex + figures/
 tools/tikz_redraw/  位图 → TikZ/表格/SVG 的重绘与核对脚本（不参与构建，见其 README）
-Makefile            make 构建（xelatex ×3）
+Makefile            make 构建（Inkscape 打印插图，xelatex ×3）
 CMakeLists.txt      cmake 构建（pdf 目标）
 ```
 
 重新生成章节与插图：`python convert_ub.py`（可用 `python convert_ub.py ch07` 只转一章）。
-对每张图，转换时依次看 `figures/svgpdf/<chapter>/` 里有没有与它同名的 `.pdf`（有则用
-`\includegraphics` 嵌入）、`figures/tikz/<chapter>/` 里有没有同名的 `.tex`（有则用 `\input`
+对每张图，转换时依次看 `figures/svg/<chapter>/` 里有没有同名的 `.svg`（有则用
+`\includegraphics` 嵌入它的打印版 `figures/svgpdf/<chapter>/*.pdf`，打印版还没有时转换器先用
+Inkscape 打印）、`figures/tikz/<chapter>/` 里有没有同名的 `.tex`（有则用 `\input`
 这个图源）；过宽的图包在 `\resizebox{0.95\textwidth}{!}{…}` 里。两种情况下原来的位图或
 “矢量片段”都不再写出（目前全部插图都已是 SVG 或 TikZ，转换器按需创建 `figures/<chapter>/`
 目录来放尚未重绘的位图与片段，仓库里已没有这样的目录）。
-修改了 `figures/svg/` 里的 SVG 后，运行 `python tools/tikz_redraw/svgbuild.py --pdf <svg>` 重新生成
-对应的 `figures/svgpdf/` 打印版（需要安装 Google Chrome；只构建文档不需要）。
+`figures/svgpdf/` 是构建产物，不入库：`make` / cmake 发现 SVG 比它的打印版新，就用 Inkscape 重新
+打印（`make figures` 只做这一步）。
 
 ## 构建
 
-要求 TeX Live（ctex、tikz、longtable、colortbl、enumitem、fancyhdr 等包），以及中文 TeX 文档
+要求 TeX Live（ctex、tikz、longtable、colortbl、enumitem、fancyhdr 等包）、Inkscape（把 SVG 插图打印成
+PDF；`make INKSCAPE=<路径>` 或 `cmake -DINKSCAPE_EXECUTABLE=<路径>` 可指定），以及中文 TeX 文档
 所需的系统字体（macOS：Songti / PingFang）。TikZ 重绘的图内文字使用 macOS 系统字体
-（Arial、Helvetica 等），字体缺失时自动回退为文档的无衬线字体。
+（Arial、Helvetica 等），字体缺失时自动回退为文档的无衬线字体。SVG 插图的字体回退栈同样是按 macOS 写的
+（Arial、Helvetica Neue、Gill Sans、Heiti SC、PingFang SC 等），其中不少图（Avenir Next、Gill Sans、
+Helvetica Neue、Menlo 等）用到的字体只有 macOS 才有：在 macOS 上打印与核对时一致，在 Windows 上 Inkscape
+会代之以 Verdana（更宽，部分图的文字会撑出格子）和 MS Gothic / 微软雅黑。
 
 ### 方式一：make
 
@@ -79,7 +84,7 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
   与原始 PDF 不完全一致**，章节/附录内部无强制分页。
 - **表格**：还原为 `tabular`/`longtable`，单元格内换行以 `\\` 表示。
 - **插图**：全部为矢量（已没有以位图嵌入的图），分四类；`figures/svg/` 下共 336 张 SVG（文档里嵌入其打印版
-  `figures/svgpdf/`，由 headless Chrome 生成；SVG 本身可编辑）。
+  `figures/svgpdf/`，构建时由 Inkscape 从 SVG 生成；SVG 本身可编辑）。
   1. **位图或 TikZ 图重绘的 SVG**（191 张）：源 PDF 里以位图存储的图线条画、框图、位域图、流程图、
      时序图等，坐标 = 源位图像素。每张都与源位图逐像素核对后才入库（图形墨迹重合率、颜色、填充、
      每处文字的读法与位置；数字与依据写在文件头注释里）：160 张通过严格判据，13 张以**放宽层**入库
