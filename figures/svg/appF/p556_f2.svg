@@ -1,8 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 appF/p556_f2：矢量片段 figures/appF/p556_f2.pdf 的页面原样改写为 SVG。画布 = 片段页 (89.81 x 22.24 bp), 坐标单位 bp, viewBox 0 0 89.81 22.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.998 (容差 1 像素: 1.000); 文字 1 段, 各段墨迹中心最大偏移 0.07 bp; 图形路径 2 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="89.81pt" height="22.24pt" viewBox="0 0 89.81 22.24">
-<path d="M-324.82 0.83L168.41 0.83" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-324.82 21.38L168.41 21.38" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 6.96 15.12 22.68 25.56 36.12 39 44.76 50.64 56.4 59.4 65.16 71.04 76.92" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 14.86)">SGUID[127:112]</text>
+<!-- 图 F-2，DGUID 与 SGUID 字段及两处省略行。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="61.65pt" viewBox="0 0 495 61.65">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10" fill="#171717" text-anchor="middle">
+    <g id="dguid-omitted-1">
+      <rect x="0.7" y="0" width="493.6" height="20.55" fill="#fff" stroke="#202020" stroke-width="0.52"/>
+      <text x="247.5" y="13.775" font-size="10" fill="#171717">……</text>
+    </g>
+    <g id="guid-fields-1">
+      <rect x="0.7" y="20.55" width="246.8" height="20.55" fill="#fff" stroke="#202020" stroke-width="0.52"/>
+      <text x="124.1" y="34.325" font-size="10" fill="#171717">DGUID [15:0]</text>
+    </g>
+    <g id="guid-fields-2">
+      <rect x="247.5" y="20.55" width="246.8" height="20.55" fill="#fff" stroke="#202020" stroke-width="0.52"/>
+      <text x="370.9" y="34.325" font-size="10" fill="#171717">SGUID [127:112]</text>
+    </g>
+    <g id="sguid-omitted-1">
+      <rect x="0.7" y="41.1" width="493.6" height="20.55" fill="#fff" stroke="#202020" stroke-width="0.52"/>
+      <text x="247.5" y="54.875" font-size="10" fill="#171717">……</text>
+    </g>
+  </g>
 </svg>

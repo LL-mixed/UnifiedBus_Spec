@@ -1,23 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 appF/p558_f2：矢量片段 figures/appF/p558_f2.pdf 的页面原样改写为 SVG。画布 = 片段页 (290.78 x 22.24 bp), 坐标单位 bp, viewBox 0 0 290.78 22.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.980 (容差 1 像素: 1.000); 文字 7 段, 各段墨迹中心最大偏移 0.10 bp; 图形路径 11 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="290.78pt" height="22.24pt" viewBox="0 0 290.78 22.24">
-<path d="M85.6 12.41L128 12.41" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M161.7 12.41L167.8 12.41" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M178.75 16.36L212 16.36" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-0.59 0.9L291.54 0.9" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-0.59 21.45L291.54 21.45" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-0.35 0.66L-0.35 21.21" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M30.9 0.66L30.9 21.21" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M80.25 0.66L80.25 21.21" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M173.35 0.66L173.35 21.21" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M217.45 0.66L217.45 21.21" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M291.3 0.66L291.3 21.21" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 5.76 12.84" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(5 14.86)">LPH</text>
-<text x="0 6.96 10.44 16.2 19.2 24.96 30.24 36.12" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(36.32 14.86)">Protocol</text>
-<text x="0 6.12 13.08 21.24 28.8 31.8 39.36" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(85.64 14.86)">&lt;SGUID,</text>
-<text x="0 7.56 15.72 23.28 26.16" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(128 14.86)">DGUID</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(161.72 14.86)">&gt;</text>
-<text x="0 6.96 15.12 22.68 25.56" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(178.76 14.86)">SGUID</text>
-<text x="0 3 12.84 18.72 24.48 27.36 29.76 32.76 40.92 47.88 55.44" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(222.8 14.86)">IPnotifyPDU</text>
+<!-- 图 F-6，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="290.78pt" height="22.24pt" viewBox="0 0 290.78 22.24">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10" fill="#171717" text-anchor="middle">
+    <g id="field-1">
+      <rect x="0.42" y="0.5" width="31.067" height="21.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="15.953" y="14.813" font-size="10.55">LPH</text>
+    </g>
+    <g id="field-2">
+      <rect x="31.487" y="0.5" width="49.061" height="21.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="56.017" y="14.813" font-size="10.55">Protocol</text>
+    </g>
+    <g id="field-3">
+      <rect x="80.547" y="0.5" width="92.554" height="21.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="84.724" y="14.813" font-size="10.55" text-anchor="start"><tspan fill="#00ccff">&lt;SGUID,</tspan>DGUID<tspan fill="#00ccff">&gt;</tspan></text>
+      <path d="M84.724 11.713h42.5" fill="none" stroke="#00ccff" stroke-width="0.55" stroke-linejoin="round"/>
+      <path d="M162.724 11.713h6.2" fill="none" stroke="#00ccff" stroke-width="0.55" stroke-linejoin="round"/>
+    </g>
+    <g id="field-4">
+      <rect x="173.102" y="0.5" width="43.841" height="21.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="195.022" y="14.813" font-size="10.55" fill="#00ccff">SGUID</text>
+      <path d="M178.397 15.713h33.25" fill="none" stroke="#00ccff" stroke-width="0.55" stroke-linejoin="round"/>
+    </g>
+    <g id="field-5">
+      <rect x="216.943" y="0.5" width="73.417" height="21.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="253.651" y="14.813" font-size="10.55">IP notify PDU</text>
+    </g>
+  </g>
 </svg>

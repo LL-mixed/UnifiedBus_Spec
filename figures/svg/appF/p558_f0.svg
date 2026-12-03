@@ -1,28 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 appF/p558_f0：矢量片段 figures/appF/p558_f0.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 20.24 bp), 坐标单位 bp, viewBox 0 0 495 20.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.982 (容差 1 像素: 1.000); 文字 9 段, 各段墨迹中心最大偏移 0.25 bp; 图形路径 14 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="20.24pt" viewBox="0 0 495 20.24">
-<path d="M133.45 11.39L175.8 11.39" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M209.55 11.39L215.8 11.39" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M228.15 15.24L261.4 15.24" fill="none" stroke="#00CCFF" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M469.95 -0.41L469.95 20.64" fill="none" stroke="#00CCFF" stroke-width="0.25" stroke-linecap="square" stroke-linejoin="bevel"/>
-<path d="M34.16 -0.17L461.19 -0.17" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M34.16 20.38L461.19 20.38" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M34.4 -0.41L34.4 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M69.85 -0.41L69.85 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M126.55 -0.41L126.55 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M222.75 -0.41L222.75 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M266.85 -0.41L266.85 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M324.95 -0.41L324.95 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M395.3 -0.41L395.3 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M460.95 -0.41L460.95 20.14" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 5.76 12.72" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(41.92 13.86)">LPH</text>
-<text x="0 6.96 10.44 16.2 19.2 24.96 30.24 36.12" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(79 13.86)">Protocol</text>
-<text x="0 6.12 13.08 21.24 28.8 31.8 39.36" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(133.48 13.86)">&lt;SGUID,</text>
-<text x="0 7.56 15.72 23.28 26.16" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(175.84 13.86)">DGUID</text>
-<text x="0" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(209.56 13.86)">&gt;</text>
-<text x="0 6.96 15.12 22.68 25.56" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(228.16 13.86)">SGUID</text>
-<text x="0 2.88 12.84 20.4 26.16 32.04 37.92 43.68" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(272.2 13.86)">IPHeader</text>
-<text x="0 7.56 15.12 24.96 32.52 38.28 44.16 50.04 55.8" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(330.4 13.86)">UDPHeader</text>
-<text x="0 7.56 15.12 22.68 32.64 39.6 47.16" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(400.72 13.86)">DHCPPDU</text>
+<!-- 图 F-4，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="20.24pt" viewBox="0 0 495 20.24">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10" fill="#171717" text-anchor="middle">
+    <g id="field-1">
+      <rect x="34.34" y="0.5" width="35.431" height="19.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="52.055" y="13.725" font-size="10.3">LPH</text>
+    </g>
+    <g id="field-2">
+      <rect x="69.771" y="0.5" width="56.669" height="19.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="98.106" y="13.725" font-size="10.3">Protocol</text>
+    </g>
+    <g id="field-3">
+      <rect x="126.44" y="0.5" width="96.148" height="19.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="132.414" y="13.725" font-size="10.3" text-anchor="start"><tspan fill="#00ccff">&lt;SGUID,</tspan>DGUID<tspan fill="#00ccff">&gt;</tspan></text>
+      <path d="M132.414 10.625h42.5" fill="none" stroke="#00ccff" stroke-width="0.55" stroke-linejoin="round"/>
+      <path d="M210.414 10.625h6.2" fill="none" stroke="#00ccff" stroke-width="0.55" stroke-linejoin="round"/>
+    </g>
+    <g id="field-4">
+      <rect x="222.588" y="0.5" width="44.076" height="19.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="244.627" y="13.725" font-size="10.3" fill="#00ccff">SGUID</text>
+      <path d="M228.002 14.625h33.25" fill="none" stroke="#00ccff" stroke-width="0.55" stroke-linejoin="round"/>
+    </g>
+    <g id="field-5">
+      <rect x="266.665" y="0.5" width="58.069" height="19.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="295.699" y="13.725" font-size="10.3">IP Header</text>
+    </g>
+    <g id="field-6">
+      <rect x="324.733" y="0.5" width="70.312" height="19.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="359.889" y="13.725" font-size="10.3">UDP Header</text>
+    </g>
+    <g id="field-7">
+      <rect x="395.045" y="0.5" width="65.615" height="19.24" fill="#fff" stroke="#202020" stroke-width="0.55"/>
+      <text x="427.853" y="13.725" font-size="10.3">DHCP PDU</text>
+    </g>
+  </g>
 </svg>
