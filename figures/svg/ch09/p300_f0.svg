@@ -1,106 +1,757 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- 图 ch09/p300_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.48114 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.996; 文字 17 处, 最小 IoU 0.71; 字体 Gill Sans, Lucida Grande。-->
-<!-- 其中 5 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
-<svg xmlns="http://www.w3.org/2000/svg" width="262.200pt" height="249.258pt" viewBox="0 0 547 520">
-<polygon points="73,271 122,271 122,272.68 73,272.59" fill="#4C4D4D"/>
-<line x1="122.86" y1="147" x2="169" y2="147" stroke="#4C4D4D" stroke-width="2"/>
-<line x1="291.89" y1="147" x2="325" y2="147" stroke="#4C4D4D" stroke-width="2"/>
-<line x1="175.99" y1="340" x2="293.23" y2="340" stroke="#4C4D4D" stroke-width="2"/>
-<line x1="176" y1="447" x2="292" y2="447" stroke="#4C4D4D" stroke-width="2"/>
-<line x1="176" y1="57.53" x2="293.24" y2="57.53" stroke="#4C4D4D" stroke-width="1.39"/>
-<line x1="178" y1="93.39" x2="292" y2="93.39" stroke="#4C4D4D" stroke-width="1.4"/>
-<line x1="176" y1="128.74" x2="292" y2="128.74" stroke="#4C4D4D" stroke-width="1.49"/>
-<line x1="178" y1="164.6" x2="292" y2="164.6" stroke="#4C4D4D" stroke-width="1.4"/>
-<line x1="178" y1="200.46" x2="292" y2="200.46" stroke="#4C4D4D" stroke-width="1.4"/>
-<line x1="175.99" y1="236.31" x2="293.21" y2="236.31" stroke="#4C4D4D" stroke-width="1.43"/>
-<line x1="178" y1="375.39" x2="292" y2="375.39" stroke="#4C4D4D" stroke-width="1.4"/>
-<line x1="176" y1="411.24" x2="292" y2="411.24" stroke="#4C4D4D" stroke-width="1.52"/>
-<line x1="176" y1="482.77" x2="292" y2="482.77" stroke="#4C4D4D" stroke-width="1.55"/>
-<line x1="178" y1="518.63" x2="292" y2="518.63" stroke="#4C4D4D" stroke-width="1.4"/>
-<line x1="176.73" y1="56.87" x2="176.73" y2="146" stroke="#4C4D4D" stroke-width="1.46"/>
-<line x1="176.73" y1="148" x2="176.73" y2="237.04" stroke="#4C4D4D" stroke-width="1.46"/>
-<line x1="176.73" y1="339" x2="176.73" y2="429" stroke="#4C4D4D" stroke-width="1.46"/>
-<line x1="176.73" y1="430" x2="176.73" y2="519.26" stroke="#4C4D4D" stroke-width="1.46"/>
-<line x1="292.59" y1="56.83" x2="292.59" y2="93" stroke="#4C4D4D" stroke-width="1.39"/>
-<line x1="292.59" y1="94" x2="292.59" y2="128" stroke="#4C4D4D" stroke-width="1.39"/>
-<line x1="292.61" y1="129" x2="292.61" y2="164" stroke="#4C4D4D" stroke-width="1.43"/>
-<line x1="292.59" y1="165" x2="292.59" y2="200" stroke="#4C4D4D" stroke-width="1.39"/>
-<line x1="292.59" y1="201" x2="292.59" y2="235" stroke="#4C4D4D" stroke-width="1.39"/>
-<line x1="292.59" y1="341" x2="292.59" y2="375" stroke="#4C4D4D" stroke-width="1.39"/>
-<line x1="292.59" y1="376" x2="292.59" y2="411" stroke="#4C4D4D" stroke-width="1.39"/>
-<line x1="292.61" y1="412" x2="292.61" y2="446" stroke="#4C4D4D" stroke-width="1.43"/>
-<line x1="292.59" y1="448" x2="292.59" y2="482" stroke="#4C4D4D" stroke-width="1.39"/>
-<line x1="292.59" y1="483" x2="292.59" y2="518" stroke="#4C4D4D" stroke-width="1.39"/>
-<polyline points="169.5,143.5 169.5,145.5" fill="none" stroke="#4C4D4D" stroke-width="0.95" stroke-linejoin="round"/>
-<polyline points="325.5,143.5 325.5,145.5" fill="none" stroke="#4C4D4D" stroke-width="0.93" stroke-linejoin="round"/>
-<polyline points="325.5,148.5 325.5,150.5" fill="none" stroke="#4C4D4D" stroke-width="0.87" stroke-linejoin="round"/>
-<polyline points="325.5,426.5 325.5,428.5" fill="none" stroke="#4C4D4D" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="169.5,430.37 169.5,432.63" fill="none" stroke="#4C4D4D" stroke-width="1.26" stroke-linejoin="round"/>
-<polyline points="325.5,430.37 325.5,432.63" fill="none" stroke="#4C4D4D" stroke-width="1.25" stroke-linejoin="round"/>
-<line x1="177.5" y1="59" x2="177.5" y2="200" stroke="#D8D9D8" stroke-width="1" stroke-dasharray="34 2"/>
-<line x1="177.5" y1="376" x2="177.5" y2="518" stroke="#D8D9D8" stroke-width="1" stroke-dasharray="34 2"/>
-<line x1="176" y1="56.5" x2="293.15" y2="56.5" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="178" y1="58.51" x2="292" y2="58.51" stroke="#D8D9D8" stroke-width="1.03"/>
-<line x1="178" y1="92.49" x2="292" y2="92.49" stroke="#D8D9D8" stroke-width="1.03"/>
-<line x1="178" y1="129.51" x2="292" y2="129.51" stroke="#D8D9D8" stroke-width="1.03"/>
-<line x1="178" y1="165.5" x2="292" y2="165.5" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="177" y1="199.49" x2="292" y2="199.49" stroke="#D8D9D8" stroke-width="1.02"/>
-<line x1="177" y1="201.5" x2="292" y2="201.5" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="178" y1="235.5" x2="292" y2="235.5" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="178" y1="374.5" x2="292" y2="374.5" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="178" y1="410.49" x2="291" y2="410.49" stroke="#D8D9D8" stroke-width="1.02"/>
-<line x1="125" y1="428.49" x2="169" y2="428.49" stroke="#D8D9D8" stroke-width="1.02"/>
-<line x1="178" y1="483.51" x2="291" y2="483.51" stroke="#D8D9D8" stroke-width="1.02"/>
-<line x1="175.87" y1="519.5" x2="293.33" y2="519.5" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="122.5" y1="146.51" x2="122.5" y2="271" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="122.5" y1="273" x2="122.5" y2="430" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="124.5" y1="148" x2="124.5" y2="428" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="177.5" y1="201" x2="177.5" y2="235" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="177.5" y1="341" x2="177.5" y2="374" stroke="#D8D9D8" stroke-width="1"/>
-<line x1="293.5" y1="56.85" x2="293.5" y2="146" stroke="#D8D9D8" stroke-width="1.01"/>
-<line x1="293.5" y1="148" x2="293.5" y2="237" stroke="#D8D9D8" stroke-width="1.01"/>
-<line x1="293.5" y1="338.97" x2="293.5" y2="428" stroke="#D8D9D8" stroke-width="1.01"/>
-<line x1="293.5" y1="430" x2="293.5" y2="519.33" stroke="#D8D9D8" stroke-width="1.01"/>
-<polyline points="291.5,120.5 291.5,127.5" fill="none" stroke="#D8D9D8" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="291.5,132.5 291.5,135.5" fill="none" stroke="#D8D9D8" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="172.5,144.5 174.5,145.5" fill="none" stroke="#D8D9D8" stroke-width="0.84" stroke-linejoin="round"/>
-<polyline points="229.5,150.5 229.5,153.5" fill="none" stroke="#D8D9D8" stroke-width="0.85" stroke-linejoin="round"/>
-<polyline points="233.5,150.5 235.5,152.5" fill="none" stroke="#D8D9D8" stroke-width="0.85" stroke-linejoin="round"/>
-<polyline points="240.5,150.5 239.5,153.5" fill="none" stroke="#D8D9D8" stroke-width="0.97" stroke-linejoin="round"/>
-<polyline points="291.5,368.5 291.5,371.5" fill="none" stroke="#D8D9D8" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="291.5,376.5 291.5,383.5" fill="none" stroke="#D8D9D8" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="230.5,435.5 228.5,433.5" fill="none" stroke="#D8D9D8" stroke-width="1.15" stroke-linejoin="round"/>
-<circle cx="234.5" cy="434.5" r="1.2" fill="#D8D9D8"/>
-<circle cx="239.5" cy="434.5" r="1.2" fill="#D8D9D8"/>
-<polygon points="293,428.47 324,428.63 326,426 331,428.39 331,430.22 326,432 325,430.11 293,430.24" fill="#292827"/>
-<line x1="169" y1="147" x2="177.35" y2="147" stroke="#292827" stroke-width="2"/>
-<line x1="325" y1="147" x2="332.39" y2="147" stroke="#292827" stroke-width="2"/>
-<line x1="124" y1="429.35" x2="177.36" y2="429.35" stroke="#292827" stroke-width="1.5"/>
-<line x1="123.52" y1="147" x2="123.52" y2="429" stroke="#292827" stroke-width="1.34"/>
-<polyline points="170.33,145.5 172.67,145.5" fill="none" stroke="#292827" stroke-width="1.33" stroke-linejoin="round"/>
-<polyline points="327.02,145.5 329.98,145.5" fill="none" stroke="#292827" stroke-width="1.96" stroke-linejoin="round"/>
-<polyline points="170.18,148.5 172.82,148.5" fill="none" stroke="#292827" stroke-width="1.64" stroke-linejoin="round"/>
-<polyline points="326.33,148.5 328.67,148.5" fill="none" stroke="#292827" stroke-width="1.33" stroke-linejoin="round"/>
-<polyline points="169.93,427.36 175.07,428.64" fill="none" stroke="#292827" stroke-width="2.17" stroke-linejoin="round"/>
-<polyline points="171,430.5 174,430.5" fill="none" stroke="#292827" stroke-width="2" stroke-linejoin="round"/>
-<text x="35.77" y="277.76" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="19.28" fill="#292827" text-anchor="middle">UBA</text>
-<text x="233.69" y="39.47" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="19.58" fill="#292827" text-anchor="middle">MATT</text>
-<text x="234.39" y="80.84" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.56" fill="#4C4D4D" text-anchor="middle">Entry</text>
-<text x="234.43" y="116.68" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.56" fill="#4C4D4D" text-anchor="middle">Entry</text>
-<text x="234.54" y="187.81" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.00" fill="#4C4D4D" text-anchor="middle">Entry</text>
-<text x="234.39" y="223.78" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.56" fill="#4C4D4D" text-anchor="middle">Entry</text>
-<text x="233.85" y="319.6" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.78" fill="#292827" text-anchor="middle">MAPT</text>
-<text x="234.4" y="363.24" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.56" fill="#292827" text-anchor="middle">Entry</text>
-<text x="234.45" y="398.67" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.56" fill="#4C4D4D" text-anchor="middle">Entry</text>
-<text x="234.4" y="470.3" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.56" fill="#292827" text-anchor="middle">Entry</text>
-<text x="234.53" y="506.16" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.56" fill="#4C4D4D" text-anchor="middle">Entry</text>
-<text x="361.84" y="143.26" font-family="'Lucida Grande', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.74" fill="#292827" text-anchor="middle">• PA</text>
-<text x="411.56" y="161.67" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.38" fill="#292827" text-anchor="middle">•UBPU架构属性</text>
-<text x="382.47" y="406.56" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.92" font-weight="bold" fill="#4C4D4D" text-anchor="middle">•地址范围</text>
-<text x="437.73" y="424.89" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.83" font-weight="bold" fill="#4C4D4D" text-anchor="middle">•访问凭据 (TokenValue)</text>
-<text x="398.91" y="443.59" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.86" font-weight="bold" fill="#4C4D4D" text-anchor="middle">•排他性指示位</text>
-<text x="406.23" y="462.08" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.53" font-weight="bold" fill="#4C4D4D" text-anchor="middle">●支持的内存事务</text>
-</svg>
 
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.996; 文字 17 处, 最小 IoU 0.71; 字体 Gill Sans, Lucida Grande。-->
+
+<!-- 其中 5 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+
+<svg
+   width="262.200pt"
+   height="249.258pt"
+   viewBox="0 0 547 520"
+   version="1.1"
+   id="svg88"
+   sodipodi:docname="p300_f0.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs88">
+    <marker
+       style="overflow:visible"
+       id="Triangle"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Triangle-5"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-1" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="namedview88"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="pt"
+     inkscape:zoom="2.7366223"
+     inkscape:cx="80.391071"
+     inkscape:cy="219.7965"
+     inkscape:window-width="3840"
+     inkscape:window-height="2054"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg88" />
+  <polygon
+     points="73,272.59 73,271 122,271 122,272.68 "
+     fill="#4c4d4d"
+     id="polygon1"
+     transform="matrix(1.0167731,0,0,1.1914318,-1.2244342,-63.312876)" />
+  <line
+     x1="122.86"
+     y1="135.85101"
+     x2="176.71854"
+     y2="135.85101"
+     stroke="#4c4d4d"
+     stroke-width="2"
+     id="line1" />
+  <line
+     x1="175.99001"
+     y1="328.56516"
+     x2="293.23001"
+     y2="328.56516"
+     stroke="#4c4d4d"
+     stroke-width="2"
+     id="line3" />
+  <line
+     x1="176"
+     y1="435.56516"
+     x2="292"
+     y2="435.56516"
+     stroke="#4c4d4d"
+     stroke-width="2"
+     id="line4" />
+  <line
+     x1="176"
+     y1="46.095139"
+     x2="293.23999"
+     y2="46.095139"
+     stroke="#4c4d4d"
+     stroke-width="1.39"
+     id="line5" />
+  <line
+     x1="178"
+     y1="81.955139"
+     x2="292"
+     y2="81.955139"
+     stroke="#4c4d4d"
+     stroke-width="1.4"
+     id="line6" />
+  <line
+     x1="176"
+     y1="117.30515"
+     x2="292"
+     y2="117.30515"
+     stroke="#4c4d4d"
+     stroke-width="1.49"
+     id="line7" />
+  <line
+     x1="178"
+     y1="153.16515"
+     x2="292"
+     y2="153.16515"
+     stroke="#4c4d4d"
+     stroke-width="1.4"
+     id="line8" />
+  <line
+     x1="178"
+     y1="189.02515"
+     x2="292"
+     y2="189.02515"
+     stroke="#4c4d4d"
+     stroke-width="1.4"
+     id="line9" />
+  <line
+     x1="175.99001"
+     y1="224.87514"
+     x2="293.20999"
+     y2="224.87514"
+     stroke="#4c4d4d"
+     stroke-width="1.43"
+     id="line10" />
+  <line
+     x1="178"
+     y1="363.95517"
+     x2="292"
+     y2="363.95517"
+     stroke="#4c4d4d"
+     stroke-width="1.4"
+     id="line11" />
+  <line
+     x1="176"
+     y1="399.80515"
+     x2="292"
+     y2="399.80515"
+     stroke="#4c4d4d"
+     stroke-width="1.52"
+     id="line12" />
+  <line
+     x1="176"
+     y1="471.33514"
+     x2="292"
+     y2="471.33514"
+     stroke="#4c4d4d"
+     stroke-width="1.55"
+     id="line13" />
+  <line
+     x1="178"
+     y1="507.19516"
+     x2="292"
+     y2="507.19516"
+     stroke="#4c4d4d"
+     stroke-width="1.4"
+     id="line14" />
+  <line
+     x1="176.73"
+     y1="45.435139"
+     x2="176.73"
+     y2="134.56514"
+     stroke="#4c4d4d"
+     stroke-width="1.46"
+     id="line15" />
+  <line
+     x1="176.73"
+     y1="136.56514"
+     x2="176.73"
+     y2="225.60513"
+     stroke="#4c4d4d"
+     stroke-width="1.46"
+     id="line16" />
+  <line
+     x1="176.73"
+     y1="327.56516"
+     x2="176.73"
+     y2="417.56516"
+     stroke="#4c4d4d"
+     stroke-width="1.46"
+     id="line17" />
+  <line
+     x1="176.73"
+     y1="418.56516"
+     x2="176.73"
+     y2="507.82516"
+     stroke="#4c4d4d"
+     stroke-width="1.46"
+     id="line18" />
+  <line
+     x1="292.59"
+     y1="45.395142"
+     x2="292.59"
+     y2="81.56514"
+     stroke="#4c4d4d"
+     stroke-width="1.39"
+     id="line19" />
+  <line
+     x1="292.59"
+     y1="82.56514"
+     x2="292.59"
+     y2="116.56514"
+     stroke="#4c4d4d"
+     stroke-width="1.39"
+     id="line20" />
+  <line
+     x1="292.60999"
+     y1="117.56514"
+     x2="292.60999"
+     y2="152.56514"
+     stroke="#4c4d4d"
+     stroke-width="1.43"
+     id="line21" />
+  <line
+     x1="292.59"
+     y1="153.56514"
+     x2="292.59"
+     y2="188.56514"
+     stroke="#4c4d4d"
+     stroke-width="1.39"
+     id="line22" />
+  <line
+     x1="292.59"
+     y1="189.56514"
+     x2="292.59"
+     y2="223.56514"
+     stroke="#4c4d4d"
+     stroke-width="1.39"
+     id="line23" />
+  <line
+     x1="292.59"
+     y1="329.56516"
+     x2="292.59"
+     y2="363.56516"
+     stroke="#4c4d4d"
+     stroke-width="1.39"
+     id="line24" />
+  <line
+     x1="292.59"
+     y1="364.56516"
+     x2="292.59"
+     y2="399.56516"
+     stroke="#4c4d4d"
+     stroke-width="1.39"
+     id="line25" />
+  <line
+     x1="292.60999"
+     y1="400.56516"
+     x2="292.60999"
+     y2="434.56516"
+     stroke="#4c4d4d"
+     stroke-width="1.43"
+     id="line26" />
+  <line
+     x1="292.59"
+     y1="436.56516"
+     x2="292.59"
+     y2="470.56516"
+     stroke="#4c4d4d"
+     stroke-width="1.39"
+     id="line27" />
+  <line
+     x1="292.59"
+     y1="471.56516"
+     x2="292.59"
+     y2="506.56516"
+     stroke="#4c4d4d"
+     stroke-width="1.39"
+     id="line28" />
+  <line
+     x1="177.5"
+     y1="47.56514"
+     x2="177.5"
+     y2="188.56514"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     stroke-dasharray="34, 2"
+     id="line33" />
+  <line
+     x1="177.5"
+     y1="364.56516"
+     x2="177.5"
+     y2="506.56516"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     stroke-dasharray="34, 2"
+     id="line34" />
+  <line
+     x1="176"
+     y1="45.06514"
+     x2="293.14999"
+     y2="45.06514"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line35" />
+  <line
+     x1="178"
+     y1="47.075138"
+     x2="292"
+     y2="47.075138"
+     stroke="#d8d9d8"
+     stroke-width="1.03"
+     id="line36" />
+  <line
+     x1="178"
+     y1="81.055138"
+     x2="292"
+     y2="81.055138"
+     stroke="#d8d9d8"
+     stroke-width="1.03"
+     id="line37" />
+  <line
+     x1="178"
+     y1="118.07513"
+     x2="292"
+     y2="118.07513"
+     stroke="#d8d9d8"
+     stroke-width="1.03"
+     id="line38" />
+  <line
+     x1="178"
+     y1="154.06514"
+     x2="292"
+     y2="154.06514"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line39" />
+  <line
+     x1="177"
+     y1="188.05515"
+     x2="292"
+     y2="188.05515"
+     stroke="#d8d9d8"
+     stroke-width="1.02"
+     id="line40" />
+  <line
+     x1="177"
+     y1="190.06514"
+     x2="292"
+     y2="190.06514"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line41" />
+  <line
+     x1="178"
+     y1="224.06514"
+     x2="292"
+     y2="224.06514"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line42" />
+  <line
+     x1="178"
+     y1="363.06516"
+     x2="292"
+     y2="363.06516"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line43" />
+  <line
+     x1="178"
+     y1="399.05515"
+     x2="291"
+     y2="399.05515"
+     stroke="#d8d9d8"
+     stroke-width="1.02"
+     id="line44" />
+  <line
+     x1="124.17812"
+     y1="417.05515"
+     x2="176.00385"
+     y2="417.05515"
+     stroke="#d8d9d8"
+     stroke-width="1.0968"
+     id="line45" />
+  <line
+     x1="178"
+     y1="472.07516"
+     x2="291"
+     y2="472.07516"
+     stroke="#d8d9d8"
+     stroke-width="1.02"
+     id="line46" />
+  <line
+     x1="175.87"
+     y1="508.06516"
+     x2="293.32999"
+     y2="508.06516"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line47" />
+  <line
+     x1="122.5"
+     y1="135.07513"
+     x2="122.5"
+     y2="259.56516"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line48" />
+  <line
+     x1="122.5"
+     y1="261.56516"
+     x2="122.5"
+     y2="418.56516"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line49" />
+  <line
+     x1="124.5"
+     y1="136.56514"
+     x2="124.5"
+     y2="416.56516"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line50" />
+  <line
+     x1="177.5"
+     y1="189.56514"
+     x2="177.5"
+     y2="223.56514"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line51" />
+  <line
+     x1="177.5"
+     y1="329.56516"
+     x2="177.5"
+     y2="362.56516"
+     stroke="#d8d9d8"
+     stroke-width="1"
+     id="line52" />
+  <line
+     x1="293.5"
+     y1="45.415138"
+     x2="293.5"
+     y2="134.56514"
+     stroke="#d8d9d8"
+     stroke-width="1.01"
+     id="line53" />
+  <line
+     x1="293.5"
+     y1="136.56514"
+     x2="293.5"
+     y2="225.56514"
+     stroke="#d8d9d8"
+     stroke-width="1.01"
+     id="line54" />
+  <line
+     x1="293.5"
+     y1="327.53516"
+     x2="293.5"
+     y2="416.56516"
+     stroke="#d8d9d8"
+     stroke-width="1.01"
+     id="line55" />
+  <line
+     x1="293.5"
+     y1="418.56516"
+     x2="293.5"
+     y2="507.89517"
+     stroke="#d8d9d8"
+     stroke-width="1.01"
+     id="line56" />
+  <polyline
+     points="291.5,120.5 291.5,127.5"
+     fill="none"
+     stroke="#d8d9d8"
+     stroke-width="0.8"
+     stroke-linejoin="round"
+     id="polyline56"
+     transform="translate(0,-11.434859)" />
+  <polyline
+     points="291.5,132.5 291.5,135.5"
+     fill="none"
+     stroke="#d8d9d8"
+     stroke-width="0.8"
+     stroke-linejoin="round"
+     id="polyline57"
+     transform="translate(0,-11.434859)" />
+  <polyline
+     points="291.5,368.5 291.5,371.5"
+     fill="none"
+     stroke="#d8d9d8"
+     stroke-width="0.8"
+     stroke-linejoin="round"
+     id="polyline62"
+     transform="translate(0,-11.434859)" />
+  <polyline
+     points="291.5,376.5 291.5,383.5"
+     fill="none"
+     stroke="#d8d9d8"
+     stroke-width="0.8"
+     stroke-linejoin="round"
+     id="polyline63"
+     transform="translate(0,-11.434859)" />
+  <circle
+     cx="234.5"
+     cy="423.06516"
+     r="1.2"
+     fill="#d8d9d8"
+     id="circle63" />
+  <circle
+     cx="229.63812"
+     cy="423.17169"
+     r="1.2"
+     fill="#d8d9d8"
+     id="circle63-9" />
+  <circle
+     cx="239.5"
+     cy="423.06516"
+     r="1.2"
+     fill="#d8d9d8"
+     id="circle64" />
+  <circle
+     cx="231.3707"
+     cy="135.27708"
+     r="1.2"
+     fill="#d8d9d8"
+     id="circle63-8" />
+  <circle
+     cx="226.50882"
+     cy="135.38362"
+     r="1.2"
+     fill="#d8d9d8"
+     id="circle63-9-8" />
+  <circle
+     cx="236.3707"
+     cy="135.27708"
+     r="1.2"
+     fill="#d8d9d8"
+     id="circle64-2" />
+  <line
+     x1="122.87181"
+     y1="418.05811"
+     x2="177.01796"
+     y2="418.05811"
+     stroke="#292827"
+     stroke-width="1.51101"
+     id="line66" />
+  <line
+     x1="291.89679"
+     y1="418.02777"
+     x2="330.15262"
+     y2="418.02777"
+     stroke="#292827"
+     stroke-width="1.27008"
+     id="line66-5"
+     style="marker-end:url(#Triangle)" />
+  <line
+     x1="123.52"
+     y1="135.56514"
+     x2="123.52"
+     y2="417.56516"
+     stroke="#292827"
+     stroke-width="1.34"
+     id="line67" />
+  <text
+     x="35.77"
+     y="266.32516"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="19.28px"
+     fill="#292827"
+     text-anchor="middle"
+     id="text72">UBA</text>
+  <text
+     x="238.5414"
+     y="28.439423"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="19.58px"
+     fill="#292827"
+     text-anchor="middle"
+     id="text73">MATT</text>
+  <text
+     x="234.39"
+     y="69.405136"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="18.56px"
+     fill="#4c4d4d"
+     text-anchor="middle"
+     id="text74">Entry</text>
+  <text
+     x="234.42999"
+     y="105.24514"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="18.56px"
+     fill="#4c4d4d"
+     text-anchor="middle"
+     id="text75">Entry</text>
+  <text
+     x="234.53999"
+     y="176.37514"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="18px"
+     fill="#4c4d4d"
+     text-anchor="middle"
+     id="text76">Entry</text>
+  <text
+     x="234.39"
+     y="212.34514"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="18.56px"
+     fill="#4c4d4d"
+     text-anchor="middle"
+     id="text77">Entry</text>
+  <text
+     x="233.85001"
+     y="308.16516"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="18.78px"
+     fill="#292827"
+     text-anchor="middle"
+     id="text78">MAPT</text>
+  <text
+     x="234.39999"
+     y="351.80515"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="18.56px"
+     fill="#292827"
+     text-anchor="middle"
+     id="text79">Entry</text>
+  <text
+     x="234.45"
+     y="387.23517"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="18.56px"
+     fill="#4c4d4d"
+     text-anchor="middle"
+     id="text80">Entry</text>
+  <text
+     x="234.39999"
+     y="458.86514"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="18.56px"
+     fill="#292827"
+     text-anchor="middle"
+     id="text81">Entry</text>
+  <text
+     x="234.53"
+     y="494.72516"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="18.56px"
+     fill="#4c4d4d"
+     text-anchor="middle"
+     id="text82">Entry</text>
+  <text
+     x="365.27048"
+     y="131.82513"
+     font-family="'Lucida Grande', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="18.74px"
+     fill="#292827"
+     text-anchor="middle"
+     id="text83"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:FangSong;-inkscape-font-specification:FangSong"
+       id="tspan99">• PA</tspan></text>
+  <text
+     x="407.51715"
+     y="149.83086"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="17.38px"
+     fill="#292827"
+     text-anchor="middle"
+     id="text84"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:FangSong;-inkscape-font-specification:FangSong"
+       id="tspan98">• UBPU架构属性</tspan></text>
+  <text
+     x="378.46774"
+     y="394.83929"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="16.92px"
+     font-weight="bold"
+     fill="#4c4d4d"
+     text-anchor="middle"
+     id="text85"><tspan
+       style="font-weight:normal"
+       id="tspan97">•</tspan><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:FangSong;-inkscape-font-specification:FangSong"
+       id="tspan94">地址范围</tspan></text>
+  <text
+     x="432.87018"
+     y="414.02692"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="16.83px"
+     font-weight="bold"
+     fill="#4c4d4d"
+     text-anchor="middle"
+     id="text86"><tspan
+       style="font-weight:normal"
+       id="tspan96">•</tspan><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:FangSong;-inkscape-font-specification:FangSong"
+       id="tspan89">访问凭据 (TokenValue)</tspan></text>
+  <text
+     x="395.47955"
+     y="433.01276"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="16.86px"
+     font-weight="bold"
+     fill="#4c4d4d"
+     text-anchor="middle"
+     id="text87"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:FangSong;-inkscape-font-specification:'FangSong Bold'"
+       id="tspan92"><tspan
+   style="font-weight:normal"
+   id="tspan95">•</tspan>排他性指示位</tspan></text>
+  <text
+     x="402.79956"
+     y="451.50275"
+     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="16.53px"
+     font-weight="bold"
+     fill="#4c4d4d"
+     text-anchor="middle"
+     id="text88"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:FangSong;-inkscape-font-specification:FangSong"
+       id="tspan91">•支持的内存事务</tspan></text>
+  <line
+     x1="293.56613"
+     y1="136.34235"
+     x2="333.60815"
+     y2="136.34235"
+     stroke="#292827"
+     stroke-width="1.2994"
+     id="line66-5-1"
+     style="marker-end:url(#Triangle-5)" />
+</svg>
