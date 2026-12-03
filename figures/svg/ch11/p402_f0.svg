@@ -1,66 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 11-5，按源 PDF 第 402 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
+<!-- 图 11-5，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="360.840pt" height="288.107pt" viewBox="0 0 1022 816">
-  <g transform="scale(1.1355555555555557)">
-    <defs>
-      <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto-start-reverse" markerWidth="11" markerHeight="10" refX="11" refY="5" viewBox="0 0 11 10">
-        <path d="M0 0 L11 5 L0 10 Z" fill="#1b1a19" stroke="none"/>
-      </marker>
-    </defs>
-    <defs><pattern id="trusted" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#fafafa"/><circle cx="2" cy="2" r="0.75" fill="#717171"/><circle cx="5.5" cy="5.5" r="0.65" fill="#717171"/></pattern></defs>
-    <g fill="none" stroke="#1b1a19" stroke-width="1.7">
-      <rect x="1" y="1" width="562" height="717" stroke-dasharray="6 5"/>
-      <rect x="35" y="25" width="489" height="256"/>
-      <rect x="35" y="436" width="489" height="256"/>
-      <rect x="175" y="46" width="111" height="182" stroke-dasharray="6 5"/>
-      <rect x="175" y="498" width="109" height="170" stroke-dasharray="6 5"/>
-      <rect x="61" y="138" width="96" height="44" fill="#d9d9d9"/>
-      <rect x="190" y="138" width="85" height="44" fill="url(#trusted)"/>
-      <rect x="398" y="138" width="116" height="44" fill="url(#trusted)"/>
-      <rect x="35" y="251" width="489" height="30" fill="url(#trusted)"/>
-      <rect x="35" y="436" width="489" height="30" fill="url(#trusted)"/>
-      <rect x="190" y="534" width="85" height="44" fill="url(#trusted)"/>
-      <rect x="396" y="534" width="117" height="44" fill="url(#trusted)"/>
-      <rect x="765" y="27" width="134" height="256"/>
-      <rect x="654" y="602" width="99" height="28" fill="#c6c6c6"/>
-      <rect x="654" y="646" width="99" height="28" fill="url(#trusted)"/>
-    </g>
-    <g fill="none" stroke="#1b1a19" stroke-width="2.4">
-      <path d="M398 147H286" marker-end="url(#arrow)"/>
-      <path d="M398 168H286" marker-end="url(#arrow)"/>
-      <path d="M396 542H284" marker-end="url(#arrow)"/>
-      <path d="M396 570H284" marker-end="url(#arrow)"/>
-      <path d="M481 182V251" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-      <path d="M481 466V534" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-      <path d="M457 182V534" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-      <path d="M232 182V534" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-      <path d="M563 156H765" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-    </g>
-    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="19" fill="#1b1a19" text-anchor="middle">
-      <text x="45" y="58" text-anchor="start" font-weight="700">User</text>
-      <text x="108" y="166">OS</text>
-      <text x="233" y="166" font-weight="700">UTEI</text>
-      <text x="456" y="166" font-weight="700">UTM</text>
-      <text x="235" y="73" font-weight="700">UPI1</text>
-      <text x="45" y="677" text-anchor="start" font-weight="700">Home</text>
-      <text x="233" y="562" font-weight="700">HTEI</text>
-      <text x="456" y="562" font-weight="700">HTM</text>
-      <text x="233" y="653" font-weight="700">UPI1</text>
-      <text x="376" y="114">1. Entity实例建立</text>
-      <text x="335" y="141">grant</text>
-      <text x="338" y="165">revoke</text>
-      <text x="488" y="222" text-anchor="start">2. 安全状态配置</text>
-      <text x="368" y="519">1. Entity实例建立</text>
-      <text x="328" y="537">grant</text>
-      <text x="331" y="566">revoke</text>
-      <text x="488" y="515" text-anchor="start">2. 安全状态配置</text>
-      <text x="309" y="273">可信扩展组件</text>
-      <text x="309" y="458">可信扩展组件</text>
-      <text x="281" y="333">4. TEE可信扩展</text>
-      <text x="664" y="142">3. UBPU可信验证</text>
-      <text x="832" y="162">验证服务器</text>
-      <text x="764" y="622" text-anchor="start">非可信实体</text>
-      <text x="764" y="666" text-anchor="start">可信实体</text>
+  <g transform="scale(1.1355555556)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="20" fill="#171717" text-anchor="middle" transform="translate(-10 -29)">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#22272c"/>
+        </marker>
+        <pattern id="trusted-dots" width="10.5" height="10.5" patternUnits="userSpaceOnUse">
+          <circle cx="2.625" cy="2.625" r="0.72" fill="#555"/>
+          <circle cx="7.875" cy="7.875" r="0.72" fill="#555"/>
+        </pattern>
+      </defs>
+      <rect x="11" y="30" width="561" height="716" fill="none" stroke="#22272c" stroke-width="1.9" stroke-dasharray="7 4"/>
+      <g id="user">
+        <rect x="45" y="54" width="489" height="256" fill="white" stroke="#22272c" stroke-width="1.9"/>
+        <text x="55" y="87" font-size="20" font-weight="bold" text-anchor="start">User</text>
+        <g id="user-os">
+          <rect x="70" y="167" width="98" height="43" fill="#dedede" stroke="#22272c" stroke-width="1.9"/>
+          <text x="119" y="195.3" font-size="20">OS</text>
+        </g>
+        <g id="user-upi">
+          <rect x="186" y="75" width="110" height="182" fill="none" stroke="#22272c" stroke-width="1.9" stroke-dasharray="6 4"/>
+          <text x="246" y="102" font-size="19.1" font-weight="bold">UPI1</text>
+          <g id="utei">
+            <rect x="199" y="167" width="86" height="43" fill="url(#trusted-dots)" stroke="#22272c" stroke-width="1.9"/>
+            <text x="242" y="194.96" font-size="19" font-weight="bold">UTEI</text>
+          </g>
+        </g>
+        <g id="utm">
+          <rect x="408" y="167" width="116" height="43" fill="url(#trusted-dots)" stroke="#22272c" stroke-width="1.9"/>
+          <text x="466" y="194.96" font-size="19" font-weight="bold">UTM</text>
+        </g>
+        <g id="user-trusted-extension">
+          <rect x="45" y="280" width="489" height="30" fill="url(#trusted-dots)" stroke="#22272c" stroke-width="1.9"/>
+          <text x="289.5" y="301.46" font-size="19" font-weight="bold">可信扩展组件</text>
+        </g>
+        <g id="user-instance-setup">
+          <text x="376" y="133" font-size="18.1">1. Entity实例建立</text>
+          <g id="user-grant">
+            <path id="user-grant-connector" d="M408 175H296" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="1.65" stroke-linejoin="round"/>
+            <text x="347" y="169" font-size="17.4">grant</text>
+          </g>
+          <g id="user-revoke">
+            <path id="user-revoke-connector" d="M408 196H296" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="1.65" stroke-linejoin="round"/>
+            <text x="349" y="192" font-size="17.4">revoke</text>
+          </g>
+        </g>
+        <g id="user-security-state">
+          <path id="user-security-state-connector" d="M491 210V280" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="1.65" stroke-linejoin="round" marker-start="url(#arrow)"/>
+          <text x="456" y="252" font-size="17.25" text-anchor="end">2. 安全状态配置</text>
+        </g>
+      </g>
+      <g id="home">
+        <rect x="45" y="465" width="489" height="255" fill="white" stroke="#22272c" stroke-width="1.9"/>
+        <text x="54" y="704" font-size="20" font-weight="bold" text-anchor="start">Home</text>
+        <g id="home-trusted-extension">
+          <rect x="45" y="465" width="489" height="30" fill="url(#trusted-dots)" stroke="#22272c" stroke-width="1.9"/>
+          <text x="289.5" y="486.46" font-size="19" font-weight="bold">可信扩展组件</text>
+        </g>
+        <g id="home-upi">
+          <rect x="186" y="526" width="110" height="172" fill="none" stroke="#22272c" stroke-width="1.9" stroke-dasharray="6 4"/>
+          <text x="246" y="681" font-size="19.1" font-weight="bold">UPI1</text>
+          <g id="htei">
+            <rect x="199" y="563" width="86" height="43" fill="url(#trusted-dots)" stroke="#22272c" stroke-width="1.9"/>
+            <text x="242" y="590.96" font-size="19" font-weight="bold">HTEI</text>
+          </g>
+        </g>
+        <g id="htm">
+          <rect x="406" y="563" width="117" height="43" fill="url(#trusted-dots)" stroke="#22272c" stroke-width="1.9"/>
+          <text x="464.5" y="590.96" font-size="19" font-weight="bold">HTM</text>
+        </g>
+        <g id="home-instance-setup">
+          <text x="375" y="543" font-size="18.1">1. Entity实例建立</text>
+          <g id="home-grant">
+            <path id="home-grant-connector" d="M406 570H296" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="1.65" stroke-linejoin="round"/>
+            <text x="348" y="566" font-size="17.4">grant</text>
+          </g>
+          <g id="home-revoke">
+            <path id="home-revoke-connector" d="M406 600H296" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="1.65" stroke-linejoin="round"/>
+            <text x="349" y="593" font-size="17.4">revoke</text>
+          </g>
+        </g>
+        <g id="home-security-state">
+          <path id="home-security-state-connector" d="M491 495V563" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="1.65" stroke-linejoin="round" marker-start="url(#arrow)"/>
+          <text x="456" y="517" font-size="17.25" text-anchor="end">2. 安全状态配置</text>
+        </g>
+      </g>
+      <path id="utm-htm-link" d="M467 210V563" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow)"/>
+      <g id="trusted-tee-extension">
+        <path id="tee-extension-connector" d="M242 210V563" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow)"/>
+        <text x="251" y="359" font-size="18.3" text-anchor="start">4. TEE可信扩展</text>
+      </g>
+      <g id="validation-server">
+        <rect x="775" y="56" width="133" height="256" fill="white" stroke="#22272c" stroke-width="1.9"/>
+        <text x="841.5" y="190.8" font-size="20" font-weight="bold">验证服务器</text>
+      </g>
+      <g id="ubpu-attestation">
+        <path id="ubpu-attestation-connector" d="M572 184H775" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow)"/>
+        <text x="671" y="171" font-size="18.3">3. UBPU可信验证</text>
+      </g>
+      <g id="trust-legend">
+        <rect x="664" y="630" width="99" height="28" fill="#c2c2c2" stroke="#22272c" stroke-width="1.9"/>
+        <text x="774" y="651" font-size="21" text-anchor="start">非可信实体</text>
+        <rect x="664" y="674" width="99" height="28" fill="url(#trusted-dots)" stroke="#22272c" stroke-width="1.9"/>
+        <text x="774" y="695" font-size="21" text-anchor="start">可信实体</text>
+      </g>
     </g>
   </g>
 </svg>
