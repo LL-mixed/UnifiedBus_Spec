@@ -3,7 +3,8 @@
 source bitmap and checked with the same measurements.
 
 The SVG master is figures/svg/<chapter>/<name>.svg; the PDF placed in the document
-(figures/svgpdf/<chapter>/<name>.pdf) is printed from it by Chrome (make_pdf).  Coordinates in the SVG are
+(figures/svgpdf/<chapter>/<name>.pdf) is printed from it by Inkscape (make_pdf), as the Makefile prints
+it for the document.  Coordinates in the SVG are
 source-bitmap pixels (origin top-left, y down); its width/height in CSS pt make one pixel fig.unit TeX pt,
 i.e. it has exactly the natural size of the TikZ version.
 
@@ -11,7 +12,8 @@ i.e. it has exactly the natural size of the TikZ version.
     svgbuild.py --from-tikz <repo> <ch>/<name>...   an installed TikZ figure -> SVG, keeping its calibrated
                                                    text, fonts and positions (the source PNG comes from git)
     svgbuild.py --install <repo> <ch>/<name>...    install verified figures from the work directories
-    svgbuild.py --pdf <svg>...                     print the PDF of an SVG next to it
+    svgbuild.py --pdf <svg>...                     print the PDF of an SVG next to it (an SVG of figures/svg:
+                                                   its page in figures/svgpdf, the one the document includes)
 """
 from types import SimpleNamespace
 import hashlib
@@ -35,6 +37,7 @@ import tikzbuild as T       # noqa: E402
 F = T.F
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+INKSCAPE = os.environ.get("INKSCAPE", "inkscape")     # prints an SVG to the PDF page the document includes (make_pdf)
 WORK = "/tmp/svgpilot/swork"
 PROFILE = "/tmp/svgpilot/chrome-profile-"
 CJK_FALLBACK = ["Heiti SC", "PingFang HK", "PingFang SC"]    # the document's sans CJK font (ctex, macOS font set; the
@@ -54,43 +57,19 @@ def chrome(args, timeout=120):
     return subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=timeout).returncode
 
 
-def _wrapper(svg, w_css, h_css, extra="", box=None):
+def _wrapper(svg, w_css, h_css):
     """an HTML page holding the SVG *inline* (an <img> reference would be resampled by Chrome and shift the
-    far edge of a figure by up to 1 px): <html><head><style>…</style></head><body><svg …/></body></html>.
-    `box` = (width, height) in whole CSS px: the SVG is laid out in a box of that size with its viewBox enlarged
-    by the same ratios (the drawing keeps its scale and sits at the top left)."""
+    far edge of a figure by up to 1 px): <html><head><style>…</style></head><body><svg …/></body></html>."""
     d, name = os.path.split(svg)
     vd = os.path.join(WORK, "_views")                     # never next to the SVG: that may be the repository
     os.makedirs(vd, exist_ok=True)
     html = os.path.join(vd, hashlib.md5(os.path.abspath(d).encode()).hexdigest()[:8] + "_" + name[:-4] + "_view.html")
     txt = re.sub(r'^<\?xml[^>]*>\s*', "", open(svg, encoding="utf-8").read())
-    if box:
-        txt = _enlarged(txt, box)
     open(html, "w", encoding="utf-8").write(
-        '<!doctype html><html><head><meta charset="utf-8"><style>%shtml,body{margin:0;padding:0;background:#fff}'
+        '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#fff}'
         'body>svg{display:block;width:%s;height:%s;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
-        '</style></head><body>%s</body></html>' % (extra, w_css, h_css, txt))
+        '</style></head><body>%s</body></html>' % (w_css, h_css, txt))
     return html
-
-
-def _natural(txt):
-    """the natural size of an SVG (in CSS pt) as its root element declares it"""
-    m = re.search(r'width="([0-9.]+)pt" height="([0-9.]+)pt"', txt)
-    return float(m.group(1)), float(m.group(2))
-
-
-def _enlarged(txt, box):
-    """the SVG text with its viewBox enlarged so that it fills a box of `box` = (w, h) whole CSS px at the
-    scale of its natural size.  Chrome clips an SVG to a box of whole CSS px, whatever fraction its CSS size
-    has: laid out at 306.23 pt it dropped everything below 306 pt -- the last row of a figure 1466 px tall
-    (up to a pixel of 4.8 source px for a figure printed at its natural size), and the last column likewise."""
-    wpt, hpt = _natural(txt)
-    bw, bh = float(box[0]) * 0.75, float(box[1]) * 0.75                 # CSS px -> pt
-    m = re.search(r'viewBox="([\-\d.]+) ([\-\d.]+) ([\d.]+) ([\d.]+)"', txt)
-    if m is None or bw < wpt - 1e-6 or bh < hpt - 1e-6:
-        return txt
-    x, y, w, h = (float(v) for v in m.groups())
-    return txt[:m.start()] + 'viewBox="%s %s %.6f %.6f"' % (m.group(1), m.group(2), w * bw / wpt, h * bh / hpt) + txt[m.end():]
 
 
 def render_screen(svg, W, H):
@@ -108,7 +87,7 @@ def render_screen(svg, W, H):
 
 
 def render_svg(svg, W, H, out_png=None):
-    """the SVG as it goes into the document: printed to PDF by Chrome (next to the SVG, <name>.pdf) and
+    """the SVG as it goes into the document: printed to PDF by Inkscape (next to the SVG, <name>.pdf) and
     rasterised at source resolution (1 source pixel = 1 px): an RGB array of W x H."""
     d = pymupdf.open(make_pdf(svg, svg[:-4] + ".pdf"))
     z = W / d[0].rect.width
@@ -125,44 +104,25 @@ def render_svg(svg, W, H, out_png=None):
 
 def make_pdf(svg, out_pdf=None):
     """print the SVG to a one-page PDF of exactly its natural size (width x height in CSS pt = bp), real
-    text.  Chrome quantises the page size of a print (up to 0.4 bp off), so the page is made 2 pt larger
-    than the figure and then cropped to the figure: the PDF a document includes is figures/svgpdf/...,
-    regenerated from the SVG with `svgbuild.py --pdf <svg>`."""
-    txt = open(svg, encoding="utf-8").read()
-    m = re.search(r'width="([0-9.]+)pt" height="([0-9.]+)pt"', txt)
-    wpt, hpt = float(m.group(1)), float(m.group(2))
-    pw, ph = math.ceil(wpt) + 2, math.ceil(hpt) + 2
-    box = (math.ceil(wpt * 4.0 / 3.0 + 1e-6), math.ceil(hpt * 4.0 / 3.0 + 1e-6))   # whole CSS px, never smaller
-    html = _wrapper(svg, "%dpx" % box[0], "%dpx" % box[1], "@page{size:%dpt %dpt;margin:0;}" % (pw, ph), box=box)
+    text: the page the document includes (figures/svgpdf/...), as the Makefile / CMakeLists print every
+    figure.  Inkscape exits 0 when it cannot open the SVG, so the page is checked afterwards."""
     out_pdf = out_pdf or svg[:-4] + ".pdf"
-    tmp = out_pdf + ".tmp.pdf"
-    for f in (tmp,):
-        if os.path.exists(f):
-            os.remove(f)
-    chrome(["--no-pdf-header-footer", "--print-to-pdf=" + tmp, "file://" + html])
-    if not os.path.exists(tmp) or os.path.getsize(tmp) < 500:
-        raise RuntimeError("Chrome did not print %s" % svg)
-    d = pymupdf.open(tmp)
-    r = d[0].rect
-    n = len(d)
-    if n != 1 or r.width < wpt - 0.01 or r.height < hpt - 0.01 or r.width > pw + 0.12 or r.height > ph + 0.12:
-        d.close()
-        raise RuntimeError("printed %s is %d page(s) of %.3f x %.3f bp, expected one of at least %.3f x %.3f"
-                           % (svg, n, r.width, r.height, wpt, hpt))
-    # media box = crop box = the figure, anchored at the origin: the printed page is taller than the figure by
-    # a couple of points (Chrome quantises the page size) and the figure sits at its TOP, so the content is moved
-    # down onto the origin and the page is then cut to the figure.  A form whose media box has an origin other
-    # than (0, 0) -- or differs from its crop box -- is placed by xdvipdfmx a fraction of a point off its TeX box.
-    ph = d[0].rect.height
-    parts = [d.xref_stream(x) for x in d[0].get_contents()]
-    d.update_stream(d[0].get_contents()[0], ("q 1 0 0 1 0 %.6f cm\n" % (hpt - ph)).encode()
-                    + b"\n".join(parts) + b"\nQ")
-    d[0].set_contents(d[0].get_contents()[0])
-    d[0].set_mediabox(pymupdf.Rect(0, 0, wpt, hpt))
-    d.save(tmp + "2", garbage=3, deflate=True)
-    d.close()
-    os.remove(tmp)
-    os.replace(tmp + "2", out_pdf)
+    txt = open(svg, encoding="utf-8").read()
+    size = [float(m.group(1)) if m else None for m in (re.search(r'width="([0-9.]+)pt"', txt), re.search(r'height="([0-9.]+)pt"', txt))]
+    d = os.path.dirname(out_pdf)
+    if d and not os.path.isdir(d):
+        os.makedirs(d)
+    if os.path.exists(out_pdf):
+        os.remove(out_pdf)                # a stale page must not pass for a fresh print
+    subprocess.run([INKSCAPE, "--export-area-page", "--export-type=pdf", "--export-filename=" + out_pdf, svg], check=True)
+    if not os.path.exists(out_pdf) or os.path.getsize(out_pdf) < 500:
+        raise RuntimeError("Inkscape did not print %s" % svg)
+    doc = pymupdf.open(out_pdf)
+    pages, r = len(doc), doc[0].rect if len(doc) == 1 else pymupdf.Rect()
+    doc.close()
+    if pages != 1 or any(s and abs(got - s) > 0.06 for s, got in zip(size, (r.width, r.height))):
+        raise RuntimeError("Inkscape printed %s as %d page(s) of %.3f x %.3f bp, expected one of %s x %s bp"
+                           % (svg, pages, r.width, r.height, size[0], size[1]))
     return out_pdf
 
 
@@ -3052,7 +3012,7 @@ def svg_wellformed(text, what):
 
 def check_pdf_page(pdf, text):
     """the printed page of an SVG: MediaBox == CropBox == the figure's size, anchored at the origin, and the
-    printed text layer carries every <text> element of the SVG (Chrome drops nothing on the way)"""
+    printed text layer carries every <text> element of the SVG (Inkscape drops nothing on the way)"""
     import xml.etree.ElementTree as ET
     d = pymupdf.open(pdf)
     page = d[0]

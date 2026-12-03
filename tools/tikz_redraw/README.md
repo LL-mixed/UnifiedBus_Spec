@@ -7,7 +7,7 @@
 - **带完整格线的表格式位图**（位域表、包格式表）→ **普通的 LaTeX 表格**（`tabular` + `\cellcolor`）：
   列宽、行高、格线、底色按源位图还原，单元格内容就是可以直接修改的文字。
 - **SVG**（现在全库的位图都走这条路径，TikZ 只保留早期入库的 20 张）：`svgbuild.py` 把同一套分解/文字标定的结果发射为 **SVG**（真文本，
-  坐标 = 源位图像素），用 headless Google Chrome 打印成 PDF（`figures/svgpdf/`，字体子集嵌入）后与源位图
+  坐标 = 源位图像素），用 Inkscape 打印成 PDF（`figures/svgpdf/`，与构建文档时相同）后与源位图
   逐像素核对；已入库的 TikZ 图可以用 `--from-tikz` 原样转成 SVG（不重新标定文字）。
   核对时源位图里 JPEG 振铃造成的近白像素（最暗通道 ≥ 222）不算墨迹，对应的近白笔画不写进 SVG；
   标签窗口内的浅灰“幽灵字形”填充也不输出（那里的文字已由真文本代替）。入库前检查 SVG 是良构 XML、
@@ -17,10 +17,11 @@
 - **矢量片段页改写为 SVG**：`vecfrag.py` 把“矢量片段”页的内容（路径、裁剪区、文字）原样改写为 SVG
   （画布 = 片段页；文字与图形取自源页面本身，未做 OCR），并与被替换的片段按 4 倍渲染核对。
 
-`convert_ub.py` 只做一件事：如果 `figures/svgpdf/<章>/pNNN_fM.pdf` 存在，该位图就用 `\includegraphics`
-嵌入它；否则如果 `figures/tikz/<章>/pNNN_fM.tex` 存在，就用这个图源（`\input`）；两种情况都不再写 PNG。
-裁剪出的矢量片段若 `figures/svgpdf/` 里有同名的 `.pdf`，同样改用嵌入它，不再写出片段。
-**本目录的脚本不参与文档构建**（SVG 的打印版随 SVG 一起入库）。
+`convert_ub.py` 只做一件事：如果 `figures/svg/<章>/pNNN_fM.svg` 存在，该位图就用 `\includegraphics`
+嵌入它的打印版 `figures/svgpdf/<章>/pNNN_fM.pdf`（打印版还没有时，转换器先用 Inkscape 打印）；否则如果
+`figures/tikz/<章>/pNNN_fM.tex` 存在，就用这个图源（`\input`）；两种情况都不再写 PNG。
+裁剪出的矢量片段若有同名的 SVG 重绘，同样改用嵌入它的打印版，不再写出片段。
+**本目录的脚本不参与文档构建**（SVG 的打印版 `figures/svgpdf/` 不入库，由 Makefile / cmake 用 Inkscape 生成）。
 
 两种图源都是普通文本，可直接编辑。文件头的注释记录来源、坐标约定和核对数字；表格文件头的
 `%% texts:` 行列出全部文字，供拼写审计使用。
@@ -35,12 +36,12 @@
 | 线条图：重绘并核对 | `python tikzbuild.py [-q] <png...>` | 分解图形 + 文字标定（用系统字体的渲染探针做字形匹配，OCR 文本按字形和文档词汇修正错字/空格）+ XeLaTeX 编译 + 与源位图比较，给出 `RESULT: OK/REVIEW` |
 | 线条图：批处理 | `python pbatch.py <out> <进程数> <png...>` | 并行跑上一步（`-q` 式每图一行摘要） |
 | 线条图：入库 | `python install_tikz.py <repo> <章>/<name>...` | 只在核对通过（`OK`）时把图源写入 `figures/tikz/` |
-| SVG：重绘并核对 | `python svgbuild.py [-q] <png...>` | 很宽的位域条先走条带读法（剥离规则线，按连通片聚成词逐词 OCR，位号标尺按等差序列补齐/纠错），不通过再走通用路径（分解 + 标签整理：并入被截断的字形、把贴着文字的箭头/横线交回图形、拆开被并成一行的两行文字 + 文字标定），再不通过时试寄存器路径；发射 SVG → Chrome 打印 → 与源位图比较，给出 `RESULT: OK/REVIEW` |
+| SVG：重绘并核对 | `python svgbuild.py [-q] <png...>` | 很宽的位域条先走条带读法（剥离规则线，按连通片聚成词逐词 OCR，位号标尺按等差序列补齐/纠错），不通过再走通用路径（分解 + 标签整理：并入被截断的字形、把贴着文字的箭头/横线交回图形、拆开被并成一行的两行文字 + 文字标定），再不通过时试寄存器路径；发射 SVG → Inkscape 打印 → 与源位图比较，给出 `RESULT: OK/REVIEW` |
 | SVG：片段里的位图 | `python svgbuild.py [-q] --fragment <repo> <章>/<name>...` | 把 `figures/<章>/<name>.pdf` 这类“矢量片段”（可见内容只是一张内嵌位图）重绘为以片段页为画布的 SVG（位图部分嵌套其中）并核对 |
 | SVG：由 TikZ 转换 | `python svgbuild.py [-q] --from-tikz <repo> <章>/<name>...` | 把已入库的 TikZ 图原样转成 SVG（文字以 `.tex` 为准）并核对 |
 | SVG：入库 | `python svgbuild.py --install <repo> <章>/<name>...` | 把工作目录里核对通过的图写入 `figures/svg/` + `figures/svgpdf/`（删除同名 TikZ 源；片段类的图与原片段比对后删除原片段） |
-| SVG：矢量片段改写 | `python vecfrag.py [--install] <repo> <章>/<name>...` | 把 `figures/<章>/<name>.pdf` 这类矢量片段页原样改写为 SVG（文字取自源页面的文字层），Chrome 打印后与旧片段按 4 倍渲染核对；`--install` 时入库并删除旧片段。不给出名字则处理全部片段 |
-| SVG：重新打印 | `python svgbuild.py --pdf <svg>...` | 手工修改 SVG 后重新生成 `figures/svgpdf/` 里的打印版。打印时 SVG 以**整 CSS 像素的盒**排版（viewBox 等比放大，图贴左上）：Chrome 会把内联 SVG 裁到整像素的盒，否则图的右/下边缘不足一个像素的内容会丢 |
+| SVG：矢量片段改写 | `python vecfrag.py [--install] <repo> <章>/<name>...` | 把 `figures/<章>/<name>.pdf` 这类矢量片段页原样改写为 SVG（文字取自源页面的文字层），Inkscape 打印后与旧片段按 4 倍渲染核对；`--install` 时入库并删除旧片段。不给出名字则处理全部片段 |
+| SVG：重新打印 | `python svgbuild.py --pdf <svg>...` | 手工修改 SVG 后重新生成 `figures/svgpdf/` 里的打印版（Inkscape 打印，页面尺寸 = SVG 声明的宽高，与 `make figures` 相同） |
 | 章标题装饰横线 | `python heading_rule.py <heading_rule.png> <out.tex>` | 把源 PDF 里 4016×138 的装饰横线位图描成 TikZ（`figures/tikz/heading_rule.tex`：左端徽记的轮廓与水平渐变、红色主线、右端小方块；坐标 = 源位图像素，1 px = `\textwidth/4016`），并打印 `main.tex` 需要的 `\definecolor` 行。位图已不在仓库里，可用 `git show 191dcca:figures/heading_rule.png` 取回 |
 | 线条图：离线复核 | `python rejudge.py <repo> <清单> <out>... [--dry]` | 批处理跑完后不重跑管线，按放宽判据（见下）重新判定每张图，写出接受清单（每行 `章/name`）与拒收原因 |
 | 线条图：批量入库 | `python install_from_work.py <repo> (--list <清单> \| <out>...)` | 把批处理验证过的图源（`RESULT=OK` 的行，或复核清单里的图）从工作目录复制到 `figures/tikz/`，并写文件头 |

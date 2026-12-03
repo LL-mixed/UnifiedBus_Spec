@@ -17,7 +17,7 @@ TeX pt, see the header comment) and is built from the source page itself:
 * holes      -- the composite clip read from the fragment page stream,
                 reproduced as one ``<clipPath>``.
 
-Verification compares the Chrome-printed page with the old fragment at 4
+Verification compares the Inkscape-printed page with the old fragment at 4
 px/bp.  Ink = pixels whose darkest RGB channel is below ``INK_MIN`` (the
 cyan revision colour of the "-marked" source is text, not background).
 
