@@ -3182,22 +3182,22 @@
 <path d="M 1311.56 915.94 L 1312.06 917.44 L 1320.44 917.06 L 1319.94 915.56 Z" fill="#5B89AA" fill-rule="evenodd"/>
 <path d="M 1343.56 915.94 L 1344.06 917.44 L 1350.44 917.06 L 1349.94 915.56 Z" fill="#5B89AA" fill-rule="evenodd"/>
 <path d="M 1377.56 915.94 L 1378.06 917.44 L 1384.44 917.06 L 1383.94 915.56 Z" fill="#5B89AA" fill-rule="evenodd"/>
-<text x="319.7" y="68.03" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="35.99" fill="#000000" text-anchor="middle">D LQ</text>
-<text x="185.59" y="359.71" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.46" fill="#191919" text-anchor="middle">NORM AL</text>
-<text x="599.22" y="356.48" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.50" fill="#191919" text-anchor="middle">DLLDB O</text>
+<text x="319.7" y="68.03" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="35.99" fill="#000000" text-anchor="middle">DL0</text>
+<text x="185.59" y="359.71" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.46" fill="#191919" text-anchor="middle">NORMAL</text>
+<text x="599.22" y="356.48" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.50" fill="#191919" text-anchor="middle">DLLDB 0</text>
 <text x="1120.44" y="70.67" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="47.27" fill="#000000" text-anchor="middle">DL1</text>
-<text x="1267.03" y="359.7" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.46" fill="#27658F" text-anchor="middle">NORM AL</text>
+<text x="1267.03" y="359.7" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.46" fill="#27658F" text-anchor="middle">NORMAL</text>
 <text x="1566.44" y="456.88" font-family="Futura, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.67" fill="#27658F" text-anchor="middle">FEC 解码失败或</text>
 <text x="1547.2" y="504.29" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.78" fill="#27658F" text-anchor="middle">CRC 校验出错</text>
 <text x="1213.16" y="542.83" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="36.31" fill="#27658F" text-anchor="middle">REQ</text>
 <text x="1223.66" y="703.38" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.98" fill="#27658F" text-anchor="middle">WAIT</text>
-<text x="1433.01" y="803.84" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="40.75" font-weight="bold" fill="#27658F" text-anchor="middle">• - -超时重传</text>
+<text x="1433.01" y="803.84" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="40.75" font-weight="bold" fill="#27658F" text-anchor="middle">超时重传</text>
 <text x="1213.16" y="862.83" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="36.31" fill="#27658F" text-anchor="middle">REQ</text>
-<text x="1708.45" y="981.79" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="40.95" fill="#27658F" text-anchor="middle">Retry_Req Set重传次数达到</text>
+<text x="1708.45" y="981.79" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="40.95" fill="#27658F" text-anchor="middle">Retry_Req_Set 重传次数达到</text>
 <text x="1464.43" y="1031.06" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.78" fill="#27658F" text-anchor="middle">NUM</text>
-<text x="1274.3" y="1195.97" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.02" fill="#27658F" text-anchor="middle">RETRY IN</text>
+<text x="1274.3" y="1195.97" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.02" fill="#27658F" text-anchor="middle">RETRAIN</text>
 <text x="1553.75" y="1265.77" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="40.24" fill="#27658F" text-anchor="middle">- - 物理层Retrain成功</text>
 <text x="1213.19" y="1322.84" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="36.31" fill="#27658F" text-anchor="middle">REQ</text>
-<text x="1250.39" y="1668.82" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.99" fill="#27658F" text-anchor="middle">ERR0 R</text>
+<text x="1250.39" y="1668.82" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.99" fill="#27658F" text-anchor="middle">ERROR</text>
 </svg>
 
