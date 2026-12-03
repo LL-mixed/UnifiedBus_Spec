@@ -3,147 +3,257 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="439.440pt" height="248.613pt" viewBox="0 0 2365 1338">
   <rect x="1.5" y="1.5" width="2362" height="1335" fill="none" stroke="#262626" stroke-width="3" stroke-dasharray="10 7"/>
   <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="36" fill="#1c1c1c" text-anchor="middle">
-    <rect x="46" y="169" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="32" y="182" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="18" y="196" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="38" y="253" text-anchor="start" font-weight="700" fill="#a41317">UBPU(CPU)</text>
-    <rect x="31" y="273" width="256" height="98" fill="#bfbfbf"/>
-    <text x="159" y="313">General-</text>
-    <text x="159" y="353">purpose core</text>
-    <rect x="295" y="273" width="241" height="98" fill="#bfbfbf"/>
-    <text x="415.5" y="333">Cache</text>
-    <rect x="31" y="375" width="509" height="60" fill="#bfbfbf"/>
-    <text x="286" y="417">NoC</text>
-    <path d="M31 443h319v72h-243v78h-76Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="359" y="443" width="181" height="72" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="107" y="524" width="433" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
-    <text x="195" y="493" font-weight="700" fill="white">UB Controller</text>
-    <text x="450" y="493" font-weight="700" fill="white">UMMU</text>
-    <text x="323" y="569" font-weight="700" fill="white">UB Switch</text>
-    <rect x="635" y="169" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="621" y="182" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="607" y="196" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="627" y="253" text-anchor="start" font-weight="700" fill="#a41317">UBPU(NPU)</text>
-    <rect x="620" y="273" width="160" height="98" fill="#bfbfbf"/>
-    <text x="700" y="333">AI core</text>
-    <rect x="788" y="273" width="163" height="98" fill="#bfbfbf"/>
-    <text x="869.5" y="333">Cache</text>
-    <rect x="959" y="273" width="170" height="98" fill="#bfbfbf"/>
-    <text x="1044" y="333">HBM</text>
-    <rect x="620" y="375" width="509" height="60" fill="#bfbfbf"/>
-    <text x="875" y="417">NoC</text>
-    <path d="M620 443h319v72h-243v78h-76Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="948" y="443" width="181" height="72" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="696" y="524" width="433" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
-    <text x="784" y="493" font-weight="700" fill="white">UB Controller</text>
-    <text x="1039" y="493" font-weight="700" fill="white">UMMU</text>
-    <text x="912" y="569" font-weight="700" fill="white">UB Switch</text>
-    <rect x="1219" y="169" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1205" y="182" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1191" y="196" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="1211" y="253" text-anchor="start" font-weight="700" fill="#a41317">UBPU(SSU)</text>
-    <rect x="1204" y="273" width="246" height="98" fill="#bfbfbf"/>
-    <text x="1327" y="313">Storage</text>
-    <text x="1327" y="353">processor</text>
-    <rect x="1458" y="273" width="251" height="98" fill="#bfbfbf"/>
-    <text x="1583.5" y="333">Cache</text>
-    <rect x="1204" y="375" width="509" height="60" fill="#bfbfbf"/>
-    <text x="1459" y="417">NoC</text>
-    <path d="M1204 443h319v72h-243v78h-76Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1532" y="443" width="181" height="72" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1280" y="524" width="433" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
-    <text x="1368" y="493" font-weight="700" fill="white">UB Controller</text>
-    <text x="1623" y="493" font-weight="700" fill="white">UMMU</text>
-    <text x="1496" y="569" font-weight="700" fill="white">UB Switch</text>
-    <rect x="1807" y="169" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1793" y="182" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1779" y="196" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="1799" y="253" text-anchor="start" font-weight="700" fill="#a41317">UBPU(GPU)</text>
-    <rect x="1792" y="273" width="501" height="98" fill="#bfbfbf"/>
-    <text x="2042.5" y="333">Graphics processor</text>
-    <rect x="1792" y="375" width="509" height="60" fill="#bfbfbf"/>
-    <text x="2047" y="417">NoC</text>
-    <path d="M1792 443h319v72h-243v78h-76Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="2120" y="443" width="181" height="72" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1868" y="524" width="433" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
-    <text x="1956" y="493" font-weight="700" fill="white">UB Controller</text>
-    <text x="2211" y="493" font-weight="700" fill="white">UMMU</text>
-    <text x="2084" y="569" font-weight="700" fill="white">UB Switch</text>
-    <rect x="41" y="831" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="27" y="844" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="13" y="858" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <path d="M30 888h73v72h246v69h-319Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="103" y="887" width="432" height="66" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
-    <rect x="356" y="961" width="179" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <text x="319" y="934" font-weight="700" fill="white">UB Switch</text>
-    <text x="190" y="1008" font-weight="700" fill="white">UB Controller</text>
-    <text x="444" y="1008" font-weight="700" fill="white">UMMU</text>
-    <rect x="30" y="1037" width="316" height="97" fill="#bfbfbf"/>
-    <text x="188" y="1098.5">Co-processor</text>
-    <rect x="354" y="1037" width="181" height="97" fill="#bfbfbf"/>
-    <text x="444.5" y="1098.5">Mem</text>
-    <text x="33" y="1270" text-anchor="start" font-weight="700" fill="#a41317">UBPU(Memory)</text>
-    <rect x="631" y="831" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="617" y="844" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="603" y="858" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <path d="M620 888h73v72h246v69h-319Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="693" y="887" width="432" height="66" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
-    <rect x="946" y="961" width="179" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <text x="909" y="934" font-weight="700" fill="white">UB Switch</text>
-    <text x="780" y="1008" font-weight="700" fill="white">UB Controller</text>
-    <text x="1034" y="1008" font-weight="700" fill="white">UMMU</text>
-    <rect x="620" y="1037" width="501" height="62" fill="#bfbfbf"/>
-    <text x="870.5" y="1081">NoC</text>
-    <rect x="620" y="1109" width="165" height="97" fill="#bfbfbf"/>
-    <text x="702.5" y="1170.5">Processor</text>
-    <rect x="793" y="1109" width="152" height="97" fill="#bfbfbf"/>
-    <text x="869" y="1170.5">Mem</text>
-    <rect x="953" y="1109" width="176" height="97" fill="#bfbfbf"/>
-    <text x="1041" y="1170.5">X-engines</text>
-    <text x="623" y="1270" text-anchor="start" font-weight="700" fill="#a41317">UBPU(DPU)</text>
-    <rect x="1216" y="831" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1202" y="844" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1188" y="858" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <path d="M1205 890h505v64h-505Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1205" y="961" width="319" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1531" y="961" width="179" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
-    <text x="1494" y="934" font-weight="700" fill="white">UB Switch</text>
-    <text x="1365" y="1008" font-weight="700" fill="white">UB Controller</text>
-    <text x="1619" y="1008" font-weight="700" fill="white">UMMU</text>
-    <rect x="1205" y="1037" width="501" height="97" fill="#bfbfbf"/>
-    <text x="1455.5" y="1098.5" font-size="33">Domain-specific processor</text>
-    <text x="1208" y="1270" text-anchor="start" font-weight="700" fill="#a41317">UBPU(Switch)</text>
-    <rect x="1807" y="831" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1793" y="844" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1779" y="858" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <path d="M1796 888h73v72h246v69h-319Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1869" y="887" width="432" height="66" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
-    <rect x="2122" y="961" width="179" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
-    <text x="2085" y="934" font-weight="700" fill="white">UB Switch</text>
-    <text x="1956" y="1008" font-weight="700" fill="white">UB Controller</text>
-    <text x="2210" y="1008" font-weight="700" fill="white">UMMU</text>
-    <rect x="1796" y="1037" width="501" height="62" fill="#bfbfbf"/>
-    <text x="2046.5" y="1081">NoC</text>
-    <rect x="1796" y="1109" width="501" height="97" fill="#bfbfbf"/>
-    <text x="2046.5" y="1170.5">…</text>
-    <text x="1799" y="1270" text-anchor="start" font-weight="700" fill="#a41317">UBPU(Others)</text>
+    <g id="ubpu-cpu">
+      <rect x="46" y="169" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="32" y="182" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="18" y="196" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <text x="38" y="253" text-anchor="start" font-weight="700" fill="#a41317">UBPU(CPU)</text>
+      <g id="cpu-core">
+        <rect x="31" y="273" width="256" height="98" fill="#bfbfbf"/>
+        <text x="159" y="313">General-</text>
+        <text x="159" y="353">purpose core</text>
+      </g>
+      <g id="cpu-cache">
+        <rect x="295" y="273" width="241" height="98" fill="#bfbfbf"/>
+        <text x="415.5" y="333">Cache</text>
+      </g>
+      <g id="cpu-noc">
+        <rect x="31" y="375" width="509" height="60" fill="#bfbfbf"/>
+        <text x="286" y="417">NoC</text>
+      </g>
+      <g id="cpu-controller">
+        <path d="M31 443h319v72h-243v78h-76Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="195" y="493" font-weight="700" fill="white">UB Controller</text>
+      </g>
+      <g id="cpu-ummu">
+        <rect x="359" y="443" width="181" height="72" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="450" y="493" font-weight="700" fill="white">UMMU</text>
+      </g>
+      <g id="cpu-switch">
+        <rect x="107" y="524" width="433" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <text x="323" y="569" font-weight="700" fill="white">UB Switch</text>
+      </g>
+    </g>
+    <g id="ubpu-npu">
+      <rect x="635" y="169" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="621" y="182" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="607" y="196" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <text x="627" y="253" text-anchor="start" font-weight="700" fill="#a41317">UBPU(NPU)</text>
+      <g id="npu-ai-core">
+        <rect x="620" y="273" width="160" height="98" fill="#bfbfbf"/>
+        <text x="700" y="333">AI core</text>
+      </g>
+      <g id="npu-cache">
+        <rect x="788" y="273" width="163" height="98" fill="#bfbfbf"/>
+        <text x="869.5" y="333">Cache</text>
+      </g>
+      <g id="npu-hbm">
+        <rect x="959" y="273" width="170" height="98" fill="#bfbfbf"/>
+        <text x="1044" y="333">HBM</text>
+      </g>
+      <g id="npu-noc">
+        <rect x="620" y="375" width="509" height="60" fill="#bfbfbf"/>
+        <text x="875" y="417">NoC</text>
+      </g>
+      <g id="npu-controller">
+        <path d="M620 443h319v72h-243v78h-76Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="784" y="493" font-weight="700" fill="white">UB Controller</text>
+      </g>
+      <g id="npu-ummu">
+        <rect x="948" y="443" width="181" height="72" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="1039" y="493" font-weight="700" fill="white">UMMU</text>
+      </g>
+      <g id="npu-switch">
+        <rect x="696" y="524" width="433" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <text x="912" y="569" font-weight="700" fill="white">UB Switch</text>
+      </g>
+    </g>
+    <g id="ubpu-ssu">
+      <rect x="1219" y="169" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="1205" y="182" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="1191" y="196" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <text x="1211" y="253" text-anchor="start" font-weight="700" fill="#a41317">UBPU(SSU)</text>
+      <g id="ssu-storage-processor">
+        <rect x="1204" y="273" width="246" height="98" fill="#bfbfbf"/>
+        <text x="1327" y="313">Storage</text>
+        <text x="1327" y="353">processor</text>
+      </g>
+      <g id="ssu-cache">
+        <rect x="1458" y="273" width="251" height="98" fill="#bfbfbf"/>
+        <text x="1583.5" y="333">Cache</text>
+      </g>
+      <g id="ssu-noc">
+        <rect x="1204" y="375" width="509" height="60" fill="#bfbfbf"/>
+        <text x="1459" y="417">NoC</text>
+      </g>
+      <g id="ssu-controller">
+        <path d="M1204 443h319v72h-243v78h-76Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="1368" y="493" font-weight="700" fill="white">UB Controller</text>
+      </g>
+      <g id="ssu-ummu">
+        <rect x="1532" y="443" width="181" height="72" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="1623" y="493" font-weight="700" fill="white">UMMU</text>
+      </g>
+      <g id="ssu-switch">
+        <rect x="1280" y="524" width="433" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <text x="1496" y="569" font-weight="700" fill="white">UB Switch</text>
+      </g>
+    </g>
+    <g id="ubpu-gpu">
+      <rect x="1807" y="169" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="1793" y="182" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="1779" y="196" width="540" height="432" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <text x="1799" y="253" text-anchor="start" font-weight="700" fill="#a41317">UBPU(GPU)</text>
+      <g id="gpu-graphics-processor">
+        <rect x="1792" y="273" width="501" height="98" fill="#bfbfbf"/>
+        <text x="2042.5" y="333">Graphics processor</text>
+      </g>
+      <g id="gpu-noc">
+        <rect x="1792" y="375" width="509" height="60" fill="#bfbfbf"/>
+        <text x="2047" y="417">NoC</text>
+      </g>
+      <g id="gpu-controller">
+        <path d="M1792 443h319v72h-243v78h-76Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="1956" y="493" font-weight="700" fill="white">UB Controller</text>
+      </g>
+      <g id="gpu-ummu">
+        <rect x="2120" y="443" width="181" height="72" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="2211" y="493" font-weight="700" fill="white">UMMU</text>
+      </g>
+      <g id="gpu-switch">
+        <rect x="1868" y="524" width="433" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <text x="2084" y="569" font-weight="700" fill="white">UB Switch</text>
+      </g>
+    </g>
+    <g id="ubpu-memory">
+      <rect x="41" y="831" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="27" y="844" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="13" y="858" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <text x="33" y="1270" text-anchor="start" font-weight="700" fill="#a41317">UBPU(Memory)</text>
+      <g id="memory-controller">
+        <path d="M30 888h73v72h246v69h-319Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="190" y="1008" font-weight="700" fill="white">UB Controller</text>
+      </g>
+      <g id="memory-switch">
+        <rect x="103" y="887" width="432" height="66" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <text x="319" y="934" font-weight="700" fill="white">UB Switch</text>
+      </g>
+      <g id="memory-ummu">
+        <rect x="356" y="961" width="179" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="444" y="1008" font-weight="700" fill="white">UMMU</text>
+      </g>
+      <g id="memory-coprocessor">
+        <rect x="30" y="1037" width="316" height="97" fill="#bfbfbf"/>
+        <text x="188" y="1098.5">Co-processor</text>
+      </g>
+      <g id="memory-memory">
+        <rect x="354" y="1037" width="181" height="97" fill="#bfbfbf"/>
+        <text x="444.5" y="1098.5">Mem</text>
+      </g>
+    </g>
+    <g id="ubpu-dpu">
+      <rect x="631" y="831" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="617" y="844" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="603" y="858" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <text x="623" y="1270" text-anchor="start" font-weight="700" fill="#a41317">UBPU(DPU)</text>
+      <g id="dpu-controller">
+        <path d="M620 888h73v72h246v69h-319Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="780" y="1008" font-weight="700" fill="white">UB Controller</text>
+      </g>
+      <g id="dpu-switch">
+        <rect x="693" y="887" width="432" height="66" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <text x="909" y="934" font-weight="700" fill="white">UB Switch</text>
+      </g>
+      <g id="dpu-ummu">
+        <rect x="946" y="961" width="179" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="1034" y="1008" font-weight="700" fill="white">UMMU</text>
+      </g>
+      <g id="dpu-noc">
+        <rect x="620" y="1037" width="501" height="62" fill="#bfbfbf"/>
+        <text x="870.5" y="1081">NoC</text>
+      </g>
+      <g id="dpu-processor">
+        <rect x="620" y="1109" width="165" height="97" fill="#bfbfbf"/>
+        <text x="702.5" y="1170.5">Processor</text>
+      </g>
+      <g id="dpu-memory">
+        <rect x="793" y="1109" width="152" height="97" fill="#bfbfbf"/>
+        <text x="869" y="1170.5">Mem</text>
+      </g>
+      <g id="dpu-x-engines">
+        <rect x="953" y="1109" width="176" height="97" fill="#bfbfbf"/>
+        <text x="1041" y="1170.5">X-engines</text>
+      </g>
+    </g>
+    <g id="ubpu-switch">
+      <rect x="1216" y="831" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="1202" y="844" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="1188" y="858" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <text x="1208" y="1270" text-anchor="start" font-weight="700" fill="#a41317">UBPU(Switch)</text>
+      <g id="switch-switch">
+        <path d="M1205 890h505v64h-505Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="1494" y="934" font-weight="700" fill="white">UB Switch</text>
+      </g>
+      <g id="switch-controller">
+        <rect x="1205" y="961" width="319" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="1365" y="1008" font-weight="700" fill="white">UB Controller</text>
+      </g>
+      <g id="switch-ummu">
+        <rect x="1531" y="961" width="179" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <text x="1619" y="1008" font-weight="700" fill="white">UMMU</text>
+      </g>
+      <g id="switch-processor">
+        <rect x="1205" y="1037" width="501" height="97" fill="#bfbfbf"/>
+        <text x="1455.5" y="1098.5" font-size="33">Domain-specific processor</text>
+      </g>
+    </g>
+    <g id="ubpu-others">
+      <rect x="1807" y="831" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="1793" y="844" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <rect x="1779" y="858" width="539" height="433" rx="35" fill="white" stroke="#262626" stroke-width="2.5"/>
+      <text x="1799" y="1270" text-anchor="start" font-weight="700" fill="#a41317">UBPU(Others)</text>
+      <g id="others-controller">
+        <path d="M1796 888h73v72h246v69h-319Z" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="1956" y="1008" font-weight="700" fill="white">UB Controller</text>
+      </g>
+      <g id="others-switch">
+        <rect x="1869" y="887" width="432" height="66" fill="#d9422b" stroke="#262626" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <text x="2085" y="934" font-weight="700" fill="white">UB Switch</text>
+      </g>
+      <g id="others-ummu">
+        <rect x="2122" y="961" width="179" height="69" fill="#d9422b" stroke="#262626" stroke-width="2.5"/>
+        <text x="2210" y="1008" font-weight="700" fill="white">UMMU</text>
+      </g>
+      <g id="others-noc">
+        <rect x="1796" y="1037" width="501" height="62" fill="#bfbfbf"/>
+        <text x="2046.5" y="1081">NoC</text>
+      </g>
+      <g id="others-placeholder">
+        <rect x="1796" y="1109" width="501" height="97" fill="#bfbfbf"/>
+        <text x="2046.5" y="1170.5">…</text>
+      </g>
+    </g>
   </g>
   <g fill="none" stroke="#a41317" stroke-width="5">
-    <path d="M286 628v57"/>
-    <path d="M875 628v57"/>
-    <path d="M1459 628v57"/>
-    <path d="M2047 628v57"/>
-    <path d="M281 791v67"/>
-    <path d="M871 791v67"/>
-    <path d="M1456 791v67"/>
-    <path d="M2047 791v67"/>
-    <rect x="15" y="685" width="2298" height="106"/>
-    <path d="M2120 105h153"/>
+    <path id="link-cpu" d="M286 628v57"/>
+    <path id="link-npu" d="M875 628v57"/>
+    <path id="link-ssu" d="M1459 628v57"/>
+    <path id="link-gpu" d="M2047 628v57"/>
+    <path id="link-memory" d="M281 791v40"/>
+    <path id="link-dpu" d="M871 791v40"/>
+    <path id="link-switch" d="M1456 791v40"/>
+    <path id="link-others" d="M2047 791v40"/>
   </g>
   <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="43" fill="#a41317" text-anchor="middle" font-weight="700">
     <text x="1193" y="96" font-size="53">UB Domain</text>
-    <text x="2198" y="86">UB Link</text>
-    <text x="1133" y="756">UB Fabric</text>
+    <g id="ub-link-legend">
+      <path d="M2120 105h153" stroke="#a41317" stroke-width="5"/>
+      <text x="2198" y="86">UB Link</text>
+    </g>
+    <g id="ub-fabric">
+      <rect x="15" y="685" width="2298" height="106" fill="none" stroke="#a41317" stroke-width="5"/>
+      <text x="1133" y="756">UB Fabric</text>
+    </g>
   </g>
 </svg>
 

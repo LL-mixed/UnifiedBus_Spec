@@ -1,115 +1,162 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 2-2，按源 PDF 第 18 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="438.120pt" height="124.830pt" viewBox="0 0 1983 565">
-  <rect x="25" y="5" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
-  <rect x="13" y="17" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
-  <rect x="1" y="29" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="36" fill="#a41317" text-anchor="middle" font-weight="700">
-    <text x="367" y="86">UB Domain</text>
-    <rect x="47" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="39" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="31" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="97" y="226" font-size="27">UBPU</text>
-    <rect x="224" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="216" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="208" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="274" y="226" font-size="27">UBPU</text>
-    <rect x="405" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="397" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="389" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="455" y="226" font-size="27">UBPU</text>
-    <rect x="582" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="574" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="566" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="632" y="226" font-size="27">UBPU</text>
-    <rect x="47" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="39" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="31" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="97" y="481" font-size="27">UBPU</text>
-    <rect x="224" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="216" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="208" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="274" y="481" font-size="27">UBPU</text>
-    <rect x="405" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="397" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="389" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="455" y="481" font-size="27">UBPU</text>
-    <rect x="582" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="574" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="566" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="632" y="481" font-size="27">UBPU</text>
+  <g id="domain-left">
+    <rect x="25" y="5" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
+    <rect x="13" y="17" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
+    <rect x="1" y="29" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="36" fill="#a41317" text-anchor="middle" font-weight="700">
+      <text x="367" y="86">UB Domain</text>
+      <g id="left-ubpu-1">
+        <rect x="47" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="39" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="31" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="97" y="226" font-size="27">UBPU</text>
+      </g>
+      <g id="left-ubpu-2">
+        <rect x="224" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="216" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="208" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="274" y="226" font-size="27">UBPU</text>
+      </g>
+      <g id="left-ubpu-3">
+        <rect x="405" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="397" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="389" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="455" y="226" font-size="27">UBPU</text>
+      </g>
+      <g id="left-ubpu-4">
+        <rect x="582" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="574" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="566" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="632" y="226" font-size="27">UBPU</text>
+      </g>
+      <g id="left-ubpu-5">
+        <rect x="47" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="39" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="31" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="97" y="481" font-size="27">UBPU</text>
+      </g>
+      <g id="left-ubpu-6">
+        <rect x="224" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="216" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="208" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="274" y="481" font-size="27">UBPU</text>
+      </g>
+      <g id="left-ubpu-7">
+        <rect x="405" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="397" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="389" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="455" y="481" font-size="27">UBPU</text>
+      </g>
+      <g id="left-ubpu-8">
+        <rect x="582" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="574" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="566" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="632" y="481" font-size="27">UBPU</text>
+      </g>
+    </g>
+    <g fill="none" stroke="#a41317" stroke-width="4">
+      <path id="left-link-1" d="M97 268v42"/>
+      <path id="left-link-2" d="M97 370v45"/>
+      <path id="left-link-3" d="M274 268v42"/>
+      <path id="left-link-4" d="M274 370v45"/>
+      <path id="left-link-5" d="M455 268v42"/>
+      <path id="left-link-6" d="M455 370v45"/>
+      <path id="left-link-7" d="M632 268v42"/>
+      <path id="left-link-8" d="M632 370v45"/>
+    </g>
+    <g id="left-fabric">
+      <rect x="16" y="309" width="709" height="60" fill="white" stroke="#a41317" stroke-width="6"/>
+      <text x="370" y="348" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="29" fill="#a41317" text-anchor="middle" font-weight="700">UB Fabric</text>
+    </g>
   </g>
-  <g fill="none" stroke="#a41317" stroke-width="4">
-    <path d="M97 268v42"/>
-    <path d="M97 370v45"/>
-    <path d="M274 268v42"/>
-    <path d="M274 370v45"/>
-    <path d="M455 268v42"/>
-    <path d="M455 370v45"/>
-    <path d="M632 268v42"/>
-    <path d="M632 370v45"/>
-  </g>
-  <rect x="16" y="309" width="709" height="60" fill="white" stroke="#a41317" stroke-width="6"/>
-  <text x="370" y="348" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="29" fill="#a41317" text-anchor="middle" font-weight="700">UB Fabric</text>
-  <rect x="1246" y="5" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
-  <rect x="1234" y="17" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
-  <rect x="1222" y="29" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="36" fill="#a41317" text-anchor="middle" font-weight="700">
-    <text x="1588" y="86">UB Domain</text>
-    <rect x="1268" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1260" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1252" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="1318" y="226" font-size="27">UBPU</text>
-    <rect x="1445" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1437" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1429" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="1495" y="226" font-size="27">UBPU</text>
-    <rect x="1626" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1618" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1610" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="1676" y="226" font-size="27">UBPU</text>
-    <rect x="1803" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1795" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1787" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="1853" y="226" font-size="27">UBPU</text>
-    <rect x="1268" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1260" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1252" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="1318" y="481" font-size="27">UBPU</text>
-    <rect x="1445" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1437" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1429" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="1495" y="481" font-size="27">UBPU</text>
-    <rect x="1626" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1618" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1610" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="1676" y="481" font-size="27">UBPU</text>
-    <rect x="1803" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1795" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <rect x="1787" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
-    <text x="1853" y="481" font-size="27">UBPU</text>
-  </g>
-  <g fill="none" stroke="#a41317" stroke-width="4">
-    <path d="M1318 268v42"/>
-    <path d="M1318 370v45"/>
-    <path d="M1495 268v42"/>
-    <path d="M1495 370v45"/>
-    <path d="M1676 268v42"/>
-    <path d="M1676 370v45"/>
-    <path d="M1853 268v42"/>
-    <path d="M1853 370v45"/>
-  </g>
-  <rect x="1237" y="309" width="709" height="60" fill="white" stroke="#a41317" stroke-width="6"/>
-  <text x="1591" y="348" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="29" fill="#a41317" text-anchor="middle" font-weight="700">UB Fabric</text>
-  <path d="M739 297H1222" stroke="#323184" stroke-width="3"/>
-  <path d="M896 280c-9-24 13-38 35-33 10-19 31-20 47-11 19-16 40-9 49 6 24-19 49-2 49 17 21 5 25 29 10 41 11 22-8 39-30 36-8 21-40 24-55 13-16 19-43 9-50-8-22 11-45-2-45-20-19-9-26-26-10-41Z" fill="#e6e6e6" stroke="#cecece" stroke-width="1.8"/>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="28" fill="#a41317" text-anchor="middle" font-weight="700">
-    <text x="987" y="284">UBoE,</text>
-    <text x="987" y="318">TCP/IP</text>
+  <g id="domain-right">
+    <rect x="1246" y="5" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
+    <rect x="1234" y="17" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
+    <rect x="1222" y="29" width="737" height="533" fill="white" stroke="#a41317" stroke-width="1.7" stroke-dasharray="6 4"/>
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="36" fill="#a41317" text-anchor="middle" font-weight="700">
+      <text x="1588" y="86">UB Domain</text>
+      <g id="right-ubpu-1">
+        <rect x="1268" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1260" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1252" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="1318" y="226" font-size="27">UBPU</text>
+      </g>
+      <g id="right-ubpu-2">
+        <rect x="1445" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1437" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1429" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="1495" y="226" font-size="27">UBPU</text>
+      </g>
+      <g id="right-ubpu-3">
+        <rect x="1626" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1618" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1610" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="1676" y="226" font-size="27">UBPU</text>
+      </g>
+      <g id="right-ubpu-4">
+        <rect x="1803" y="148" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1795" y="154" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1787" y="160" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="1853" y="226" font-size="27">UBPU</text>
+      </g>
+      <g id="right-ubpu-5">
+        <rect x="1268" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1260" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1252" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="1318" y="481" font-size="27">UBPU</text>
+      </g>
+      <g id="right-ubpu-6">
+        <rect x="1445" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1437" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1429" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="1495" y="481" font-size="27">UBPU</text>
+      </g>
+      <g id="right-ubpu-7">
+        <rect x="1626" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1618" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1610" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="1676" y="481" font-size="27">UBPU</text>
+      </g>
+      <g id="right-ubpu-8">
+        <rect x="1803" y="427" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1795" y="421" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <rect x="1787" y="415" width="132" height="108" rx="20" fill="white" stroke="#262626" stroke-width="2.5"/>
+        <text x="1853" y="481" font-size="27">UBPU</text>
+      </g>
+    </g>
+    <g fill="none" stroke="#a41317" stroke-width="4">
+      <path id="right-link-1" d="M1318 268v42"/>
+      <path id="right-link-2" d="M1318 370v45"/>
+      <path id="right-link-3" d="M1495 268v42"/>
+      <path id="right-link-4" d="M1495 370v45"/>
+      <path id="right-link-5" d="M1676 268v42"/>
+      <path id="right-link-6" d="M1676 370v45"/>
+      <path id="right-link-7" d="M1853 268v42"/>
+      <path id="right-link-8" d="M1853 370v45"/>
+    </g>
+    <g id="right-fabric">
+      <rect x="1237" y="309" width="709" height="60" fill="white" stroke="#a41317" stroke-width="6"/>
+      <text x="1591" y="348" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="29" fill="#a41317" text-anchor="middle" font-weight="700">UB Fabric</text>
+    </g>
   </g>
   <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="27" fill="#232680" text-anchor="middle" font-weight="700">
-    <text x="825" y="281">ETH link</text>
-    <text x="1154" y="281">ETH link</text>
+    <g id="ethernet-left">
+      <path d="M739 297H893" stroke="#323184" stroke-width="3"/>
+      <text x="825" y="281">ETH link</text>
+    </g>
+    <g id="ethernet-right">
+      <path d="M1090 297H1222" stroke="#323184" stroke-width="3"/>
+      <text x="1154" y="281">ETH link</text>
+    </g>
+  </g>
+  <g id="transport-cloud">
+    <path d="M896 280c-9-24 13-38 35-33 10-19 31-20 47-11 19-16 40-9 49 6 24-19 49-2 49 17 21 5 25 29 10 41 11 22-8 39-30 36-8 21-40 24-55 13-16 19-43 9-50-8-22 11-45-2-45-20-19-9-26-26-10-41Z" fill="#e6e6e6" stroke="#cecece" stroke-width="1.8"/>
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="28" fill="#a41317" text-anchor="middle" font-weight="700">
+      <text x="987" y="284">UBoE,</text>
+      <text x="987" y="318">TCP/IP</text>
+    </g>
   </g>
 </svg>
 

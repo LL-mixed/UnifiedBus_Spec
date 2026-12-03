@@ -1,52 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 2-3，按源 PDF 第 20 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="375.720pt" height="264.095pt" viewBox="0 0 1205 847">
-  <rect x="1" y="1" width="708" height="304" rx="24" fill="#e1eae5"/>
-  <rect x="742" y="1" width="167" height="304" rx="14" fill="#e1cbef"/>
-  <rect x="943" y="1" width="261" height="304" rx="24" fill="#f8d89d"/>
-  <rect x="39" y="71" width="196" height="59" rx="12" fill="#c3d7ce"/>
-  <rect x="249" y="71" width="196" height="59" rx="12" fill="#c3d7ce"/>
-  <rect x="469" y="71" width="196" height="59" rx="12" fill="#c3d7ce"/>
-  <rect x="36" y="146" width="637" height="136" rx="18" fill="#c3d7ce"/>
-  <rect x="146" y="167" width="200" height="92" rx="16" fill="#e1eae5" stroke="#a9beb4"/>
-  <rect x="426" y="167" width="200" height="92" rx="16" fill="#e1eae5" stroke="#a9beb4"/>
-  <rect x="960" y="59" width="228" height="60" rx="12" fill="#fdf1db"/>
-  <rect x="960" y="141" width="228" height="60" rx="12" fill="#fdf1db"/>
-  <rect x="960" y="223" width="228" height="60" rx="12" fill="#fdf1db"/>
-  <rect x="1" y="328" width="1203" height="140" rx="26" fill="#badcdb"/>
-  <rect x="70" y="385" width="225" height="59" rx="9" fill="#8bc7c7" stroke="#659c9c" stroke-width="1.5"/>
-  <rect x="350" y="385" width="225" height="59" rx="9" fill="#8bc7c7" stroke="#659c9c" stroke-width="1.5"/>
-  <rect x="629" y="385" width="225" height="59" rx="9" fill="#8bc7c7" stroke="#659c9c" stroke-width="1.5"/>
-  <rect x="909" y="385" width="225" height="59" rx="9" fill="#8bc7c7" stroke="#659c9c" stroke-width="1.5"/>
-  <rect x="1" y="493" width="1203" height="72" rx="12" fill="#d9efed"/>
-  <rect x="1" y="588" width="1203" height="72" rx="12" fill="#f9dce1"/>
-  <rect x="1" y="682" width="1203" height="72" rx="12" fill="#fcaeae"/>
-  <rect x="1" y="776" width="1203" height="70" rx="12" fill="#89a9d8"/>
   <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="28" fill="#1c1c1c" text-anchor="middle">
-    <text x="355" y="46">功能层</text>
-    <text x="825.5" y="164">UMMU</text>
-    <text x="1073" y="43">UBFM</text>
-    <text x="137" y="111">URPC</text>
-    <text x="347" y="111">多Entity协同</text>
-    <text x="567" y="111">Entity管理</text>
-    <text x="85" y="208">编程</text>
-    <text x="85" y="242">模式</text>
-    <text x="246" y="205">load/store</text>
-    <text x="246" y="240">同步访问</text>
-    <text x="526" y="205">URMA</text>
-    <text x="526" y="240">异步访问</text>
-    <text x="1074" y="98">计算资源管理</text>
-    <text x="1074" y="180">通信资源管理</text>
-    <text x="1074" y="262">互联资源管理</text>
-    <text x="602" y="372">事务层</text>
-    <text x="182.5" y="426">内存访问</text>
-    <text x="462.5" y="426">M2N消息传递</text>
-    <text x="741.5" y="426">维护操作</text>
-    <text x="1021.5" y="426">管理消息</text>
-    <text x="602" y="540">传输层</text>
-    <text x="602" y="635">网络层</text>
-    <text x="602" y="729">数据链路层</text>
-    <text x="602" y="822">物理层</text>
+    <g id="function-layer">
+      <rect x="1" y="1" width="708" height="304" rx="24" fill="#e1eae5"/>
+      <text x="355" y="46">功能层</text>
+      <g id="urpc">
+        <rect x="39" y="71" width="196" height="59" rx="12" fill="#c3d7ce"/>
+        <text x="137" y="111">URPC</text>
+      </g>
+      <g id="entity-coordination">
+        <rect x="249" y="71" width="196" height="59" rx="12" fill="#c3d7ce"/>
+        <text x="347" y="111">多Entity协同</text>
+      </g>
+      <g id="entity-management">
+        <rect x="469" y="71" width="196" height="59" rx="12" fill="#c3d7ce"/>
+        <text x="567" y="111">Entity管理</text>
+      </g>
+      <g id="programming-model">
+        <rect x="36" y="146" width="637" height="136" rx="18" fill="#c3d7ce"/>
+        <text x="85" y="208">编程</text>
+        <text x="85" y="242">模式</text>
+        <g id="load-store">
+          <rect x="146" y="167" width="200" height="92" rx="16" fill="#e1eae5" stroke="#a9beb4"/>
+          <text x="246" y="205">load/store</text>
+          <text x="246" y="240">同步访问</text>
+        </g>
+        <g id="urma">
+          <rect x="426" y="167" width="200" height="92" rx="16" fill="#e1eae5" stroke="#a9beb4"/>
+          <text x="526" y="205">URMA</text>
+          <text x="526" y="240">异步访问</text>
+        </g>
+      </g>
+    </g>
+    <g id="ummu">
+      <rect x="742" y="1" width="167" height="304" rx="14" fill="#e1cbef"/>
+      <text x="825.5" y="164">UMMU</text>
+    </g>
+    <g id="ubfm">
+      <rect x="943" y="1" width="261" height="304" rx="24" fill="#f8d89d"/>
+      <text x="1073" y="43">UBFM</text>
+      <g id="compute-resource-management">
+        <rect x="960" y="59" width="228" height="60" rx="12" fill="#fdf1db"/>
+        <text x="1074" y="98">计算资源管理</text>
+      </g>
+      <g id="communication-resource-management">
+        <rect x="960" y="141" width="228" height="60" rx="12" fill="#fdf1db"/>
+        <text x="1074" y="180">通信资源管理</text>
+      </g>
+      <g id="interconnect-resource-management">
+        <rect x="960" y="223" width="228" height="60" rx="12" fill="#fdf1db"/>
+        <text x="1074" y="262">互联资源管理</text>
+      </g>
+    </g>
+    <g id="transaction-layer">
+      <rect x="1" y="328" width="1203" height="140" rx="26" fill="#badcdb"/>
+      <text x="602" y="372">事务层</text>
+      <g id="memory-access">
+        <rect x="70" y="385" width="225" height="59" rx="9" fill="#8bc7c7" stroke="#659c9c" stroke-width="1.5"/>
+        <text x="182.5" y="426">内存访问</text>
+      </g>
+      <g id="m2n-messaging">
+        <rect x="350" y="385" width="225" height="59" rx="9" fill="#8bc7c7" stroke="#659c9c" stroke-width="1.5"/>
+        <text x="462.5" y="426">M2N消息传递</text>
+      </g>
+      <g id="maintenance">
+        <rect x="629" y="385" width="225" height="59" rx="9" fill="#8bc7c7" stroke="#659c9c" stroke-width="1.5"/>
+        <text x="741.5" y="426">维护操作</text>
+      </g>
+      <g id="management-messaging">
+        <rect x="909" y="385" width="225" height="59" rx="9" fill="#8bc7c7" stroke="#659c9c" stroke-width="1.5"/>
+        <text x="1021.5" y="426">管理消息</text>
+      </g>
+    </g>
+    <g id="transport-layer">
+      <rect x="1" y="493" width="1203" height="72" rx="12" fill="#d9efed"/>
+      <text x="602" y="540">传输层</text>
+    </g>
+    <g id="network-layer">
+      <rect x="1" y="588" width="1203" height="72" rx="12" fill="#f9dce1"/>
+      <text x="602" y="635">网络层</text>
+    </g>
+    <g id="data-link-layer">
+      <rect x="1" y="682" width="1203" height="72" rx="12" fill="#fcaeae"/>
+      <text x="602" y="729">数据链路层</text>
+    </g>
+    <g id="physical-layer">
+      <rect x="1" y="776" width="1203" height="70" rx="12" fill="#89a9d8"/>
+      <text x="602" y="822">物理层</text>
+    </g>
   </g>
 </svg>
 
