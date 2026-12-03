@@ -6,446 +6,922 @@
       <path d="M0 0 L14 7 L0 14 Z" fill="#1b1a19" stroke="none"/>
     </marker>
   </defs>
-  <rect x="133" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="300" width="1389.6" height="125" fill="white" stroke="#a3a3a3" stroke-width="1.5"/>
-  <path d="M735 403l79 -79 M785 408l79 -79" fill="none" stroke="#1b1a19" stroke-width="2"/>
-  <rect x="133" y="425" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="425" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="425" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="425" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="425" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="425" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="425" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="425" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="740" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="740" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="740" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="740" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="740" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="740" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="740" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="740" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1157" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1157" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1157" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1157" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1157" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1157" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1157" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1157" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1472" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1472" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1472" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1472" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1472" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1472" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1472" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1472" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1535" width="1389.6" height="123" fill="white" stroke="#a3a3a3" stroke-width="1.5"/>
-  <path d="M735 1636l79 -79 M785 1641l79 -79" fill="none" stroke="#1b1a19" stroke-width="2"/>
-  <rect x="133" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="133" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="306.7" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="480.4" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="654.1" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="827.8" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1001.5" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1175.2" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <rect x="1348.9" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
-  <g fill="none" stroke="#1b1a19" stroke-width="2.4">
-    <path d="M25 111H105 M1552 111H1662 M1552 925H1662 M1552 1028H1662 M1552 1840H1662"/>
-    <path d="M57 111V1958" marker-end="url(#arrow)"/>
-    <path d="M1607 474V111" marker-end="url(#arrow)"/>
-    <path d="M1607 568V925" marker-end="url(#arrow)"/>
-    <path d="M1607 1380V1028" marker-end="url(#arrow)"/>
-    <path d="M1607 1477V1840" marker-end="url(#arrow)"/>
-  </g>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="27" fill="#1b1a19" text-anchor="middle">
-    <text x="219.85" y="49">AMCTL</text>
-    <text x="219.85" y="83">with SDF</text>
-    <text x="393.55" y="49">AMCTL</text>
-    <text x="393.55" y="83">with SDF</text>
-    <text x="567.25" y="49">AMCTL</text>
-    <text x="567.25" y="83">with SDF</text>
-    <text x="740.95" y="49">AMCTL</text>
-    <text x="740.95" y="83">with SDF</text>
-    <text x="914.65" y="49">AMCTL</text>
-    <text x="914.65" y="83">with SDF</text>
-    <text x="1088.35" y="49">AMCTL</text>
-    <text x="1088.35" y="83">with SDF</text>
-    <text x="1262.05" y="49">AMCTL</text>
-    <text x="1262.05" y="83">with SDF</text>
-    <text x="1435.75" y="49">AMCTL</text>
-    <text x="1435.75" y="83">with SDF</text>
-    <text x="219.85" y="151.5" font-size="24">NB.S0</text>
-    <text x="393.55" y="151.5" font-size="24">NB.S1</text>
-    <text x="567.25" y="151.5" font-size="24">NB.S2</text>
-    <text x="740.95" y="151.5" font-size="24">NB.S3</text>
-    <text x="914.65" y="151.5" font-size="24">NB.S4</text>
-    <text x="1088.35" y="151.5" font-size="24">NB.S5</text>
-    <text x="1262.05" y="151.5" font-size="24">NB.S6</text>
-    <text x="1435.75" y="151.5" font-size="24">NB.S7</text>
-    <text x="219.85" y="214.5" font-size="24">NB.S8</text>
-    <text x="393.55" y="214.5" font-size="24">NB.S9</text>
-    <text x="567.25" y="214.5" font-size="24">NB.S10</text>
-    <text x="740.95" y="214.5" font-size="24">NB.S11</text>
-    <text x="914.65" y="214.5" font-size="24">NB.S12</text>
-    <text x="1088.35" y="214.5" font-size="24">NB.S13</text>
-    <text x="1262.05" y="214.5" font-size="24">NB.S14</text>
-    <text x="1435.75" y="214.5" font-size="24">NB.S15</text>
-    <text x="219.85" y="277.5" font-size="24">NB.S16</text>
-    <text x="393.55" y="277.5" font-size="24">NB.S17</text>
-    <text x="567.25" y="277.5" font-size="24">NB.S18</text>
-    <text x="740.95" y="277.5" font-size="24">NB.S19</text>
-    <text x="914.65" y="277.5" font-size="24">NB.S0</text>
-    <text x="1088.35" y="277.5" font-size="24">NB.S1</text>
-    <text x="1262.05" y="277.5" font-size="24">NB.S2</text>
-    <text x="1435.75" y="277.5" font-size="24">NB.S3</text>
-    <text x="219.85" y="465.5" font-size="24">NB.S16</text>
-    <text x="393.55" y="465.5" font-size="24">NB.S17</text>
-    <text x="567.25" y="465.5" font-size="24">NB.S18</text>
-    <text x="740.95" y="465.5" font-size="24">NB.S19</text>
-    <text x="914.65" y="465.5" font-size="24">P0.F0.S0</text>
-    <text x="1088.35" y="465.5" font-size="24">P0.F0.S1</text>
-    <text x="1262.05" y="465.5" font-size="24">P0.F0.S2</text>
-    <text x="1435.75" y="465.5" font-size="24">P0.F0.S3</text>
-    <text x="219.85" y="528.5" font-size="24">P0.F0.S4</text>
-    <text x="393.55" y="528.5" font-size="24">P0.F0.S5</text>
-    <text x="567.25" y="528.5" font-size="24">P0.F0.S6</text>
-    <text x="740.95" y="528.5" font-size="24">P0.F0.S7</text>
-    <text x="914.65" y="528.5" font-size="24">P0.F0.S8</text>
-    <text x="1088.35" y="528.5" font-size="24">P0.F0.S9</text>
-    <text x="1262.05" y="528.5" font-size="24">P0.F0.S10</text>
-    <text x="1435.75" y="528.5" font-size="24">P0.F0.S11</text>
-    <text x="219.85" y="591.5" font-size="24">P0.F0.S12</text>
-    <text x="393.55" y="591.5" font-size="24">P0.F0.S13</text>
-    <text x="567.25" y="591.5" font-size="24">P0.F0.S14</text>
-    <text x="740.95" y="591.5" font-size="24">P0.F0.S15</text>
-    <text x="914.65" y="591.5" font-size="24">P0.F0.S16</text>
-    <text x="1088.35" y="591.5" font-size="24">P0.F0.S17</text>
-    <text x="1262.05" y="591.5" font-size="24">P0.F0.S18</text>
-    <text x="1435.75" y="591.5" font-size="24">P0.F0.S19</text>
-    <text x="219.85" y="654.5" font-size="24">P0.F1.S0</text>
-    <text x="393.55" y="654.5" font-size="24">P0.F1.S1</text>
-    <text x="567.25" y="654.5" font-size="24">P0.F1.S2</text>
-    <text x="740.95" y="654.5" font-size="24">P0.F1.S3</text>
-    <text x="914.65" y="654.5" font-size="24">P0.F1.S4</text>
-    <text x="1088.35" y="654.5" font-size="24">P0.F1.S5</text>
-    <text x="1262.05" y="654.5" font-size="24">P0.F1.S6</text>
-    <text x="1435.75" y="654.5" font-size="24">P0.F1.S7</text>
-    <text x="219.85" y="717.5" font-size="24">P0.F1.S8</text>
-    <text x="393.55" y="717.5" font-size="24">P0.F1.S9</text>
-    <text x="567.25" y="717.5" font-size="24">P0.F1.S10</text>
-    <text x="740.95" y="717.5" font-size="24">P0.F1.S11</text>
-    <text x="914.65" y="717.5" font-size="24">P0.F1.S12</text>
-    <text x="1088.35" y="717.5" font-size="24">P0.F1.S13</text>
-    <text x="1262.05" y="717.5" font-size="24">P0.F1.S14</text>
-    <text x="1435.75" y="717.5" font-size="24">P0.F1.S15</text>
-    <text x="219.85" y="780.5" font-size="24">P0.F1.S16</text>
-    <text x="393.55" y="780.5" font-size="24">P0.F1.S17</text>
-    <text x="567.25" y="780.5" font-size="24">P0.F1.S18</text>
-    <text x="740.95" y="780.5" font-size="24">P0.F1.S19</text>
-    <text x="914.65" y="780.5" font-size="24">P1.F0.S0</text>
-    <text x="1088.35" y="780.5" font-size="24">P1.F0.S1</text>
-    <text x="1262.05" y="780.5" font-size="24">P1.F0.S2</text>
-    <text x="1435.75" y="780.5" font-size="24">P1.F0.S3</text>
-    <text x="219.85" y="843.5" font-size="24">P1.F0.S4</text>
-    <text x="393.55" y="843.5" font-size="24">P1.F0.S5</text>
-    <text x="567.25" y="843.5" font-size="24">P1.F0.S6</text>
-    <text x="740.95" y="843.5" font-size="24">P1.F0.S7</text>
-    <text x="914.65" y="843.5" font-size="24">P1.F0.S8</text>
-    <text x="1088.35" y="843.5" font-size="24">P1.F0.S9</text>
-    <text x="1262.05" y="843.5" font-size="24">P1.F0.S10</text>
-    <text x="1435.75" y="843.5" font-size="24">P1.F0.S11</text>
-    <text x="219.85" y="906.5" font-size="24">P1.F0.S12</text>
-    <text x="393.55" y="906.5" font-size="24">P1.F0.S13</text>
-    <text x="567.25" y="906.5" font-size="24">P1.F0.S14</text>
-    <text x="740.95" y="906.5" font-size="24">P1.F0.S15</text>
-    <text x="914.65" y="906.5" font-size="24">P1.F0.S16</text>
-    <text x="1088.35" y="906.5" font-size="24">P1.F0.S17</text>
-    <text x="1262.05" y="906.5" font-size="24">P1.F0.S18</text>
-    <text x="1435.75" y="906.5" font-size="24">P1.F0.S19</text>
-    <text x="219.85" y="989" font-size="27">AMCTL</text>
-    <text x="393.55" y="989" font-size="27">AMCTL</text>
-    <text x="567.25" y="989" font-size="27">AMCTL</text>
-    <text x="740.95" y="989" font-size="27">AMCTL</text>
-    <text x="914.65" y="989" font-size="27">AMCTL</text>
-    <text x="1088.35" y="989" font-size="27">AMCTL</text>
-    <text x="1262.05" y="989" font-size="27">AMCTL</text>
-    <text x="1435.75" y="989" font-size="27">AMCTL</text>
-    <text x="219.85" y="1071.5" font-size="24">P1.F1.S0</text>
-    <text x="393.55" y="1071.5" font-size="24">P1.F1.S1</text>
-    <text x="567.25" y="1071.5" font-size="24">P1.F1.S2</text>
-    <text x="740.95" y="1071.5" font-size="24">P1.F1.S3</text>
-    <text x="914.65" y="1071.5" font-size="24">P1.F1.S4</text>
-    <text x="1088.35" y="1071.5" font-size="24">P1.F1.S5</text>
-    <text x="1262.05" y="1071.5" font-size="24">P1.F1.S6</text>
-    <text x="1435.75" y="1071.5" font-size="24">P1.F1.S7</text>
-    <text x="219.85" y="1134.5" font-size="24">P1.F1.S8</text>
-    <text x="393.55" y="1134.5" font-size="24">P1.F1.S9</text>
-    <text x="567.25" y="1134.5" font-size="24">P1.F1.S10</text>
-    <text x="740.95" y="1134.5" font-size="24">P1.F1.S11</text>
-    <text x="914.65" y="1134.5" font-size="24">P1.F1.S12</text>
-    <text x="1088.35" y="1134.5" font-size="24">P1.F1.S13</text>
-    <text x="1262.05" y="1134.5" font-size="24">P1.F1.S14</text>
-    <text x="1435.75" y="1134.5" font-size="24">P1.F1.S15</text>
-    <text x="219.85" y="1197.5" font-size="24">P1.F1.S16</text>
-    <text x="393.55" y="1197.5" font-size="24">P1.F1.S17</text>
-    <text x="567.25" y="1197.5" font-size="24">P1.F1.S18</text>
-    <text x="740.95" y="1197.5" font-size="24">P1.F1.S19</text>
-    <text x="914.65" y="1197.5" font-size="24">NB.S0</text>
-    <text x="1088.35" y="1197.5" font-size="24">NB.S1</text>
-    <text x="1262.05" y="1197.5" font-size="24">NB.S2</text>
-    <text x="1435.75" y="1197.5" font-size="24">NB.S3</text>
-    <text x="219.85" y="1260.5" font-size="24">NB.S4</text>
-    <text x="393.55" y="1260.5" font-size="24">NB.S5</text>
-    <text x="567.25" y="1260.5" font-size="24">NB.S6</text>
-    <text x="740.95" y="1260.5" font-size="24">NB.S7</text>
-    <text x="914.65" y="1260.5" font-size="24">NB.S8</text>
-    <text x="1088.35" y="1260.5" font-size="24">NB.S9</text>
-    <text x="1262.05" y="1260.5" font-size="24">NB.S10</text>
-    <text x="1435.75" y="1260.5" font-size="24">NB.S11</text>
-    <text x="219.85" y="1323.5" font-size="24">NB.S12</text>
-    <text x="393.55" y="1323.5" font-size="24">NB.S13</text>
-    <text x="567.25" y="1323.5" font-size="24">NB.S14</text>
-    <text x="740.95" y="1323.5" font-size="24">NB.S15</text>
-    <text x="914.65" y="1323.5" font-size="24">NB.S16</text>
-    <text x="1088.35" y="1323.5" font-size="24">NB.S17</text>
-    <text x="1262.05" y="1323.5" font-size="24">NB.S18</text>
-    <text x="1435.75" y="1323.5" font-size="24">NB.S19</text>
-    <text x="219.85" y="1386.5" font-size="24">P2.F0.S0</text>
-    <text x="393.55" y="1386.5" font-size="24">P2.F0.S1</text>
-    <text x="567.25" y="1386.5" font-size="24">P2.F0.S2</text>
-    <text x="740.95" y="1386.5" font-size="24">P2.F0.S3</text>
-    <text x="914.65" y="1386.5" font-size="24">P2.F0.S4</text>
-    <text x="1088.35" y="1386.5" font-size="24">P2.F0.S5</text>
-    <text x="1262.05" y="1386.5" font-size="24">P2.F0.S6</text>
-    <text x="1435.75" y="1386.5" font-size="24">P2.F0.S7</text>
-    <text x="219.85" y="1449.5" font-size="24">P2.F0.S8</text>
-    <text x="393.55" y="1449.5" font-size="24">P2.F0.S9</text>
-    <text x="567.25" y="1449.5" font-size="24">P2.F0.S10</text>
-    <text x="740.95" y="1449.5" font-size="24">P2.F0.S11</text>
-    <text x="914.65" y="1449.5" font-size="24">P2.F0.S12</text>
-    <text x="1088.35" y="1449.5" font-size="24">P2.F0.S13</text>
-    <text x="1262.05" y="1449.5" font-size="24">P2.F0.S14</text>
-    <text x="1435.75" y="1449.5" font-size="24">P2.F0.S15</text>
-    <text x="219.85" y="1512.5" font-size="24">P2.F0.S16</text>
-    <text x="393.55" y="1512.5" font-size="24">P2.F0.S17</text>
-    <text x="567.25" y="1512.5" font-size="24">P2.F0.S18</text>
-    <text x="740.95" y="1512.5" font-size="24">P2.F0.S19</text>
-    <text x="914.65" y="1512.5" font-size="24">NB.S0</text>
-    <text x="1088.35" y="1512.5" font-size="24">NB.S1</text>
-    <text x="1262.05" y="1512.5" font-size="24">NB.S2</text>
-    <text x="1435.75" y="1512.5" font-size="24">NB.S3</text>
-    <text x="219.85" y="1698.5" font-size="24">NB.S16</text>
-    <text x="393.55" y="1698.5" font-size="24">NB.S17</text>
-    <text x="567.25" y="1698.5" font-size="24">NB.S18</text>
-    <text x="740.95" y="1698.5" font-size="24">NB.S19</text>
-    <text x="914.65" y="1698.5" font-size="24">NB.S0</text>
-    <text x="1088.35" y="1698.5" font-size="24">NB.S1</text>
-    <text x="1262.05" y="1698.5" font-size="24">NB.S2</text>
-    <text x="1435.75" y="1698.5" font-size="24">NB.S3</text>
-    <text x="219.85" y="1761.5" font-size="24">NB.S4</text>
-    <text x="393.55" y="1761.5" font-size="24">NB.S5</text>
-    <text x="567.25" y="1761.5" font-size="24">NB.S6</text>
-    <text x="740.95" y="1761.5" font-size="24">NB.S7</text>
-    <text x="914.65" y="1761.5" font-size="24">NB.S8</text>
-    <text x="1088.35" y="1761.5" font-size="24">NB.S9</text>
-    <text x="1262.05" y="1761.5" font-size="24">NB.S10</text>
-    <text x="1435.75" y="1761.5" font-size="24">NB.S11</text>
-    <text x="219.85" y="1824.5" font-size="24">NB.S12</text>
-    <text x="393.55" y="1824.5" font-size="24">NB.S13</text>
-    <text x="567.25" y="1824.5" font-size="24">NB.S14</text>
-    <text x="740.95" y="1824.5" font-size="24">NB.S15</text>
-    <text x="914.65" y="1824.5" font-size="24">NB.S16</text>
-    <text x="1088.35" y="1824.5" font-size="24">NB.S17</text>
-    <text x="1262.05" y="1824.5" font-size="24">NB.S18</text>
-    <text x="1435.75" y="1824.5" font-size="24">NB.S19</text>
-    <text x="219.85" y="1907" font-size="27">AMCTL</text>
-    <text x="393.55" y="1907" font-size="27">AMCTL</text>
-    <text x="567.25" y="1907" font-size="27">AMCTL</text>
-    <text x="740.95" y="1907" font-size="27">AMCTL</text>
-    <text x="914.65" y="1907" font-size="27">AMCTL</text>
-    <text x="1088.35" y="1907" font-size="27">AMCTL</text>
-    <text x="1262.05" y="1907" font-size="27">AMCTL</text>
-    <text x="1435.75" y="1907" font-size="27">AMCTL</text>
-    <text x="57" y="86">Time</text>
-    <text x="1607" y="522">8 × 640B</text>
-    <text x="1607" y="1440">8 × 640B</text>
-    <text x="219.85" y="1985">Lane</text>
-    <text x="219.85" y="2023">0</text>
-    <text x="393.55" y="1985">Lane</text>
-    <text x="393.55" y="2023">1</text>
-    <text x="567.25" y="1985">Lane</text>
-    <text x="567.25" y="2023">2</text>
-    <text x="740.95" y="1985">Lane</text>
-    <text x="740.95" y="2023">3</text>
-    <text x="914.65" y="1985">Lane</text>
-    <text x="914.65" y="2023">4</text>
-    <text x="1088.35" y="1985">Lane</text>
-    <text x="1088.35" y="2023">5</text>
-    <text x="1262.05" y="1985">Lane</text>
-    <text x="1262.05" y="2023">6</text>
-    <text x="1435.75" y="1985">Lane</text>
-    <text x="1435.75" y="2023">7</text>
+  <g id="bypass-frame" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="27" fill="#1b1a19" text-anchor="middle">
+    <g id="symbol-row-1">
+      <g id="symbol-row-1-lane-0">
+        <rect x="133" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="49">AMCTL</text>
+        <text x="219.85" y="83">with SDF</text>
+      </g>
+      <g id="symbol-row-1-lane-1">
+        <rect x="306.7" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="49">AMCTL</text>
+        <text x="393.55" y="83">with SDF</text>
+      </g>
+      <g id="symbol-row-1-lane-2">
+        <rect x="480.4" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="49">AMCTL</text>
+        <text x="567.25" y="83">with SDF</text>
+      </g>
+      <g id="symbol-row-1-lane-3">
+        <rect x="654.1" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="49">AMCTL</text>
+        <text x="740.95" y="83">with SDF</text>
+      </g>
+      <g id="symbol-row-1-lane-4">
+        <rect x="827.8" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="49">AMCTL</text>
+        <text x="914.65" y="83">with SDF</text>
+      </g>
+      <g id="symbol-row-1-lane-5">
+        <rect x="1001.5" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="49">AMCTL</text>
+        <text x="1088.35" y="83">with SDF</text>
+      </g>
+      <g id="symbol-row-1-lane-6">
+        <rect x="1175.2" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="49">AMCTL</text>
+        <text x="1262.05" y="83">with SDF</text>
+      </g>
+      <g id="symbol-row-1-lane-7">
+        <rect x="1348.9" y="1" width="173.7" height="110" fill="#fb9f1d" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="49">AMCTL</text>
+        <text x="1435.75" y="83">with SDF</text>
+      </g>
+    </g>
+    <g id="symbol-row-2">
+      <g id="symbol-row-2-lane-0">
+        <rect x="133" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="151.5" font-size="24">NB.S0</text>
+      </g>
+      <g id="symbol-row-2-lane-1">
+        <rect x="306.7" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="151.5" font-size="24">NB.S1</text>
+      </g>
+      <g id="symbol-row-2-lane-2">
+        <rect x="480.4" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="151.5" font-size="24">NB.S2</text>
+      </g>
+      <g id="symbol-row-2-lane-3">
+        <rect x="654.1" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="151.5" font-size="24">NB.S3</text>
+      </g>
+      <g id="symbol-row-2-lane-4">
+        <rect x="827.8" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="151.5" font-size="24">NB.S4</text>
+      </g>
+      <g id="symbol-row-2-lane-5">
+        <rect x="1001.5" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="151.5" font-size="24">NB.S5</text>
+      </g>
+      <g id="symbol-row-2-lane-6">
+        <rect x="1175.2" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="151.5" font-size="24">NB.S6</text>
+      </g>
+      <g id="symbol-row-2-lane-7">
+        <rect x="1348.9" y="111" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="151.5" font-size="24">NB.S7</text>
+      </g>
+    </g>
+    <g id="symbol-row-3">
+      <g id="symbol-row-3-lane-0">
+        <rect x="133" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="214.5" font-size="24">NB.S8</text>
+      </g>
+      <g id="symbol-row-3-lane-1">
+        <rect x="306.7" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="214.5" font-size="24">NB.S9</text>
+      </g>
+      <g id="symbol-row-3-lane-2">
+        <rect x="480.4" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="214.5" font-size="24">NB.S10</text>
+      </g>
+      <g id="symbol-row-3-lane-3">
+        <rect x="654.1" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="214.5" font-size="24">NB.S11</text>
+      </g>
+      <g id="symbol-row-3-lane-4">
+        <rect x="827.8" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="214.5" font-size="24">NB.S12</text>
+      </g>
+      <g id="symbol-row-3-lane-5">
+        <rect x="1001.5" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="214.5" font-size="24">NB.S13</text>
+      </g>
+      <g id="symbol-row-3-lane-6">
+        <rect x="1175.2" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="214.5" font-size="24">NB.S14</text>
+      </g>
+      <g id="symbol-row-3-lane-7">
+        <rect x="1348.9" y="174" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="214.5" font-size="24">NB.S15</text>
+      </g>
+    </g>
+    <g id="symbol-row-4">
+      <g id="symbol-row-4-lane-0">
+        <rect x="133" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="277.5" font-size="24">NB.S16</text>
+      </g>
+      <g id="symbol-row-4-lane-1">
+        <rect x="306.7" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="277.5" font-size="24">NB.S17</text>
+      </g>
+      <g id="symbol-row-4-lane-2">
+        <rect x="480.4" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="277.5" font-size="24">NB.S18</text>
+      </g>
+      <g id="symbol-row-4-lane-3">
+        <rect x="654.1" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="277.5" font-size="24">NB.S19</text>
+      </g>
+      <g id="symbol-row-4-lane-4">
+        <rect x="827.8" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="277.5" font-size="24">NB.S0</text>
+      </g>
+      <g id="symbol-row-4-lane-5">
+        <rect x="1001.5" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="277.5" font-size="24">NB.S1</text>
+      </g>
+      <g id="symbol-row-4-lane-6">
+        <rect x="1175.2" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="277.5" font-size="24">NB.S2</text>
+      </g>
+      <g id="symbol-row-4-lane-7">
+        <rect x="1348.9" y="237" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="277.5" font-size="24">NB.S3</text>
+      </g>
+    </g>
+    <g id="symbol-row-5">
+      <rect x="133" y="300" width="1389.6" height="125" fill="white" stroke="#a3a3a3" stroke-width="1.5"/>
+      <path d="M735 403l79 -79 M785 408l79 -79" fill="none" stroke="#1b1a19" stroke-width="2"/>
+    </g>
+    <g id="symbol-row-6">
+      <g id="symbol-row-6-lane-0">
+        <rect x="133" y="425" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="465.5" font-size="24">NB.S16</text>
+      </g>
+      <g id="symbol-row-6-lane-1">
+        <rect x="306.7" y="425" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="465.5" font-size="24">NB.S17</text>
+      </g>
+      <g id="symbol-row-6-lane-2">
+        <rect x="480.4" y="425" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="465.5" font-size="24">NB.S18</text>
+      </g>
+      <g id="symbol-row-6-lane-3">
+        <rect x="654.1" y="425" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="465.5" font-size="24">NB.S19</text>
+      </g>
+      <g id="symbol-row-6-lane-4">
+        <rect x="827.8" y="425" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="465.5" font-size="24">P0.F0.S0</text>
+      </g>
+      <g id="symbol-row-6-lane-5">
+        <rect x="1001.5" y="425" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="465.5" font-size="24">P0.F0.S1</text>
+      </g>
+      <g id="symbol-row-6-lane-6">
+        <rect x="1175.2" y="425" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="465.5" font-size="24">P0.F0.S2</text>
+      </g>
+      <g id="symbol-row-6-lane-7">
+        <rect x="1348.9" y="425" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="465.5" font-size="24">P0.F0.S3</text>
+      </g>
+    </g>
+    <g id="symbol-row-7">
+      <g id="symbol-row-7-lane-0">
+        <rect x="133" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="528.5" font-size="24">P0.F0.S4</text>
+      </g>
+      <g id="symbol-row-7-lane-1">
+        <rect x="306.7" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="528.5" font-size="24">P0.F0.S5</text>
+      </g>
+      <g id="symbol-row-7-lane-2">
+        <rect x="480.4" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="528.5" font-size="24">P0.F0.S6</text>
+      </g>
+      <g id="symbol-row-7-lane-3">
+        <rect x="654.1" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="528.5" font-size="24">P0.F0.S7</text>
+      </g>
+      <g id="symbol-row-7-lane-4">
+        <rect x="827.8" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="528.5" font-size="24">P0.F0.S8</text>
+      </g>
+      <g id="symbol-row-7-lane-5">
+        <rect x="1001.5" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="528.5" font-size="24">P0.F0.S9</text>
+      </g>
+      <g id="symbol-row-7-lane-6">
+        <rect x="1175.2" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="528.5" font-size="24">P0.F0.S10</text>
+      </g>
+      <g id="symbol-row-7-lane-7">
+        <rect x="1348.9" y="488" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="528.5" font-size="24">P0.F0.S11</text>
+      </g>
+    </g>
+    <g id="symbol-row-8">
+      <g id="symbol-row-8-lane-0">
+        <rect x="133" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="591.5" font-size="24">P0.F0.S12</text>
+      </g>
+      <g id="symbol-row-8-lane-1">
+        <rect x="306.7" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="591.5" font-size="24">P0.F0.S13</text>
+      </g>
+      <g id="symbol-row-8-lane-2">
+        <rect x="480.4" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="591.5" font-size="24">P0.F0.S14</text>
+      </g>
+      <g id="symbol-row-8-lane-3">
+        <rect x="654.1" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="591.5" font-size="24">P0.F0.S15</text>
+      </g>
+      <g id="symbol-row-8-lane-4">
+        <rect x="827.8" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="591.5" font-size="24">P0.F0.S16</text>
+      </g>
+      <g id="symbol-row-8-lane-5">
+        <rect x="1001.5" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="591.5" font-size="24">P0.F0.S17</text>
+      </g>
+      <g id="symbol-row-8-lane-6">
+        <rect x="1175.2" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="591.5" font-size="24">P0.F0.S18</text>
+      </g>
+      <g id="symbol-row-8-lane-7">
+        <rect x="1348.9" y="551" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="591.5" font-size="24">P0.F0.S19</text>
+      </g>
+    </g>
+    <g id="symbol-row-9">
+      <g id="symbol-row-9-lane-0">
+        <rect x="133" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="654.5" font-size="24">P0.F1.S0</text>
+      </g>
+      <g id="symbol-row-9-lane-1">
+        <rect x="306.7" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="654.5" font-size="24">P0.F1.S1</text>
+      </g>
+      <g id="symbol-row-9-lane-2">
+        <rect x="480.4" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="654.5" font-size="24">P0.F1.S2</text>
+      </g>
+      <g id="symbol-row-9-lane-3">
+        <rect x="654.1" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="654.5" font-size="24">P0.F1.S3</text>
+      </g>
+      <g id="symbol-row-9-lane-4">
+        <rect x="827.8" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="654.5" font-size="24">P0.F1.S4</text>
+      </g>
+      <g id="symbol-row-9-lane-5">
+        <rect x="1001.5" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="654.5" font-size="24">P0.F1.S5</text>
+      </g>
+      <g id="symbol-row-9-lane-6">
+        <rect x="1175.2" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="654.5" font-size="24">P0.F1.S6</text>
+      </g>
+      <g id="symbol-row-9-lane-7">
+        <rect x="1348.9" y="614" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="654.5" font-size="24">P0.F1.S7</text>
+      </g>
+    </g>
+    <g id="symbol-row-10">
+      <g id="symbol-row-10-lane-0">
+        <rect x="133" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="717.5" font-size="24">P0.F1.S8</text>
+      </g>
+      <g id="symbol-row-10-lane-1">
+        <rect x="306.7" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="717.5" font-size="24">P0.F1.S9</text>
+      </g>
+      <g id="symbol-row-10-lane-2">
+        <rect x="480.4" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="717.5" font-size="24">P0.F1.S10</text>
+      </g>
+      <g id="symbol-row-10-lane-3">
+        <rect x="654.1" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="717.5" font-size="24">P0.F1.S11</text>
+      </g>
+      <g id="symbol-row-10-lane-4">
+        <rect x="827.8" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="717.5" font-size="24">P0.F1.S12</text>
+      </g>
+      <g id="symbol-row-10-lane-5">
+        <rect x="1001.5" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="717.5" font-size="24">P0.F1.S13</text>
+      </g>
+      <g id="symbol-row-10-lane-6">
+        <rect x="1175.2" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="717.5" font-size="24">P0.F1.S14</text>
+      </g>
+      <g id="symbol-row-10-lane-7">
+        <rect x="1348.9" y="677" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="717.5" font-size="24">P0.F1.S15</text>
+      </g>
+    </g>
+    <g id="symbol-row-11">
+      <g id="symbol-row-11-lane-0">
+        <rect x="133" y="740" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="780.5" font-size="24">P0.F1.S16</text>
+      </g>
+      <g id="symbol-row-11-lane-1">
+        <rect x="306.7" y="740" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="780.5" font-size="24">P0.F1.S17</text>
+      </g>
+      <g id="symbol-row-11-lane-2">
+        <rect x="480.4" y="740" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="780.5" font-size="24">P0.F1.S18</text>
+      </g>
+      <g id="symbol-row-11-lane-3">
+        <rect x="654.1" y="740" width="173.7" height="63" fill="#dce8f9" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="780.5" font-size="24">P0.F1.S19</text>
+      </g>
+      <g id="symbol-row-11-lane-4">
+        <rect x="827.8" y="740" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="780.5" font-size="24">P1.F0.S0</text>
+      </g>
+      <g id="symbol-row-11-lane-5">
+        <rect x="1001.5" y="740" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="780.5" font-size="24">P1.F0.S1</text>
+      </g>
+      <g id="symbol-row-11-lane-6">
+        <rect x="1175.2" y="740" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="780.5" font-size="24">P1.F0.S2</text>
+      </g>
+      <g id="symbol-row-11-lane-7">
+        <rect x="1348.9" y="740" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="780.5" font-size="24">P1.F0.S3</text>
+      </g>
+    </g>
+    <g id="symbol-row-12">
+      <g id="symbol-row-12-lane-0">
+        <rect x="133" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="843.5" font-size="24">P1.F0.S4</text>
+      </g>
+      <g id="symbol-row-12-lane-1">
+        <rect x="306.7" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="843.5" font-size="24">P1.F0.S5</text>
+      </g>
+      <g id="symbol-row-12-lane-2">
+        <rect x="480.4" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="843.5" font-size="24">P1.F0.S6</text>
+      </g>
+      <g id="symbol-row-12-lane-3">
+        <rect x="654.1" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="843.5" font-size="24">P1.F0.S7</text>
+      </g>
+      <g id="symbol-row-12-lane-4">
+        <rect x="827.8" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="843.5" font-size="24">P1.F0.S8</text>
+      </g>
+      <g id="symbol-row-12-lane-5">
+        <rect x="1001.5" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="843.5" font-size="24">P1.F0.S9</text>
+      </g>
+      <g id="symbol-row-12-lane-6">
+        <rect x="1175.2" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="843.5" font-size="24">P1.F0.S10</text>
+      </g>
+      <g id="symbol-row-12-lane-7">
+        <rect x="1348.9" y="803" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="843.5" font-size="24">P1.F0.S11</text>
+      </g>
+    </g>
+    <g id="symbol-row-13">
+      <g id="symbol-row-13-lane-0">
+        <rect x="133" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="906.5" font-size="24">P1.F0.S12</text>
+      </g>
+      <g id="symbol-row-13-lane-1">
+        <rect x="306.7" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="906.5" font-size="24">P1.F0.S13</text>
+      </g>
+      <g id="symbol-row-13-lane-2">
+        <rect x="480.4" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="906.5" font-size="24">P1.F0.S14</text>
+      </g>
+      <g id="symbol-row-13-lane-3">
+        <rect x="654.1" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="906.5" font-size="24">P1.F0.S15</text>
+      </g>
+      <g id="symbol-row-13-lane-4">
+        <rect x="827.8" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="906.5" font-size="24">P1.F0.S16</text>
+      </g>
+      <g id="symbol-row-13-lane-5">
+        <rect x="1001.5" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="906.5" font-size="24">P1.F0.S17</text>
+      </g>
+      <g id="symbol-row-13-lane-6">
+        <rect x="1175.2" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="906.5" font-size="24">P1.F0.S18</text>
+      </g>
+      <g id="symbol-row-13-lane-7">
+        <rect x="1348.9" y="866" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="906.5" font-size="24">P1.F0.S19</text>
+      </g>
+    </g>
+    <g id="symbol-row-14">
+      <g id="symbol-row-14-lane-0">
+        <rect x="133" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="989" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-14-lane-1">
+        <rect x="306.7" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="989" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-14-lane-2">
+        <rect x="480.4" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="989" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-14-lane-3">
+        <rect x="654.1" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="989" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-14-lane-4">
+        <rect x="827.8" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="989" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-14-lane-5">
+        <rect x="1001.5" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="989" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-14-lane-6">
+        <rect x="1175.2" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="989" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-14-lane-7">
+        <rect x="1348.9" y="929" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="989" font-size="27">AMCTL</text>
+      </g>
+    </g>
+    <g id="symbol-row-15">
+      <g id="symbol-row-15-lane-0">
+        <rect x="133" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1071.5" font-size="24">P1.F1.S0</text>
+      </g>
+      <g id="symbol-row-15-lane-1">
+        <rect x="306.7" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1071.5" font-size="24">P1.F1.S1</text>
+      </g>
+      <g id="symbol-row-15-lane-2">
+        <rect x="480.4" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1071.5" font-size="24">P1.F1.S2</text>
+      </g>
+      <g id="symbol-row-15-lane-3">
+        <rect x="654.1" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1071.5" font-size="24">P1.F1.S3</text>
+      </g>
+      <g id="symbol-row-15-lane-4">
+        <rect x="827.8" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1071.5" font-size="24">P1.F1.S4</text>
+      </g>
+      <g id="symbol-row-15-lane-5">
+        <rect x="1001.5" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1071.5" font-size="24">P1.F1.S5</text>
+      </g>
+      <g id="symbol-row-15-lane-6">
+        <rect x="1175.2" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1071.5" font-size="24">P1.F1.S6</text>
+      </g>
+      <g id="symbol-row-15-lane-7">
+        <rect x="1348.9" y="1031" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1071.5" font-size="24">P1.F1.S7</text>
+      </g>
+    </g>
+    <g id="symbol-row-16">
+      <g id="symbol-row-16-lane-0">
+        <rect x="133" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1134.5" font-size="24">P1.F1.S8</text>
+      </g>
+      <g id="symbol-row-16-lane-1">
+        <rect x="306.7" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1134.5" font-size="24">P1.F1.S9</text>
+      </g>
+      <g id="symbol-row-16-lane-2">
+        <rect x="480.4" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1134.5" font-size="24">P1.F1.S10</text>
+      </g>
+      <g id="symbol-row-16-lane-3">
+        <rect x="654.1" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1134.5" font-size="24">P1.F1.S11</text>
+      </g>
+      <g id="symbol-row-16-lane-4">
+        <rect x="827.8" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1134.5" font-size="24">P1.F1.S12</text>
+      </g>
+      <g id="symbol-row-16-lane-5">
+        <rect x="1001.5" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1134.5" font-size="24">P1.F1.S13</text>
+      </g>
+      <g id="symbol-row-16-lane-6">
+        <rect x="1175.2" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1134.5" font-size="24">P1.F1.S14</text>
+      </g>
+      <g id="symbol-row-16-lane-7">
+        <rect x="1348.9" y="1094" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1134.5" font-size="24">P1.F1.S15</text>
+      </g>
+    </g>
+    <g id="symbol-row-17">
+      <g id="symbol-row-17-lane-0">
+        <rect x="133" y="1157" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1197.5" font-size="24">P1.F1.S16</text>
+      </g>
+      <g id="symbol-row-17-lane-1">
+        <rect x="306.7" y="1157" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1197.5" font-size="24">P1.F1.S17</text>
+      </g>
+      <g id="symbol-row-17-lane-2">
+        <rect x="480.4" y="1157" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1197.5" font-size="24">P1.F1.S18</text>
+      </g>
+      <g id="symbol-row-17-lane-3">
+        <rect x="654.1" y="1157" width="173.7" height="63" fill="#feecd0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1197.5" font-size="24">P1.F1.S19</text>
+      </g>
+      <g id="symbol-row-17-lane-4">
+        <rect x="827.8" y="1157" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1197.5" font-size="24">NB.S0</text>
+      </g>
+      <g id="symbol-row-17-lane-5">
+        <rect x="1001.5" y="1157" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1197.5" font-size="24">NB.S1</text>
+      </g>
+      <g id="symbol-row-17-lane-6">
+        <rect x="1175.2" y="1157" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1197.5" font-size="24">NB.S2</text>
+      </g>
+      <g id="symbol-row-17-lane-7">
+        <rect x="1348.9" y="1157" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1197.5" font-size="24">NB.S3</text>
+      </g>
+    </g>
+    <g id="symbol-row-18">
+      <g id="symbol-row-18-lane-0">
+        <rect x="133" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1260.5" font-size="24">NB.S4</text>
+      </g>
+      <g id="symbol-row-18-lane-1">
+        <rect x="306.7" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1260.5" font-size="24">NB.S5</text>
+      </g>
+      <g id="symbol-row-18-lane-2">
+        <rect x="480.4" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1260.5" font-size="24">NB.S6</text>
+      </g>
+      <g id="symbol-row-18-lane-3">
+        <rect x="654.1" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1260.5" font-size="24">NB.S7</text>
+      </g>
+      <g id="symbol-row-18-lane-4">
+        <rect x="827.8" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1260.5" font-size="24">NB.S8</text>
+      </g>
+      <g id="symbol-row-18-lane-5">
+        <rect x="1001.5" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1260.5" font-size="24">NB.S9</text>
+      </g>
+      <g id="symbol-row-18-lane-6">
+        <rect x="1175.2" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1260.5" font-size="24">NB.S10</text>
+      </g>
+      <g id="symbol-row-18-lane-7">
+        <rect x="1348.9" y="1220" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1260.5" font-size="24">NB.S11</text>
+      </g>
+    </g>
+    <g id="symbol-row-19">
+      <g id="symbol-row-19-lane-0">
+        <rect x="133" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1323.5" font-size="24">NB.S12</text>
+      </g>
+      <g id="symbol-row-19-lane-1">
+        <rect x="306.7" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1323.5" font-size="24">NB.S13</text>
+      </g>
+      <g id="symbol-row-19-lane-2">
+        <rect x="480.4" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1323.5" font-size="24">NB.S14</text>
+      </g>
+      <g id="symbol-row-19-lane-3">
+        <rect x="654.1" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1323.5" font-size="24">NB.S15</text>
+      </g>
+      <g id="symbol-row-19-lane-4">
+        <rect x="827.8" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1323.5" font-size="24">NB.S16</text>
+      </g>
+      <g id="symbol-row-19-lane-5">
+        <rect x="1001.5" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1323.5" font-size="24">NB.S17</text>
+      </g>
+      <g id="symbol-row-19-lane-6">
+        <rect x="1175.2" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1323.5" font-size="24">NB.S18</text>
+      </g>
+      <g id="symbol-row-19-lane-7">
+        <rect x="1348.9" y="1283" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1323.5" font-size="24">NB.S19</text>
+      </g>
+    </g>
+    <g id="symbol-row-20">
+      <g id="symbol-row-20-lane-0">
+        <rect x="133" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1386.5" font-size="24">P2.F0.S0</text>
+      </g>
+      <g id="symbol-row-20-lane-1">
+        <rect x="306.7" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1386.5" font-size="24">P2.F0.S1</text>
+      </g>
+      <g id="symbol-row-20-lane-2">
+        <rect x="480.4" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1386.5" font-size="24">P2.F0.S2</text>
+      </g>
+      <g id="symbol-row-20-lane-3">
+        <rect x="654.1" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1386.5" font-size="24">P2.F0.S3</text>
+      </g>
+      <g id="symbol-row-20-lane-4">
+        <rect x="827.8" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1386.5" font-size="24">P2.F0.S4</text>
+      </g>
+      <g id="symbol-row-20-lane-5">
+        <rect x="1001.5" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1386.5" font-size="24">P2.F0.S5</text>
+      </g>
+      <g id="symbol-row-20-lane-6">
+        <rect x="1175.2" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1386.5" font-size="24">P2.F0.S6</text>
+      </g>
+      <g id="symbol-row-20-lane-7">
+        <rect x="1348.9" y="1346" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1386.5" font-size="24">P2.F0.S7</text>
+      </g>
+    </g>
+    <g id="symbol-row-21">
+      <g id="symbol-row-21-lane-0">
+        <rect x="133" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1449.5" font-size="24">P2.F0.S8</text>
+      </g>
+      <g id="symbol-row-21-lane-1">
+        <rect x="306.7" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1449.5" font-size="24">P2.F0.S9</text>
+      </g>
+      <g id="symbol-row-21-lane-2">
+        <rect x="480.4" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1449.5" font-size="24">P2.F0.S10</text>
+      </g>
+      <g id="symbol-row-21-lane-3">
+        <rect x="654.1" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1449.5" font-size="24">P2.F0.S11</text>
+      </g>
+      <g id="symbol-row-21-lane-4">
+        <rect x="827.8" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1449.5" font-size="24">P2.F0.S12</text>
+      </g>
+      <g id="symbol-row-21-lane-5">
+        <rect x="1001.5" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1449.5" font-size="24">P2.F0.S13</text>
+      </g>
+      <g id="symbol-row-21-lane-6">
+        <rect x="1175.2" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1449.5" font-size="24">P2.F0.S14</text>
+      </g>
+      <g id="symbol-row-21-lane-7">
+        <rect x="1348.9" y="1409" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1449.5" font-size="24">P2.F0.S15</text>
+      </g>
+    </g>
+    <g id="symbol-row-22">
+      <g id="symbol-row-22-lane-0">
+        <rect x="133" y="1472" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1512.5" font-size="24">P2.F0.S16</text>
+      </g>
+      <g id="symbol-row-22-lane-1">
+        <rect x="306.7" y="1472" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1512.5" font-size="24">P2.F0.S17</text>
+      </g>
+      <g id="symbol-row-22-lane-2">
+        <rect x="480.4" y="1472" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1512.5" font-size="24">P2.F0.S18</text>
+      </g>
+      <g id="symbol-row-22-lane-3">
+        <rect x="654.1" y="1472" width="173.7" height="63" fill="#fdecf0" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1512.5" font-size="24">P2.F0.S19</text>
+      </g>
+      <g id="symbol-row-22-lane-4">
+        <rect x="827.8" y="1472" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1512.5" font-size="24">NB.S0</text>
+      </g>
+      <g id="symbol-row-22-lane-5">
+        <rect x="1001.5" y="1472" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1512.5" font-size="24">NB.S1</text>
+      </g>
+      <g id="symbol-row-22-lane-6">
+        <rect x="1175.2" y="1472" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1512.5" font-size="24">NB.S2</text>
+      </g>
+      <g id="symbol-row-22-lane-7">
+        <rect x="1348.9" y="1472" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1512.5" font-size="24">NB.S3</text>
+      </g>
+    </g>
+    <g id="symbol-row-23">
+      <rect x="133" y="1535" width="1389.6" height="123" fill="white" stroke="#a3a3a3" stroke-width="1.5"/>
+      <path d="M735 1636l79 -79 M785 1641l79 -79" fill="none" stroke="#1b1a19" stroke-width="2"/>
+    </g>
+    <g id="symbol-row-24">
+      <g id="symbol-row-24-lane-0">
+        <rect x="133" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1698.5" font-size="24">NB.S16</text>
+      </g>
+      <g id="symbol-row-24-lane-1">
+        <rect x="306.7" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1698.5" font-size="24">NB.S17</text>
+      </g>
+      <g id="symbol-row-24-lane-2">
+        <rect x="480.4" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1698.5" font-size="24">NB.S18</text>
+      </g>
+      <g id="symbol-row-24-lane-3">
+        <rect x="654.1" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1698.5" font-size="24">NB.S19</text>
+      </g>
+      <g id="symbol-row-24-lane-4">
+        <rect x="827.8" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1698.5" font-size="24">NB.S0</text>
+      </g>
+      <g id="symbol-row-24-lane-5">
+        <rect x="1001.5" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1698.5" font-size="24">NB.S1</text>
+      </g>
+      <g id="symbol-row-24-lane-6">
+        <rect x="1175.2" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1698.5" font-size="24">NB.S2</text>
+      </g>
+      <g id="symbol-row-24-lane-7">
+        <rect x="1348.9" y="1658" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1698.5" font-size="24">NB.S3</text>
+      </g>
+    </g>
+    <g id="symbol-row-25">
+      <g id="symbol-row-25-lane-0">
+        <rect x="133" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1761.5" font-size="24">NB.S4</text>
+      </g>
+      <g id="symbol-row-25-lane-1">
+        <rect x="306.7" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1761.5" font-size="24">NB.S5</text>
+      </g>
+      <g id="symbol-row-25-lane-2">
+        <rect x="480.4" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1761.5" font-size="24">NB.S6</text>
+      </g>
+      <g id="symbol-row-25-lane-3">
+        <rect x="654.1" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1761.5" font-size="24">NB.S7</text>
+      </g>
+      <g id="symbol-row-25-lane-4">
+        <rect x="827.8" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1761.5" font-size="24">NB.S8</text>
+      </g>
+      <g id="symbol-row-25-lane-5">
+        <rect x="1001.5" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1761.5" font-size="24">NB.S9</text>
+      </g>
+      <g id="symbol-row-25-lane-6">
+        <rect x="1175.2" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1761.5" font-size="24">NB.S10</text>
+      </g>
+      <g id="symbol-row-25-lane-7">
+        <rect x="1348.9" y="1721" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1761.5" font-size="24">NB.S11</text>
+      </g>
+    </g>
+    <g id="symbol-row-26">
+      <g id="symbol-row-26-lane-0">
+        <rect x="133" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1824.5" font-size="24">NB.S12</text>
+      </g>
+      <g id="symbol-row-26-lane-1">
+        <rect x="306.7" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1824.5" font-size="24">NB.S13</text>
+      </g>
+      <g id="symbol-row-26-lane-2">
+        <rect x="480.4" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1824.5" font-size="24">NB.S14</text>
+      </g>
+      <g id="symbol-row-26-lane-3">
+        <rect x="654.1" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1824.5" font-size="24">NB.S15</text>
+      </g>
+      <g id="symbol-row-26-lane-4">
+        <rect x="827.8" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1824.5" font-size="24">NB.S16</text>
+      </g>
+      <g id="symbol-row-26-lane-5">
+        <rect x="1001.5" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1824.5" font-size="24">NB.S17</text>
+      </g>
+      <g id="symbol-row-26-lane-6">
+        <rect x="1175.2" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1824.5" font-size="24">NB.S18</text>
+      </g>
+      <g id="symbol-row-26-lane-7">
+        <rect x="1348.9" y="1784" width="173.7" height="63" fill="#fff" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1824.5" font-size="24">NB.S19</text>
+      </g>
+    </g>
+    <g id="symbol-row-27">
+      <g id="symbol-row-27-lane-0">
+        <rect x="133" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="219.85" y="1907" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-27-lane-1">
+        <rect x="306.7" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="393.55" y="1907" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-27-lane-2">
+        <rect x="480.4" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="567.25" y="1907" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-27-lane-3">
+        <rect x="654.1" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="740.95" y="1907" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-27-lane-4">
+        <rect x="827.8" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="914.65" y="1907" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-27-lane-5">
+        <rect x="1001.5" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1088.35" y="1907" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-27-lane-6">
+        <rect x="1175.2" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1262.05" y="1907" font-size="27">AMCTL</text>
+      </g>
+      <g id="symbol-row-27-lane-7">
+        <rect x="1348.9" y="1847" width="173.7" height="102" fill="#50ccbb" stroke="#a3a3a3" stroke-width="1.5"/>
+        <text x="1435.75" y="1907" font-size="27">AMCTL</text>
+      </g>
+    </g>
+    <g id="time-axis">
+      <path d="M25 111H105" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      <path id="time-arrow" d="M57 111V1958" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      <text x="57" y="86">Time</text>
+    </g>
+    <g id="frame-1">
+      <path d="M1552 111H1662M1552 925H1662" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      <path id="frame-1-start" d="M1607 474V111" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      <path id="frame-1-end" d="M1607 568V925" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      <text x="1607" y="522">8 × 640B</text>
+    </g>
+    <g id="frame-2">
+      <path d="M1552 1028H1662M1552 1840H1662" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      <path id="frame-2-start" d="M1607 1380V1028" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      <path id="frame-2-end" d="M1607 1477V1840" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/>
+      <text x="1607" y="1440">8 × 640B</text>
+    </g>
+    <g id="lane-0-label">
+      <text x="219.85" y="1985">Lane</text>
+      <text x="219.85" y="2023">0</text>
+    </g>
+    <g id="lane-1-label">
+      <text x="393.55" y="1985">Lane</text>
+      <text x="393.55" y="2023">1</text>
+    </g>
+    <g id="lane-2-label">
+      <text x="567.25" y="1985">Lane</text>
+      <text x="567.25" y="2023">2</text>
+    </g>
+    <g id="lane-3-label">
+      <text x="740.95" y="1985">Lane</text>
+      <text x="740.95" y="2023">3</text>
+    </g>
+    <g id="lane-4-label">
+      <text x="914.65" y="1985">Lane</text>
+      <text x="914.65" y="2023">4</text>
+    </g>
+    <g id="lane-5-label">
+      <text x="1088.35" y="1985">Lane</text>
+      <text x="1088.35" y="2023">5</text>
+    </g>
+    <g id="lane-6-label">
+      <text x="1262.05" y="1985">Lane</text>
+      <text x="1262.05" y="2023">6</text>
+    </g>
+    <g id="lane-7-label">
+      <text x="1435.75" y="1985">Lane</text>
+      <text x="1435.75" y="2023">7</text>
+    </g>
   </g>
 </svg>
 

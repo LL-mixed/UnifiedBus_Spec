@@ -1,33 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch03/p055_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.16552 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 5 处, 最小 IoU 0.93; 字体 Arial。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 3-22，按源 PDF 第 55 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="127.800pt" height="105.208pt" viewBox="0 0 775 638">
-<polygon points="609,121.37 595.92,147.44 622.06,147.44" fill="#111111"/>
-<polygon points="165,223.64 178.04,197.58 151.94,197.58" fill="#111111"/>
-<polygon points="609,430.37 595.92,456.44 622.06,456.44" fill="#111111"/>
-<polygon points="165,533.64 178.04,507.58 151.94,507.58" fill="#111111"/>
-<polyline points="165.5,121.47 165.5,224" fill="none" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="165.5,430 165.5,533.43" fill="none" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="608.98,39 608.98,52" fill="none" stroke="#111111" stroke-width="4.61" stroke-linejoin="round"/>
-<polyline points="609.5,122.57 609.5,225" fill="none" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="609.5,431 609.5,534.53" fill="none" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="3,224 164,224" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="613,224 773,224" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="167,224.5 606,224.5" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="2,430.51 774,430.51" fill="none" stroke="#333333" stroke-width="3.01" stroke-linejoin="round"/>
-<polyline points="2,431 163,431" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="610,431 774,431" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="3.5,223 3.5,432" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="772.5,223 772.5,432" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="5.5,225.5 166.5,225.5" fill="none" stroke="#333333" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="5.5,225.5 166.5,225.5" fill="none" stroke="#333333" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="606.5,225.5 770.5,225.5" fill="none" stroke="#333333" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="606.5,225.5 770.5,225.5" fill="none" stroke="#333333" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="166.35" y="74.62" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="50.20" fill="#111111" text-anchor="middle">Pn</text>
-<text x="163.63" y="596.19" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="48.82" fill="#111111" text-anchor="middle">Tn</text>
-<text x="387.99" y="347.94" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="65.85" font-weight="bold" fill="#111111" text-anchor="middle">Precoding</text>
-<text x="605.15" y="74.43" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="49.72" fill="#111111" text-anchor="middle">P'n</text>
-<text x="609.62" y="596.18" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="49.06" fill="#111111" text-anchor="middle">Rn</text>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="28" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+      <path d="M0 0L10 5 0 10Z" fill="#171717"/>
+    </marker>
+  </defs>
+  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="49" fill="#171717" text-anchor="middle">
+    <g id="precoding">
+      <rect x="3.5" y="224.5" width="769" height="206" fill="white" stroke="#333" stroke-width="3"/>
+      <text x="387.5" y="348" font-size="66" font-weight="700">Precoding</text>
+    </g>
+    <g id="pn">
+      <text x="165.5" y="74">Pn</text>
+      <path id="pn-connector" d="M165.5 121V224.5" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+    <g id="pn-prime">
+      <text x="609.5" y="74">P'n</text>
+      <path id="pn-prime-connector" d="M609.5 224.5V121" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+    <g id="tn">
+      <text x="165.5" y="596">Tn</text>
+      <path id="tn-connector" d="M165.5 430.5V536" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+    <g id="rn">
+      <text x="609.5" y="596">Rn</text>
+      <path id="rn-connector" d="M609.5 536V430.5" marker-end="url(#arrow)" fill="none" stroke="#171717" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+  </g>
 </svg>
-

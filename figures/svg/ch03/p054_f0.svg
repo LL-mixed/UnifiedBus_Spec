@@ -1,57 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch03/p054_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.21600 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.997; 文字 8 处, 最小 IoU 0.86; 字体 Arial。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 3-21，按源 PDF 第 54 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="283.200pt" height="152.575pt" viewBox="0 0 1316 709">
-<polygon points="136,16.27 129.96,40.62 142.02,40.62" fill="#191919"/>
-<polygon points="1304.68,688 1280.39,681.96 1280.39,694.01" fill="#191919"/>
-<polyline points="150,177.5 439.45,177.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.83 7.77" stroke-linejoin="round"/>
-<polyline points="620,177.5 1268.36,177.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.83 7.76" stroke-linejoin="round"/>
-<polyline points="150,338.5 439.44,338.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.82 7.78" stroke-linejoin="round"/>
-<polyline points="462.95,338.5 596,338.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.83 7.78" stroke-linejoin="round"/>
-<polyline points="775.7,338.5 908,338.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.82 7.74" stroke-linejoin="round"/>
-<polyline points="1088.53,338.5 1268.37,338.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.83 7.76" stroke-linejoin="round"/>
-<polyline points="150,493.5 283.06,493.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.83 7.78" stroke-linejoin="round"/>
-<polyline points="448,493.5 752.27,493.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.82 7.82" stroke-linejoin="round"/>
-<polyline points="932,493.5 1065.03,493.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.82 7.78" stroke-linejoin="round"/>
-<polyline points="1088.53,493.5 1268.37,493.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.83 7.76" stroke-linejoin="round"/>
-<polyline points="306.54,648.5 1065.03,648.5" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="7.82 7.78" stroke-linejoin="round"/>
-<polyline points="134.47,177.5 142.33,177.5" fill="none" stroke="#191919" stroke-width="3.85" stroke-linejoin="round"/>
-<polyline points="444,177.5 611.5,177.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="134.47,338.5 142.33,338.5" fill="none" stroke="#191919" stroke-width="3.86" stroke-linejoin="round"/>
-<polyline points="444,338.5 455.09,338.5" fill="none" stroke="#191919" stroke-width="3.44" stroke-linejoin="round"/>
-<polyline points="603,338.5 768,338.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="916.46,338.5 1072.57,338.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1072.43,338.5 1080,338.5" fill="none" stroke="#191919" stroke-width="3.85" stroke-linejoin="round"/>
-<polyline points="134.47,493.5 142.33,493.5" fill="none" stroke="#191919" stroke-width="3.86" stroke-linejoin="round"/>
-<polyline points="290.45,493.5 447,493.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="754.5,493.5 909.51,493.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="916.46,493.29 924.29,493.29" fill="none" stroke="#191919" stroke-width="3.43" stroke-linejoin="round"/>
-<polyline points="1072.88,493.5 1080,493.5" fill="none" stroke="#191919" stroke-width="3.85" stroke-linejoin="round"/>
-<polyline points="134.46,648.5 299,648.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1072.44,648.5 1227.52,648.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1229,648.5 1237.06,648.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1244.92,648.5 1253,648.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1260.54,648.5 1268.36,648.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="134.48,688.5 1303,688.5" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="136.5,19 136.5,690" fill="none" stroke="#191919" stroke-width="3.03" stroke-linejoin="round"/>
-<polyline points="291.5,492 291.5,650" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="445.5,171.49 445.5,495" fill="none" stroke="#191919" stroke-width="3.01" stroke-linejoin="round"/>
-<polyline points="604.5,176 604.5,344.51" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="759.5,337 759.5,495" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="918.5,337 918.5,495" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1077.5,332.49 1077.5,654.51" fill="none" stroke="#191919" stroke-width="3.02" stroke-linejoin="round"/>
-<polyline points="1276.5,176.5 1276.5,178.5" fill="none" stroke="#191919" stroke-width="0.85" stroke-linejoin="round"/>
-<polyline points="1276.5,337.5 1276.5,339.5" fill="none" stroke="#191919" stroke-width="0.84" stroke-linejoin="round"/>
-<polyline points="1276.5,492.5 1276.5,494.5" fill="none" stroke="#191919" stroke-width="0.84" stroke-linejoin="round"/>
-<polyline points="1276.5,647.5 1276.5,649.5" fill="none" stroke="#191919" stroke-width="0.86" stroke-linejoin="round"/>
-<text x="80.58" y="52.55" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.47" fill="#191919" text-anchor="middle">电平</text>
-<text x="214.77" y="629.95" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="33.19" fill="#191919" text-anchor="middle">0</text>
-<text x="369.67" y="476.6" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="34.35" fill="#191919" text-anchor="middle">1</text>
-<text x="514.74" y="154.94" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="33.19" fill="#191919" text-anchor="middle">3</text>
-<text x="682.59" y="314.47" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="34.35" fill="#191919" text-anchor="middle">2</text>
-<text x="841.67" y="476.6" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="34.35" fill="#191919" text-anchor="middle">1</text>
-<text x="1005.59" y="317.47" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="34.35" fill="#191919" text-anchor="middle">2</text>
-<text x="1166.77" y="629.95" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="33.19" fill="#191919" text-anchor="middle">0</text>
+  <defs>
+    <marker id="axis" markerUnits="userSpaceOnUse" markerWidth="23" markerHeight="13" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+      <path d="M0 0L10 5 0 10Z" fill="#171717"/>
+    </marker>
+    <marker id="vertical-axis" markerUnits="userSpaceOnUse" markerWidth="25" markerHeight="12" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+      <path d="M0 0L10 5 0 10Z" fill="#171717"/>
+    </marker>
+  </defs>
+  <g id="level-grid" fill="none" stroke="#171717" stroke-width="3" stroke-linejoin="round">
+    <path id="guide-3" d="M136.5 177.5H1280" stroke-dasharray="7.8 7.8"/>
+    <path id="guide-2" d="M136.5 338.5H1280" stroke-dasharray="7.8 7.8"/>
+    <path id="guide-1" d="M136.5 493.5H1280" stroke-dasharray="7.8 7.8"/>
+    <path id="guide-0" d="M136.5 648.5H1280" stroke-dasharray="7.8 7.8"/>
+  </g>
+  <g id="axes" fill="none" stroke="#171717" stroke-width="3" stroke-linejoin="round">
+    <path id="amplitude-axis" d="M136.5 688.5V12" marker-end="url(#vertical-axis)"/>
+    <path id="time-axis" d="M136.5 688.5H1306" marker-end="url(#axis)"/>
+  </g>
+  <g id="pam4-waveform" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="34" fill="#171717" text-anchor="middle">
+    <path id="pam4-signal" d="M136.5 648.5H291.5V493.5H445.5V177.5H604.5V338.5H759.5V493.5H918.5V338.5H1077.5V648.5H1230" fill="none" stroke="#171717" stroke-width="3" stroke-linejoin="round"/>
+    <text x="214.8" y="629.9">0</text>
+    <text x="369.7" y="476.6">1</text>
+    <text x="514.7" y="154.9">3</text>
+    <text x="682.6" y="314.5">2</text>
+    <text x="841.7" y="476.6">1</text>
+    <text x="1005.6" y="317.5">2</text>
+    <text x="1166.8" y="629.9">0</text>
+  </g>
+  <text x="80" y="53" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="38" fill="#171717" text-anchor="middle">电平</text>
 </svg>
-
