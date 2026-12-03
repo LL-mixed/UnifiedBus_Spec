@@ -1,104 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch10/p333_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.19382 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 14 处, 最小 IoU 0.39; 字体 Arial。-->
-<!-- 其中 7 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 10-3，按源 PDF 第 333 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="152.160pt" height="223.606pt" viewBox="0 0 788 1158">
-<polyline points="119.99,287 674.03,287" fill="none" stroke="#020202" stroke-width="2" stroke-dasharray="8.07 5.91" stroke-linejoin="round"/>
-<polyline points="122,348.99 676,348.99" fill="none" stroke="#020202" stroke-width="2.02" stroke-dasharray="8.01 5.97" stroke-linejoin="round"/>
-<polyline points="121,363.01 676,363.01" fill="none" stroke="#020202" stroke-width="2.04" stroke-dasharray="8.03 5.97" stroke-linejoin="round"/>
-<polyline points="119.99,424 674.03,424" fill="none" stroke="#020202" stroke-width="2" stroke-dasharray="8.03 5.94" stroke-linejoin="round"/>
-<polyline points="119.99,438 674.01,438" fill="none" stroke="#020202" stroke-width="2" stroke-dasharray="8.03 5.97" stroke-linejoin="round"/>
-<polyline points="122,500 676.04,500" fill="none" stroke="#020202" stroke-width="2.02" stroke-dasharray="8.01 5.99" stroke-linejoin="round"/>
-<polyline points="121,859.01 676,859.01" fill="none" stroke="#020202" stroke-width="2.04" stroke-dasharray="8.03 5.97" stroke-linejoin="round"/>
-<polyline points="119.99,920 674.03,920" fill="none" stroke="#020202" stroke-width="2" stroke-dasharray="8.03 5.94" stroke-linejoin="round"/>
-<polyline points="120.96,937.01 676.01,937.01" fill="none" stroke="#020202" stroke-width="2.02" stroke-dasharray="8.08 5.91" stroke-linejoin="round"/>
-<polyline points="120,998 674,998" fill="none" stroke="#020202" stroke-width="2" stroke-dasharray="8.02 5.97" stroke-linejoin="round"/>
-<polyline points="119.99,1014 674.01,1014" fill="none" stroke="#020202" stroke-width="2" stroke-dasharray="8.03 5.97" stroke-linejoin="round"/>
-<polyline points="122,1076 676.04,1076" fill="none" stroke="#020202" stroke-width="2.02" stroke-dasharray="8.01 5.99" stroke-linejoin="round"/>
-<polyline points="112.13,285.95 112.13,349.5" fill="none" stroke="#020202" stroke-width="2.34" stroke-dasharray="8.08 5.93" stroke-linejoin="round"/>
-<polyline points="112,373.91 112,424.5" fill="none" stroke="#020202" stroke-width="2.04" stroke-dasharray="8.18 5.91" stroke-linejoin="round"/>
-<polyline points="112.13,436.98 112.13,500.5" fill="none" stroke="#020202" stroke-width="2.34" stroke-dasharray="8.18 5.91" stroke-linejoin="round"/>
-<polyline points="112,869.91 112,920.5" fill="none" stroke="#020202" stroke-width="2.04" stroke-dasharray="8.18 5.91" stroke-linejoin="round"/>
-<polyline points="112.16,936 112.16,998.53" fill="none" stroke="#020202" stroke-width="2.35" stroke-dasharray="8.02 5.91" stroke-linejoin="round"/>
-<polyline points="112.13,1012.98 112.13,1076.5" fill="none" stroke="#020202" stroke-width="2.34" stroke-dasharray="8.18 5.91" stroke-linejoin="round"/>
-<polyline points="675,292 675,342.03" fill="none" stroke="#020202" stroke-width="2.01" stroke-dasharray="8.02 6" stroke-linejoin="round"/>
-<polyline points="675,368.98 675,419.01" fill="none" stroke="#020202" stroke-width="2.02" stroke-dasharray="8.03 5.97" stroke-linejoin="round"/>
-<polyline points="675,442.97 675,493.03" fill="none" stroke="#020202" stroke-width="2.02" stroke-dasharray="8.03 5.97" stroke-linejoin="round"/>
-<polyline points="675,864.98 675,915.01" fill="none" stroke="#020202" stroke-width="2.02" stroke-dasharray="8.03 5.97" stroke-linejoin="round"/>
-<polyline points="675,942.99 675,993" fill="none" stroke="#020202" stroke-width="2.02" stroke-dasharray="8.03 5.97" stroke-linejoin="round"/>
-<polyline points="675,1018.97 675,1069.03" fill="none" stroke="#020202" stroke-width="2.02" stroke-dasharray="8.03 5.97" stroke-linejoin="round"/>
-<polyline points="0,13.5 788,13.5" fill="none" stroke="#020202" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="49,80 737,80" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="110.99,137 676,137" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="377,187.25 398.51,187.25" fill="none" stroke="#020202" stroke-width="2.51" stroke-linejoin="round"/>
-<polyline points="110.96,198 676,198" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="110.92,212 676.02,212" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="394.46,262.75 416.43,262.75" fill="none" stroke="#020202" stroke-width="2.49" stroke-linejoin="round"/>
-<polyline points="110.96,273 676.04,273" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="314,338 335.53,338" fill="none" stroke="#020202" stroke-width="2.51" stroke-linejoin="round"/>
-<polyline points="438.41,338 460.51,338" fill="none" stroke="#020202" stroke-width="2.51" stroke-linejoin="round"/>
-<polyline points="336,413.5 352,413.5" fill="none" stroke="#020202" stroke-width="3.02" stroke-linejoin="round"/>
-<polyline points="464,413.5 475,413.5" fill="none" stroke="#020202" stroke-width="3.01" stroke-linejoin="round"/>
-<polyline points="299,488.88 320.47,488.88" fill="none" stroke="#020202" stroke-width="2.25" stroke-linejoin="round"/>
-<polyline points="452,488.88 473.5,488.88" fill="none" stroke="#020202" stroke-width="2.25" stroke-linejoin="round"/>
-<polyline points="49,528 737,528" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="49,557 737,557" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="110.93,614 676.01,614" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="110.97,675.01 676.02,675.01" fill="none" stroke="#020202" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="110.99,689 676,689" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="399,739.5 416.4,739.5" fill="none" stroke="#020202" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="110.96,750 676,750" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="49,777 737,777" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="49,806 737,806" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="49,1104 737,1104" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="0,1155.5 788,1155.5" fill="none" stroke="#020202" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="2.5,11 2.5,1158" fill="none" stroke="#020202" stroke-width="5" stroke-linejoin="round"/>
-<polyline points="50.01,79 50.01,529" fill="none" stroke="#020202" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="50.01,556 50.01,778" fill="none" stroke="#020202" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="50.01,805 50.01,1105" fill="none" stroke="#020202" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="112,136 112,199.03" fill="none" stroke="#020202" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="112,211 112,274.05" fill="none" stroke="#020202" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="112.16,361.96 112.16,368.01" fill="none" stroke="#020202" stroke-width="2.35" stroke-linejoin="round"/>
-<polyline points="112,612.99 112,676.02" fill="none" stroke="#020202" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="112,688 112,751.03" fill="none" stroke="#020202" stroke-width="2.02" stroke-linejoin="round"/>
-<polyline points="112.16,857.96 112.16,864.01" fill="none" stroke="#020202" stroke-width="2.35" stroke-linejoin="round"/>
-<polyline points="675,136 675,199.01" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="675,210.98 675,274.01" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="675,612.95 675,676" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="675,688 675,751.01" fill="none" stroke="#020202" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="735.99,79 735.99,529" fill="none" stroke="#020202" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="735.99,556 735.99,778" fill="none" stroke="#020202" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="735.99,805 735.99,1105" fill="none" stroke="#020202" stroke-width="2.01" stroke-linejoin="round"/>
-<polyline points="785.5,11 785.5,1158" fill="none" stroke="#020202" stroke-width="5" stroke-linejoin="round"/>
-<circle cx="114" cy="349" r="1.42" fill="#020202"/>
-<circle cx="114" cy="363" r="1.07" fill="#020202"/>
-<polyline points="331.95,413.5 335.05,413.5" fill="none" stroke="#020202" stroke-width="2.1" stroke-linejoin="round"/>
-<polyline points="457.69,413.5 463.31,413.5" fill="none" stroke="#020202" stroke-width="2.62" stroke-linejoin="round"/>
-<circle cx="476.5" cy="413.5" r="1.31" fill="#020202"/>
-<circle cx="113" cy="424" r="0.93" fill="#020202"/>
-<circle cx="114" cy="500" r="1.42" fill="#020202"/>
-<polyline points="378.5,664.5 396.5,664.5" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
-<polyline points="378.5,664.5 396.5,664.5" fill="none" stroke="#020202" stroke-width="1.01" stroke-linejoin="round"/>
-<circle cx="397" cy="739.5" r="1.69" fill="#020202"/>
-<circle cx="114" cy="859" r="1.07" fill="#020202"/>
-<circle cx="113" cy="920" r="0.93" fill="#020202"/>
-<circle cx="114" cy="937" r="1.07" fill="#020202"/>
-<circle cx="113" cy="998" r="0.93" fill="#020202"/>
-<circle cx="114" cy="1076" r="1.42" fill="#020202"/>
-<text x="392.28" y="48.45" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.70" fill="#020202" text-anchor="middle">Entity</text>
-<text x="393.74" y="115.65" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.18" fill="#020202" text-anchor="middle">CFG0 Space</text>
-<text x="393.9" y="176.64" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.39" fill="#020202" text-anchor="middle">CFG0_BASIC</text>
-<text x="393.17" y="251.98" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.39" fill="#020202" text-anchor="middle">CFG0_CAP</text>
-<text x="394.46" y="328.62" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="33.74" font-weight="bold" fill="#020202" text-anchor="middle">CFG0 PORT_BASIC</text>
-<text x="392.72" y="403.17" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.47" fill="#020202" text-anchor="middle">CFG0 PORT_CAP</text>
-<text x="395.86" y="478.26" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.54" fill="#020202" text-anchor="middle">CFG0_ROUTE_TABLE</text>
-<text x="393.86" y="592.69" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.18" fill="#020202" text-anchor="middle">CFG1 Space</text>
-<text x="394.32" y="654.03" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.11" fill="#020202" text-anchor="middle">CFG1_BASIC</text>
-<text x="393.11" y="729.05" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.26" fill="#020202" text-anchor="middle">CFG1_CAP</text>
-<text x="393.65" y="841.71" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.23" fill="#020202" text-anchor="middle">Resource Space</text>
-<text x="394.02" y="902.59" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.18" fill="#020202" text-anchor="middle">Resource Space 0</text>
-<text x="394.04" y="980.3" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.23" fill="#020202" text-anchor="middle">Resource Space 1</text>
-<text x="393.9" y="1057.94" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="38.18" fill="#020202" text-anchor="middle">Resource Space 2</text>
+  <g transform="scale(0.8755555555555555)">
+    <g fill="none" stroke="#1b1a19" stroke-width="2">
+      <rect x="3" y="14" width="894" height="1307" stroke-width="5"/>
+      <rect x="57" y="91" width="784" height="512"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="133">CFG0 Space</text>
+      <rect x="128" y="156" width="644" height="70"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="207">CFG0_BASIC</text>
+      <rect x="128" y="242" width="644" height="70"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="293">CFG0_CAP</text>
+      <rect x="128" y="328" width="644" height="70" stroke-dasharray="9 7"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="379">CFG0_PORT_BASIC</text>
+      <rect x="128" y="415" width="644" height="70" stroke-dasharray="9 7"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="466">CFG0_PORT_CAP</text>
+      <rect x="128" y="501" width="644" height="70" stroke-dasharray="9 7"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="552">CFG0_ROUTE_TABLE</text>
+      <rect x="57" y="636" width="784" height="251"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="678">CFG1 Space</text>
+      <rect x="128" y="701" width="644" height="70"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="752">CFG1_BASIC</text>
+      <rect x="128" y="787" width="644" height="70"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="838">CFG1_CAP</text>
+      <rect x="57" y="920" width="784" height="341"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="962">Resource Space</text>
+      <rect x="128" y="981" width="644" height="70" stroke-dasharray="9 7"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="1032">Resource Space 0</text>
+      <rect x="128" y="1069" width="644" height="70" stroke-dasharray="9 7"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="1120">Resource Space 1</text>
+      <rect x="128" y="1157" width="644" height="70" stroke-dasharray="9 7"/>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="1208">Resource Space 2</text>
+      <text font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" stroke="none" fill="#171717" text-anchor="middle" x="449" y="55">Entity</text>
+    </g>
+  </g>
 </svg>
-
