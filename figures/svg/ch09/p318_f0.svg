@@ -1,35 +1,226 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- 图 ch09/p318_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.18195 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.997; 文字 10 处, 最小 IoU 0.59; 字体 Arial Narrow, Avenir Next Regular, Helvetica Neue, Verdana。-->
-<!-- 其中 3 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
-<svg xmlns="http://www.w3.org/2000/svg" width="273.000pt" height="81.030pt" viewBox="0 0 1506 447">
-<polygon points="1073.56,115 1054,105.19 1054,124.78" fill="#1A1A1D"/>
-<polygon points="1098.55,369 1079,359.19 1079,378.79" fill="#1A1A1D"/>
-<polyline points="1319,100.49 1349.05,100.49" fill="none" stroke="#1A1A1D" stroke-width="3.36" stroke-linejoin="round"/>
-<polyline points="827,115.5 1073,115.5" fill="none" stroke="#1A1A1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="223,191.5 520,191.5" fill="none" stroke="#1A1A1D" stroke-width="3.01" stroke-linejoin="round"/>
-<polyline points="516.99,231.5 832,231.5" fill="none" stroke="#1A1A1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="131,236.5 226.01,236.5" fill="none" stroke="#1A1A1D" stroke-width="3.31" stroke-linejoin="round"/>
-<polyline points="223,282.49 520,282.49" fill="none" stroke="#1A1A1D" stroke-width="3.01" stroke-linejoin="round"/>
-<polyline points="829,369.5 1098,369.5" fill="none" stroke="#1A1A1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="219,233 219,240" fill="none" stroke="#1A1A1D" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="224.49,190 224.49,284" fill="none" stroke="#1A1A1D" stroke-width="3.05" stroke-linejoin="round"/>
-<polyline points="518.52,190 518.52,284" fill="none" stroke="#1A1A1D" stroke-width="3.04" stroke-linejoin="round"/>
-<polyline points="827.5,114 827.5,233" fill="none" stroke="#1A1A1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="830.5,230 830.5,370" fill="none" stroke="#1A1A1D" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="1299.85,146 1299.85,159" fill="none" stroke="#1A1A1D" stroke-width="2.73" stroke-linejoin="round"/>
-<polyline points="203.61,230.39 218.39,234.61" fill="none" stroke="#1A1A1D" stroke-width="9.1" stroke-linejoin="round"/>
-<polyline points="217.99,238.92 208.5,240.5 205.92,245.66" fill="none" stroke="#1A1A1D" stroke-width="8.08" stroke-linejoin="round"/>
-<text x="64.95" y="252" font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="46.44" fill="#1A1A1D" text-anchor="middle">UBA</text>
-<text x="365.9" y="160.16" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="60.23" fill="#1A1A1D" text-anchor="middle">MAPT</text>
-<text x="372.8" y="252.35" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="46.44" fill="#1A1A1D" text-anchor="middle">Entry</text>
-<text x="684.79" y="214.3" font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.60" fill="#1A1A1D" text-anchor="middle">地址范围校验</text>
-<text x="977.08" y="80.34" font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.44" fill="#1A1A1D" text-anchor="middle">通过</text>
-<text x="1256.58" y="83.41" font-family="Verdana, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="42.48" fill="#1A1A1D" text-anchor="middle">• TokenValue</text>
-<text x="1257.22" y="128.78" font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.44" fill="#1A1A1D" text-anchor="middle">• 排他性指示位</text>
-<text x="1214.37" y="176.07" font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.71" fill="#1A1A1D" text-anchor="middle">•访问类型</text>
-<text x="955.72" y="349.28" font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.77" fill="#1A1A1D" text-anchor="middle">未通过</text>
-<text x="1265.74" y="375.29" font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.49" fill="#1A1A1D" text-anchor="middle">权限校验未通过</text>
-</svg>
 
+<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.997; 文字 10 处, 最小 IoU 0.59; 字体 Arial Narrow, Avenir Next Regular, Helvetica Neue, Verdana。-->
+
+<!-- 其中 3 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+
+<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+
+<svg
+   width="273.000pt"
+   height="81.030pt"
+   viewBox="0 0 1506 447"
+   version="1.1"
+   id="svg25"
+   sodipodi:docname="p318_f0.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs25">
+    <marker
+       style="overflow:visible"
+       id="Triangle"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="namedview25"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="pt"
+     inkscape:zoom="4.6777833"
+     inkscape:cx="195.60547"
+     inkscape:cy="26.828947"
+     inkscape:window-width="2560"
+     inkscape:window-height="1334"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg25" />
+  <polyline
+     points="827,115.5 1073,115.5"
+     fill="none"
+     stroke="#1a1a1d"
+     stroke-width="3"
+     stroke-linejoin="round"
+     id="polyline3"
+     transform="matrix(0.98728831,0,0,1,13.639646,0)"
+     style="fill:none;stroke:#1a1a1d;stroke-width:3.17012542;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)" />
+  <polyline
+     points="223,191.5 520,191.5"
+     fill="none"
+     stroke="#1A1A1D"
+     stroke-width="3.01"
+     stroke-linejoin="round"
+     id="polyline4" />
+  <polyline
+     points="516.99,231.5 832,231.5"
+     fill="none"
+     stroke="#1A1A1D"
+     stroke-width="3"
+     stroke-linejoin="round"
+     id="polyline5" />
+  <polyline
+     points="131,236.5 226.01,236.5"
+     fill="none"
+     stroke="#1a1a1d"
+     stroke-width="3.31"
+     stroke-linejoin="round"
+     id="polyline6"
+     transform="matrix(0.90690761,0,0,1,6.8790731,0.88447077)"
+     style="stroke-width:3.30763;stroke-dasharray:none;marker-end:url(#Triangle)" />
+  <polyline
+     points="223,282.49 520,282.49"
+     fill="none"
+     stroke="#1A1A1D"
+     stroke-width="3.01"
+     stroke-linejoin="round"
+     id="polyline7" />
+  <polyline
+     points="829,369.5 1098,369.5"
+     fill="none"
+     stroke="#1A1A1D"
+     stroke-width="3"
+     stroke-linejoin="round"
+     id="polyline8"
+     style="fill:none;stroke:#1a1a1d;stroke-width:3.14991216;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)" />
+  <polyline
+     points="224.49,190 224.49,284"
+     fill="none"
+     stroke="#1A1A1D"
+     stroke-width="3.05"
+     stroke-linejoin="round"
+     id="polyline10" />
+  <polyline
+     points="518.52,190 518.52,284"
+     fill="none"
+     stroke="#1A1A1D"
+     stroke-width="3.04"
+     stroke-linejoin="round"
+     id="polyline11" />
+  <polyline
+     points="827.5,114 827.5,233"
+     fill="none"
+     stroke="#1a1a1d"
+     stroke-width="3"
+     stroke-linejoin="round"
+     id="polyline12"
+     transform="matrix(1,0,0,0.99256747,2.8143688,0.79365599)" />
+  <polyline
+     points="830.5,230 830.5,370"
+     fill="none"
+     stroke="#1A1A1D"
+     stroke-width="3"
+     stroke-linejoin="round"
+     id="polyline13" />
+  <text
+     x="64.95"
+     y="252"
+     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="46.44"
+     fill="#1A1A1D"
+     text-anchor="middle"
+     id="text16">UBA</text>
+  <text
+     x="391.54962"
+     y="169.88918"
+     font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="60.23px"
+     fill="#1a1a1d"
+     text-anchor="middle"
+     id="text17">MAPT</text>
+  <text
+     x="372.8"
+     y="252.35"
+     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="46.44"
+     fill="#1A1A1D"
+     text-anchor="middle"
+     id="text18">Entry</text>
+  <text
+     x="684.79"
+     y="214.3"
+     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="41.60"
+     fill="#1A1A1D"
+     text-anchor="middle"
+     id="text19">地址范围校验</text>
+  <text
+     x="977.08"
+     y="80.34"
+     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="41.44"
+     fill="#1A1A1D"
+     text-anchor="middle"
+     id="text20">通过</text>
+  <text
+     x="1253.4843"
+     y="82.967766"
+     font-family="Verdana, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="42.48px"
+     fill="#1a1a1d"
+     text-anchor="middle"
+     id="text21">• <tspan
+   style="font-size:41.3736px"
+   id="tspan26">TokenValue</tspan></text>
+  <text
+     x="1260.3157"
+     y="128.78"
+     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="41.44px"
+     fill="#1a1a1d"
+     text-anchor="middle"
+     id="text22">• <tspan
+   style="font-size:41.3736px"
+   id="tspan25">排他性指示位</tspan></text>
+  <text
+     x="1219.2345"
+     y="177.3967"
+     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="41.71px"
+     fill="#1a1a1d"
+     text-anchor="middle"
+     id="text23"
+     style="font-size:41.44px;font-family:'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1a1a1d"><tspan
+       style="font-size:41.3736px"
+       id="tspan27">• 访问类型</tspan></text>
+  <text
+     x="955.72"
+     y="349.28"
+     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="41.77"
+     fill="#1A1A1D"
+     text-anchor="middle"
+     id="text24">未通过</text>
+  <text
+     x="1276.3536"
+     y="379.71237"
+     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
+     font-size="41.49px"
+     fill="#1a1a1d"
+     text-anchor="middle"
+     id="text25">权限校验未通过</text>
+</svg>
