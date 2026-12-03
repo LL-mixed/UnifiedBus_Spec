@@ -1,268 +1,238 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 appD/p470_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.48180 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 40 处, 最小 IoU 0.51; 字体 Arial Narrow, Avenir Next, PT Sans Narrow。-->
-<!-- 其中 29 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 其中 15 处文字的读法无法核实(原图文字过小或斜排): 按源位图逐笔描成矢量轮廓, 不出文字(另有 3 组不属任何标签的字形同样描出)。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 D-8，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="481.920pt" height="210.720pt" viewBox="0 0 1004 439">
-<polygon points="0.5,23.5 0.5,42.5 884.5,42.5 884.5,23.5" fill="#D9D9D9"/>
-<line x1="0" y1="0.52" x2="130" y2="0.52" stroke="#050505" stroke-width="1.04"/>
-<line x1="131" y1="0.52" x2="210" y2="0.52" stroke="#050505" stroke-width="1.05"/>
-<line x1="211" y1="0.52" x2="296" y2="0.52" stroke="#050505" stroke-width="1.04"/>
-<line x1="297" y1="0.52" x2="376" y2="0.52" stroke="#050505" stroke-width="1.11"/>
-<line x1="377" y1="0.52" x2="840" y2="0.52" stroke="#050505" stroke-width="1.04"/>
-<line x1="841" y1="0.51" x2="1003.04" y2="0.51" stroke="#050505" stroke-width="1.02"/>
-<line x1="0" y1="22.56" x2="130" y2="22.56" stroke="#050505" stroke-width="1.19"/>
-<line x1="131" y1="22.55" x2="210" y2="22.55" stroke="#050505" stroke-width="1.2"/>
-<line x1="297" y1="22.55" x2="376" y2="22.55" stroke="#050505" stroke-width="1.26"/>
-<line x1="377" y1="22.56" x2="840" y2="22.56" stroke="#050505" stroke-width="1.19"/>
-<line x1="841" y1="22.51" x2="1003.04" y2="22.51" stroke="#050505" stroke-width="1.06"/>
-<line x1="0" y1="43.43" x2="1003.04" y2="43.43" stroke="#050505" stroke-width="1.15"/>
-<line x1="885" y1="65.5" x2="1003.04" y2="65.5" stroke="#050505" stroke-width="1"/>
-<line x1="885" y1="87.5" x2="1003.04" y2="87.5" stroke="#050505" stroke-width="1"/>
-<line x1="885" y1="108.5" x2="1003.04" y2="108.5" stroke="#050505" stroke-width="1"/>
-<line x1="885" y1="130.5" x2="1003.04" y2="130.5" stroke="#050505" stroke-width="1"/>
-<line x1="885" y1="152.5" x2="1003.04" y2="152.5" stroke="#050505" stroke-width="1"/>
-<line x1="885" y1="173.5" x2="1003.04" y2="173.5" stroke="#050505" stroke-width="1"/>
-<line x1="885" y1="195.5" x2="1003.04" y2="195.5" stroke="#050505" stroke-width="1"/>
-<line x1="0" y1="217.5" x2="1003.04" y2="217.5" stroke="#050505" stroke-width="1"/>
-<line x1="0" y1="238.5" x2="1003.04" y2="238.5" stroke="#050505" stroke-width="1"/>
-<line x1="885" y1="260.5" x2="1003.04" y2="260.5" stroke="#050505" stroke-width="1"/>
-<line x1="885" y1="281.5" x2="1003.04" y2="281.5" stroke="#050505" stroke-width="1"/>
-<line x1="885" y1="303.5" x2="1003.04" y2="303.5" stroke="#050505" stroke-width="1"/>
-<line x1="885" y1="325.5" x2="1003.04" y2="325.5" stroke="#050505" stroke-width="1"/>
-<line x1="0" y1="346.5" x2="1003.04" y2="346.5" stroke="#050505" stroke-width="1"/>
-<line x1="0" y1="368.5" x2="1003.04" y2="368.5" stroke="#050505" stroke-width="1.01"/>
-<line x1="863.9" y1="395.42" x2="876.12" y2="395.42" stroke="#050505" stroke-width="1.16"/>
-<line x1="863.9" y1="432.4" x2="876.12" y2="432.4" stroke="#050505" stroke-width="1.19"/>
-<line x1="0" y1="437.5" x2="1003.04" y2="437.5" stroke="#050505" stroke-width="1"/>
-<line x1="0.51" y1="0" x2="0.51" y2="438" stroke="#050505" stroke-width="1.01"/>
-<line x1="19.27" y1="5" x2="19.27" y2="17" stroke="#050505" stroke-width="1.93"/>
-<line x1="28.5" y1="0" x2="28.5" y2="23.15" stroke="#050505" stroke-width="1"/>
-<line x1="55.5" y1="0" x2="55.5" y2="23.15" stroke="#050505" stroke-width="1"/>
-<line x1="83.5" y1="0" x2="83.5" y2="23.15" stroke="#050505" stroke-width="1"/>
-<line x1="111.5" y1="0" x2="111.5" y2="23.15" stroke="#050505" stroke-width="1"/>
-<line x1="138.5" y1="0" x2="138.5" y2="23.15" stroke="#050505" stroke-width="1"/>
-<line x1="166.5" y1="0" x2="166.5" y2="23.15" stroke="#050505" stroke-width="1"/>
-<line x1="194.5" y1="0" x2="194.5" y2="23.15" stroke="#050505" stroke-width="1"/>
-<line x1="221.5" y1="0" x2="221.5" y2="23.15" stroke="#050505" stroke-width="1"/>
-<line x1="221.5" y1="346" x2="221.5" y2="369" stroke="#050505" stroke-width="1"/>
-<line x1="249.5" y1="0" x2="249.5" y2="22" stroke="#050505" stroke-width="1"/>
-<line x1="276.5" y1="0" x2="276.5" y2="22" stroke="#050505" stroke-width="1"/>
-<line x1="296.27" y1="5" x2="296.27" y2="17" stroke="#050505" stroke-width="1.75"/>
-<line x1="304.5" y1="0" x2="304.5" y2="23.15" stroke="#050505" stroke-width="1.06"/>
-<line x1="332.5" y1="0" x2="332.5" y2="23.15" stroke="#050505" stroke-width="1.06"/>
-<line x1="341.28" y1="5" x2="341.28" y2="17" stroke="#050505" stroke-width="1.72"/>
-<line x1="359.5" y1="0" x2="359.5" y2="23.15" stroke="#050505" stroke-width="1.06"/>
-<line x1="369.28" y1="5" x2="369.28" y2="17" stroke="#050505" stroke-width="1.72"/>
-<line x1="387.5" y1="0" x2="387.5" y2="23.15" stroke="#050505" stroke-width="1.01"/>
-<line x1="415.5" y1="0" x2="415.5" y2="23.15" stroke="#050505" stroke-width="1.01"/>
-<line x1="442.5" y1="0" x2="442.5" y2="23.15" stroke="#050505" stroke-width="1.01"/>
-<line x1="470.5" y1="0" x2="470.5" y2="23.14" stroke="#050505" stroke-width="1.01"/>
-<line x1="498.5" y1="0" x2="498.5" y2="23.15" stroke="#050505" stroke-width="1.01"/>
-<line x1="525.51" y1="0" x2="525.51" y2="23.15" stroke="#050505" stroke-width="1.01"/>
-<line x1="553.51" y1="0" x2="553.51" y2="23.15" stroke="#050505" stroke-width="1.01"/>
-<line x1="581.51" y1="0" x2="581.51" y2="23.15" stroke="#050505" stroke-width="1.02"/>
-<line x1="590.28" y1="5" x2="590.28" y2="17" stroke="#050505" stroke-width="1.66"/>
-<line x1="608.51" y1="0" x2="608.51" y2="23.15" stroke="#050505" stroke-width="1.02"/>
-<line x1="636.51" y1="0" x2="636.51" y2="23.15" stroke="#050505" stroke-width="1.09"/>
-<line x1="664.51" y1="0" x2="664.51" y2="23.15" stroke="#050505" stroke-width="1.09"/>
-<line x1="691.51" y1="0" x2="691.51" y2="23.15" stroke="#050505" stroke-width="1.02"/>
-<line x1="719.51" y1="0" x2="719.51" y2="23.15" stroke="#050505" stroke-width="1.02"/>
-<line x1="747.51" y1="0" x2="747.51" y2="23.15" stroke="#050505" stroke-width="1.07"/>
-<line x1="774.51" y1="0" x2="774.51" y2="23.15" stroke="#050505" stroke-width="1.08"/>
-<line x1="802.51" y1="0" x2="802.51" y2="23.15" stroke="#050505" stroke-width="1.13"/>
-<line x1="829.52" y1="0" x2="829.52" y2="23.15" stroke="#050505" stroke-width="1.13"/>
-<line x1="857.52" y1="0" x2="857.52" y2="23.15" stroke="#050505" stroke-width="1.03"/>
-<line x1="857.52" y1="368" x2="857.52" y2="438" stroke="#050505" stroke-width="1.03"/>
-<line x1="885.53" y1="0" x2="885.53" y2="438" stroke="#050505" stroke-width="1.09"/>
-<line x1="1002.5" y1="0" x2="1002.5" y2="438" stroke="#050505" stroke-width="1.09"/>
-<polyline points="11.5,12.45 11.5,14.5 7.46,16.52" fill="none" stroke="#050505" stroke-width="1.37" stroke-linejoin="round"/>
-<polyline points="5.46,7.52 9.5,5.5 9.5,10.55" fill="none" stroke="#050505" stroke-width="1.37" stroke-linejoin="round"/>
-<polyline points="39.5,12.45 39.5,14.5 35.46,16.52" fill="none" stroke="#050505" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="33.46,7.52 37.5,5.5 37.5,10.55" fill="none" stroke="#050505" stroke-width="1.37" stroke-linejoin="round"/>
-<polygon points="48.5,15.5 49.5,7.5 45.5,5.5 43.5,7.5 43.5,14.5 47.5,16.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="62.49,16.5 67.51,16.5" fill="none" stroke="#050505" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="61.49,8.51 63.5,5.5 67.5,7.5 67.5,9.5 61.49,15.51" fill="none" stroke="#050505" stroke-width="1.02" stroke-linejoin="round"/>
-<polygon points="75.5,11.5 72.5,12.5 70.5,10.5 70.5,7.5 74.5,5.5 76.5,7.5 76.5,10.5" fill="none" stroke="#050505" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="89.49,16.5 94.51,16.5" fill="none" stroke="#050505" stroke-width="1.24" stroke-linejoin="round"/>
-<polyline points="88.49,8.51 90.5,5.5 94.5,7.5 94.5,9.5 88.49,15.51" fill="none" stroke="#050505" stroke-width="1.24" stroke-linejoin="round"/>
-<polyline points="104.57,8.6 102.5,5.5 100.5,5.5 100.5,10.62" fill="none" stroke="#050505" stroke-width="1.46" stroke-linejoin="round"/>
-<polyline points="100.55,10.39 98.5,14.5 102.61,16.55" fill="none" stroke="#050505" stroke-width="1.46" stroke-linejoin="round"/>
-<polygon points="104.5,9.5 101.5,10.5" fill="none" stroke="#050505" stroke-width="1.46" stroke-linejoin="round"/>
-<polyline points="117.49,16.5 122.51,16.5" fill="none" stroke="#050505" stroke-width="1.26" stroke-linejoin="round"/>
-<polyline points="116.49,8.51 118.5,5.5 122.5,7.5 122.5,9.5 116.49,15.51" fill="none" stroke="#050505" stroke-width="1.26" stroke-linejoin="round"/>
-<polyline points="131.51,6.45 128.49,16.55" fill="none" stroke="#050505" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="126.45,5.5 130.55,5.5" fill="none" stroke="#050505" stroke-width="1.34" stroke-linejoin="round"/>
-<polyline points="145.49,16.5 150.51,16.5" fill="none" stroke="#050505" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="144.49,8.51 146.5,5.5 150.5,7.5 150.5,9.5 144.49,15.51" fill="none" stroke="#050505" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="159.5,7.5 155.5,5.5 153.5,9.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="154.5,10.5 157.5,9.5 159.5,11.5 159.5,14.5 155.5,16.5 153.5,14.5 153.5,11.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="172.49,16.5 177.51,16.5" fill="none" stroke="#050505" stroke-width="1.26" stroke-linejoin="round"/>
-<polyline points="171.49,8.51 173.5,5.5 177.5,7.5 177.5,9.5 171.49,15.51" fill="none" stroke="#050505" stroke-width="1.26" stroke-linejoin="round"/>
-<polyline points="183.16,5.5 186.84,5.5" fill="none" stroke="#050505" stroke-width="1.92" stroke-linejoin="round"/>
-<polyline points="200.49,16.5 205.51,16.5" fill="none" stroke="#050505" stroke-width="1.25" stroke-linejoin="round"/>
-<polyline points="199.49,8.51 201.5,5.5 205.5,7.5 205.5,9.5 199.49,15.51" fill="none" stroke="#050505" stroke-width="1.25" stroke-linejoin="round"/>
-<polyline points="212.67,8.27 209.33,12.73" fill="none" stroke="#050505" stroke-width="1.81" stroke-linejoin="round"/>
-<polyline points="214.5,8.21 214.5,12.79" fill="none" stroke="#050505" stroke-width="1.81" stroke-linejoin="round"/>
-<polyline points="210.21,13.5 213.79,13.5" fill="none" stroke="#050505" stroke-width="1.81" stroke-linejoin="round"/>
-<polyline points="228.49,16.5 233.51,16.5" fill="none" stroke="#050505" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="227.49,8.51 229.5,5.5 233.5,7.5 233.5,9.5 227.49,15.51" fill="none" stroke="#050505" stroke-width="1.02" stroke-linejoin="round"/>
-<polyline points="242.5,12.45 242.5,14.5 238.46,16.52" fill="none" stroke="#050505" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="236.46,7.52 240.5,5.5 240.5,10.55" fill="none" stroke="#050505" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="283.49,16.5 288.51,16.5" fill="none" stroke="#050505" stroke-width="1.11" stroke-linejoin="round"/>
-<polyline points="282.49,8.51 284.5,5.5 288.5,7.5 288.5,9.5 282.49,15.51" fill="none" stroke="#050505" stroke-width="1.11" stroke-linejoin="round"/>
-<polyline points="311.49,16.5 316.51,16.5" fill="none" stroke="#050505" stroke-width="1.08" stroke-linejoin="round"/>
-<polyline points="310.49,8.51 312.5,5.5 316.5,7.5 316.5,9.5 310.49,15.51" fill="none" stroke="#050505" stroke-width="1.08" stroke-linejoin="round"/>
-<polygon points="324.5,15.5 325.5,7.5 321.5,5.5 319.5,7.5 319.5,14.5 323.5,16.5" fill="none" stroke="#050505" stroke-width="1.06" stroke-linejoin="round"/>
-<polygon points="352.5,11.5 349.5,12.5 347.5,10.5 347.5,7.5 351.5,5.5 353.5,7.5 353.5,10.5" fill="none" stroke="#050505" stroke-width="1.16" stroke-linejoin="round"/>
-<polyline points="597.5,6.5 600.5,5.5 602.5,7.5 602.5,14.5 600.5,16.5 597.5,15.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="624.5,11.5 621.5,12.5 619.5,10.5 619.5,7.5 623.5,5.5 625.5,7.5 625.5,10.5" fill="none" stroke="#050505" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="652.5,8.5 650.5,5.5 648.5,5.5 648.5,10.5" fill="none" stroke="#050505" stroke-width="1.07" stroke-linejoin="round"/>
-<polyline points="648.5,10.5 646.5,14.5 648.5,16.5 651.5,16.5 652.5,14.5" fill="none" stroke="#050505" stroke-width="1.07" stroke-linejoin="round"/>
-<polygon points="652.5,9.5 649.5,10.5" fill="none" stroke="#050505" stroke-width="1.07" stroke-linejoin="round"/>
-<polyline points="757.14,13.5 761.86,13.5" fill="none" stroke="#050505" stroke-width="1.77" stroke-linejoin="round"/>
-<polyline points="762.5,7.14 762.5,12.86" fill="none" stroke="#050505" stroke-width="1.77" stroke-linejoin="round"/>
-<polyline points="789.5,6.5 786.5,5.5 784.5,7.5" fill="none" stroke="#050505" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="18.62,7.44 16.38,8.56" fill="none" stroke="#050505" stroke-width="1.55" stroke-linejoin="round"/>
-<polyline points="295.62,7.44 293.38,8.56" fill="none" stroke="#050505" stroke-width="1.36" stroke-linejoin="round"/>
-<polyline points="340.62,7.44 338.38,8.56" fill="none" stroke="#050505" stroke-width="1.33" stroke-linejoin="round"/>
-<polyline points="589.62,7.44 587.38,8.56" fill="none" stroke="#050505" stroke-width="1.27" stroke-linejoin="round"/>
-<polyline points="181.5,9.5 185.5,9.5 187.5,11.5 187.5,14.5 183.5,16.5" fill="none" stroke="#050505" stroke-width="1.24" stroke-linejoin="round"/>
-<polyline points="596.5,8.5 596.5,13.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="790.5,12.19 790.5,14.5 786.23,16.64" fill="none" stroke="#050505" stroke-width="1.71" stroke-linejoin="round"/>
-<polyline points="70.5,15.5 75.5,15.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="347.5,15.5 352.5,15.5" fill="none" stroke="#050505" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="619.5,15.5 624.5,15.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="217.5,22.5 220.5,22.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="222.5,22.5 225.5,22.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="868.22,374.5 874.5,374.5 875.63,372.25" fill="none" stroke="#050505" stroke-width="1.57" stroke-linejoin="round"/>
-<polyline points="874.5,377.5 871.5,378.5 870.5,382.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="867.5,380.5 869.5,383.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="864.98,387.67 868.5,386.5 870.8,389.95" fill="none" stroke="#050505" stroke-width="2.09" stroke-linejoin="round"/>
-<polyline points="864.5,389.5 864.5,394.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="868.22,405.5 874.5,405.5 875.63,403.25" fill="none" stroke="#050505" stroke-width="1.57" stroke-linejoin="round"/>
-<polyline points="868.4,411.5 875.6,411.5" fill="none" stroke="#050505" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="868.5,416.5 873.5,415.5 875.5,417.5 873.5,421.5 868.5,420.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="865.5,425.5 869.5,425.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="864.5,427.5 864.5,431.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="870.5,427.5 870.5,431.5" fill="none" stroke="#050505" stroke-width="1" stroke-linejoin="round"/>
-<line x1="1" y1="27" x2="395" y2="27" stroke="#D9D9D9" stroke-width="4"/>
-<line x1="1" y1="31" x2="395" y2="31" stroke="#D9D9D9" stroke-width="2"/>
-<line x1="488" y1="33" x2="885" y2="33" stroke="#D9D9D9" stroke-width="2"/>
-<line x1="1" y1="36" x2="395" y2="36" stroke="#D9D9D9" stroke-width="4"/>
-<line x1="20.5" y1="5" x2="20.5" y2="17" stroke="#D9D9D9" stroke-width="1.27"/>
-<line x1="297.5" y1="5" x2="297.5" y2="17" stroke="#D9D9D9" stroke-width="1.09"/>
-<line x1="342.5" y1="5" x2="342.5" y2="17" stroke="#D9D9D9" stroke-width="1.06"/>
-<line x1="591.5" y1="5" x2="591.5" y2="17" stroke="#D9D9D9" stroke-width="1"/>
-<polyline points="9.5,6.5 11.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1.27" stroke-linejoin="round"/>
-<polyline points="18.5,5.5 15.5,8.5" fill="none" stroke="#D9D9D9" stroke-width="1.27" stroke-linejoin="round"/>
-<polyline points="37.5,6.5 39.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="43.5,6.5 45.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="74.5,6.5 76.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="98.5,6.5 100.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1.22" stroke-linejoin="round"/>
-<polyline points="154.67,5.33 151.33,8.67" fill="none" stroke="#D9D9D9" stroke-width="1.49" stroke-linejoin="round"/>
-<polyline points="240.5,6.5 242.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.5,5.5 292.5,8.5" fill="none" stroke="#D9D9D9" stroke-width="1.09" stroke-linejoin="round"/>
-<polyline points="319.5,6.5 321.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="340.5,5.5 337.5,8.5" fill="none" stroke="#D9D9D9" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="351.5,6.5 353.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="589.5,5.5 586.5,8.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="596.5,6.5 598.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="623.5,6.5 625.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="646.5,6.5 648.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1.07" stroke-linejoin="round"/>
-<polyline points="788.5,6.5 790.5,6.5" fill="none" stroke="#D9D9D9" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="47.5,6.5 47.5,15.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<circle cx="69" cy="9" r="1.42" fill="#D9D9D9"/>
-<polyline points="95.5,7.5 95.5,9.5" fill="none" stroke="#D9D9D9" stroke-width="1.22" stroke-linejoin="round"/>
-<polyline points="123.5,7.5 123.5,9.5" fill="none" stroke="#D9D9D9" stroke-width="1.24" stroke-linejoin="round"/>
-<polyline points="178.5,7.5 178.5,9.5" fill="none" stroke="#D9D9D9" stroke-width="1.24" stroke-linejoin="round"/>
-<polyline points="206.5,7.5 206.5,9.5" fill="none" stroke="#D9D9D9" stroke-width="1.23" stroke-linejoin="round"/>
-<polyline points="234.5,7.45 234.5,9.55" fill="none" stroke="#D9D9D9" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="289.5,7.5 289.5,9.5" fill="none" stroke="#D9D9D9" stroke-width="1.09" stroke-linejoin="round"/>
-<polyline points="317.46,8.31 318.54,13.69" fill="none" stroke="#D9D9D9" stroke-width="1.45" stroke-linejoin="round"/>
-<polyline points="323.5,6.5 323.5,15.5" fill="none" stroke="#D9D9D9" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="346.5,7.5 346.5,10.5" fill="none" stroke="#D9D9D9" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="600.5,6.5 600.5,15.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="618.5,7.5 618.5,10.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="42.5,8.5 42.5,13.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="44.5,9.5 44.5,12.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="77.5,8.5 77.5,13.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<circle cx="99.5" cy="10.5" r="1.07" fill="#D9D9D9" stroke="#D9D9D9" stroke-width="0.22" stroke-linejoin="round"/>
-<polyline points="154.5,8.5 155.5,10.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="320.5,9.5 320.5,12.5" fill="none" stroke="#D9D9D9" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="595.5,8.5 595.5,13.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="597.5,9.5 597.5,12.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="626.5,8.5 626.5,13.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<circle cx="647.5" cy="10.5" r="1.07" fill="#D9D9D9" stroke="#D9D9D9" stroke-width="0.07" stroke-linejoin="round"/>
-<polyline points="74.5,11.5 75.5,13.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="158.5,11.5 158.5,14.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="160.5,11.5 160.5,14.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="186.5,11.5 186.5,13.5" fill="none" stroke="#D9D9D9" stroke-width="1.24" stroke-linejoin="round"/>
-<polyline points="188.5,11.5 188.5,14.5" fill="none" stroke="#D9D9D9" stroke-width="1.24" stroke-linejoin="round"/>
-<polyline points="351.5,11.5 352.5,13.5" fill="none" stroke="#D9D9D9" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="623.5,11.5 624.5,13.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="12.5,12.5 12.5,14.5" fill="none" stroke="#D9D9D9" stroke-width="1.27" stroke-linejoin="round"/>
-<polyline points="40.5,12.5 40.5,14.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="97.5,12.5 97.5,14.5" fill="none" stroke="#D9D9D9" stroke-width="1.22" stroke-linejoin="round"/>
-<polyline points="127.5,13.5 127.5,15.5" fill="none" stroke="#D9D9D9" stroke-width="1.24" stroke-linejoin="round"/>
-<polyline points="645.5,12.5 645.5,14.5" fill="none" stroke="#D9D9D9" stroke-width="1.07" stroke-linejoin="round"/>
-<polyline points="791.5,12.5 791.5,14.5" fill="none" stroke="#D9D9D9" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="43.5,15.5 45.5,15.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="68.5,16.5 70.5,16.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="129.5,14.5 129.5,16.5" fill="none" stroke="#D9D9D9" stroke-width="1.24" stroke-linejoin="round"/>
-<polyline points="319.5,15.5 321.5,15.5" fill="none" stroke="#D9D9D9" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="596.5,15.5 598.5,15.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1.99,23.5 403.01,24.5" fill="none" stroke="#D9D9D9" stroke-width="2.02" stroke-linejoin="round"/>
-<path d="M 476.56 22.94 L 476.69 30.31 L 482.44 29.44 L 484.56 32.56 L 478.69 33.69 L 478.56 36.06 L 481.94 37.44 L 482.56 35.44 L 484.06 35.56 L 485.06 43.44 L 885.44 43.06 L 884.94 33.56 L 488.06 33.56 L 486.56 37.56 L 487.31 22.69 Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M 487.56 30.94 L 488.06 32.44 L 884.94 32.44 L 885.44 22.94 L 493.06 22.56 L 492.56 29.44 Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<polyline points="1.5,29.5 394.5,29.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="1.98,32.5 397.5,32.5 398.73,34.96" fill="none" stroke="#D9D9D9" stroke-width="2.03" stroke-linejoin="round"/>
-<polyline points="1.49,40.5 393.51,40.5" fill="none" stroke="#D9D9D9" stroke-width="5.01" stroke-linejoin="round"/>
-<circle cx="870" cy="379" r="0.93" fill="#D9D9D9"/>
-<polyline points="872.5,379.5 873.5,382.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="863.5,389.5 863.5,395.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="865.5,390.5 865.5,394.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="863.5,427.5 863.5,432.5" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-linejoin="round"/>
-<text x="443.1" y="36.85" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.54" font-weight="bold" fill="#050505" text-anchor="middle">Slice Header</text>
-<text x="677.11" y="17.64" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.39" fill="#050505" text-anchor="middle">7</text>
-<text x="704.9" y="15.59" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#050505" text-anchor="middle">6</text>
-<text x="731.7" y="16.29" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#050505" text-anchor="middle">5</text>
-<text x="814.84" y="16.22" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.71" fill="#050505" text-anchor="middle">2</text>
-<text x="843.25" y="16.5" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.71" fill="#050505" text-anchor="middle">1</text>
-<text x="870.04" y="16.28" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.08" fill="#050505" text-anchor="middle">0</text>
-<text x="444.57" y="135.31" font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.78" fill="#050505" text-anchor="middle">PORT_CAP bitmap</text>
-<text x="442.38" y="231.49" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.30" font-weight="bold" fill="#050505" text-anchor="middle">Port Info</text>
-<text x="442.79" y="296.47" font-family="'PT Sans Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.52" fill="#050505" text-anchor="middle">Neighbor Port Info</text>
-<text x="110.95" y="362.84" font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.85" fill="#050505" text-anchor="middle">Reserved</text>
-<text x="553.14" y="362.24" font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.71" fill="#050505" text-anchor="middle">Port CNA</text>
-<text x="944.73" y="15.51" font-family="'PT Sans Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.27" fill="#050505" text-anchor="middle">Offset Address</text>
-<text x="902.75" y="38.69" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.72" fill="#050505" text-anchor="middle">0x0</text>
-<text x="902.6" y="60.72" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.80" fill="#050505" text-anchor="middle">0x1</text>
-<text x="903.38" y="81.77" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.15" fill="#050505" text-anchor="middle">0x2</text>
-<text x="903.24" y="103.83" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.15" fill="#050505" text-anchor="middle">0x3</text>
-<text x="902.69" y="124.71" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.86" fill="#050505" text-anchor="middle">0x4</text>
-<text x="903.02" y="146.83" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.00" fill="#050505" text-anchor="middle">0x5</text>
-<text x="903.09" y="168.46" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.72" fill="#050505" text-anchor="middle">0x6</text>
-<text x="903.15" y="189.81" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.72" fill="#050505" text-anchor="middle">0x7</text>
-<text x="902.72" y="211.71" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.86" fill="#050505" text-anchor="middle">0x8</text>
-<text x="902.93" y="233.89" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.86" fill="#050505" text-anchor="middle">0x9</text>
-<text x="904.13" y="254.41" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.91" fill="#050505" text-anchor="middle">0xA</text>
-<text x="903.45" y="276.92" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.17" fill="#050505" text-anchor="middle">0xB</text>
-<text x="904.41" y="298.55" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.60" fill="#050505" text-anchor="middle">0xC</text>
-<text x="903.87" y="319.68" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.27" fill="#050505" text-anchor="middle">0xD</text>
-<text x="903.1" y="342.11" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.74" fill="#050505" text-anchor="middle">0xE</text>
-<text x="902.41" y="363.78" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.00" fill="#050505" text-anchor="middle">0xF</text>
-<text x="429.24" y="408.83" font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.85" fill="#050505" text-anchor="middle">Reserved</text>
-<text x="907.69" y="432.66" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.69" fill="#050505" text-anchor="middle">0x10</text>
-<text x="261.89" y="16.49" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.54" fill="#050505" text-anchor="middle">22</text>
-<text x="373.24" y="16.62" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.96" fill="#050505" text-anchor="middle">18</text>
-<text x="400.65" y="17.05" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.28" fill="#050505" text-anchor="middle">17</text>
-<text x="428.44" y="16.23" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="17.96" fill="#050505" text-anchor="middle">16</text>
-<text x="456.32" y="16.93" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.45" fill="#050505" text-anchor="middle">15</text>
-<text x="483.11" y="16.73" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.28" fill="#050505" text-anchor="middle">14</text>
-<text x="511.6" y="16.82" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.45" fill="#050505" text-anchor="middle">13</text>
-<text x="539.02" y="16.65" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.26" fill="#050505" text-anchor="middle">12</text>
-<text x="566.21" y="16.81" font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.48" fill="#050505" text-anchor="middle">11</text>
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" fill="#171717" text-anchor="middle" stroke-width="0.59236">
+    <g id="bit-31">
+      <rect x="0.65" y="0.65" width="27.35" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="14.325" y="15.514" font-size="16.013">31</text>
+    </g>
+    <g id="bit-30">
+      <rect x="28" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="41.5" y="15.46" font-size="16.013">30</text>
+    </g>
+    <g id="bit-29">
+      <rect x="55" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="69" y="15.613" font-size="16.013">29</text>
+    </g>
+    <g id="bit-28">
+      <rect x="83" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="97" y="15.613" font-size="16.013">28</text>
+    </g>
+    <g id="bit-27">
+      <rect x="111" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="124.5" y="15.46" font-size="16.013">27</text>
+    </g>
+    <g id="bit-26">
+      <rect x="138" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="152" y="15.613" font-size="16.013">26</text>
+    </g>
+    <g id="bit-25">
+      <rect x="166" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="180" y="15.613" font-size="16.013">25</text>
+    </g>
+    <g id="bit-24">
+      <rect x="194" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="207.5" y="15.46" font-size="16.013">24</text>
+    </g>
+    <g id="bit-23">
+      <rect x="221" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="235" y="15.613" font-size="16.013">23</text>
+    </g>
+    <g id="bit-22">
+      <rect x="249" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="262.5" y="15.46" font-size="16.013">22</text>
+    </g>
+    <g id="bit-21">
+      <rect x="276" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="290" y="15.613" font-size="16.013">21</text>
+    </g>
+    <g id="bit-20">
+      <rect x="304" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="318" y="15.613" font-size="16.013">20</text>
+    </g>
+    <g id="bit-19">
+      <rect x="332" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="345.5" y="15.46" font-size="16.013">19</text>
+    </g>
+    <g id="bit-18">
+      <rect x="359" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="373" y="15.613" font-size="16.013">18</text>
+    </g>
+    <g id="bit-17">
+      <rect x="387" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="401" y="15.613" font-size="16.013">17</text>
+    </g>
+    <g id="bit-16">
+      <rect x="415" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="428.5" y="15.46" font-size="16.013">16</text>
+    </g>
+    <g id="bit-15">
+      <rect x="442" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="456" y="15.613" font-size="16.013">15</text>
+    </g>
+    <g id="bit-14">
+      <rect x="470" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="484" y="15.613" font-size="16.013">14</text>
+    </g>
+    <g id="bit-13">
+      <rect x="498" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="511.5" y="15.46" font-size="16.013">13</text>
+    </g>
+    <g id="bit-12">
+      <rect x="525" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="539" y="15.613" font-size="16.013">12</text>
+    </g>
+    <g id="bit-11">
+      <rect x="553" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="567" y="15.613" font-size="16.013">11</text>
+    </g>
+    <g id="bit-10">
+      <rect x="581" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="594.5" y="15.46" font-size="16.013">10</text>
+    </g>
+    <g id="bit-9">
+      <rect x="608" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="622" y="16.769" font-size="16.013">9</text>
+    </g>
+    <g id="bit-8">
+      <rect x="636" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="650" y="16.769" font-size="16.013">8</text>
+    </g>
+    <g id="bit-7">
+      <rect x="664" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="677.5" y="16.769" font-size="16.013">7</text>
+    </g>
+    <g id="bit-6">
+      <rect x="691" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="705" y="16.769" font-size="16.013">6</text>
+    </g>
+    <g id="bit-5">
+      <rect x="719" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="733" y="16.769" font-size="16.013">5</text>
+    </g>
+    <g id="bit-4">
+      <rect x="747" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="760.5" y="16.769" font-size="16.013">4</text>
+    </g>
+    <g id="bit-3">
+      <rect x="774" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="788" y="16.769" font-size="16.013">3</text>
+    </g>
+    <g id="bit-2">
+      <rect x="802" y="0.65" width="27" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="815.5" y="16.769" font-size="16.013">2</text>
+    </g>
+    <g id="bit-1">
+      <rect x="829" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="843" y="16.769" font-size="16.013">1</text>
+    </g>
+    <g id="bit-0">
+      <rect x="857" y="0.65" width="28" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="871" y="16.769" font-size="16.013">0</text>
+    </g>
+    <g id="offset-address">
+      <rect x="885" y="0.65" width="117.9" height="21.35" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="15.527" font-size="12.358">Offset Address</text>
+    </g>
+    <g id="register-1-field-1">
+      <rect x="0.65" y="22" width="884.35" height="21" fill="#d9d9d9" stroke="#303030"/>
+      <text x="442.825" y="37.944" font-size="16.013">Slice Header</text>
+    </g>
+    <g id="register-2-field-1">
+      <rect x="0.65" y="43" width="884.35" height="174" fill="#fff" stroke="#303030"/>
+      <text x="442.825" y="135.444" font-size="16.013">PORT_CAP bitmap</text>
+    </g>
+    <g id="register-3-field-1">
+      <rect x="0.65" y="217" width="884.35" height="21" fill="#fff" stroke="#303030"/>
+      <text x="442.825" y="232.944" font-size="16.013">Port Info</text>
+    </g>
+    <g id="register-4-field-1">
+      <rect x="0.65" y="238" width="884.35" height="108" fill="#fff" stroke="#303030"/>
+      <text x="442.825" y="297.444" font-size="16.013">Neighbor Port Info</text>
+    </g>
+    <g id="register-5-field-1">
+      <rect x="0.65" y="346" width="220.35" height="22" fill="#fff" stroke="#303030"/>
+      <text x="110.825" y="362.444" font-size="16.013">Reserved</text>
+    </g>
+    <g id="register-5-field-2">
+      <rect x="221" y="346" width="664" height="22" fill="#fff" stroke="#303030"/>
+      <text x="553" y="362.444" font-size="16.013">Port CNA</text>
+    </g>
+    <g id="register-6-field-1">
+      <rect x="0.65" y="368" width="856.35" height="69.9" fill="#fff" stroke="#303030"/>
+      <text x="428.825" y="408.394" font-size="16.013">Reserved</text>
+    </g>
+    <g id="register-6-field-2">
+      <rect x="857" y="368" width="28" height="69.9" fill="#fff" stroke="#303030"/>
+      <text x="871" y="406.992" font-size="11.888" transform="rotate(-90 871 402.95)">Port Rst</text>
+    </g>
+    <g id="register-offset-1">
+      <rect x="885" y="22" width="117.9" height="21" fill="#d9d9d9" stroke="#303030"/>
+      <text x="943.95" y="37.944" font-size="16.013">0X0</text>
+    </g>
+    <g id="register-offset-2">
+      <rect x="885" y="43" width="117.9" height="22" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="59.444" font-size="16.013">0X1</text>
+    </g>
+    <g id="register-offset-3">
+      <rect x="885" y="65" width="117.9" height="22" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="81.444" font-size="16.013">0X2</text>
+    </g>
+    <g id="register-offset-4">
+      <rect x="885" y="87" width="117.9" height="21" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="102.944" font-size="16.013">0X3</text>
+    </g>
+    <g id="register-offset-5">
+      <rect x="885" y="108" width="117.9" height="22" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="124.444" font-size="16.013">0X4</text>
+    </g>
+    <g id="register-offset-6">
+      <rect x="885" y="130" width="117.9" height="22" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="146.444" font-size="16.013">0X5</text>
+    </g>
+    <g id="register-offset-7">
+      <rect x="885" y="152" width="117.9" height="21" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="167.944" font-size="16.013">0X6</text>
+    </g>
+    <g id="register-offset-8">
+      <rect x="885" y="173" width="117.9" height="22" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="189.444" font-size="16.013">0X7</text>
+    </g>
+    <g id="register-offset-9">
+      <rect x="885" y="195" width="117.9" height="22" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="211.444" font-size="16.013">0X8</text>
+    </g>
+    <g id="register-offset-10">
+      <rect x="885" y="217" width="117.9" height="21" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="232.944" font-size="16.013">0X9</text>
+    </g>
+    <g id="register-offset-11">
+      <rect x="885" y="238" width="117.9" height="22" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="254.444" font-size="16.013">0XA</text>
+    </g>
+    <g id="register-offset-12">
+      <rect x="885" y="260" width="117.9" height="21" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="275.944" font-size="16.013">0XB</text>
+    </g>
+    <g id="register-offset-13">
+      <rect x="885" y="281" width="117.9" height="22" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="297.444" font-size="16.013">0XC</text>
+    </g>
+    <g id="register-offset-14">
+      <rect x="885" y="303" width="117.9" height="22" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="319.444" font-size="16.013">0XD</text>
+    </g>
+    <g id="register-offset-15">
+      <rect x="885" y="325" width="117.9" height="21" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="340.944" font-size="16.013">0XE</text>
+    </g>
+    <g id="register-offset-16">
+      <rect x="885" y="346" width="117.9" height="22" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="362.444" font-size="16.013">0XF</text>
+    </g>
+    <g id="register-offset-17">
+      <rect x="885" y="368" width="117.9" height="69.9" fill="#fff" stroke="#303030"/>
+      <text x="943.95" y="408.394" font-size="16.013">0X10</text>
+    </g>
+  </g>
 </svg>
-
