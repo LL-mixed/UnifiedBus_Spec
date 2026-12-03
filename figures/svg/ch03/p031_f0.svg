@@ -5360,16 +5360,16 @@
 <path d="M 650.56 1771.94 L 650.69 1773.31 L 656.44 1774.06 L 656.31 1771.69 Z" fill="#232723" fill-rule="evenodd"/>
 <text x="1163.24" y="56.71" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="45.25" fill="#171B16" text-anchor="middle">Data</text>
 <text x="1163.87" y="195.61" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="40.22" fill="#171B16" text-anchor="middle">PreFEC 8-bit round robin distribution</text>
-<text x="1971.79" y="378.64" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.98" fill="#171B16" text-anchor="middle">MBo</text>
+<text x="1971.79" y="378.64" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.98" fill="#171B16" text-anchor="middle">m<tspan font-size="67%" dy="7">B0</tspan></text>
 <text x="539.42" y="397.11" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.87" fill="#171B16" text-anchor="middle">118</text>
 <text x="644.29" y="488.94" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.85" fill="#171B16" text-anchor="middle">Data A</text>
-<text x="600.71" y="697.41" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.89" fill="#171B16" text-anchor="middle">Reed-Solomon Decoder A</text>
-<text x="735.78" y="847.54" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="36.77" fill="#171B16" text-anchor="middle">CA8=MAO</text>
+<text x="600.71" y="697.41" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.89" fill="#171B16" text-anchor="middle">Reed-Solomon encoder A</text>
+<text x="735.78" y="847.54" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="36.77" fill="#171B16" text-anchor="middle">C<tspan font-size="67%" dy="7">A8</tspan><tspan dy="-7">=m</tspan><tspan font-size="67%" dy="7">A0</tspan></text>
 <text x="518.63" y="950.6" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.57" fill="#171B16" text-anchor="middle">Codeword A</text>
-<text x="746.95" y="1059.11" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.27" fill="#171B16" text-anchor="middle">CAT=PAT</text>
+<text x="746.95" y="1059.11" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="37.27" fill="#171B16" text-anchor="middle">C<tspan font-size="67%" dy="7">A7</tspan><tspan dy="-7">=p</tspan><tspan font-size="67%" dy="7">A7</tspan></text>
 <text x="1748.58" y="488.34" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="40.19" fill="#171B16" text-anchor="middle">Data B</text>
-<text x="1696.84" y="698.81" font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.76" fill="#171B16" text-anchor="middle">Reed-Solomon Decoder B</text>
-<text x="1867.11" y="849.14" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.17" fill="#171B16" text-anchor="middle">CB9=mB0</text>
+<text x="1696.84" y="698.81" font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.76" fill="#171B16" text-anchor="middle">Reed-Solomon encoder B</text>
+<text x="1867.11" y="849.14" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.17" fill="#171B16" text-anchor="middle">C<tspan font-size="67%" dy="7">B8</tspan><tspan dy="-7">=m</tspan><tspan font-size="67%" dy="7">B0</tspan></text>
 <text x="1617.12" y="950.59" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="39.66" fill="#171B16" text-anchor="middle">Codeword B</text>
 <text x="199.65" y="1335.35" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="34.02" fill="#171B16" text-anchor="middle">Lane&lt;0,31&gt;</text>
 <text x="199.48" y="1490.39" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="34.10" fill="#171B16" text-anchor="middle">Lane&lt;0,2&gt;</text>
@@ -5378,11 +5378,11 @@
 <text x="640.26" y="1333.22" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="35.93" fill="#171B16" text-anchor="middle">CA3</text>
 <text x="1202.86" y="1170.61" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.21" fill="#171B16" text-anchor="middle">PostFEC 8-bit symbol distribution</text>
 <text x="1080.19" y="1334.79" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="36.53" fill="#171B16" text-anchor="middle">CA2</text>
-<text x="1080.51" y="1491.07" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="32.30" fill="#171B16" text-anchor="middle">C 118</text>
-<text x="1527.26" y="1488.63" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="32.30" fill="#171B16" text-anchor="middle">C イ7</text>
+<text x="1080.51" y="1491.07" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="32.30" fill="#171B16" text-anchor="middle">C<tspan font-size="67%" dy="7">B118</tspan></text>
+<text x="1527.26" y="1488.63" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="32.30" fill="#171B16" text-anchor="middle">C<tspan font-size="67%" dy="7">B117</tspan></text>
 <text x="860.04" y="1773.79" font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="40.19" fill="#171B16" text-anchor="middle">Lane 2</text>
-<text x="1967.65" y="1338.56" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="48.26" fill="#171B16" text-anchor="middle">GA</text>
-<text x="1967.5" y="1490.87" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="31.88" fill="#171B16" text-anchor="middle">C 116</text>
+<text x="1967.65" y="1338.56" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="48.26" fill="#171B16" text-anchor="middle">C<tspan font-size="67%" dy="7">A0</tspan></text>
+<text x="1967.5" y="1490.87" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="31.88" fill="#171B16" text-anchor="middle">C<tspan font-size="67%" dy="7">B116</tspan></text>
 <text x="1078.68" y="1774.4" font-family="Tahoma, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.95" fill="#171B16" text-anchor="middle">Lane 3</text>
 <text x="1307.33" y="1773.25" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="40.19" fill="#171B16" text-anchor="middle">Lane 4</text>
 <text x="1524.17" y="1772.79" font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="41.23" fill="#171B16" text-anchor="middle">Lane 5</text>
