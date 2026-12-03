@@ -1,62 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 8-11，按源 PDF 第 292 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="254.760pt" height="207.322pt" viewBox="0 0 435 354">
-  <g transform="scale(0.48333333333333334)">
-    <defs><marker id="normal" markerUnits="userSpaceOnUse" orient="auto" markerWidth="14" markerHeight="14" refX="14" refY="7" viewBox="0 0 14 14"><path d="M0 0L14 7L0 14Z" fill="#1c1c1c" stroke="none"/></marker><marker id="fail" markerUnits="userSpaceOnUse" orient="auto" markerWidth="14" markerHeight="14" refX="14" refY="7" viewBox="0 0 14 14"><path d="M0 0L14 7L0 14Z" fill="#d77821" stroke="none"/></marker><marker id="hop" markerUnits="userSpaceOnUse" orient="auto" markerWidth="14" markerHeight="14" refX="14" refY="7" viewBox="0 0 14 14"><path d="M0 0L14 7L0 14Z" fill="#2836a5" stroke="none"/></marker></defs>
-    <g fill="#eeeeee" stroke="#1c1c1c" stroke-width="2.1">
-      <path d="M268 1H616C726 1 723 278 615 278H269C155 278 154 1 268 1Z"/>
-      <path d="M227 283L438 513C506 588 323 784 248 718L18 471C-58 393 146 207 227 283Z"/>
-      <path d="M677 283C748 209 947 379 891 465L705 690C628 774 417 599 476 516Z"/>
-    </g>
-    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="25" fill="#1b1a19" text-anchor="middle">
-      <ellipse cx="465" cy="65" rx="94" ry="51" fill="#d2d2d2" stroke="#1c1c1c" stroke-width="2.1"/>
-      <text x="465" y="59">Message</text>
-      <text x="465" y="89">Handler</text>
-      <ellipse cx="174" cy="525" rx="94" ry="51" fill="#d2d2d2" stroke="#1c1c1c" stroke-width="2.1"/>
-      <text x="174" y="519">Message</text>
-      <text x="174" y="549">Handler</text>
-      <ellipse cx="729" cy="513" rx="94" ry="51" fill="#d2d2d2" stroke="#1c1c1c" stroke-width="2.1"/>
-      <text x="729" y="507">Message</text>
-      <text x="729" y="537">Handler</text>
-      <g transform="translate(286 216) rotate(-60)">
-        <rect x="-51.5" y="-35" width="103" height="70" fill="#a1cf56" stroke="#1c1c1c" stroke-width="2.1"/>
-        <text x="0" y="8">Jetty</text>
+  <g transform="scale(0.4833333333)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="24" fill="#171717" text-anchor="middle" transform="translate(-10 -29)">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="13" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#22272c"/>
+        </marker>
+        <marker id="retry" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="14" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#2941a6"/>
+        </marker>
+        <marker id="failure" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="14" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#de7b2b"/>
+        </marker>
+      </defs>
+      <g id="top-unit">
+        <path id="top-unit-frame" d="M272 30H622C676 30 709 85 709 169S675 307 622 307H272C222 307 194 238 194 169S222 30 272 30Z" fill="#eeeeee" stroke="#656565" stroke-width="2.05"/>
+        <g id="top-message-handler">
+          <ellipse cx="475" cy="94" rx="94" ry="52" fill="#d4d4d4" stroke="#22272c" stroke-width="1.9"/>
+          <text x="475" y="87.875" font-size="25">Message</text>
+          <text x="475" y="117.125" font-size="25">Handler</text>
+        </g>
+        <g id="top-jetty-1" transform="rotate(-60 298 246)">
+          <rect x="248" y="211" width="100" height="70" fill="#92ce51" stroke="#414b2f" stroke-width="2.4"/>
+          <text x="298" y="254" font-size="24" font-weight="bold">Jetty</text>
+        </g>
+        <g id="top-jetty-2" transform="rotate(60 628 240)">
+          <rect x="579" y="205" width="98" height="70" fill="#92ce51" stroke="#414b2f" stroke-width="2.4"/>
+          <text x="628" y="248" font-size="24" font-weight="bold">Jetty</text>
+        </g>
       </g>
-      <g transform="translate(618 214) rotate(58)">
-        <rect x="-51.5" y="-35" width="103" height="70" fill="#a1cf56" stroke="#1c1c1c" stroke-width="2.1"/>
-        <text x="0" y="8">Jetty</text>
+      <g id="left-unit">
+        <path id="left-unit-frame" d="M217 305L448 551C492 602 438 674 394 717C348 758 284 774 258 747L26 500C-10 450 28 386 80 344C129 306 187 281 217 305Z" fill="#eeeeee" stroke="#656565" stroke-width="2.05"/>
+        <g id="left-message-handler">
+          <ellipse cx="184" cy="554" rx="94" ry="52" fill="#d4d4d4" stroke="#22272c" stroke-width="1.9"/>
+          <text x="184" y="547.875" font-size="25">Message</text>
+          <text x="184" y="577.125" font-size="25">Handler</text>
+        </g>
+        <g id="left-jetty-1" transform="rotate(-60 211 390)">
+          <rect x="161.5" y="355.5" width="99" height="69" fill="#92ce51" stroke="#414b2f" stroke-width="2.4"/>
+          <text x="211" y="398" font-size="24" font-weight="bold">Jetty</text>
+        </g>
+        <g id="left-jetty-2">
+          <rect x="303" y="557" width="124" height="70" fill="#92ce51" stroke="#414b2f" stroke-width="2.4"/>
+          <text x="365" y="600" font-size="24" font-weight="bold">Jetty</text>
+        </g>
       </g>
-      <g transform="translate(200 361) rotate(-59)">
-        <rect x="-51.5" y="-35" width="103" height="70" fill="#a1cf56" stroke="#1c1c1c" stroke-width="2.1"/>
-        <text x="0" y="8">Jetty</text>
+      <g id="right-unit">
+        <path id="right-unit-frame" d="M707 304C741 276 804 308 853 346C891 377 923 443 900 486L675 729C639 769 573 728 530 690C478 644 458 581 488 543Z" fill="#eeeeee" stroke="#656565" stroke-width="2.05"/>
+        <g id="right-message-handler">
+          <ellipse cx="738" cy="542" rx="94" ry="52" fill="#d4d4d4" stroke="#22272c" stroke-width="1.9"/>
+          <text x="738" y="535.875" font-size="25">Message</text>
+          <text x="738" y="565.125" font-size="25">Handler</text>
+        </g>
+        <g id="right-jetty-1" transform="rotate(60 707 381)">
+          <rect x="658" y="346.5" width="98" height="69" fill="#92ce51" stroke="#414b2f" stroke-width="2.4"/>
+          <text x="707" y="389" font-size="24" font-weight="bold">Jetty</text>
+        </g>
+        <g id="right-jetty-2">
+          <rect x="496" y="557" width="124" height="70" fill="#92ce51" stroke="#414b2f" stroke-width="2.4"/>
+          <text x="558" y="600" font-size="24" font-weight="bold">Jetty</text>
+        </g>
       </g>
-      <g transform="translate(697 351) rotate(57)">
-        <rect x="-51.5" y="-35" width="103" height="70" fill="#a1cf56" stroke="#1c1c1c" stroke-width="2.1"/>
-        <text x="0" y="8">Jetty</text>
+      <g id="waiting-for-handler">
+        <path id="waiting-for-handler-connector" d="M323 203C327 149 350 108 382 97" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="4.2" stroke-linejoin="round"/>
+        <text x="229" y="115" font-size="22" text-anchor="start" font-weight="bold">Wait for</text>
+        <text x="229" y="140.74" font-size="22" text-anchor="start" font-weight="bold">Processing</text>
       </g>
-      <g transform="translate(355 564) rotate(0)">
-        <rect x="-62" y="-35" width="124" height="70" fill="#a1cf56" stroke="#1c1c1c" stroke-width="2.1"/>
-        <text x="0" y="8">Jetty</text>
+      <g id="possible-failure">
+        <path id="possible-failure-connector" d="M569 94C590 98 600 147 604 197" marker-end="url(#failure)" fill="none" stroke="#de7b2b" stroke-width="4.3" stroke-linejoin="round"/>
+        <text x="527" y="178" font-size="21" fill="#b35a18" font-weight="bold">Can be Failed</text>
       </g>
-      <g transform="translate(548 564) rotate(0)">
-        <rect x="-62" y="-35" width="124" height="70" fill="#a1cf56" stroke="#1c1c1c" stroke-width="2.1"/>
-        <text x="0" y="8">Jetty</text>
+      <g id="possible-retry">
+        <path id="possible-retry-connector" d="M237 350L272 289" marker-end="url(#retry)" fill="none" stroke="#2941a6" stroke-width="4.5" stroke-linejoin="round"/>
+        <text x="268" y="344" font-size="21" font-weight="bold" fill="#21388f" text-anchor="start">Can be Retried</text>
       </g>
-      <text x="265" y="84" font-size="22" font-weight="700">Wait for</text>
-      <text x="274" y="115" font-size="22" font-weight="700">Processing</text>
-      <text x="509" y="149" fill="#d77821" font-size="22" font-weight="700">Can be Failed</text>
-      <text x="334" y="315" fill="#2836a5" font-size="22" font-weight="700">Can be Retried</text>
-    </g>
-    <g fill="none" stroke-width="4">
-      <path d="M312 173Q320 95 372 65" stroke="#1c1c1c" marker-end="url(#normal)"/>
-      <path d="M559 65Q586 72 596 168" stroke="#d77821" marker-end="url(#fail)"/>
-      <path d="M640 254L675 309" stroke="#2836a5" marker-end="url(#hop)"/>
-      <path d="M720 394Q723 420 733 460" stroke="#1c1c1c" marker-end="url(#normal)"/>
-      <path d="M731 565C730 608 630 619 611 564" stroke="#d77821" marker-end="url(#fail)"/>
-      <path d="M485 564H418" stroke="#2836a5" marker-end="url(#hop)"/>
-      <path d="M292 564C280 569 292 610 258 630C221 652 181 620 174 576" stroke="#1c1c1c" marker-end="url(#normal)"/>
-      <path d="M174 474L178 409" stroke="#d77821" marker-end="url(#fail)"/>
-      <path d="M228 319L263 261" stroke="#2836a5" marker-end="url(#hop)"/>
+      <path id="top-to-right-jetty" d="M653 282L680 338" marker-end="url(#retry)" fill="none" stroke="#2941a6" stroke-width="4.5" stroke-linejoin="round"/>
+      <path id="right-jetty-to-handler" d="M732 423Q731 444 735 452Q741 475 740 490" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="4.2" stroke-linejoin="round"/>
+      <path id="right-handler-to-jetty" d="M742 594C733 643 670 637 638 618Q630 610 619 594" marker-end="url(#failure)" fill="none" stroke="#de7b2b" stroke-width="4.2" stroke-linejoin="round"/>
+      <path id="right-to-left-jetty" d="M496 592H426" marker-end="url(#retry)" fill="none" stroke="#2941a6" stroke-width="4.5" stroke-linejoin="round"/>
+      <path id="left-jetty-to-handler" d="M303 593C285 605 307 641 268 660C224 680 193 655 184 606" marker-end="url(#arrow)" fill="none" stroke="#22272c" stroke-width="4.2" stroke-linejoin="round"/>
+      <path id="left-handler-to-jetty" d="M184 502Q182 459 189 436" marker-end="url(#failure)" fill="none" stroke="#de7b2b" stroke-width="4.2" stroke-linejoin="round"/>
     </g>
   </g>
 </svg>
