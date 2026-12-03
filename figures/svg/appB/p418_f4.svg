@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 B-14，按源 PDF 第 418 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
+<!-- 图 B-14，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="166.360pt" height="37.520pt" viewBox="0 0 166.36 37.52">
-  <g transform="scale(0.18484444444444445)">
-    <rect x="29" y="23" width="281.33" height="157" fill="#ffd159" stroke="#161616" stroke-width="2.4"/>
-    <rect x="310.33" y="23" width="281.33" height="157" fill="#fbcaa8" stroke="#161616" stroke-width="2.4"/>
-    <rect x="591.67" y="23" width="281.33" height="157" fill="#98cf51" stroke="#161616" stroke-width="2.4"/>
-    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="48" fill="#1b1a19" text-anchor="middle">
-      <text x="169.67" y="117.5">LPH</text>
-      <text x="451" y="117.5">NTH</text>
-      <text x="732.33" y="117.5">ATAH</text>
+  <g id="packet-fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.538" fill="#171717" text-anchor="middle">
+    <g id="field-lph">
+      <rect x="5.19" y="4.258" width="51.971" height="28.872" fill="#fccd51" stroke="#202020" stroke-width="0.65"/>
+      <text x="31.175" y="22.382">LPH</text>
+    </g>
+    <g id="field-nth">
+      <rect x="57.161" y="4.258" width="51.971" height="28.872" fill="#fbccad" stroke="#202020" stroke-width="0.65"/>
+      <text x="83.147" y="22.382">NTH</text>
+    </g>
+    <g id="field-atah">
+      <rect x="109.132" y="4.258" width="51.971" height="28.872" fill="#94d149" stroke="#202020" stroke-width="0.65"/>
+      <text x="135.118" y="22.382">ATAH</text>
     </g>
   </g>
 </svg>

@@ -1,53 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 appB/p417_f0 的 SVG 重绘。画布 = 矢量片段 figures/appB/p417_f0.pdf 的页面 (495.00 x 33.60 bp), 坐标单位 bp, viewBox 0 0 495.00 33.60, 1 px = 1.00375 pt (TeX pt); 片段里可见的只有一张内嵌位图 (641 x 49 px, 放在 (66.28, 3.00)-(429.04, 30.60) bp), 位图部分在嵌套 <svg> 里按源像素坐标绘制。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 8 处, 最小 IoU 0.67; 字体 Menlo。-->
-<!-- 其中 4 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
+<!-- 图 B-6，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="495.000pt" height="33.600pt" viewBox="0 0 495.00 33.60">
-  <svg x="66.280" y="2.999" width="362.760" height="27.600" viewBox="0 0 641 49">
-    <polygon points="81.5,0.5 81.5,49.5 159.5,49.5 159.5,0.5" fill="#FACBA9"/>
-    <line x1="161.5" y1="2" x2="161.5" y2="49" stroke="#8F98AA" stroke-width="1"/>
-    <path d="M 401.69 1.69 L 401.69 49.31 L 480.31 49.31 L 480.31 0.69 L 403.06 0.56 Z M 434.94 29.44 L 438.56 20.44 L 440.56 21.56 L 443.06 28.44 L 444.44 28.06 L 444.56 21.44 L 446.69 24.31 L 449.94 24.44 L 451.56 21.19 L 451.44 30.56 L 449.94 25.56 L 445.69 26.69 L 445.44 30.56 L 442.56 30.56 L 440.94 27.56 L 437.06 27.56 L 436.44 29.56 Z M 435.44 20.44 L 432.56 21.94 L 431.56 30.56 L 431.44 21.94 L 429.44 20.56 Z" fill="#92CF51" fill-rule="evenodd"/>
-    <line x1="277" y1="29" x2="284" y2="29" stroke="#03B0F0" stroke-width="2"/>
-    <path d="M 242.69 1.69 L 241.56 3.94 L 242.69 49.31 L 320.31 49.31 L 320.31 1.69 Z M 265.44 22.56 L 266.56 20.44 L 268.56 21.56 L 268.56 28.06 L 270.94 28.44 L 272.56 20.44 L 288.44 20.44 L 288.69 24.31 L 290.94 24.44 L 291.44 21.56 L 293.56 20.06 L 295.56 26.44 L 294.44 30.56 L 292.44 30.44 L 291.31 26.69 L 289.06 26.56 L 288.44 30.56 L 273.06 29.56 L 270.56 31.56 L 266.44 29.44 Z" fill="#03B0F0" fill-rule="evenodd"/>
-    <path d="M 321.69 3.69 L 322.69 49.31 L 400.31 49.31 L 400.31 1.69 L 324.06 1.56 Z M 345.94 21.44 L 347.44 20.06 L 368.44 20.44 L 368.69 24.31 L 370.94 24.44 L 371.44 21.56 L 373.56 20.06 L 375.56 26.44 L 374.44 30.56 L 372.44 30.44 L 372.31 26.69 L 369.06 26.56 L 368.44 30.56 L 347.56 31.56 L 345.44 26.44 Z" fill="#03B0F0" fill-rule="evenodd"/>
-    <line x1="1" y1="0.66" x2="641" y2="0.66" stroke="#060509" stroke-width="1.32"/>
-    <line x1="1" y1="49.34" x2="641" y2="49.34" stroke="#060509" stroke-width="1.32"/>
-    <line x1="0.63" y1="1" x2="0.63" y2="49" stroke="#060509" stroke-width="1.27"/>
-    <line x1="80.5" y1="7" x2="80.5" y2="50" stroke="#060509" stroke-width="1.59"/>
-    <line x1="561.45" y1="6" x2="561.45" y2="50" stroke="#060509" stroke-width="1.12"/>
-    <line x1="641.5" y1="1" x2="641.5" y2="49" stroke="#060509" stroke-width="1"/>
-    <polyline points="80.5,1.5 80.5,5.5" fill="none" stroke="#060509" stroke-width="0.91" stroke-linejoin="round"/>
-    <polyline points="561.5,2.5 561.5,4.5" fill="none" stroke="#060509" stroke-width="0.92" stroke-linejoin="round"/>
-    <line x1="16" y1="1.5" x2="80" y2="1.5" stroke="#FACBA9" stroke-width="1"/>
-    <line x1="1.5" y1="16" x2="1.5" y2="48" stroke="#FACBA9" stroke-width="1"/>
-    <line x1="560.5" y1="1" x2="560.5" y2="49" stroke="#FACBA9" stroke-width="1"/>
-    <polyline points="2.5,1.5 1.5,3.5" fill="none" stroke="#FACBA9" stroke-width="1" stroke-linejoin="round"/>
-    <polyline points="5.5,1.5 8.5,1.5" fill="none" stroke="#FACBA9" stroke-width="1" stroke-linejoin="round"/>
-    <polyline points="11.5,1.5 14.5,1.5" fill="none" stroke="#FACBA9" stroke-width="1" stroke-linejoin="round"/>
-    <path d="M 80.69 1.69 L 80.69 49.31 L 160.31 49.31 L 160.31 0.69 L 82.06 0.56 Z M 112.56 25.06 L 113.44 26.94 Z M 111.94 24.56 Z M 115.44 20.56 L 125.44 20.44 L 127.06 24.44 L 131.31 24.31 L 131.44 21.19 L 132.44 21.44 L 132.56 29.44 L 131.44 29.81 L 131.31 25.69 L 127.06 25.56 L 125.56 29.94 L 125.44 21.94 L 122.06 21.56 L 120.56 30.56 L 120.44 21.94 L 117.06 21.56 L 116.56 29.44 L 114.56 29.56 L 113.44 27.19 L 115.44 27.06 Z M 110.44 20.44 L 112.06 24.44 L 110.56 24.94 L 109.56 29.94 Z" fill="#FACBA9" fill-rule="evenodd"/>
-    <polyline points="1.5,5.5 1.5,8.5" fill="none" stroke="#FACBA9" stroke-width="1" stroke-linejoin="round"/>
-    <polyline points="1.5,12.5 1.5,14.5" fill="none" stroke="#FACBA9" stroke-width="1" stroke-linejoin="round"/>
-    <line x1="32" y1="31" x2="32" y2="49" stroke="#FBCB53" stroke-width="6"/>
-    <path d="M 0.56 3.94 L 0.69 49.31 L 29.31 49.31 L 29.56 29.06 L 34.56 30.56 L 34.69 49.31 L 80.31 49.31 L 80.31 1.69 L 3.06 0.56 Z M 36.44 20.56 L 45.44 20.44 L 45.69 24.31 L 51.44 24.06 L 51.56 25.81 L 45.69 25.69 L 45.44 30.56 L 36.56 30.56 Z" fill="#FBCB53" fill-rule="evenodd"/>
-    <line x1="240.8" y1="1" x2="240.8" y2="49" stroke="#196390" stroke-width="2.4"/>
-    <line x1="321" y1="1" x2="321" y2="49" stroke="#196390" stroke-width="2"/>
-    <line x1="400.5" y1="1" x2="400.5" y2="49" stroke="#196390" stroke-width="1"/>
-    <path d="M 161.69 1.69 L 161.69 49.31 L 240.31 49.31 L 240.31 0.69 L 163.06 0.56 Z M 183.44 24.56 L 186.56 20.44 L 206.44 20.44 L 210.44 21.44 L 211.06 24.44 L 214.31 24.31 L 215.56 21.06 L 216.56 29.44 L 214.44 28.44 L 214.31 25.69 L 211.06 25.56 L 210.44 30.56 L 200.56 30.56 L 199.44 21.94 L 197.06 21.56 L 196.44 30.56 L 194.94 26.56 L 191.69 26.69 L 189.44 30.56 L 186.56 30.56 Z" fill="#8DBFFB" fill-rule="evenodd"/>
-    <line x1="160.66" y1="1" x2="160.66" y2="49" stroke="#444531" stroke-width="1.8"/>
-    <line x1="401.76" y1="1" x2="401.76" y2="49" stroke="#444531" stroke-width="1.52"/>
-    <line x1="481.5" y1="1" x2="481.5" y2="49" stroke="#444531" stroke-width="1"/>
-    <line x1="480.5" y1="1" x2="480.5" y2="49" stroke="#777D4B" stroke-width="1"/>
-    <polygon points="242,1 319,1 319,2.96 256,2.97 255,3.96 253,2.94 249,2.97 248,3.97 243,2.93 242,3.87" fill="#259CC9"/>
-    <polygon points="322,1 399,1 399,2.96 336,2.96 335,3.95 333,2.93 329,2.97 328,3.97 324,2.98 323,3.94 322,3.89" fill="#259CC9"/>
-    <line x1="242.5" y1="5" x2="242.5" y2="49" stroke="#259CC9" stroke-width="1"/>
-    <line x1="322.5" y1="5" x2="322.5" y2="49" stroke="#259CC9" stroke-width="1"/>
-    <text x="39.99" y="30.73" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.73" fill="#444531" text-anchor="middle">LPH</text>
-    <text x="120.36" y="30.71" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.54" fill="#444531" text-anchor="middle">NTH</text>
-    <text x="199.74" y="30.25" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.04" font-weight="bold" fill="#196390" text-anchor="middle">CTPH</text>
-    <text x="280.04" y="30.61" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.36" font-weight="bold" fill="#196390" text-anchor="middle">UPIH</text>
-    <text x="360.05" y="30.75" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.64" font-weight="bold" fill="#196390" text-anchor="middle">EIDH</text>
-    <text x="440.01" y="30.84" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.60" fill="#444531" text-anchor="middle">TAH</text>
-    <text x="520.91" y="30.96" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="16.26" fill="#777D4B" text-anchor="middle">PLD</text>
-    <text x="600.47" y="30.37" font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="15.16" font-weight="bold" fill="#777D4B" text-anchor="middle">ICRC</text>
-  </svg>
+  <g id="packet-fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.1" fill="#171717" text-anchor="middle">
+    <g id="field-lph">
+      <rect x="66.132" y="2.767" width="45.54" height="27.671" fill="#fccd51" stroke="#202020" stroke-width="0.75"/>
+      <text x="88.902" y="20.137">LPH</text>
+    </g>
+    <g id="field-nth">
+      <rect x="111.672" y="2.767" width="45.144" height="27.671" fill="#fbccad" stroke="#202020" stroke-width="0.75"/>
+      <text x="134.244" y="20.137">NTH</text>
+    </g>
+    <g id="field-ctph">
+      <rect x="156.816" y="2.767" width="45.54" height="27.671" fill="#8ec0fb" stroke="#202020" stroke-width="0.75"/>
+      <text x="179.586" y="20.137">CTPH</text>
+    </g>
+    <g id="field-upih">
+      <rect x="202.356" y="2.767" width="45.144" height="27.671" fill="#04aff0" stroke="#202020" stroke-width="0.75"/>
+      <text x="224.928" y="20.137">UPIH</text>
+    </g>
+    <g id="field-eidh">
+      <rect x="247.5" y="2.767" width="45.342" height="27.671" fill="#04aff0" stroke="#202020" stroke-width="0.75"/>
+      <text x="270.171" y="20.137">EIDH</text>
+    </g>
+    <g id="field-tah">
+      <rect x="292.842" y="2.767" width="45.342" height="27.671" fill="#94d149" stroke="#202020" stroke-width="0.75"/>
+      <text x="315.513" y="20.137">TAH</text>
+    </g>
+    <g id="field-pld">
+      <rect x="338.184" y="2.767" width="45.342" height="27.671" fill="white" stroke="#202020" stroke-width="0.75"/>
+      <text x="360.855" y="20.137">PLD</text>
+    </g>
+    <g id="field-icrc">
+      <rect x="383.526" y="2.767" width="45.342" height="27.671" fill="white" stroke="#202020" stroke-width="0.75"/>
+      <text x="406.197" y="20.137">ICRC</text>
+    </g>
+  </g>
 </svg>
