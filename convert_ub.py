@@ -4,7 +4,7 @@
 
 Usage: python3 convert_ub.py [ch01 ch02 ... appA ... front]
 """
-import pymupdf, re, os, sys, json, collections
+import pymupdf, re, os, sys, json, collections, subprocess
 
 # the source PDF is kept in the repository root, next to this script
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -2065,10 +2065,23 @@ def tikz_source(key, pno, n):
 
 def svg_source(key, pno, n):
     """Hand-redrawn SVG version of an embedded bitmap: figures/svg/<chapter>/<name>.svg is the editable
-    source, figures/svgpdf/<chapter>/<name>.pdf the page printed from it by Chrome (tools/tikz_redraw/
-    svgbuild.py), included at its natural size = the placement in the source."""
+    source, figures/svgpdf/<chapter>/<name>.pdf the page printed from it (a build product, not kept in
+    git: printed here with Inkscape when the build has not printed it yet, as the Makefile does),
+    included at its natural size = the placement in the source."""
     rel = os.path.join("figures", "svgpdf", key, "p%03d_f%d.pdf" % (pno + 1, n))
+    svg = os.path.join(FIGDIR, "svg", key, "p%03d_f%d.svg" % (pno + 1, n))
+    if not os.path.exists(os.path.join(OUT, rel)) and os.path.exists(svg):
+        print_svg(svg, os.path.join(OUT, rel))
     return rel if os.path.exists(os.path.join(OUT, rel)) else None
+
+
+def print_svg(svg, pdf):
+    """print an SVG figure to the PDF page the document includes (the Makefile / CMakeLists do the same)"""
+    os.makedirs(os.path.dirname(pdf), exist_ok=True)
+    subprocess.run([os.environ.get("INKSCAPE", "inkscape"), "--export-area-page", "--export-type=pdf",
+                    "--export-filename=" + pdf, svg], check=True)
+    if not os.path.isfile(pdf):    # Inkscape exits 0 when it cannot open or parse the SVG
+        raise RuntimeError("Inkscape printed no PDF for " + svg)
 
 
 def svg_fragment_source(key, pno, n):
