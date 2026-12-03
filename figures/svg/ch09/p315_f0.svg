@@ -1,431 +1,59 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- 图 ch09/p315_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.12045 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 9 处, 最小 IoU 0.23; 字体 Gill Sans, PT Sans Narrow。-->
-
-<!-- 其中 9 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-
-<svg
-   width="257.400pt"
-   height="168.600pt"
-   viewBox="0 0 2145 1405"
-   version="1.1"
-   id="svg281"
-   sodipodi:docname="p315_f0.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs281">
-    <marker
-       style="overflow:visible"
-       id="Triangle"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135" />
-    </marker>
-  </defs>
-  <sodipodi:namedview
-     id="namedview281"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="pt"
-     inkscape:zoom="3.4568965"
-     inkscape:cx="229.39651"
-     inkscape:cy="119.32669"
-     inkscape:window-width="2560"
-     inkscape:window-height="1334"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg281" />
-  <line
-     x1="710"
-     y1="234.77"
-     x2="861.28772"
-     y2="234.77"
-     stroke="#1b1b1b"
-     stroke-width="4.46"
-     id="line3"
-     style="stroke-width:4.20581;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="970.42"
-     y1="423.5"
-     x2="978.52"
-     y2="423.5"
-     stroke="#1B1B1B"
-     stroke-width="7.93"
-     id="line5" />
-  <line
-     x1="992"
-     y1="423.49"
-     x2="999.09"
-     y2="423.49"
-     stroke="#1B1B1B"
-     stroke-width="7.93"
-     id="line6" />
-  <line
-     x1="1011.52"
-     y1="423.5"
-     x2="1019.58"
-     y2="423.5"
-     stroke="#1B1B1B"
-     stroke-width="7.94"
-     id="line7" />
-  <line
-     x1="710"
-     y1="570.79999"
-     x2="860.58545"
-     y2="570.79999"
-     stroke="#1B1B1B"
-     stroke-width="4.41"
-     id="line48"
-     style="stroke:#1b1b1b;stroke-width:4.20581002;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="1758.62"
-     y1="838"
-     x2="1766"
-     y2="838"
-     stroke="#1B1B1B"
-     stroke-width="6"
-     id="line51" />
-  <line
-     x1="1780"
-     y1="838"
-     x2="1787.36"
-     y2="838"
-     stroke="#1B1B1B"
-     stroke-width="6"
-     id="line52" />
-  <line
-     x1="1801"
-     y1="838"
-     x2="1807"
-     y2="838"
-     stroke="#1B1B1B"
-     stroke-width="6"
-     id="line53" />
-  <line
-     x1="973"
-     y1="1137"
-     x2="980.22"
-     y2="1137"
-     stroke="#1B1B1B"
-     stroke-width="6"
-     id="line94" />
-  <line
-     x1="992.6"
-     y1="1137"
-     x2="1000"
-     y2="1137"
-     stroke="#1B1B1B"
-     stroke-width="6"
-     id="line95" />
-  <line
-     x1="1014"
-     y1="1137"
-     x2="1021.37"
-     y2="1137"
-     stroke="#1B1B1B"
-     stroke-width="6"
-     id="line96" />
-  <line
-     x1="876.68"
-     y1="567.79"
-     x2="1116"
-     y2="567.79"
-     stroke="#161B42"
-     stroke-width="4.42"
-     id="line217" />
-  <line
-     x1="1538.6"
-     y1="592.7"
-     x2="2027.41"
-     y2="592.7"
-     stroke="#161B42"
-     stroke-width="5.41"
-     id="line218" />
-  <line
-     x1="1538.59"
-     y1="741.44"
-     x2="2027.4"
-     y2="741.44"
-     stroke="#161B42"
-     stroke-width="5.47"
-     id="line219" />
-  <line
-     x1="1538.6"
-     y1="890.67"
-     x2="2027.41"
-     y2="890.67"
-     stroke="#161B42"
-     stroke-width="5.39"
-     id="line220" />
-  <line
-     x1="876.82"
-     y1="902.41"
-     x2="1115"
-     y2="902.41"
-     stroke="#161B42"
-     stroke-width="5.36"
-     id="line221" />
-  <line
-     x1="1118.6014"
-     y1="904.15485"
-     x2="1536.2006"
-     y2="1034.8789"
-     stroke="#161b42"
-     stroke-width="8.2731"
-     id="line221-7"
-     style="stroke-dasharray:34.649994,34.649994;stroke-dashoffset:0;stroke-width:5.77500011" />
-  <line
-     x1="1118.537"
-     y1="567.24725"
-     x2="1538.0381"
-     y2="444.42453"
-     stroke="#161b42"
-     stroke-width="8.2731"
-     id="line221-7-1"
-     style="stroke-width:5.61048;stroke-dasharray:33.6629, 33.6629;stroke-dashoffset:0" />
-  <polyline
-     points="709.5,233.5 709.5,236.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.92"
-     stroke-linejoin="round"
-     id="polyline233" />
-  <polyline
-     points="991.5,422.5 991.5,424.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.91"
-     stroke-linejoin="round"
-     id="polyline237" />
-  <polyline
-     points="709.5,569.5 709.5,572.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.92"
-     stroke-linejoin="round"
-     id="polyline241" />
-  <polyline
-     points="1759.5,834.5 1765.5,834.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.87"
-     stroke-linejoin="round"
-     id="polyline253" />
-  <polyline
-     points="1780.5,834.5 1786.5,834.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.87"
-     stroke-linejoin="round"
-     id="polyline254" />
-  <polyline
-     points="1801.5,841.5 1806.5,841.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline255" />
-  <polyline
-     points="1800.5,834.5 1806.5,834.5 1807.5,840.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline256" />
-  <polyline
-     points="1800.5,834.5 1806.5,834.5 1807.5,840.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline257" />
-  <polyline
-     points="1766.5,840.5 1759.5,841.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.85"
-     stroke-linejoin="round"
-     id="polyline258" />
-  <polyline
-     points="1779.5,840.5 1786.5,841.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.86"
-     stroke-linejoin="round"
-     id="polyline259" />
-  <polyline
-     points="979.5,1133.5 973.5,1133.5 972.5,1139.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline265" />
-  <polyline
-     points="979.5,1133.5 973.5,1133.5 972.5,1139.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline266" />
-  <polyline
-     points="973.5,1140.5 979.5,1140.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline267" />
-  <polyline
-     points="994.5,1133.5 999.5,1133.5 1000.5,1139.5 993.5,1140.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline268" />
-  <polyline
-     points="994.5,1133.5 999.5,1133.5 1000.5,1139.5 993.5,1140.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline269" />
-  <polyline
-     points="1015.5,1133.5 1020.5,1133.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline270" />
-  <polyline
-     points="1013.5,1134.5 1014.5,1140.5 1020.5,1140.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline271" />
-  <polyline
-     points="1013.5,1134.5 1014.5,1140.5 1020.5,1140.5"
-     fill="none"
-     stroke="#161B42"
-     stroke-width="0.8"
-     stroke-linejoin="round"
-     id="polyline272" />
-  <text
-     x="998.24"
-     y="119.99"
-     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="75.25"
-     fill="#1B1B1B"
-     text-anchor="middle"
-     id="text273">MAPT Base</text>
-  <text
-     x="998"
-     y="198.38"
-     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="79.72"
-     fill="#1B1B1B"
-     text-anchor="middle"
-     id="text274">Block</text>
-  <text
-     x="405.7"
-     y="259.8"
-     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="75.64"
-     fill="#1B1B1B"
-     text-anchor="middle"
-     id="text275">Base Address</text>
-  <text
-     x="337.28"
-     y="586.53"
-     font-family="'PT Sans Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="70.43"
-     fill="#1B1B1B"
-     text-anchor="middle"
-     id="text276">Next_Level_Offset</text>
-  <text
-     x="1779.64"
-     y="377.86"
-     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="75.05"
-     fill="#1B1B1B"
-     text-anchor="middle"
-     id="text277">Level x MAPT</text>
-  <text
-     x="1784.44"
-     y="541.7"
-     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="74.33"
-     fill="#1B1B1B"
-     text-anchor="middle"
-     id="text278">Entry</text>
-  <text
-     x="1784.49"
-     y="690.54"
-     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="74.33"
-     fill="#1B1B1B"
-     text-anchor="middle"
-     id="text279">Entry</text>
-  <text
-     x="992.84662"
-     y="804.25159"
-     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="91.90"
-     fill="#1B1B1B"
-     text-anchor="middle"
-     id="text280"
-     style="font-size:74.33px;font-family:'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1b1b">MAPT</text>
-  <text
-     x="994.91809"
-     y="726.4848"
-     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="91.90"
-     fill="#1B1B1B"
-     text-anchor="middle"
-     id="text280-8"
-     style="font-size:74.33px;font-family:'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1b1b">Lx</text>
-  <text
-     x="1784.43"
-     y="988.32"
-     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="74.33"
-     fill="#1B1B1B"
-     text-anchor="middle"
-     id="text281">Entry</text>
-  <rect
-     style="fill:none;stroke:#161b42;stroke-width:5.4031;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect281"
-     width="238.08849"
-     height="1157.2833"
-     x="877.49579"
-     y="236.99982" />
-  <rect
-     style="fill:none;stroke:#161b42;stroke-width:5.52518;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect281-2"
-     width="486.56366"
-     height="592.16748"
-     x="1540.8237"
-     y="443.48892" />
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 9-13，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="257.400pt" height="168.600pt" viewBox="0 0 2145 1405">
+  <g transform="scale(4.7666666667)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="14" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="5.5" markerHeight="4.51" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#33343d"/>
+        </marker>
+      </defs>
+      <g id="mapt-base-block">
+        <text x="208.5" y="24.04" font-size="14">MAPT Base</text>
+        <text x="208.5" y="40" font-size="14">Block</text>
+        <g id="mapt-base-block-entry-1">
+          <rect x="183" y="49" width="51" height="70" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="208.5" y="88.9" font-size="14">…</text>
+        </g>
+        <g id="mapt-base-block-entry-2">
+          <rect x="183" y="119" width="51" height="70" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="208.5" y="150.92" font-size="14">Lx</text>
+          <text x="208.5" y="166.88" font-size="14">MAPT</text>
+        </g>
+        <g id="mapt-base-block-entry-3">
+          <rect x="183" y="189" width="51" height="103" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="208.5" y="245.4" font-size="14">…</text>
+        </g>
+      </g>
+      <g id="mapt-level-x">
+        <text x="374" y="82" font-size="14">Level x MAPT</text>
+        <g id="mapt-level-x-entry-1">
+          <rect x="323" y="94" width="102" height="31" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="374" y="114.225" font-size="13.5">Entry</text>
+        </g>
+        <g id="mapt-level-x-entry-2">
+          <rect x="323" y="125" width="102" height="31" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="374" y="145.225" font-size="13.5">Entry</text>
+        </g>
+        <g id="mapt-level-x-entry-3">
+          <rect x="323" y="156" width="102" height="31" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="374" y="176.225" font-size="13.5">…</text>
+        </g>
+        <g id="mapt-level-x-entry-4">
+          <rect x="323" y="187" width="102" height="31" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="374" y="207.225" font-size="13.5">Entry</text>
+        </g>
+      </g>
+      <g id="base-address">
+        <path id="base-address-connector" d="M149 49H183" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="126" y="54" font-size="14" text-anchor="end">Base Address</text>
+      </g>
+      <g id="next-level-offset">
+        <path id="next-level-offset-connector" d="M149 119H183" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="116" y="124" font-size="13" text-anchor="end">Next_Level_Offset</text>
+      </g>
+      <path id="level-x-upper" d="M234 119L323 94" fill="none" stroke="#33343d" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="7 6"/>
+      <path id="level-x-lower" d="M234 189L323 218" fill="none" stroke="#33343d" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="7 6"/>
+    </g>
+  </g>
 </svg>

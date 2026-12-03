@@ -1,314 +1,60 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- 图 ch09/p314_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.15454 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.997; 文字 12 处, 最小 IoU 0.43; 字体 Arial, Arial Narrow, Helvetica Neue, Verdana。-->
-
-<!-- 其中 2 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
-
-<svg
-   width="329.640pt"
-   height="128.407pt"
-   viewBox="0 0 2141 834"
-   version="1.1"
-   id="svg76"
-   sodipodi:docname="p314_f0.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs76">
-    <marker
-       style="overflow:visible"
-       id="Triangle"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135" />
-    </marker>
-  </defs>
-  <sodipodi:namedview
-     id="namedview76"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="pt"
-     inkscape:zoom="2"
-     inkscape:cx="171.5"
-     inkscape:cy="67.25"
-     inkscape:window-width="2560"
-     inkscape:window-height="1334"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg76" />
-  <polyline
-     points="693,106.5 839,106.5"
-     fill="none"
-     stroke="#1B1A1B"
-     stroke-width="3.08"
-     stroke-linejoin="round"
-     id="polyline6"
-     style="fill:none;stroke:#1b1a1b;stroke-width:3.01028;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     transform="matrix(0.94382626,0,0,1,38.928402,0)" />
-  <polyline
-     points="1080,106.5 1207,106.5"
-     fill="none"
-     stroke="#1B1A1B"
-     stroke-width="3.11"
-     stroke-linejoin="round"
-     id="polyline7"
-     style="fill:none;stroke:#1b1a1b;stroke-width:3.01028;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     transform="matrix(0.98322913,0,0,1,18.112531,0)" />
-  <polyline
-     points="1414,106.5 1563,106.5"
-     fill="none"
-     stroke="#1B1A1B"
-     stroke-width="3.08"
-     stroke-linejoin="round"
-     id="polyline8"
-     style="fill:none;stroke:#1b1a1b;stroke-width:3.01028;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     transform="matrix(0.95275563,0,0,1,66.803544,0)" />
-  <polyline
-     points="1805,106.5 1932,106.5"
-     fill="none"
-     stroke="#1b1a1b"
-     stroke-width="3.11"
-     stroke-linejoin="round"
-     id="polyline9"
-     style="stroke-width:3.11109;stroke-dasharray:none;marker-end:url(#Triangle)"
-     transform="matrix(0.93624055,0,0,1,115.08581,0)" />
-  <polyline
-     points="692,415.5 840,415.5"
-     fill="none"
-     stroke="#1B1A1B"
-     stroke-width="3.07"
-     stroke-linejoin="round"
-     id="polyline10"
-     style="fill:none;stroke:#1b1a1b;stroke-width:3.01028;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     transform="matrix(0.94453423,0,0,1,38.382313,0)" />
-  <polyline
-     points="1083,415.5 1210,415.5"
-     fill="none"
-     stroke="#1B1A1B"
-     stroke-width="3.13"
-     stroke-linejoin="round"
-     id="polyline11"
-     style="fill:none;stroke:#1b1a1b;stroke-width:3.01028;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     transform="matrix(0.96446695,0,0,1,38.482288,0)" />
-  <polyline
-     points="1414,417.5 1934,417.5"
-     fill="none"
-     stroke="#1B1A1B"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline12"
-     style="fill:none;stroke:#1b1a1b;stroke-width:3.01028;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     transform="matrix(0.98104494,0,0,1,26.802451,0)" />
-  <polyline
-     points="692,728.5 1210,728.5"
-     fill="none"
-     stroke="#1B1A1B"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline13"
-     style="fill:none;stroke:#1b1a1b;stroke-width:2.89823;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     transform="matrix(0.99049962,0,0,1,6.5742647,0)" />
-  <polyline
-     points="1415.46,728.5 1523,728.5"
-     fill="none"
-     stroke="#1b1a1b"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline14"
-     transform="matrix(1.2852436,0,0,1,-403.7509,0)"
-     style="fill:none;stroke:#1b1a1b;stroke-width:2.60137;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <polyline
-     points="1807,728.5 1934,728.5"
-     fill="none"
-     stroke="#1B1A1B"
-     stroke-width="3.13"
-     stroke-linejoin="round"
-     id="polyline15"
-     style="fill:none;stroke:#1b1a1b;stroke-width:3.01028;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     transform="matrix(0.93607477,0,0,1,115.5129,0)" />
-  <circle
-     cx="1210"
-     cy="4"
-     r="0.93"
-     fill="#010101"
-     id="circle55" />
-  <circle
-     cx="1414"
-     cy="826"
-     r="0.93"
-     fill="#010101"
-     id="circle64" />
-  <text
-     x="232.45"
-     y="122.53"
-     font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="55.00"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text65">Stage 1+Stage 2</text>
-  <text
-     x="263.33"
-     y="427.98"
-     font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="56.23"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text66">Stage 1 Only</text>
-  <text
-     x="263.5"
-     y="744.86"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="55.26"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text67">Stage 2 Only</text>
-  <text
-     x="589.11"
-     y="432.74"
-     font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="55.45"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text68">UBA</text>
-  <text
-     x="958.31"
-     y="123.17"
-     font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="57.20"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text69"
-     style="font-size:54.67999998px;font-family:Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1a1b">Stage1</text>
-  <text
-     x="965.67"
-     y="431.49"
-     font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="54.68"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text70">Stage 1</text>
-  <text
-     x="949.82"
-     y="695.68"
-     font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="56.10"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text71">bypass</text>
-  <text
-     x="1310.66"
-     y="440.23"
-     font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="74.61"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text72"
-     style="font-size:58.62000002px;font-family:Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1a1b">IPA</text>
-  <text
-     x="1685.1"
-     y="122.58"
-     font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="55.32"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text73"
-     style="font-size:54.67999998px;font-family:Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1a1b">Stage 2</text>
-  <text
-     x="1674.81"
-     y="389.68"
-     font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="56.10"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text74">bypass</text>
-  <text
-     x="1686.9226"
-     y="745.71741"
-     font-family="Verdana, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="50.73px"
-     fill="#1b1a1b"
-     text-anchor="middle"
-     id="text75"
-     style="font-size:54.67999998px;font-family:Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1a1b">Stage 2</text>
-  <text
-     x="2035.25"
-     y="434.31"
-     font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="58.62"
-     fill="#1B1A1B"
-     text-anchor="middle"
-     id="text76">PA</text>
-  <rect
-     style="fill:none;stroke:#1b1a1b;stroke-width:2.90778;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect76"
-     width="241.52458"
-     height="150.9913"
-     x="1564.1613"
-     y="27.611704" />
-  <rect
-     style="fill:none;stroke:#1b1a1b;stroke-width:2.90778;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect76-0"
-     width="241.52458"
-     height="150.9913"
-     x="838.44281"
-     y="30.385778" />
-  <rect
-     style="fill:none;stroke:#1b1a1b;stroke-width:2.90778;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect76-9"
-     width="241.52458"
-     height="150.9913"
-     x="1564.9587"
-     y="655.45605" />
-  <rect
-     style="fill:none;stroke:#1b1a1b;stroke-width:2.90777998;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect76-6"
-     width="193.25224"
-     height="780.46118"
-     x="1934.6453"
-     y="28.304415" />
-  <rect
-     style="fill:none;stroke:#1b1a1b;stroke-width:2.90778;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect76-6-8"
-     width="193.25224"
-     height="780.46118"
-     x="1218.1539"
-     y="20.643318" />
-  <rect
-     style="fill:none;stroke:#1b1a1b;stroke-width:2.90778;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect76-6-8-8"
-     width="193.25224"
-     height="780.46118"
-     x="497.10007"
-     y="23.374424" />
-  <rect
-     style="fill:none;stroke:#1b1a1b;stroke-width:2.90778;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect76-61"
-     width="241.52458"
-     height="150.9913"
-     x="840.7561"
-     y="336.41214" />
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 9-11，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="329.640pt" height="128.407pt" viewBox="0 0 2141 834">
+  <g transform="scale(4.7577777778)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="11" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="4" markerHeight="3.28" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#33343d"/>
+        </marker>
+      </defs>
+      <g id="uba">
+        <rect x="103" y="3" width="41" height="164" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="123.5" y="89.2" font-size="12">UBA</text>
+      </g>
+      <g id="ipa">
+        <rect x="255" y="3" width="41" height="164" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="275.5" y="89.2" font-size="12">IPA</text>
+      </g>
+      <g id="pa">
+        <rect x="407" y="3" width="41" height="165" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="427.5" y="89.7" font-size="12">PA</text>
+      </g>
+      <g id="combined-stage-1">
+        <rect x="175" y="5" width="51" height="33" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="200.5" y="25.35" font-size="11">Stage 1</text>
+      </g>
+      <g id="stage-1-only">
+        <rect x="175" y="70" width="51" height="32" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="200.5" y="89.85" font-size="11">Stage 1</text>
+      </g>
+      <g id="combined-stage-2">
+        <rect x="327" y="5" width="51" height="33" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="352.5" y="25.35" font-size="11">Stage 2</text>
+      </g>
+      <g id="stage-2-only">
+        <rect x="327" y="137" width="51" height="32" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="352.5" y="156.85" font-size="11">Stage 2</text>
+      </g>
+      <text x="4" y="25" font-size="11" text-anchor="start">Stage 1 + Stage 2</text>
+      <text x="20" y="89" font-size="11" text-anchor="start">Stage 1 Only</text>
+      <text x="20" y="156" font-size="11" text-anchor="start">Stage 2 Only</text>
+      <path id="stage-path-1" d="M144 22H175" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="stage-path-2" d="M226 22H255" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="stage-path-3" d="M296 22H327" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="stage-path-4" d="M378 22H407" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="stage-path-5" d="M144 86H175" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="stage-path-6" d="M226 86H255" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="stage-path-7" d="M296 152H327" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="stage-path-8" d="M378 152H407" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="bypass-stage-2">
+        <path id="bypass-stage-2-connector" d="M296 86H407" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="352" y="80" font-size="10.8">bypass</text>
+      </g>
+      <g id="bypass-stage-1">
+        <path id="bypass-stage-1-connector" d="M144 152H255" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="199" y="146" font-size="10.8">bypass</text>
+      </g>
+    </g>
+  </g>
 </svg>

@@ -1,537 +1,172 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- 图 ch09/p313_f0 的 SVG 重绘。画布 = 矢量片段 figures/ch09/p313_f0.pdf 的页面 (495.00 x 33.84 bp), 坐标单位 bp, viewBox 0 0 495.00 33.84, 1 px = 1.00375 pt (TeX pt); 片段里可见的只有一张内嵌位图 (995 x 58 px, 放在 (6.76, 3.00)-(484.36, 30.84) bp), 位图部分在嵌套 <svg> 里按源像素坐标绘制。-->
-
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 40 处, 最小 IoU 0.00; 字体 Avenir Next。-->
-
-<!-- 其中 30 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-
-<svg
-   width="495.000pt"
-   height="33.840pt"
-   viewBox="0 0 495.00 33.84"
-   version="1.1"
-   id="svg90"
-   sodipodi:docname="p313_f0.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs90" />
-  <sodipodi:namedview
-     id="namedview90"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="pt"
-     showgrid="false"
-     inkscape:zoom="1.2899342"
-     inkscape:cx="545.76428"
-     inkscape:cy="31.396951"
-     inkscape:window-width="2560"
-     inkscape:window-height="1334"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg90">
-    <inkscape:grid
-       id="grid90"
-       units="pt"
-       originx="0"
-       originy="0"
-       spacingx="1"
-       spacingy="1"
-       empcolor="#0099e5"
-       empopacity="0.30196078"
-       color="#0099e5"
-       opacity="0.14901961"
-       empspacing="5"
-       enabled="true"
-       visible="false" />
-  </sodipodi:namedview>
-  <rect
-     style="fill:#999999;fill-opacity:1;stroke:none;stroke-width:0.349071;stroke-linejoin:round"
-     id="rect90"
-     width="450.83942"
-     height="8.7534037"
-     x="33.683407"
-     y="3.4059086" />
-  <rect
-     style="fill:#cccccc;fill-opacity:1;stroke:none;stroke-width:0.207516;stroke-linejoin:round"
-     id="rect90-1"
-     width="154.20944"
-     height="9.044116"
-     x="316.03903"
-     y="12.109209" />
-  <rect
-     style="fill:#cccccc;fill-opacity:1;stroke:none;stroke-width:0.222869;stroke-linejoin:round"
-     id="rect90-1-7"
-     width="169.68988"
-     height="9.4801846"
-     x="33.444851"
-     y="21.494137" />
-  <line
-     x1="6.7600002"
-     y1="3.2390001"
-     x2="484.84"
-     y2="3.2390001"
-     stroke="#09090a"
-     stroke-width="0.48"
-     id="line42"
-     style="fill:#000000" />
-  <line
-     x1="6.7600002"
-     y1="12.0374"
-     x2="484.84"
-     y2="12.0374"
-     stroke="#3c3b3d"
-     stroke-width="0.912"
-     id="line43"
-     style="fill:#000000;stroke:#09090a;stroke-width:0.48" />
-  <line
-     x1="6.7600002"
-     y1="21.311001"
-     x2="484.84"
-     y2="21.311001"
-     stroke="#605f60"
-     stroke-width="0.7344"
-     id="line44"
-     style="fill:#000000;stroke:#09090a;stroke-width:0.48" />
-  <line
-     x1="6.8326783"
-     y1="31.03507"
-     x2="484.91269"
-     y2="31.03507"
-     stroke="#09090a"
-     stroke-width="0.48"
-     id="line45"
-     style="fill:#000000" />
-  <line
-     x1="7"
-     y1="2.9990001"
-     x2="7"
-     y2="31.319"
-     stroke="#09090a"
-     stroke-width="0.48"
-     id="line46"
-     style="fill:#000000" />
-  <line
-     x1="33.524799"
-     y1="2.9990001"
-     x2="33.524799"
-     y2="31.319"
-     stroke="#09090a"
-     stroke-width="0.5712"
-     id="line47"
-     style="fill:#000000" />
-  <line
-     x1="315.73688"
-     y1="3.1017826"
-     x2="315.73688"
-     y2="21.479523"
-     stroke="#3c3b3d"
-     stroke-width="0.741983"
-     id="line48"
-     style="fill:#000000;stroke:#070707;stroke-opacity:1" />
-  <line
-     x1="203.28214"
-     y1="21.231104"
-     x2="203.28214"
-     y2="30.666775"
-     stroke="#3c3b3d"
-     stroke-width="0.53166"
-     id="line48-1"
-     style="fill:#000000;stroke:#070707;stroke-width:0.741983;stroke-opacity:1" />
-  <line
-     x1="203.20749"
-     y1="3.1541746"
-     x2="203.20749"
-     y2="12.127325"
-     stroke="#3c3b3d"
-     stroke-width="0.518466"
-     id="line48-1-1"
-     style="fill:#000000;stroke:#070707;stroke-width:0.741983;stroke-opacity:1" />
-  <line
-     x1="470.14722"
-     y1="2.9990001"
-     x2="470.14722"
-     y2="21.544897"
-     stroke="#09090a"
-     stroke-width="0.509493"
-     id="line49"
-     style="fill:#000000" />
-  <line
-     x1="484.73776"
-     y1="2.9990001"
-     x2="484.73776"
-     y2="31.319"
-     stroke="#09090a"
-     stroke-width="0.48"
-     id="line50"
-     style="fill:#000000" />
-  <text
-     x="19.24"
-     y="10.447975"
-     font-family="'Avenir Next'"
-     font-size="7.3296px"
-     fill="#3c3b3d"
-     text-anchor="middle"
-     id="text50"
-     style="fill:#000000;stroke-width:0.48">Offset</text>
-  <text
-     x="40.221424"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#3c3b3d"
-     text-anchor="middle"
-     id="text51"
-     style="stroke-width:0.48;fill:#000000">31</text>
-  <text
-     x="55.101425"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text52"
-     style="stroke-width:0.48;fill:#000000">30</text>
-  <text
-     x="68.781425"
-     y="10.95615"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text53"
-     style="stroke-width:0.48;fill:#000000">29</text>
-  <text
-     x="82.941429"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text54"
-     style="stroke-width:0.48;fill:#000000">28</text>
-  <text
-     x="97.101425"
-     y="10.95615"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text55"
-     style="stroke-width:0.48;fill:#000000">27</text>
-  <text
-     x="111.02143"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text56"
-     style="stroke-width:0.48;fill:#000000">26</text>
-  <text
-     x="125.18143"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text57"
-     style="stroke-width:0.48;fill:#000000">25</text>
-  <text
-     x="139.34142"
-     y="10.95615"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text58"
-     style="stroke-width:0.48;fill:#000000">24</text>
-  <text
-     x="153.26141"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text59"
-     style="stroke-width:0.48;fill:#000000">23</text>
-  <text
-     x="167.42142"
-     y="10.95615"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text60"
-     style="stroke-width:0.48;fill:#000000">22</text>
-  <text
-     x="181.34142"
-     y="10.95615"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text61"
-     style="stroke-width:0.48;fill:#000000">21</text>
-  <text
-     x="195.74142"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text62"
-     style="stroke-width:0.48;fill:#000000">20</text>
-  <text
-     x="210.38142"
-     y="10.95615"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text63"
-     style="stroke-width:0.48;fill:#000000">19</text>
-  <text
-     x="224.30142"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text64"
-     style="stroke-width:0.48;fill:#000000">18</text>
-  <text
-     x="238.22142"
-     y="9.99615"
-     font-family="'Avenir Next'"
-     font-size="8.136px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text65"
-     style="stroke-width:0.48;fill:#000000">17</text>
-  <text
-     x="252.38142"
-     y="10.78815"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text66"
-     style="stroke-width:0.48;fill:#000000">16</text>
-  <text
-     x="266.54141"
-     y="10.78815"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text67"
-     style="stroke-width:0.48;fill:#000000">15</text>
-  <text
-     x="280.46143"
-     y="9.99615"
-     font-family="'Avenir Next'"
-     font-size="8.136px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text68"
-     style="stroke-width:0.48;fill:#000000">14</text>
-  <text
-     x="294.86142"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text69"
-     style="stroke-width:0.48;fill:#000000">13</text>
-  <text
-     x="308.78143"
-     y="10.95615"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text70"
-     style="stroke-width:0.48;fill:#000000">12</text>
-  <text
-     x="322.22144"
-     y="10.47615"
-     font-family="'Avenir Next'"
-     font-size="8.8128px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text71"
-     style="stroke-width:0.48;fill:#000000">11</text>
-  <text
-     x="337.10141"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text72"
-     style="stroke-width:0.48;fill:#000000">10</text>
-  <text
-     x="350.78143"
-     y="10.95615"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text73"
-     style="stroke-width:0.48;fill:#000000">9</text>
-  <text
-     x="379.10141"
-     y="10.47615"
-     font-family="'Avenir Next'"
-     font-size="8.8128px"
-     fill="#3c3b3d"
-     text-anchor="middle"
-     id="text74"
-     style="stroke-width:0.48;fill:#000000">7</text>
-  <text
-     x="421.34143"
-     y="10.47615"
-     font-family="'Avenir Next'"
-     font-size="8.8128px"
-     fill="#3c3b3d"
-     text-anchor="middle"
-     id="text75"
-     style="stroke-width:0.48;fill:#000000">4</text>
-  <text
-     x="449.66141"
-     y="10.95615"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text76"
-     style="stroke-width:0.48;fill:#000000">2</text>
-  <text
-     x="463.10141"
-     y="10.95615"
-     font-family="'Avenir Next'"
-     font-size="9.4896px"
-     fill="#3c3b3d"
-     text-anchor="middle"
-     id="text77"
-     style="stroke-width:0.48;fill:#000000">1</text>
-  <text
-     x="477.50143"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text78"
-     style="stroke-width:0.48;fill:#000000">0</text>
-  <text
-     x="20.200001"
-     y="20.130199"
-     font-family="'Avenir Next'"
-     font-size="8.3856px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text79"
-     style="stroke-width:0.48;fill:#000000">3~0</text>
-  <text
-     x="173.08"
-     y="19.184601"
-     font-family="'Avenir Next'"
-     font-size="7.0272px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text80"
-     style="stroke-width:0.48;fill:#000000">L2TCTPtr[31:12]</text>
-  <text
-     x="392.92001"
-     y="20.130199"
-     font-family="'Avenir Next'"
-     font-size="8.3856px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text81"
-     style="stroke-width:0.48;fill:#000000;font-size:7.0272px;font-family:'Avenir Next'">RSVD</text>
-  <text
-     x="476.92001"
-     y="20.278999"
-     font-family="'Avenir Next'"
-     font-size="8.8128px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text82"
-     style="stroke-width:0.48;fill:#000000">V</text>
-  <text
-     x="20.200001"
-     y="28.919001"
-     font-family="'Avenir Next'"
-     font-size="8.136px"
-     fill="#3c3b3d"
-     text-anchor="middle"
-     id="text83"
-     style="stroke-width:0.48;fill:#000000">7~4</text>
-  <text
-     x="117.64"
-     y="28.7798"
-     font-family="'Avenir Next'"
-     font-size="7.7424px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text84"
-     style="stroke-width:0.48;fill:#000000;font-size:7.0272px;font-family:'Avenir Next'">RSVD</text>
-  <text
-     x="341.79999"
-     y="27.8246"
-     font-family="'Avenir Next'"
-     font-size="7.0272px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text85"
-     style="stroke-width:0.48;fill:#000000;font-size:7.0272px;font-family:'Avenir Next'">L2TCTPtr[51:32]</text>
-  <text
-     x="364.94141"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text86"
-     style="stroke-width:0.48;fill:#000000">8</text>
-  <text
-     x="393.02142"
-     y="10.78815"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text87"
-     style="stroke-width:0.48;fill:#000000">6</text>
-  <text
-     x="407.66141"
-     y="10.78815"
-     font-family="'Avenir Next'"
-     font-size="9.2544px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text88"
-     style="stroke-width:0.48;fill:#000000">5</text>
-  <text
-     x="435.50143"
-     y="10.79295"
-     font-family="'Avenir Next'"
-     font-size="9.0336px"
-     fill="#605f60"
-     text-anchor="middle"
-     id="text89"
-     style="stroke-width:0.48;fill:#000000">3</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 9-9，保留已核对的字段，重建为独立的位编号和字段单元格。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="33.84pt" viewBox="0 0 495 33.84">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="8" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="6.762" y="3.238" width="26.761" height="8.801" fill="#ffffff" stroke="#202020" stroke-width="0.48"/>
+        <text x="20.142" y="10.084" font-size="6.989">Offset</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="33.523" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="40.575" y="10.287" font-size="7.569">31</text>
+      </g>
+      <g id="row-1-field-3">
+        <rect x="47.627" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="54.678" y="10.287" font-size="7.569">30</text>
+      </g>
+      <g id="row-1-field-4">
+        <rect x="61.73" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="68.782" y="10.287" font-size="7.569">29</text>
+      </g>
+      <g id="row-1-field-5">
+        <rect x="75.834" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="82.886" y="10.287" font-size="7.569">28</text>
+      </g>
+      <g id="row-1-field-6">
+        <rect x="89.938" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="96.99" y="10.287" font-size="7.569">27</text>
+      </g>
+      <g id="row-1-field-7">
+        <rect x="104.041" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="111.093" y="10.287" font-size="7.569">26</text>
+      </g>
+      <g id="row-1-field-8">
+        <rect x="118.145" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="125.197" y="10.287" font-size="7.569">25</text>
+      </g>
+      <g id="row-1-field-9">
+        <rect x="132.249" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="139.3" y="10.287" font-size="7.569">24</text>
+      </g>
+      <g id="row-1-field-10">
+        <rect x="146.352" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="153.404" y="10.287" font-size="7.569">23</text>
+      </g>
+      <g id="row-1-field-11">
+        <rect x="160.456" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="167.508" y="10.287" font-size="7.569">22</text>
+      </g>
+      <g id="row-1-field-12">
+        <rect x="174.56" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="181.612" y="10.287" font-size="7.569">21</text>
+      </g>
+      <g id="row-1-field-13">
+        <rect x="188.663" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="195.715" y="10.287" font-size="7.569">20</text>
+      </g>
+      <g id="row-1-field-14">
+        <rect x="202.767" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="209.819" y="10.287" font-size="7.569">19</text>
+      </g>
+      <g id="row-1-field-15">
+        <rect x="216.871" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="223.923" y="10.287" font-size="7.569">18</text>
+      </g>
+      <g id="row-1-field-16">
+        <rect x="230.974" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="238.026" y="10.287" font-size="7.569">17</text>
+      </g>
+      <g id="row-1-field-17">
+        <rect x="245.078" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="252.13" y="10.287" font-size="7.569">16</text>
+      </g>
+      <g id="row-1-field-18">
+        <rect x="259.181" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="266.233" y="10.287" font-size="7.569">15</text>
+      </g>
+      <g id="row-1-field-19">
+        <rect x="273.285" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="280.337" y="10.287" font-size="7.569">14</text>
+      </g>
+      <g id="row-1-field-20">
+        <rect x="287.389" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="294.44" y="10.287" font-size="7.569">13</text>
+      </g>
+      <g id="row-1-field-21">
+        <rect x="301.492" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="308.544" y="10.287" font-size="7.569">12</text>
+      </g>
+      <g id="row-1-field-22">
+        <rect x="315.596" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="322.648" y="10.287" font-size="7.569">11</text>
+      </g>
+      <g id="row-1-field-23">
+        <rect x="329.7" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="336.751" y="10.287" font-size="7.569">10</text>
+      </g>
+      <g id="row-1-field-24">
+        <rect x="343.803" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="350.855" y="10.287" font-size="7.569">9</text>
+      </g>
+      <g id="row-1-field-25">
+        <rect x="357.907" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="364.959" y="10.287" font-size="7.569">8</text>
+      </g>
+      <g id="row-1-field-26">
+        <rect x="372.011" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="379.063" y="10.287" font-size="7.569">7</text>
+      </g>
+      <g id="row-1-field-27">
+        <rect x="386.114" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="393.166" y="10.287" font-size="7.569">6</text>
+      </g>
+      <g id="row-1-field-28">
+        <rect x="400.218" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="407.27" y="10.287" font-size="7.569">5</text>
+      </g>
+      <g id="row-1-field-29">
+        <rect x="414.322" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="421.373" y="10.287" font-size="7.569">4</text>
+      </g>
+      <g id="row-1-field-30">
+        <rect x="428.425" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="435.477" y="10.287" font-size="7.569">3</text>
+      </g>
+      <g id="row-1-field-31">
+        <rect x="442.529" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="449.581" y="10.287" font-size="7.569">2</text>
+      </g>
+      <g id="row-1-field-32">
+        <rect x="456.633" y="3.238" width="14.103" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="463.684" y="10.287" font-size="7.569">1</text>
+      </g>
+      <g id="row-1-field-33">
+        <rect x="470.736" y="3.238" width="14.104" height="8.801" fill="#999999" stroke="#202020" stroke-width="0.48"/>
+        <text x="477.788" y="10.287" font-size="7.569">0</text>
+      </g>
+    </g>
+    <g id="row-2">
+      <g id="row-2-field-1">
+        <rect x="6.762" y="12.039" width="26.761" height="9.273" fill="#ffffff" stroke="#202020" stroke-width="0.48"/>
+        <text x="20.142" y="19.466" font-size="7.975">3~0</text>
+      </g>
+      <g id="row-2-field-2">
+        <rect x="33.523" y="12.039" width="282.073" height="9.273" fill="#ffffff" stroke="#202020" stroke-width="0.48"/>
+        <text x="174.559" y="19.134" font-size="7.027">L2TCTPtr[31:12]</text>
+      </g>
+      <g id="row-2-field-3">
+        <rect x="315.596" y="12.039" width="155.14" height="9.273" fill="#cccccc" stroke="#202020" stroke-width="0.48"/>
+        <text x="393.166" y="19.134" font-size="7.027">RSVD</text>
+      </g>
+      <g id="row-2-field-4">
+        <rect x="470.736" y="12.039" width="14.104" height="9.273" fill="#ffffff" stroke="#202020" stroke-width="0.48"/>
+        <text x="477.788" y="19.466" font-size="7.975">V</text>
+      </g>
+    </g>
+    <g id="row-3">
+      <g id="row-3-field-1">
+        <rect x="6.762" y="21.312" width="26.761" height="9.723" fill="#ffffff" stroke="#202020" stroke-width="0.48"/>
+        <text x="20.142" y="29.022" font-size="8.136">7~4</text>
+      </g>
+      <g id="row-3-field-2">
+        <rect x="33.523" y="21.312" width="169.244" height="9.723" fill="#cccccc" stroke="#202020" stroke-width="0.48"/>
+        <text x="118.145" y="28.633" font-size="7.027">RSVD</text>
+      </g>
+      <g id="row-3-field-3">
+        <rect x="202.767" y="21.312" width="282.073" height="9.723" fill="#ffffff" stroke="#202020" stroke-width="0.48"/>
+        <text x="343.803" y="28.633" font-size="7.027">L2TCTPtr[51:32]</text>
+      </g>
+    </g>
+  </g>
 </svg>

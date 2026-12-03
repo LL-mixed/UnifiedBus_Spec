@@ -1,51 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 9-28，按源 PDF 第 328 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
+<!-- 图 9-28，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="359.160pt" height="209.866pt" viewBox="0 0 1850 1081">
-  <defs>
-    <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" markerWidth="20" markerHeight="19" refX="20" refY="9.5" viewBox="0 0 20 19">
-      <path d="M0 0 L20 9.5 L0 19 Z" fill="#1b1a19" stroke="none"/>
-    </marker>
-  </defs>
-  <g fill="none" stroke="#181b38" stroke-width="3">
-    <rect x="488.5" y="111.5" width="234" height="967"/>
-    <path d="M488.5 403.5H722.5 M488.5 695.5H722.5 M488.5 786.5H722.5"/>
-    <rect x="1105.5" y="658.5" width="232" height="304"/>
-    <path d="M1105.5 734.5h232 M1105.5 810.5h232 M1105.5 886.5h232"/>
-  </g>
-  <g fill="none" stroke="#1b1a19" stroke-width="3">
-    <path d="M722.5 549.5H808.5"/>
-    <path d="M362 114.5H488.5" marker-end="url(#arrow)"/>
-    <path d="M394 401.5H488.5" marker-end="url(#arrow)"/>
-    <path d="M808.5 549.5V422.5H1047" marker-end="url(#arrow)"/>
-    <path d="M808.5 549.5V664.5H1105.5" marker-end="url(#arrow)"/>
-    <path d="M1005.5 772.5H1105.5" marker-end="url(#arrow)"/>
-    <path d="M1337.5 772.5H1481" marker-end="url(#arrow)"/>
-  </g>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="45" fill="#1b1a19" text-anchor="middle">
-    <text x="1221.5" y="710.9">Entry</text>
-    <text x="1221.5" y="786.9">Entry</text>
-    <text x="1221.5" y="862.9">…</text>
-    <text x="1221.5" y="938.9">Entry</text>
-    <text x="605.5" y="71">L0 Page Table</text>
-    <text x="183" y="132">Base Address</text>
-    <text x="605.5" y="273">Bulk Entry</text>
-    <text x="605.5" y="542">Range</text>
-    <text x="605.5" y="589">Entry</text>
-    <text x="605.5" y="756">…</text>
-    <text x="605.5" y="948">Bulk Entry</text>
-    <text x="1221.5" y="619">L1 Page Table</text>
-    <text x="308" y="400">PA</text>
-    <text x="308" y="445">[43:35]</text>
-    <text x="935" y="765">PA</text>
-    <text x="935" y="810">[34:20]</text>
-    <text x="927" y="402" font-size="38">已到最后一级</text>
-    <text x="935" y="648" font-size="38">未到最后一级</text>
-    <text x="1098" y="374" text-anchor="start">• UBA</text>
-    <text x="1098" y="419" text-anchor="start">• TokenValue</text>
-    <text x="1098" y="464" text-anchor="start">• 其他相关属性</text>
-    <text x="1525" y="740" text-anchor="start">• UBA</text>
-    <text x="1525" y="786" text-anchor="start">• TokenValue</text>
-    <text x="1525" y="832" text-anchor="start">• 其他相关属性</text>
+  <g transform="scale(4.1111111111)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="11" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="4.5" markerHeight="3.69" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#33343d"/>
+        </marker>
+      </defs>
+      <g id="level-0-page-table">
+        <text x="143.5" y="16" font-size="10.5">L0 Page Table</text>
+        <g id="level-0-page-table-entry-1">
+          <rect x="115" y="26" width="57" height="71" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="143.5" y="65.105" font-size="10.3">Bulk Entry</text>
+        </g>
+        <g id="level-0-page-table-entry-2">
+          <rect x="115" y="97" width="57" height="71" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="143.5" y="130.234" font-size="10.3">Range</text>
+          <text x="143.5" y="141.976" font-size="10.3">Entry</text>
+        </g>
+        <g id="level-0-page-table-entry-3">
+          <rect x="115" y="168" width="57" height="22" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="143.5" y="182.605" font-size="10.3">…</text>
+        </g>
+        <g id="level-0-page-table-entry-4">
+          <rect x="115" y="190" width="57" height="72" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="143.5" y="229.605" font-size="10.3">Bulk Entry</text>
+        </g>
+      </g>
+      <g id="level-1-page-table">
+        <text x="298" y="149" font-size="10.5">L1 Page Table</text>
+        <g id="level-1-page-table-entry-1">
+          <rect x="270" y="159" width="56" height="18" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="298" y="171.605" font-size="10.3">Entry</text>
+        </g>
+        <g id="level-1-page-table-entry-2">
+          <rect x="270" y="177" width="56" height="18" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="298" y="189.605" font-size="10.3">Entry</text>
+        </g>
+        <g id="level-1-page-table-entry-3">
+          <rect x="270" y="195" width="56" height="18" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="298" y="207.605" font-size="10.3">…</text>
+        </g>
+        <g id="level-1-page-table-entry-4">
+          <rect x="270" y="213" width="56" height="18" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="298" y="225.605" font-size="10.3">Entry</text>
+        </g>
+      </g>
+      <g id="base-address">
+        <path id="base-address-connector" d="M85 28H115" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="77" y="32" font-size="10.5" text-anchor="end">Base Address</text>
+      </g>
+      <g id="pa-index-upper">
+        <path id="pa-index-upper-connector" d="M93 97H115" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="73" y="95" font-size="10.2">PA</text>
+        <text x="73" y="106.628" font-size="10.2">[43:35]</text>
+      </g>
+      <path id="level-0-range-result" d="M172 132H194" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="final-level">
+        <path id="final-level-connector" d="M194 132V102H252" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="224" y="98" font-size="9.3">已到最后一级</text>
+      </g>
+      <g id="continue-to-level-1">
+        <path id="continue-to-level-1-connector" d="M194 132V159H270" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="224" y="154" font-size="9.3">未到最后一级</text>
+      </g>
+      <g id="level-0-output">
+        <text x="265" y="89" font-size="10.4" text-anchor="start">• UBA</text>
+        <text x="265" y="100.856" font-size="10.4" text-anchor="start">• TokenValue</text>
+        <text x="265" y="112.712" font-size="10.4" text-anchor="start">• 其他相关属性</text>
+      </g>
+      <g id="pa-index-lower">
+        <path id="pa-index-lower-connector" d="M248 187H270" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="229" y="184" font-size="10.2">PA</text>
+        <text x="229" y="195.628" font-size="10.2">[34:20]</text>
+      </g>
+      <g id="level-1-output">
+        <path id="level-1-output-connector" d="M326 187H361" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="371" y="180" font-size="10.4" text-anchor="start">• UBA</text>
+        <text x="371" y="191.856" font-size="10.4" text-anchor="start">• TokenValue</text>
+        <text x="371" y="203.712" font-size="10.4" text-anchor="start">• 其他相关属性</text>
+      </g>
+    </g>
   </g>
 </svg>
-

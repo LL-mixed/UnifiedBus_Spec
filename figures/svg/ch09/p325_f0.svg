@@ -1,27 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 9-26，按源 PDF 第 325 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
+<!-- 图 9-26，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="293.400pt" height="76.383pt" viewBox="0 0 1475 384">
-  <defs>
-    <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" markerWidth="20" markerHeight="20" refX="20" refY="10" viewBox="0 0 20 20">
-      <path d="M0 0 L20 10 L0 20 Z" fill="#1b1a19" stroke="none"/>
-    </marker>
-  </defs>
-  <rect x="431.5" y="6.5" width="376" height="375" fill="none" stroke="#1a1c37" stroke-width="3"/>
-  <g fill="none" stroke="#1b1a19" stroke-width="3">
-    <path d="M807.5 196.5H944.5"/>
-    <path d="M287.5 193.5H431.5" marker-end="url(#arrow)"/>
-    <path d="M944.5 196.5V73.5H1090" marker-end="url(#arrow)"/>
-    <path d="M944.5 196.5V324.5H1095" marker-end="url(#arrow)"/>
-  </g>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="42" fill="#1b1a19" text-anchor="middle">
-    <text x="148" y="184">请求携带的</text>
-    <text x="148" y="232" font-size="46">TokenValue</text>
-    <text x="619.5" y="185" font-size="46">TokenValue</text>
-    <text x="619.5" y="232">比对</text>
-    <text x="1019" y="60">相同</text>
-    <text x="1019" y="305">不同</text>
-    <text x="1100" y="87" text-anchor="start">权限校验通过</text>
-    <text x="1110" y="336" text-anchor="start">权限校验未通过</text>
+  <g transform="scale(3.2777777778)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="13" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="5.8" markerHeight="4.755999999999999" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#33343d"/>
+        </marker>
+      </defs>
+      <g id="tokenvalue-compare">
+        <rect x="132" y="2" width="115" height="112" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="189.5" y="55.14" font-size="13">TokenValue</text>
+        <text x="189.5" y="69.96" font-size="13">比对</text>
+      </g>
+      <g id="tokenvalue-input">
+        <path id="tokenvalue-input-connector" d="M90 59H132" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="48" y="55" font-size="12.7">请求携带的</text>
+        <text x="48" y="69.478" font-size="12.7">TokenValue</text>
+      </g>
+      <path id="comparison-result" d="M247 59H288" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="same-tokenvalue">
+        <path id="same-tokenvalue-connector" d="M288 59V21H333" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="309" y="17" font-size="12.7">相同</text>
+      </g>
+      <text x="336" y="25" font-size="12.7" text-anchor="start">权限校验通过</text>
+      <g id="different-tokenvalue">
+        <path id="different-tokenvalue-connector" d="M288 59V98H333" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="309" y="93" font-size="12.7">不同</text>
+      </g>
+      <text x="336" y="102" font-size="12.7" text-anchor="start">权限校验未通过</text>
+    </g>
   </g>
 </svg>
-

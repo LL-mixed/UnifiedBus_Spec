@@ -1,473 +1,56 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- 图 ch09/p301_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.17661 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.998; 文字 9 处, 最小 IoU 0.55; 字体 Arial Narrow, Helvetica Neue。-->
-
-<!-- 其中 2 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
-
-<svg
-   width="388.680pt"
-   height="93.431pt"
-   viewBox="0 0 2209 531"
-   version="1.1"
-   id="svg104"
-   sodipodi:docname="p301_f0.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs104">
-    <marker
-       style="overflow:visible"
-       id="Triangle"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="Triangle-4"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-8" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="Triangle-45"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-5" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="Triangle-1"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-1" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="Triangle-6"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-14" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="Triangle-6-7"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-14-6" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="Triangle-6-7-9"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-14-6-2" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="Triangle-6-7-5"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-14-6-4" />
-    </marker>
-  </defs>
-  <sodipodi:namedview
-     id="namedview104"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="pt"
-     inkscape:zoom="5.0320505"
-     inkscape:cx="237.08029"
-     inkscape:cy="79.391095"
-     inkscape:window-width="3840"
-     inkscape:window-height="2054"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg104" />
-  <polyline
-     points="556,120.5 667,120.5"
-     fill="none"
-     stroke="#1B1917"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline3" />
-  <polyline
-     points="1690,126.5 1761,126.5"
-     fill="none"
-     stroke="#1B1917"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline4" />
-  <polyline
-     points="1146,266.5 1230,266.5"
-     fill="none"
-     stroke="#1B1917"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline7" />
-  <polyline
-     points="1690,407.5 1761,407.5"
-     fill="none"
-     stroke="#1B1917"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline11" />
-  <polyline
-     points="1218.5,459.5 1311,459.5"
-     fill="none"
-     stroke="#1b1917"
-     stroke-width="3.24"
-     stroke-linejoin="round"
-     id="polyline12"
-     transform="translate(4.7153154e-7,-5.0824256)"
-     style="stroke-width:3.2395;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <polyline
-     points="1218.5,459.5 1311,459.5"
-     fill="none"
-     stroke="#1b1917"
-     stroke-width="3.24"
-     stroke-linejoin="round"
-     id="polyline12-2"
-     transform="translate(-1106.8278,-342.9129)"
-     style="stroke-width:3.2395;stroke-dasharray:none;marker-end:url(#Triangle-4)" />
-  <polyline
-     points="368.57,135.5 406.57,135.5"
-     fill="none"
-     stroke="#1B1917"
-     stroke-width="1"
-     stroke-linejoin="round"
-     id="polyline13" />
-  <polyline
-     points="977.53,282.5 1015.51,282.5"
-     fill="none"
-     stroke="#1B1917"
-     stroke-width="1"
-     stroke-linejoin="round"
-     id="polyline14" />
-  <polyline
-     points="665.5,119 665.5,200"
-     fill="none"
-     stroke="#1B1917"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline15" />
-  <polyline
-     points="1228.49,174 1228.49,369"
-     fill="none"
-     stroke="#1B1917"
-     stroke-width="3.02"
-     stroke-linejoin="round"
-     id="polyline16" />
-  <polyline
-     points="1759.51,125 1759.51,409"
-     fill="none"
-     stroke="#1B1917"
-     stroke-width="3.01"
-     stroke-linejoin="round"
-     id="polyline17" />
-  <polyline
-     points="368.63,134.5 406.45,134.5"
-     fill="none"
-     stroke="#161939"
-     stroke-width="1"
-     stroke-linejoin="round"
-     id="polyline56" />
-  <polyline
-     points="370,136.5 406.44,136.5"
-     fill="none"
-     stroke="#161939"
-     stroke-width="1.01"
-     stroke-linejoin="round"
-     id="polyline57" />
-  <polyline
-     points="977.62,281.5 1015.47,281.5"
-     fill="none"
-     stroke="#161939"
-     stroke-width="1.01"
-     stroke-linejoin="round"
-     id="polyline58" />
-  <polyline
-     points="977.6,283.5 1015.51,283.5"
-     fill="none"
-     stroke="#161939"
-     stroke-width="1.01"
-     stroke-linejoin="round"
-     id="polyline59" />
-  <polyline
-     points="1145.5,265.5 1145.5,267.5"
-     fill="none"
-     stroke="#161939"
-     stroke-width="1"
-     stroke-linejoin="round"
-     id="polyline84" />
-  <text
-     x="57.59"
-     y="136.05"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="48.18"
-     fill="#1B1917"
-     text-anchor="middle"
-     id="text96">EID</text>
-  <text
-     x="369.25"
-     y="133.94"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.67"
-     fill="#1B1917"
-     text-anchor="middle"
-     id="text97">配置查找</text>
-  <text
-     x="550.1582"
-     y="330.04999"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="48.01px"
-     fill="#1b1917"
-     text-anchor="middle"
-     id="text98">TokenID</text>
-  <text
-     x="1150.3666"
-     y="87.800003"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="47.05px"
-     fill="#1b1917"
-     text-anchor="middle"
-     id="text99">UBA</text>
-  <text
-     x="955.28"
-     y="280.19"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.62"
-     fill="#1B1917"
-     text-anchor="middle"
-     id="text100">上下文查找</text>
-  <text
-     x="1143.62"
-     y="474.56"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="46.37"
-     fill="#1B1917"
-     text-anchor="middle"
-     id="text101">UBA</text>
-  <text
-     x="1499.3"
-     y="138.53"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.56"
-     fill="#1B1917"
-     text-anchor="middle"
-     id="text102">地址转换</text>
-  <text
-     x="1497.6"
-     y="421.24"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.56"
-     fill="#1B1917"
-     text-anchor="middle"
-     id="text103">权限校验</text>
-  <text
-     x="2020.28"
-     y="280.12"
-     font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.62"
-     fill="#1B1917"
-     text-anchor="middle"
-     id="text104">根据PA进行访问</text>
-  <rect
-     style="fill:none;stroke:#161939;stroke-width:3.03;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect104"
-     width="338.82837"
-     height="124.51943"
-     x="215.15602"
-     y="48.283035" />
-  <rect
-     style="fill:none;stroke:#161939;stroke-width:3.03;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect104-2"
-     width="338.82837"
-     height="124.51943"
-     x="1862.4808"
-     y="197.31868" />
-  <polyline
-     points="1218.5,459.5 1311,459.5"
-     fill="none"
-     stroke="#1b1917"
-     stroke-width="3.24"
-     stroke-linejoin="round"
-     id="polyline12-7"
-     transform="translate(-556.14489,-146.04495)"
-     style="stroke-width:3.2395;stroke-dasharray:none;marker-end:url(#Triangle-45)" />
-  <polyline
-     points="1218.5,459.5 1311,459.5"
-     fill="none"
-     stroke="#1b1917"
-     stroke-width="3.24"
-     stroke-linejoin="round"
-     id="polyline12-27"
-     transform="translate(-2.1279926,-390.70181)"
-     style="stroke-width:3.2395;stroke-dasharray:none;marker-end:url(#Triangle-1)" />
-  <polyline
-     points="1218.5,459.5 1311,459.5"
-     fill="none"
-     stroke="#1b1917"
-     stroke-width="3.24"
-     stroke-linejoin="round"
-     id="polyline12-3"
-     transform="translate(541.91411,-189.51705)"
-     style="stroke-width:3.2395;stroke-dasharray:none;marker-end:url(#Triangle-6)" />
-  <polyline
-     points="1218.5,459.5 1311,459.5"
-     fill="none"
-     stroke="#1b1917"
-     stroke-width="3.24"
-     stroke-linejoin="round"
-     id="polyline12-3-8"
-     transform="matrix(0.91040915,0,0,1,117.44766,-284.08493)"
-     style="stroke-width:3.2395;stroke-dasharray:none;marker-end:url(#Triangle-6-7)" />
-  <polyline
-     points="1218.5,459.5 1311,459.5"
-     fill="none"
-     stroke="#1b1917"
-     stroke-width="3.24"
-     stroke-linejoin="round"
-     id="polyline12-3-8-9"
-     transform="matrix(0.91040915,0,0,1,117.44765,-91.47948)"
-     style="stroke-width:3.2395;stroke-dasharray:none;marker-end:url(#Triangle-6-7-9)" />
-  <rect
-     style="fill:none;stroke:#161939;stroke-width:3.64964;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect104-6"
-     width="364.4679"
-     height="167.94748"
-     x="1323.201"
-     y="34.393604" />
-  <rect
-     style="fill:none;stroke:#161939;stroke-width:3.77005;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect104-5"
-     width="360.11215"
-     height="181.3802"
-     x="1324.1354"
-     y="318.32028" />
-  <rect
-     style="fill:none;stroke:#161939;stroke-width:3.84781;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect104-5-3"
-     width="375.28165"
-     height="181.30244"
-     x="768.35461"
-     y="176.68657" />
-  <polyline
-     points="1218.5,459.5 1311,459.5"
-     fill="none"
-     stroke="#1b1917"
-     stroke-width="3.24"
-     stroke-linejoin="round"
-     id="polyline12-3-8-1"
-     transform="matrix(0.99185538,0,0,1,-544.47224,-257.71714)"
-     style="stroke-width:3.2395;stroke-dasharray:none;marker-end:url(#Triangle-6-7-5)" />
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 9-3，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="388.680pt" height="93.431pt" viewBox="0 0 2209 531">
+  <g transform="scale(4.9088888889)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="8.3" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="3.8" markerHeight="3.1159999999999997" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#33343d"/>
+        </marker>
+      </defs>
+      <g id="configuration-lookup">
+        <rect x="43" y="9" width="69" height="25" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="77.5" y="24.265" font-size="7.9">配置查找</text>
+      </g>
+      <g id="context-lookup">
+        <rect x="156" y="35" width="77" height="37" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="194.5" y="56.265" font-size="7.9">上下文查找</text>
+      </g>
+      <g id="address-translation">
+        <rect x="269" y="7" width="75" height="33" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="306.5" y="26.51" font-size="8.6">地址转换</text>
+      </g>
+      <g id="permission-check">
+        <rect x="269" y="64" width="75" height="36" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="306.5" y="85.01" font-size="8.6">权限校验</text>
+      </g>
+      <g id="access-by-pa">
+        <rect x="379" y="39" width="69" height="26" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="413.5" y="54.73" font-size="7.8">根据PA进行访问</text>
+      </g>
+      <g id="eid-input">
+        <path id="eid-input-connector" d="M24 23H43" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="13" y="26" font-size="8.5">EID</text>
+      </g>
+      <g id="tokenid-input">
+        <path id="tokenid-input-connector" d="M135 63H156" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="129" y="66" font-size="8.5" text-anchor="end">TokenID</text>
+      </g>
+      <g id="uba-translation">
+        <path id="uba-translation-connector" d="M249 14H269" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="245" y="17" font-size="8.5" text-anchor="end">UBA</text>
+      </g>
+      <g id="uba-permission">
+        <path id="uba-permission-connector" d="M249 92H269" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="245" y="95" font-size="8.5" text-anchor="end">UBA</text>
+      </g>
+      <path id="configuration-to-context" d="M112 23H135V40H156" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="context-trunk" d="M233 53H251" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="context-to-translation" d="M251 53V35H269" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="context-to-permission" d="M251 53V73H269" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="translation-result" d="M344 24H359V52" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="permission-result" d="M344 82H359V52" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="validated-access" d="M359 52H379" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+    </g>
+  </g>
 </svg>

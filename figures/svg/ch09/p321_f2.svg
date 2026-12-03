@@ -1,89 +1,272 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 9-22，按源 PDF 第 321 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
-<svg xmlns="http://www.w3.org/2000/svg" width="481.920pt" height="147.541pt" viewBox="0 0 2048 627">
-  <g fill="#f0f0f0">
-    <rect x="1321" y="40" width="121" height="112"/>
-    <rect x="1080" y="152" width="362" height="39"/>
-    <rect x="113" y="191" width="121" height="39"/>
-    <rect x="354" y="230" width="1692" height="238"/>
-    <rect x="113" y="468" width="121" height="40"/>
-    <rect x="354" y="508" width="1692" height="38"/>
-  </g>
-  <g fill="none" stroke="#1b1a19" stroke-width="1.8">
-    <rect x="1" y="1" width="2045" height="623"/>
-    <path d="M113 1V624"/>
-    <path d="M1 40H2046 M1 152H2046 M1 191H2046 M1 230H2046 M1 468H2046 M1 508H2046 M1 546H2046 M1 586H2046"/>
-    <path d="M174 1V40 M234 1V40 M294 1V40 M354 1V40 M415 1V40 M476 1V40 M536 1V40 M596 1V40 M656 1V40 M717 1V40 M778 1V40 M838 1V40 M898 1V40 M958 1V40 M1019 1V40 M1080 1V40 M1140 1V40 M1200 1V40 M1260 1V40 M1321 1V40 M1382 1V40 M1442 1V40 M1502 1V40 M1562 1V40 M1623 1V40 M1684 1V40 M1744 1V40 M1804 1V40 M1864 1V40 M1925 1V40 M1986 1V40"/>
-    <path d="M1321 40V152 M1442 40V152 M1804 40V152 M1864 40V152 M1925 40V152 M1986 40V152"/>
-    <path d="M1080 152V191 M1442 152V191"/>
-    <path d="M234 191V230"/>
-    <path d="M174 230V468 M354 230V468"/>
-    <path d="M234 468V508"/>
-    <path d="M354 508V546"/>
-  </g>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="34" fill="#1b1a19" text-anchor="middle">
-    <text x="57" y="32">Offset</text>
-    <text x="143.5" y="32">31</text>
-    <text x="204" y="32">30</text>
-    <text x="264" y="32">29</text>
-    <text x="324" y="32">28</text>
-    <text x="384.5" y="32">27</text>
-    <text x="445.5" y="32">26</text>
-    <text x="506" y="32">25</text>
-    <text x="566" y="32">24</text>
-    <text x="626" y="32">23</text>
-    <text x="686.5" y="32">22</text>
-    <text x="747.5" y="32">21</text>
-    <text x="808" y="32">20</text>
-    <text x="868" y="32">19</text>
-    <text x="928" y="32">18</text>
-    <text x="988.5" y="32">17</text>
-    <text x="1049.5" y="32">16</text>
-    <text x="1110" y="32">15</text>
-    <text x="1170" y="32">14</text>
-    <text x="1230" y="32">13</text>
-    <text x="1290.5" y="32">12</text>
-    <text x="1351.5" y="32">11</text>
-    <text x="1412" y="32">10</text>
-    <text x="1472" y="32">9</text>
-    <text x="1532" y="32">8</text>
-    <text x="1592.5" y="32">7</text>
-    <text x="1653.5" y="32">6</text>
-    <text x="1714" y="32">5</text>
-    <text x="1774" y="32">4</text>
-    <text x="1834" y="32">3</text>
-    <text x="1894.5" y="32">2</text>
-    <text x="1955.5" y="32">1</text>
-    <text x="2016" y="32">0</text>
-    <text x="57" y="107">3~0</text>
-    <text x="717" y="107">Next_Level_Offset[19:0]</text>
-    <text x="1381.5" y="107">RSVD</text>
-    <text x="1623" y="107">Permission</text>
-    <text x="0" y="11" transform="translate(1834 96) rotate(-90)">E_Bit</text>
-    <text x="1894.5" y="107">N</text>
-    <text x="1955.5" y="107">T</text>
-    <text x="2016" y="107">V</text>
-    <text x="57" y="182.5">7~4</text>
-    <text x="596.5" y="182.5">Next_Level_Index[15:0]</text>
-    <text x="1261" y="182.5">RSVD</text>
-    <text x="1744" y="182.5">Next_Level_Offset[29:20]</text>
-    <text x="57" y="221.5">11~8</text>
-    <text x="173.5" y="221.5">RSVD</text>
-    <text x="1140" y="221.5">Base[29:0]</text>
-    <text x="57" y="360">15~12</text>
-    <text x="0" y="11" transform="translate(143.5 349) rotate(-90)">TOKEN_CHK</text>
-    <text x="0" y="11" transform="translate(264 349) rotate(-90)">IMPL_DEF</text>
-    <text x="1200" y="360">RSVD</text>
-    <text x="57" y="499">19~16</text>
-    <text x="173.5" y="499">RSVD</text>
-    <text x="1140" y="499">Limit[29:0]</text>
-    <text x="57" y="538">23~20</text>
-    <text x="233.5" y="538">IMPL_DEF</text>
-    <text x="1200" y="538">RSVD</text>
-    <text x="57" y="577">27~24</text>
-    <text x="1079.5" y="577">TokenVal0</text>
-    <text x="57" y="616">31~28</text>
-    <text x="1079.5" y="616">TokenVal1</text>
+<!-- 图 9-22，保留已核对的字段，重建为独立的位编号和字段单元格。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="481.92pt" height="147.541pt" viewBox="0 0 481.92 147.541">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="8" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="0.24" y="0.24" width="26.35" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="13.415" y="7.233" font-size="6.875">Offset</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="26.59" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="33.697" y="7.588" font-size="7.89">31</text>
+      </g>
+      <g id="row-1-field-3">
+        <rect x="40.804" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="47.912" y="7.588" font-size="7.89">30</text>
+      </g>
+      <g id="row-1-field-4">
+        <rect x="55.019" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="62.126" y="7.588" font-size="7.89">29</text>
+      </g>
+      <g id="row-1-field-5">
+        <rect x="69.233" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="76.34" y="7.588" font-size="7.89">28</text>
+      </g>
+      <g id="row-1-field-6">
+        <rect x="83.447" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="90.555" y="7.588" font-size="7.89">27</text>
+      </g>
+      <g id="row-1-field-7">
+        <rect x="97.662" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="104.769" y="7.588" font-size="7.89">26</text>
+      </g>
+      <g id="row-1-field-8">
+        <rect x="111.876" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="118.983" y="7.588" font-size="7.89">25</text>
+      </g>
+      <g id="row-1-field-9">
+        <rect x="126.09" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="133.197" y="7.588" font-size="7.89">24</text>
+      </g>
+      <g id="row-1-field-10">
+        <rect x="140.305" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="147.412" y="7.588" font-size="7.89">23</text>
+      </g>
+      <g id="row-1-field-11">
+        <rect x="154.519" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="161.626" y="7.588" font-size="7.89">22</text>
+      </g>
+      <g id="row-1-field-12">
+        <rect x="168.733" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="175.84" y="7.588" font-size="7.89">21</text>
+      </g>
+      <g id="row-1-field-13">
+        <rect x="182.948" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="190.055" y="7.588" font-size="7.89">20</text>
+      </g>
+      <g id="row-1-field-14">
+        <rect x="197.162" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="204.269" y="7.588" font-size="7.89">19</text>
+      </g>
+      <g id="row-1-field-15">
+        <rect x="211.376" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="218.483" y="7.588" font-size="7.89">18</text>
+      </g>
+      <g id="row-1-field-16">
+        <rect x="225.591" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="232.698" y="7.588" font-size="7.89">17</text>
+      </g>
+      <g id="row-1-field-17">
+        <rect x="239.805" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="246.912" y="7.588" font-size="7.89">16</text>
+      </g>
+      <g id="row-1-field-18">
+        <rect x="254.02" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="261.127" y="7.588" font-size="7.89">15</text>
+      </g>
+      <g id="row-1-field-19">
+        <rect x="268.234" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="275.341" y="7.588" font-size="7.89">14</text>
+      </g>
+      <g id="row-1-field-20">
+        <rect x="282.448" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="289.555" y="7.588" font-size="7.89">13</text>
+      </g>
+      <g id="row-1-field-21">
+        <rect x="296.663" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="303.77" y="7.588" font-size="7.89">12</text>
+      </g>
+      <g id="row-1-field-22">
+        <rect x="310.877" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="317.984" y="7.588" font-size="7.89">11</text>
+      </g>
+      <g id="row-1-field-23">
+        <rect x="325.091" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="332.199" y="7.588" font-size="7.89">10</text>
+      </g>
+      <g id="row-1-field-24">
+        <rect x="339.306" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="346.413" y="7.588" font-size="7.89">9</text>
+      </g>
+      <g id="row-1-field-25">
+        <rect x="353.52" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="360.627" y="7.588" font-size="7.89">8</text>
+      </g>
+      <g id="row-1-field-26">
+        <rect x="367.734" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="374.841" y="7.588" font-size="7.89">7</text>
+      </g>
+      <g id="row-1-field-27">
+        <rect x="381.949" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="389.056" y="7.588" font-size="7.89">6</text>
+      </g>
+      <g id="row-1-field-28">
+        <rect x="396.163" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="403.27" y="7.588" font-size="7.89">5</text>
+      </g>
+      <g id="row-1-field-29">
+        <rect x="410.377" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="417.485" y="7.588" font-size="7.89">4</text>
+      </g>
+      <g id="row-1-field-30">
+        <rect x="424.592" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="431.699" y="7.588" font-size="7.89">3</text>
+      </g>
+      <g id="row-1-field-31">
+        <rect x="438.806" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="445.913" y="7.588" font-size="7.89">2</text>
+      </g>
+      <g id="row-1-field-32">
+        <rect x="453.02" y="0.24" width="14.215" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="460.127" y="7.588" font-size="7.89">1</text>
+      </g>
+      <g id="row-1-field-33">
+        <rect x="467.235" y="0.24" width="14.214" height="9.174" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="474.342" y="7.588" font-size="7.89">0</text>
+      </g>
+    </g>
+    <g id="row-2">
+      <g id="row-2-field-1">
+        <rect x="0.24" y="9.414" width="26.35" height="26.352" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="13.415" y="25.39" font-size="8.001">3~0</text>
+      </g>
+      <g id="row-2-field-2">
+        <rect x="26.59" y="9.414" width="284.287" height="26.352" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="168.733" y="25.39" font-size="8.001">Next_Level_Offset[19:0]</text>
+      </g>
+      <g id="row-2-field-3">
+        <rect x="310.877" y="9.414" width="28.429" height="26.352" fill="#f0f0f0" stroke="#202020" stroke-width="0.45"/>
+        <text x="325.091" y="25.39" font-size="8.001">RSVD</text>
+      </g>
+      <g id="row-2-field-4">
+        <rect x="339.306" y="9.414" width="85.286" height="26.352" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="381.949" y="25.39" font-size="8.001">Permission</text>
+      </g>
+      <g id="row-2-field-5">
+        <rect x="424.592" y="9.414" width="14.214" height="26.352" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="431.699" y="25.39" font-size="8.001" transform="rotate(-90 431.699 22.59)">E_Bit</text>
+      </g>
+      <g id="row-2-field-6">
+        <rect x="438.806" y="9.414" width="14.214" height="26.352" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="445.913" y="25.39" font-size="8.001">N</text>
+      </g>
+      <g id="row-2-field-7">
+        <rect x="453.02" y="9.414" width="14.215" height="26.352" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="460.127" y="25.39" font-size="8.001">T</text>
+      </g>
+      <g id="row-2-field-8">
+        <rect x="467.235" y="9.414" width="14.214" height="26.352" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="474.342" y="25.39" font-size="8.001">V</text>
+      </g>
+    </g>
+    <g id="row-3">
+      <g id="row-3-field-1">
+        <rect x="0.24" y="35.766" width="26.35" height="9.179" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="13.415" y="43.118" font-size="7.894">7~4</text>
+      </g>
+      <g id="row-3-field-2">
+        <rect x="26.59" y="35.766" width="227.43" height="9.179" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="140.305" y="43.118" font-size="7.894">Next_Level_Index[15:0]</text>
+      </g>
+      <g id="row-3-field-3">
+        <rect x="254.02" y="35.766" width="85.286" height="9.179" fill="#f0f0f0" stroke="#202020" stroke-width="0.45"/>
+        <text x="296.663" y="43.118" font-size="7.894">RSVD</text>
+      </g>
+      <g id="row-3-field-4">
+        <rect x="339.306" y="35.766" width="142.143" height="9.179" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="410.377" y="43.118" font-size="7.894">Next_Level_Offset[29:20]</text>
+      </g>
+    </g>
+    <g id="row-4">
+      <g id="row-4-field-1">
+        <rect x="0.24" y="44.945" width="26.35" height="9.176" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="13.415" y="52.295" font-size="7.891">11~8</text>
+      </g>
+      <g id="row-4-field-2">
+        <rect x="26.59" y="44.945" width="28.429" height="9.176" fill="#f0f0f0" stroke="#202020" stroke-width="0.45"/>
+        <text x="40.804" y="52.295" font-size="7.891">RSVD</text>
+      </g>
+      <g id="row-4-field-3">
+        <rect x="55.019" y="44.945" width="426.43" height="9.176" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="268.234" y="52.295" font-size="7.891">Base[29:0]</text>
+      </g>
+    </g>
+    <g id="row-5">
+      <g id="row-5-field-1">
+        <rect x="0.24" y="54.121" width="26.35" height="56.004" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="13.415" y="84.923" font-size="8.001">15~12</text>
+      </g>
+      <g id="row-5-field-2">
+        <rect x="26.59" y="54.121" width="14.214" height="56.004" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="33.697" y="84.923" font-size="8.001" transform="rotate(-90 33.697 82.123)">TOKEN_CHK</text>
+      </g>
+      <g id="row-5-field-3">
+        <rect x="40.804" y="54.121" width="42.643" height="56.004" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="62.126" y="84.923" font-size="8.001" transform="rotate(-90 62.126 82.123)">IMPL_DEF</text>
+      </g>
+      <g id="row-5-field-4">
+        <rect x="83.447" y="54.121" width="398.002" height="56.004" fill="#f0f0f0" stroke="#202020" stroke-width="0.45"/>
+        <text x="282.448" y="84.923" font-size="8.001">RSVD</text>
+      </g>
+    </g>
+    <g id="row-6">
+      <g id="row-6-field-1">
+        <rect x="0.24" y="110.125" width="26.35" height="9.414" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="13.415" y="117.632" font-size="8">19~16</text>
+      </g>
+      <g id="row-6-field-2">
+        <rect x="26.59" y="110.125" width="28.429" height="9.414" fill="#f0f0f0" stroke="#202020" stroke-width="0.45"/>
+        <text x="40.804" y="117.632" font-size="8.001">RSVD</text>
+      </g>
+      <g id="row-6-field-3">
+        <rect x="55.019" y="110.125" width="426.43" height="9.414" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="268.234" y="117.632" font-size="8.001">Limit[29:0]</text>
+      </g>
+    </g>
+    <g id="row-7">
+      <g id="row-7-field-1">
+        <rect x="0.24" y="119.539" width="26.35" height="8.941" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="13.415" y="126.7" font-size="7.689">23~20</text>
+      </g>
+      <g id="row-7-field-2">
+        <rect x="26.59" y="119.539" width="56.857" height="8.941" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="55.019" y="126.7" font-size="7.689">IMPL_DEF</text>
+      </g>
+      <g id="row-7-field-3">
+        <rect x="83.447" y="119.539" width="398.002" height="8.941" fill="#f0f0f0" stroke="#202020" stroke-width="0.45"/>
+        <text x="282.448" y="126.7" font-size="7.689">RSVD</text>
+      </g>
+    </g>
+    <g id="row-8">
+      <g id="row-8-field-1">
+        <rect x="0.24" y="128.48" width="26.35" height="9.415" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="13.415" y="135.988" font-size="8.001">27~24</text>
+      </g>
+      <g id="row-8-field-2">
+        <rect x="26.59" y="128.48" width="454.859" height="9.415" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="254.019" y="135.988" font-size="8.001">TokenVal0</text>
+      </g>
+    </g>
+    <g id="row-9">
+      <g id="row-9-field-1">
+        <rect x="0.24" y="137.895" width="26.35" height="8.941" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="13.415" y="145.057" font-size="7.689">31~28</text>
+      </g>
+      <g id="row-9-field-2">
+        <rect x="26.59" y="137.895" width="454.859" height="8.941" fill="#ffffff" stroke="#202020" stroke-width="0.45"/>
+        <text x="254.019" y="145.057" font-size="7.689">TokenVal1</text>
+      </g>
+    </g>
   </g>
 </svg>
-

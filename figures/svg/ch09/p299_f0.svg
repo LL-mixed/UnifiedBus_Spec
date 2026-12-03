@@ -1,264 +1,52 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- 图 ch09/p299_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.36645 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.993; 文字 12 处, 最小 IoU 0.41; 字体 Arial Narrow, Avenir Next Regular, Trebuchet MS。-->
-
-<!-- 其中 4 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
-
-<svg
-   width="301.920pt"
-   height="142.016pt"
-   viewBox="0 0 827 389"
-   version="1.1"
-   id="svg105"
-   sodipodi:docname="p299_f0.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs105">
-    <inkscape:path-effect
-       effect="spiro"
-       id="path-effect106"
-       is_visible="true"
-       lpeversion="1" />
-    <marker
-       style="overflow:visible"
-       id="Triangle"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135" />
-    </marker>
-  </defs>
-  <sodipodi:namedview
-     id="namedview105"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="pt"
-     inkscape:zoom="4.5806834"
-     inkscape:cx="120.72434"
-     inkscape:cy="143.97415"
-     inkscape:window-width="2560"
-     inkscape:window-height="1334"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg105" />
-  <polyline
-     points="74.5,310.5 73.5,314.5"
-     fill="none"
-     stroke="#949494"
-     stroke-width="0.85"
-     stroke-linejoin="round"
-     id="polyline43" />
-  <polyline
-     points="73.5,316.5 74.5,320.5"
-     fill="none"
-     stroke="#949494"
-     stroke-width="0.86"
-     stroke-linejoin="round"
-     id="polyline47" />
-  <polygon
-     points="82.42,315.03 73.39,310.29 73.39,319.63"
-     fill="#1C1B1B"
-     id="polygon84" />
-  <polyline
-     points="52.48,315.5 83,315.5"
-     fill="none"
-     stroke="#1C1B1B"
-     stroke-width="1.59"
-     stroke-linejoin="round"
-     id="polyline87" />
-  <text
-     x="384.84"
-     y="38.36"
-     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="23.74"
-     fill="#1C1B1B"
-     text-anchor="middle"
-     id="text94">User 1</text>
-  <text
-     x="275.11"
-     y="94.59"
-     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="22.19"
-     fill="#1C1B1B"
-     text-anchor="middle"
-     id="text95">UBMD</text>
-  <text
-     x="275.4"
-     y="116.31"
-     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="21.80"
-     fill="#1C1B1B"
-     text-anchor="middle"
-     id="text96">(EID, TokenID,UBA)</text>
-  <text
-     x="379.17"
-     y="220.92"
-     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="22.70"
-     fill="#1C1B1B"
-     text-anchor="middle"
-     id="text97">User 2</text>
-  <text
-     x="534.53"
-     y="220.9"
-     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="22.38"
-     fill="#1C1B1B"
-     text-anchor="middle"
-     id="text98">Home</text>
-  <text
-     x="298.63556"
-     y="272.00583"
-     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="22.19px"
-     fill="#1c1b1b"
-     text-anchor="middle"
-     id="text99">UBMD</text>
-  <text
-     x="311.10379"
-     y="301.73547"
-     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="22.13px"
-     fill="#1c1b1b"
-     text-anchor="middle"
-     id="text100">(EID ,TokenID,UBA)</text>
-  <text
-     x="25.68"
-     y="323.11"
-     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="23.66"
-     fill="#1C1B1B"
-     text-anchor="middle"
-     id="text101">PA</text>
-  <text
-     x="135.52"
-     y="311.57"
-     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="23.41"
-     fill="#1C1B1B"
-     text-anchor="middle"
-     id="text102">UB</text>
-  <text
-     x="136.55"
-     y="334.58"
-     font-family="'Trebuchet MS', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="23.25"
-     fill="#1C1B1B"
-     text-anchor="middle"
-     id="text103">Decoder</text>
-  <text
-     x="600.43"
-     y="325.26"
-     font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="30.81"
-     fill="#1C1B1B"
-     text-anchor="middle"
-     id="text104">UMMU</text>
-  <text
-     x="752.19"
-     y="322.41"
-     font-family="'Avenir Next Regular', 'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="24.48"
-     fill="#1C1B1B"
-     text-anchor="middle"
-     id="text105">PA</text>
-  <rect
-     style="fill:none;stroke:#3c3b3c;stroke-width:1.0523;stroke-linejoin:round"
-     id="rect105"
-     width="107.76997"
-     height="66.860939"
-     x="82.478477"
-     y="280.36349" />
-  <rect
-     style="fill:none;stroke:#949494;stroke-width:2.01167;stroke-linejoin:round"
-     id="rect105-7"
-     width="421.73404"
-     height="186.90263"
-     x="7.3377314"
-     y="199.23338" />
-  <rect
-     style="fill:none;stroke:#949494;stroke-width:1.75017;stroke-linejoin:round"
-     id="rect105-7-2"
-     width="318.77075"
-     height="187.16414"
-     x="493.96664"
-     y="198.7558" />
-  <rect
-     style="fill:none;stroke:#949494;stroke-width:1.75017;stroke-linejoin:round"
-     id="rect105-7-2-1"
-     width="318.77075"
-     height="187.16414"
-     x="110.31989"
-     y="4.7370496" />
-  <rect
-     style="fill:none;stroke:#3c3b3c;stroke-width:1.0523;stroke-linejoin:round"
-     id="rect105-5"
-     width="107.76997"
-     height="66.860939"
-     x="549.03815"
-     y="281.9718" />
-  <path
-     style="fill:none;stroke:#3c3b3c;stroke-width:1.05022;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     d="m 190.28478,312.99417 354.86825,2.2269"
-     id="path105" />
-  <path
-     style="fill:none;stroke:#3c3b3c;stroke-width:1.0442;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     d="m 657.31719,315.85054 75.54438,0.0728"
-     id="path105-5"
-     sodipodi:nodetypes="cc" />
-  <path
-     style="fill:none;stroke:#3c3b3c;stroke-width:1.05022;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     d="m 385.94032,107.50458 c 13.19997,3.05516 25.56656,9.63688 35.47341,18.87958 9.90685,9.24271 17.32953,21.12359 21.29186,34.08018 6.83978,22.36569 3.32747,46.73059 8.87947,69.45023 4.95449,20.27455 17.30785,38.65506 34.20943,50.90008 16.90159,12.24503 38.21613,18.25657 59.02514,16.64741"
-     id="path106"
-     inkscape:path-effect="#path-effect106"
-     inkscape:original-d="m 385.94032,107.50458 c 20.19026,27.06128 36.57502,25.58136 56.76527,52.95976 20.19024,27.3784 7.50527,42.91749 8.87947,69.45023 1.37421,26.53274 42.49467,45.98302 93.23457,67.54749"
-     sodipodi:nodetypes="cssc"
-     transform="translate(-0.31712435,2.5369948)" />
-  <g
-     id="g1"
-     transform="translate(-1.3454446,8.072668)">
-    <ellipse
-       style="fill:none;stroke:#000000;stroke-width:1.08946;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-       id="path1"
-       cx="257.20416"
-       cy="274.02167"
-       rx="6.6991916"
-       ry="6.4749508" />
-    <text
-       xml:space="preserve"
-       style="font-size:9.2875px;font-family:'Times New Roman';-inkscape-font-specification:'Times New Roman, ';writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:0.558282;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-       x="314.53418"
-       y="225.80853"
-       id="text1"
-       transform="scale(0.81336449,1.2294611)"><tspan
-         sodipodi:role="line"
-         id="tspan1"
-         style="stroke-width:0.558282"
-         x="314.53418"
-         y="225.80853">1</tspan></text>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 9-1，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="301.920pt" height="142.016pt" viewBox="0 0 827 389">
+  <g transform="scale(1.8377777778)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="12" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="4.4" markerHeight="3.608" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#33343d"/>
+        </marker>
+      </defs>
+      <g id="user-1">
+        <rect x="60" y="2" width="173" height="102" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="227" y="19" font-size="12" text-anchor="end">User 1</text>
+        <g id="user-1-ubmd">
+          <text x="149" y="48" font-size="11.8">UBMD</text>
+          <text x="149" y="61.452" font-size="11.8">(EID, TokenID, UBA)</text>
+        </g>
+      </g>
+      <g id="user-2">
+        <rect x="3" y="108" width="230" height="102" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="226" y="123" font-size="11.8" text-anchor="end">User 2</text>
+        <g id="ub-decoder">
+          <rect x="45" y="152" width="59" height="38" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="74.5" y="168.36" font-size="12">UB</text>
+          <text x="74.5" y="182.04" font-size="12">Decoder</text>
+        </g>
+        <g id="user-2-ubmd">
+          <text x="169" y="147">UBMD</text>
+          <text x="169" y="164">(EID<tspan baseline-shift="super" font-size="67%">①</tspan>, TokenID, UBA)</text>
+        </g>
+      </g>
+      <g id="home">
+        <rect x="268" y="108" width="174" height="102" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="274" y="122" font-size="11.8" text-anchor="start">Home</text>
+        <g id="ummu">
+          <rect x="298" y="153" width="59" height="37" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="327.5" y="176.4" font-size="14">UMMU</text>
+        </g>
+      </g>
+      <g id="input-pa">
+        <path id="input-pa-connector" d="M29 171H45" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="15" y="175" font-size="12">PA</text>
+      </g>
+      <path id="decoder-to-ummu" d="M104 171H298" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="user-1-to-ummu" d="M209 60C231 64 244 87 244 115C244 143 270 163 298 163" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="output-pa">
+        <path id="output-pa-connector" d="M357 171H401" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="411" y="175" font-size="12">PA</text>
+      </g>
+    </g>
   </g>
 </svg>

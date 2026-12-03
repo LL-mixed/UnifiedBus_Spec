@@ -1,753 +1,130 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- 图 ch09/p316_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.18776 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 33 处, 最小 IoU 0.27; 字体 Arial Narrow, Helvetica, Helvetica Neue, Lucida Grande, Trebuchet MS。-->
-
-<!-- 其中 12 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-
-<svg
-   width="435.480pt"
-   height="244.303pt"
-   viewBox="0 0 2328 1306"
-   version="1.1"
-   id="svg218"
-   sodipodi:docname="p316_f0.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs218">
-    <marker
-       style="overflow:visible"
-       id="Triangle"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135" />
-    </marker>
-    <rect
-       x="246.30366"
-       y="93.364201"
-       width="24.304332"
-       height="30.825006"
-       id="rect219" />
-    <marker
-       style="overflow:visible"
-       id="Triangle-5"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-2" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="Triangle-2"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-21" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="Triangle-57"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-6" />
-    </marker>
-    <marker
-       style="overflow:visible"
-       id="Triangle-27"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135-9" />
-    </marker>
-  </defs>
-  <sodipodi:namedview
-     id="namedview218"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="pt"
-     inkscape:zoom="3.3738842"
-     inkscape:cx="209.84716"
-     inkscape:cy="199.91795"
-     inkscape:window-width="2560"
-     inkscape:window-height="1334"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg218" />
-  <polyline
-     points="382,296.5 672,296.5"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.03"
-     stroke-linejoin="round"
-     id="polyline3"
-     transform="matrix(1.0204888,0,0,1,-5.3655814,-20.167028)" />
-  <polyline
-     points="1342,326.5 1624,326.5"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.02"
-     stroke-linejoin="round"
-     id="polyline4"
-     transform="matrix(1.0400332,0,0,1,-52.451729,-20.464116)" />
-  <polyline
-     points="382,387.5 672,387.5"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.03"
-     stroke-linejoin="round"
-     id="polyline5"
-     transform="matrix(1.0225377,0,0,1,-6.7424324,-20.167028)" />
-  <polyline
-     points="1341,417.51 1630,417.51"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.01"
-     stroke-linejoin="round"
-     id="polyline6"
-     transform="matrix(1.0246717,0,0,1,-31.811942,-20.167028)" />
-  <polyline
-     points="376,478.49 672,478.49"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.01"
-     stroke-linejoin="round"
-     id="polyline7"
-     transform="translate(8.4029284,-20.167028)" />
-  <polyline
-     points="1342,508.5 1624,508.5"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.03"
-     stroke-linejoin="round"
-     id="polyline8"
-     transform="matrix(1.0252841,0,0,1,-32.658479,-20.167028)" />
-  <polyline
-     points="381,1001.5 665,1001.5"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.02"
-     stroke-linejoin="round"
-     id="polyline13"
-     transform="matrix(1.0355053,0,0,1,-11.006653,-20.167028)" />
-  <polyline
-     points="1342,1030.5 1624,1030.5"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.02"
-     stroke-linejoin="round"
-     id="polyline14"
-     transform="matrix(1.0387369,0,0,1,-51.984925,-20.167028)" />
-  <polyline
-     points="384,1092.5 672,1092.5"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.03"
-     stroke-linejoin="round"
-     id="polyline15"
-     transform="matrix(1.0189649,0,0,1,-6.8623917,-20.167028)" />
-  <polyline
-     points="1341,1121.51 1630,1121.51"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.01"
-     stroke-linejoin="round"
-     id="polyline16"
-     transform="matrix(1.0159917,0,0,1,-20.184474,-20.167028)" />
-  <polyline
-     points="382,1183.49 672,1183.49"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.03"
-     stroke-linejoin="round"
-     id="polyline17"
-     transform="matrix(1.0188342,0,0,1,-6.3543524,-20.167028)" />
-  <polyline
-     points="1342,1212.5 1624,1212.5"
-     fill="none"
-     stroke="#181a3e"
-     stroke-width="3.03"
-     stroke-linejoin="round"
-     id="polyline18"
-     transform="matrix(1.0387369,0,0,1,-51.564778,-20.167028)" />
-  <polyline
-     points="300,206.5 377,206.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3.38"
-     stroke-linejoin="round"
-     id="polyline118"
-     transform="translate(-5.0417566,-20.167028)"
-     style="stroke-width:3.37856;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <polyline
-     points="300,206.5 377,206.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3.38"
-     stroke-linejoin="round"
-     id="polyline118-6"
-     transform="translate(-4.8312686,101.95963)"
-     style="stroke-width:3.37856;stroke-dasharray:none;marker-end:url(#Triangle-5)" />
-  <polyline
-     points="908,235.5 1332,235.5"
-     fill="none"
-     stroke="#1B1A1A"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline120"
-     style="fill:none;stroke:#1b1a1a;stroke-width:3.37856;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle)"
-     transform="matrix(0.97494525,0,0,1,31.152637,-20.167028)" />
-  <polyline
-     points="672,342.5 910,342.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline124"
-     transform="translate(8.4029284,-20.167028)" />
-  <polyline
-     points="1630,373.5 1868,373.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline126"
-     transform="translate(8.4029284,-20.167028)" />
-  <polyline
-     points="296,677.5 1868,677.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline127"
-     transform="translate(8.4029284,-20.167028)" />
-  <polyline
-     points="295,910.5 375,910.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3.33"
-     stroke-linejoin="round"
-     id="polyline130"
-     transform="matrix(0.84499319,0,0,1,54.129938,-20.167028)"
-     style="fill:none;stroke:#1b1a1a;stroke-width:3.67540357;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle-57)" />
-  <polyline
-     points="908,940.5 1334,940.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline131"
-     transform="matrix(0.97015534,0,0,1,35.501883,-20.167028)"
-     style="fill:none;stroke:#1b1a1a;stroke-width:3.37856;stroke-linejoin:round;stroke-dasharray:none;marker-end:url(#Triangle-27)" />
-  <polyline
-     points="672,1046.5 910,1046.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline133"
-     transform="translate(8.4029284,-20.167028)" />
-  <polyline
-     points="296.5,676 296.5,912"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline135"
-     transform="translate(8.4029284,-20.167028)" />
-  <polyline
-     points="908.5,235 908.5,344"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline137"
-     transform="translate(8.4029284,-20.167028)" />
-  <polyline
-     points="908.5,940 908.5,1048"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline138"
-     transform="translate(8.4029284,-20.167028)" />
-  <polyline
-     points="1866.5,372 1866.5,679"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3"
-     stroke-linejoin="round"
-     id="polyline139"
-     transform="translate(8.4029284,-20.167028)" />
-  <circle
-     cx="1489.903"
-     cy="455.83298"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle156" />
-  <circle
-     cx="1476.2216"
-     cy="455.72366"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle156-1" />
-  <circle
-     cx="1502.903"
-     cy="455.83298"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle157" />
-  <circle
-     cx="1482.8054"
-     cy="1146.5516"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle156-6" />
-  <circle
-     cx="1469.124"
-     cy="1146.4423"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle156-1-0" />
-  <circle
-     cx="1495.8054"
-     cy="1146.5516"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle157-2" />
-  <text
-     x="148.53575"
-     y="202.5443"
-     font-family="'Lucida Grande', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="51.02px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text186">MAPT_BBA</text>
-  <text
-     x="155.05292"
-     y="314.52298"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="45.91px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text187">UBA</text>
-  <text
-     x="159.56584"
-     y="353.35297"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="36.22"
-     fill="#1B1A1A"
-     text-anchor="middle"
-     id="text188"
-     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:35.84px;font-family:Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;-inkscape-font-specification:'Helvetica, Heiti SC, PingFang HK, PingFang SC, sans-serif';fill:#1b1a1a">[47:39]</text>
-  <text
-     x="173.61293"
-     y="1042.7531"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="46.55px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text189">UBA</text>
-  <text
-     x="176.41776"
-     y="1078.1763"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="35.84px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text190">[29:21]</text>
-  <text
-     x="529.54297"
-     y="145.70297"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.52px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text191">L0 MAPT</text>
-  <text
-     x="532.56293"
-     y="246.94296"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.95px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text192">Entry</text>
-  <text
-     x="532.57294"
-     y="336.89297"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.95px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text193">Entry</text>
-  <text
-     x="532.56293"
-     y="518.94293"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.95px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text194">Entry</text>
-  <text
-     x="529.00293"
-     y="851.74292"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="47.51px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text195">L2 MAPT</text>
-  <text
-     x="531.82294"
-     y="950.87292"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.74px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text196">Entry</text>
-  <text
-     x="531.93298"
-     y="1041.863"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.95px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text197">Entry</text>
-  <text
-     x="531.87292"
-     y="1223.843"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.74px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text198">Entry</text>
-  <text
-     x="1102.7762"
-     y="84.649429"
-     font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="58.85"
-     fill="#1B1A1A"
-     text-anchor="middle"
-     id="text199"
-     style="font-size:43.99px;font-family:Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1a1a">MAPT_BBA+</text>
-  <text
-     x="1096.663"
-     y="138.49298"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="43.99px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text200">L0 MAPTE.Next-</text>
-  <text
-     x="1106.823"
-     y="185.80298"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="45.59"
-     fill="#1B1A1A"
-     text-anchor="middle"
-     id="text201"
-     style="font-size:43.99px;font-family:Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1a1a">Level Offset</text>
-  <text
-     x="1132.303"
-     y="367.68298"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="46.33px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text202">UBA</text>
-  <text
-     x="1132.2509"
-     y="407.12299"
-     font-family="'Arial Narrow', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="38.13px"
-     font-weight="bold"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text203"
-     style="font-size:35.84px;font-family:Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1a1a"><tspan
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;-inkscape-font-specification:'Helvetica, Heiti SC, PingFang HK, PingFang SC, sans-serif'"
-       id="tspan220">[38:30]</tspan></text>
-  <text
-     x="1146.0195"
-     y="793.35938"
-     font-family="'Trebuchet MS', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="54.22"
-     fill="#1B1A1A"
-     text-anchor="middle"
-     id="text204"
-     style="font-size:44.74px;font-family:Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1a1a">MAPT_BBA+</text>
-  <text
-     x="1146.1281"
-     y="848.54626"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.74px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text205">L2 MAPTE.Next-</text>
-  <text
-     x="1138.5111"
-     y="898.95129"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="45.48px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text206">Level Offset</text>
-  <text
-     x="1132.303"
-     y="1071.683"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="46.33px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text207">UBA</text>
-  <text
-     x="1132.053"
-     y="1112.8931"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="36.16px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text208">[20:12]</text>
-  <text
-     x="1486.2729"
-     y="176.56297"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="46.97px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text209">L1 MAPT</text>
-  <text
-     x="1490.423"
-     y="275.96298"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.95px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text210">Entry</text>
-  <text
-     x="1490.4929"
-     y="366.92297"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.95px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text211">Entry</text>
-  <text
-     x="1490.553"
-     y="548.97296"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.95px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text212">Entry</text>
-  <text
-     x="1487.9829"
-     y="880.40295"
-     font-family="'Helvetica Neue', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="46.65px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text213">L3 MAPT</text>
-  <text
-     x="1490.553"
-     y="980.97296"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.95px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text214">Entry</text>
-  <text
-     x="1490.4929"
-     y="1070.923"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.95px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text215">Entry</text>
-  <text
-     x="1490.553"
-     y="1252.973"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.95px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text216">Entry</text>
-  <text
-     x="1975.3917"
-     y="255.14944"
-     font-family="'Trebuchet MS', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="54.22"
-     fill="#1B1A1A"
-     text-anchor="middle"
-     id="text217"
-     style="font-size:46.18px;font-family:Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;fill:#1b1a1a">MAPT_BBA+</text>
-  <text
-     x="1983.0129"
-     y="311.09299"
-     font-family="Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="46.18px"
-     fill="#1b1a1a"
-     text-anchor="middle"
-     id="text218">L1 MAPTE.Next-Level Offset</text>
-  <text
-     xml:space="preserve"
-     transform="matrix(4.0093671,0,0,4.0093671,8.4029284,-20.167028)"
-     id="text219"
-     style="font-size:10.9718px;font-family:Helvetica, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif;-inkscape-font-specification:'Times New Roman, ';writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect219);display:inline;fill:#1b1a1a;stroke:#161b42;stroke-width:0.924;stroke-linejoin:round;stroke-dasharray:5.544, 5.544" />
-  <polyline
-     points="300,206.5 377,206.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3.38"
-     stroke-linejoin="round"
-     id="polyline118-8"
-     transform="translate(952.91542,137.85184)"
-     style="stroke-width:3.37856;stroke-dasharray:none;marker-end:url(#Triangle-2)" />
-  <polyline
-     points="300,206.5 377,206.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3.38"
-     stroke-linejoin="round"
-     id="polyline118-89"
-     transform="translate(-6.8118076,817.30757)"
-     style="stroke-width:3.37856;stroke-dasharray:none;marker-end:url(#Triangle-57)" />
-  <polyline
-     points="300,206.5 377,206.5"
-     fill="none"
-     stroke="#1b1a1a"
-     stroke-width="3.38"
-     stroke-linejoin="round"
-     id="polyline118-4"
-     transform="translate(952.65142,853.19977)"
-     style="stroke-width:3.37856;stroke-dasharray:none;marker-end:url(#Triangle-27)" />
-  <rect
-     style="fill:none;stroke:#181a3e;stroke-width:3.02999999;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect220"
-     width="294.73392"
-     height="355.23499"
-     x="384.53839"
-     y="186.22931" />
-  <rect
-     style="fill:none;stroke:#181a3e;stroke-width:3.03;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect220-7"
-     width="294.73392"
-     height="355.23499"
-     x="383.14893"
-     y="889.51752" />
-  <rect
-     style="fill:none;stroke:#181a3e;stroke-width:3.03;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect220-7-2"
-     width="294.73392"
-     height="355.23499"
-     x="1341.868"
-     y="919.97235" />
-  <rect
-     style="fill:none;stroke:#181a3e;stroke-width:3.03;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect220-4"
-     width="294.73392"
-     height="355.23499"
-     x="1342.2762"
-     y="214.16663" />
-  <circle
-     cx="525.01099"
-     cy="1120.8628"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle156-8" />
-  <circle
-     cx="511.32959"
-     cy="1120.7534"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle156-1-6" />
-  <circle
-     cx="538.01099"
-     cy="1120.8628"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle157-5" />
-  <circle
-     cx="525.01099"
-     cy="415.21411"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle156-9" />
-  <circle
-     cx="511.32959"
-     cy="415.1048"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle156-1-00" />
-  <circle
-     cx="538.01099"
-     cy="415.21411"
-     r="2.1400001"
-     fill="#1b1a1a"
-     id="circle157-6" />
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 9-14，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="435.480pt" height="244.303pt" viewBox="0 0 2328 1306">
+  <g transform="scale(5.1733333333)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="9" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="4.15" markerHeight="3.403" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#33343d"/>
+        </marker>
+      </defs>
+      <g id="l0-mapt">
+        <text x="102.5" y="28" font-size="9">L0 MAPT</text>
+        <g id="l0-mapt-entry-1">
+          <rect x="74" y="36" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="102.5" y="47.83" font-size="8.8">Entry</text>
+        </g>
+        <g id="l0-mapt-entry-2">
+          <rect x="74" y="53.5" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="102.5" y="65.33" font-size="8.8">Entry</text>
+        </g>
+        <g id="l0-mapt-entry-3">
+          <rect x="74" y="71" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="102.5" y="82.83" font-size="8.8">…</text>
+        </g>
+        <g id="l0-mapt-entry-4">
+          <rect x="74" y="88.5" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="102.5" y="100.33" font-size="8.8">Entry</text>
+        </g>
+      </g>
+      <g id="l1-mapt">
+        <text x="287.5" y="34" font-size="9">L1 MAPT</text>
+        <g id="l1-mapt-entry-1">
+          <rect x="259" y="42" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="287.5" y="53.83" font-size="8.8">Entry</text>
+        </g>
+        <g id="l1-mapt-entry-2">
+          <rect x="259" y="59.5" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="287.5" y="71.33" font-size="8.8">Entry</text>
+        </g>
+        <g id="l1-mapt-entry-3">
+          <rect x="259" y="77" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="287.5" y="88.83" font-size="8.8">…</text>
+        </g>
+        <g id="l1-mapt-entry-4">
+          <rect x="259" y="94.5" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="287.5" y="106.33" font-size="8.8">Entry</text>
+        </g>
+      </g>
+      <g id="l2-mapt">
+        <text x="102.5" y="163" font-size="9">L2 MAPT</text>
+        <g id="l2-mapt-entry-1">
+          <rect x="74" y="171" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="102.5" y="182.83" font-size="8.8">Entry</text>
+        </g>
+        <g id="l2-mapt-entry-2">
+          <rect x="74" y="188.5" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="102.5" y="200.33" font-size="8.8">Entry</text>
+        </g>
+        <g id="l2-mapt-entry-3">
+          <rect x="74" y="206" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="102.5" y="217.83" font-size="8.8">…</text>
+        </g>
+        <g id="l2-mapt-entry-4">
+          <rect x="74" y="223.5" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="102.5" y="235.33" font-size="8.8">Entry</text>
+        </g>
+      </g>
+      <g id="l3-mapt">
+        <text x="287.5" y="169" font-size="9">L3 MAPT</text>
+        <g id="l3-mapt-entry-1">
+          <rect x="259" y="177" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="287.5" y="188.83" font-size="8.8">Entry</text>
+        </g>
+        <g id="l3-mapt-entry-2">
+          <rect x="259" y="194.5" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="287.5" y="206.33" font-size="8.8">Entry</text>
+        </g>
+        <g id="l3-mapt-entry-3">
+          <rect x="259" y="212" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="287.5" y="223.83" font-size="8.8">…</text>
+        </g>
+        <g id="l3-mapt-entry-4">
+          <rect x="259" y="229.5" width="57" height="17.5" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="287.5" y="241.33" font-size="8.8">Entry</text>
+        </g>
+      </g>
+      <g id="mapt-bba">
+        <path id="mapt-bba-connector" d="M56 36H74" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="54" y="39" font-size="9.3" text-anchor="end">MAPT_BBA</text>
+      </g>
+      <g id="l0-uba-index">
+        <path id="l0-uba-index-connector" d="M57 58H74" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="31" y="59" font-size="8.6">UBA</text>
+        <text x="31" y="68.804" font-size="8.6">[47:39]</text>
+      </g>
+      <g id="l1-uba-index">
+        <path id="l1-uba-index-connector" d="M242 66H259" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="219" y="67" font-size="8.6">UBA</text>
+        <text x="219" y="76.804" font-size="8.6">[38:30]</text>
+      </g>
+      <g id="l2-uba-index">
+        <path id="l2-uba-index-connector" d="M57 198H74" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="31" y="199" font-size="8.6">UBA</text>
+        <text x="31" y="208.804" font-size="8.6">[29:21]</text>
+      </g>
+      <g id="l3-uba-index">
+        <path id="l3-uba-index-connector" d="M242 205H259" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="219" y="206" font-size="8.6">UBA</text>
+        <text x="219" y="215.804" font-size="8.6">[20:12]</text>
+      </g>
+      <g id="l0-to-l1">
+        <path id="l0-to-l1-connector" d="M131 61H177V42H259" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="212" y="16" font-size="8.5">MAPT_BBA+</text>
+        <text x="212" y="25.69" font-size="8.5">L0 MAPTE.Next-</text>
+        <text x="212" y="35.38" font-size="8.5">Level Offset</text>
+      </g>
+      <g id="l1-to-l2">
+        <path id="l1-to-l2-connector" d="M316 68H362V126H58V171H74" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="382" y="26" font-size="8.6">MAPT_BBA+</text>
+        <text x="382" y="35.804" font-size="8.6">L1 MAPTE.Next-Level Offset</text>
+      </g>
+      <g id="l2-to-l3">
+        <path id="l2-to-l3-connector" d="M131 198H177V177H259" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="213" y="153" font-size="8.5">MAPT_BBA+</text>
+        <text x="213" y="162.69" font-size="8.5">L2 MAPTE.Next-</text>
+        <text x="213" y="172.38" font-size="8.5">Level Offset</text>
+      </g>
+    </g>
+  </g>
 </svg>

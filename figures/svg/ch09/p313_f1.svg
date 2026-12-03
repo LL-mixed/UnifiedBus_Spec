@@ -1,498 +1,80 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- 图 ch09/p313_f1 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.18913 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.999; 文字 17 处, 最小 IoU 0.41; 字体 Arial, Avenir Next, Gill Sans, Menlo。-->
-
-<!-- 其中 9 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
-
-<svg
-   width="472.200pt"
-   height="156.583pt"
-   viewBox="0 0 2506 831"
-   version="1.1"
-   id="svg126"
-   sodipodi:docname="p313_f1.svg"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs126">
-    <marker
-       style="overflow:visible"
-       id="Triangle"
-       refX="0"
-       refY="0"
-       orient="auto-start-reverse"
-       inkscape:stockid="Triangle arrow"
-       markerWidth="1"
-       markerHeight="1"
-       viewBox="0 0 1 1"
-       inkscape:isstock="true"
-       inkscape:collect="always"
-       preserveAspectRatio="xMidYMid">
-      <path
-         transform="scale(0.5)"
-         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
-         d="M 5.77,0 -2.88,5 V -5 Z"
-         id="path135" />
-    </marker>
-  </defs>
-  <sodipodi:namedview
-     id="namedview126"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:document-units="pt"
-     inkscape:zoom="3.8246505"
-     inkscape:cx="274.79635"
-     inkscape:cy="118.05"
-     inkscape:window-width="2560"
-     inkscape:window-height="1334"
-     inkscape:window-x="-11"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="svg126" />
-  <polygon
-     points="185.55,291 167.83,282.1 167.83,299.87"
-     fill="#1A1919"
-     id="polygon2" />
-  <line
-     x1="1754.7749"
-     y1="70.459297"
-     x2="1829.2849"
-     y2="70.459297"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line10"
-     style="stroke:#1a1919;stroke-width:3.13462;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="658"
-     y1="133.5"
-     x2="1830.7211"
-     y2="133.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line11"
-     style="stroke:#1a1919;stroke-width:3.12229;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="2218"
-     y1="133.5"
-     x2="2316"
-     y2="133.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line12" />
-  <line
-     x1="1532"
-     y1="186.5"
-     x2="1830.9603"
-     y2="186.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line13"
-     style="stroke:#1a1919;stroke-width:3.08828;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="115.49"
-     y1="291.5"
-     x2="167"
-     y2="291.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line14" />
-  <line
-     x1="561"
-     y1="291.5"
-     x2="661"
-     y2="291.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line15" />
-  <line
-     x1="1250.5"
-     y1="388.5"
-     x2="1329.5271"
-     y2="388.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line16"
-     style="stroke:#1a1919;stroke-width:3.22846;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="1720"
-     y1="422.5"
-     x2="1890"
-     y2="422.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line17" />
-  <line
-     x1="1257"
-     y1="466.5"
-     x2="1330.207"
-     y2="466.5"
-     stroke="#1A1919"
-     stroke-width="3.31"
-     id="line18"
-     style="stroke:#1a1919;stroke-width:2.9615;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="658"
-     y1="569.5"
-     x2="723.82629"
-     y2="569.5"
-     stroke="#1a1919"
-     stroke-width="3.3"
-     id="line19"
-     style="stroke-width:3.13462;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="1110"
-     y1="569.5"
-     x2="1259"
-     y2="569.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line20" />
-  <line
-     x1="1887"
-     y1="569.5"
-     x2="2112.1011"
-     y2="569.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line21"
-     style="stroke:#1a1919;stroke-width:3.12665;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="673.48999"
-     y1="638.5"
-     x2="724.23285"
-     y2="638.5"
-     stroke="#1A1919"
-     stroke-width="3.52"
-     id="line22"
-     style="stroke:#1a1919;stroke-width:2.89453;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="1256"
-     y1="656.5"
-     x2="1332.1691"
-     y2="656.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line23"
-     style="stroke:#1a1919;stroke-width:3.29344;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="1722"
-     y1="704.5"
-     x2="1890"
-     y2="704.5"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line24" />
-  <line
-     x1="1250.49"
-     y1="758.5"
-     x2="1330.9452"
-     y2="758.5"
-     stroke="#1A1919"
-     stroke-width="3.24"
-     id="line25"
-     style="stroke:#1a1919;stroke-width:2.92326;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <line
-     x1="374.57"
-     y1="306.5"
-     x2="412.53"
-     y2="306.5"
-     stroke="#1A1919"
-     stroke-width="1"
-     id="line26" />
-  <line
-     x1="943.53"
-     y1="585.5"
-     x2="981.56"
-     y2="585.5"
-     stroke="#1A1919"
-     stroke-width="1"
-     id="line27" />
-  <line
-     x1="659.5"
-     y1="132"
-     x2="659.5"
-     y2="571"
-     stroke="#1A1919"
-     stroke-width="3.01"
-     id="line28" />
-  <line
-     x1="1257.49"
-     y1="465"
-     x2="1257.49"
-     y2="658"
-     stroke="#1A1919"
-     stroke-width="3.02"
-     id="line29" />
-  <line
-     x1="1532.5"
-     y1="185"
-     x2="1532.5"
-     y2="314"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line30" />
-  <line
-     x1="1888.51"
-     y1="421"
-     x2="1888.51"
-     y2="706"
-     stroke="#1A1919"
-     stroke-width="3.01"
-     id="line31" />
-  <line
-     x1="2315.5"
-     y1="132"
-     x2="2315.5"
-     y2="446.01736"
-     stroke="#1A1919"
-     stroke-width="3"
-     id="line32"
-     style="stroke:#1a1919;stroke-width:3.25457;stroke-dasharray:none;marker-end:url(#Triangle)" />
-  <circle
-     cx="2217"
-     cy="133.5"
-     r="1.07"
-     fill="#1A1919"
-     id="circle33" />
-  <line
-     x1="374.62"
-     y1="305.5"
-     x2="412.47"
-     y2="305.5"
-     stroke="#323232"
-     stroke-width="1"
-     id="line51" />
-  <line
-     x1="374.63"
-     y1="307.5"
-     x2="412.49"
-     y2="307.5"
-     stroke="#323232"
-     stroke-width="1"
-     id="line52" />
-  <line
-     x1="943.62"
-     y1="584.5"
-     x2="981.53"
-     y2="584.5"
-     stroke="#323232"
-     stroke-width="1.01"
-     id="line53" />
-  <line
-     x1="943.58"
-     y1="586.5"
-     x2="981.5"
-     y2="586.5"
-     stroke="#323232"
-     stroke-width="1"
-     id="line54" />
-  <circle
-     cx="2216.5"
-     cy="26"
-     r="1.2"
-     fill="#323232"
-     id="circle75" />
-  <polyline
-     points="167.5,282.5 167.5,290.5"
-     fill="none"
-     stroke="#323232"
-     stroke-width="0.94"
-     stroke-linejoin="round"
-     id="polyline84" />
-  <polyline
-     points="167.5,292.5 167.5,300.5"
-     fill="none"
-     stroke="#323232"
-     stroke-width="0.94"
-     stroke-linejoin="round"
-     id="polyline87" />
-  <text
-     x="1674.89"
-     y="87.7"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="47.32"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text110">UBA</text>
-  <text
-     x="1155.5"
-     y="117.88"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="42.17"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text111">Stage 2 Only</text>
-  <text
-     x="2029.62"
-     y="123.91"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="46.05"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text112">Stage 2</text>
-  <text
-     x="2028.01"
-     y="169.54"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.56"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text113">地址转换</text>
-  <text
-     x="1517.98"
-     y="255.58"
-     font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="45.25"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text114">Stage 1 + Stage 2</text>
-  <text
-     x="57.56"
-     y="306.92"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="48.20"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text115">EID</text>
-  <text
-     x="375.5"
-     y="304.91"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.70"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text116">配置查找</text>
-  <text
-     x="1178.29"
-     y="403.61"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="47.07"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text117">UBA</text>
-  <text
-     x="1534.5"
-     y="412.65"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="45.19"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text118">Stage 1</text>
-  <text
-     x="1531.82"
-     y="458.52"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.56"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text119">地址转换</text>
-  <text
-     x="1890.73"
-     y="535.12"
-     font-family="'Gill Sans', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.55"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text120">Stage 1 Only</text>
-  <text
-     x="921.01"
-     y="583.17"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.64"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text121">上下文查找</text>
-  <text
-     x="2316.83"
-     y="583.12"
-     font-family="Menlo, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.60"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text122">根据PA进行访问</text>
-  <text
-     x="562.5"
-     y="655.47"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.27"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text123">TokenID</text>
-  <text
-     x="1178.32"
-     y="774.37"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="46.37"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text124">UBA</text>
-  <text
-     x="1534.34"
-     y="694.63"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="44.65"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text125">Stage 1</text>
-  <text
-     x="1530.18"
-     y="741.23"
-     font-family="'Avenir Next', 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif"
-     font-size="41.56"
-     fill="#1A1919"
-     text-anchor="middle"
-     id="text126">权限校验</text>
-  <rect
-     style="fill:none;stroke:#323232;stroke-width:3.01999999;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect126"
-     width="374.09674"
-     height="237.54111"
-     x="2125.9055"
-     y="458.70654" />
-  <rect
-     style="fill:none;stroke:#323232;stroke-width:3.02;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect126-6"
-     width="374.09674"
-     height="237.54111"
-     x="1840.5752"
-     y="14.180887" />
-  <rect
-     style="fill:none;stroke:#323232;stroke-width:3.02;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect126-0"
-     width="374.09674"
-     height="237.54111"
-     x="1345.0085"
-     y="313.19791" />
-  <rect
-     style="fill:none;stroke:#323232;stroke-width:3.02;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect126-00"
-     width="374.09674"
-     height="237.54111"
-     x="1345.1368"
-     y="581.17645" />
-  <rect
-     style="fill:none;stroke:#323232;stroke-width:3.02;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect126-1"
-     width="374.09674"
-     height="237.54111"
-     x="184.65485"
-     y="168.68332" />
-  <rect
-     style="fill:none;stroke:#323232;stroke-width:3.02;stroke-linejoin:round;stroke-dasharray:none"
-     id="rect126-8"
-     width="374.09674"
-     height="237.54111"
-     x="734.77704"
-     y="451.28583" />
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 图 9-10，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
+<svg xmlns="http://www.w3.org/2000/svg" width="472.200pt" height="156.583pt" viewBox="0 0 2506 831">
+  <g transform="scale(5.5688888889)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="8" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="3.8" markerHeight="3.1159999999999997" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#33343d"/>
+        </marker>
+      </defs>
+      <g id="configuration-lookup">
+        <rect x="33" y="29" width="67" height="42" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="66.5" y="52.66" font-size="7.6">配置查找</text>
+      </g>
+      <g id="context-lookup">
+        <rect x="131" y="80" width="68" height="42" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="165" y="103.66" font-size="7.6">上下文查找</text>
+      </g>
+      <g id="stage-1-translation">
+        <rect x="241" y="54" width="67" height="42" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="274.5" y="73.218" font-size="8.1">Stage 1</text>
+        <text x="274.5" y="82.452" font-size="8.1">地址转换</text>
+      </g>
+      <g id="stage-1-permission">
+        <rect x="241" y="104" width="67" height="42" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="274.5" y="123.218" font-size="8.1">Stage 1</text>
+        <text x="274.5" y="132.452" font-size="8.1">权限校验</text>
+      </g>
+      <g id="stage-2-translation">
+        <rect x="331" y="2" width="67" height="42" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="364.5" y="21.218" font-size="8.1">Stage 2</text>
+        <text x="364.5" y="30.452" font-size="8.1">地址转换</text>
+      </g>
+      <g id="access-by-pa">
+        <rect x="381" y="82" width="67" height="42" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+        <text x="414.5" y="105.59" font-size="7.4">根据PA进行访问</text>
+      </g>
+      <g id="eid-input">
+        <path id="eid-input-connector" d="M20 50H33" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="17" y="54" font-size="7.8" text-anchor="end">EID</text>
+      </g>
+      <g id="tokenid-input">
+        <path id="tokenid-input-connector" d="M120 115H131" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="116" y="118" font-size="7.7" text-anchor="end">TokenID</text>
+      </g>
+      <g id="stage-1-translation-input">
+        <path id="stage-1-translation-input-connector" d="M223 69H241" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="219" y="72" font-size="8.4" text-anchor="end">UBA</text>
+      </g>
+      <g id="stage-1-permission-input">
+        <path id="stage-1-permission-input-connector" d="M223 135H241" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="219" y="138" font-size="8.4" text-anchor="end">UBA</text>
+      </g>
+      <g id="stage-2-translation-input">
+        <path id="stage-2-translation-input-connector" d="M310 13H331" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="306" y="16" font-size="8.4" text-anchor="end">UBA</text>
+      </g>
+      <path id="configuration-trunk" d="M100 51H118" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="configuration-to-context" d="M118 51V106H131" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="stage-2-only">
+        <path id="stage-2-only-connector" d="M118 51V23H331" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="205" y="21" font-size="7.5">Stage 2 Only</text>
+      </g>
+      <path id="context-trunk" d="M199 101H225" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="context-to-stage-1-translation" d="M225 101V85H241" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="context-to-stage-1-permission" d="M225 101V117H241" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="stage-1-and-stage-2">
+        <path id="stage-1-and-stage-2-connector" d="M275 54V35H331" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="302" y="32" font-size="6.8">Stage 1 + Stage 2</text>
+      </g>
+      <path id="stage-1-translation-result" d="M308 75H339V102" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <path id="stage-1-permission-result" d="M308 125H339V102" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="stage-1-only">
+        <path id="stage-1-only-connector" d="M339 102H381" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="360" y="96" font-size="7.0">Stage 1 Only</text>
+      </g>
+      <path id="stage-2-to-access" d="M398 23H416V82" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+    </g>
+  </g>
 </svg>

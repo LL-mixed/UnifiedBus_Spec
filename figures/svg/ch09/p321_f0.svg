@@ -1,91 +1,169 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 9-20，按源 PDF 第 321 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
+<!-- 图 9-20，保留核对后的内容，按逻辑对象整理。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="481.920pt" height="183.623pt" viewBox="0 0 3362 1281">
-  <defs>
-    <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" markerWidth="20" markerHeight="19" refX="20" refY="9.5" viewBox="0 0 20 19">
-      <path d="M0 0 L20 9.5 L0 19 Z" fill="#1b1a19" stroke="none"/>
-    </marker>
-  </defs>
-  <g fill="none" stroke="#16183d" stroke-width="3">
-    <rect x="352.5" y="111.5" width="294" height="362"/>
-    <path d="M352.5 202h294 M352.5 292.5h294 M352.5 383h294"/>
-    <rect x="1003.5" y="375.5" width="294" height="362"/>
-    <path d="M1003.5 466h294 M1003.5 556.5h294 M1003.5 647h294"/>
-    <rect x="1655.5" y="648.5" width="294" height="363"/>
-    <path d="M1655.5 739.25h294 M1655.5 830h294 M1655.5 920.75h294"/>
-    <rect x="2306.5" y="915.5" width="294" height="363"/>
-    <path d="M2306.5 1006.25h294 M2306.5 1097h294 M2306.5 1187.75h294"/>
-  </g>
-  <g fill="none" stroke="#1b1a19" stroke-width="3">
-    <path d="M646.5 247.5H715.5 M1297.5 520.5H1385.5 M1949.5 787.5H2017.5 M2600.5 1051.5H2695.5"/>
-    <path d="M258 240.5H352.5" marker-end="url(#arrow)"/>
-    <path d="M910 511.5H1003.5" marker-end="url(#arrow)"/>
-    <path d="M1561 784.5H1655.5" marker-end="url(#arrow)"/>
-    <path d="M2213 1051.5H2306.5" marker-end="url(#arrow)"/>
-    <path d="M715.5 247.5V123.5H995" marker-end="url(#arrow)"/>
-    <path d="M715.5 247.5V375.5H1003.5" marker-end="url(#arrow)"/>
-    <path d="M1385.5 520.5V397.5H1647" marker-end="url(#arrow)"/>
-    <path d="M1385.5 520.5V648.5H1655.5" marker-end="url(#arrow)"/>
-    <path d="M2017.5 787.5V664.5H2298" marker-end="url(#arrow)"/>
-    <path d="M2017.5 787.5V915.5H2306.5" marker-end="url(#arrow)"/>
-    <path d="M2695.5 1051.5V928.5H2950" marker-end="url(#arrow)"/>
-    <path d="M2695.5 1051.5V1180.5H2957" marker-end="url(#arrow)"/>
-  </g>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="44" fill="#1b1a19" text-anchor="middle">
-    <text x="499.5" y="170.83">Entry</text>
-    <text x="499.5" y="261.33">Entry</text>
-    <text x="499.5" y="351.83">…</text>
-    <text x="499.5" y="442.33">Entry</text>
-    <text x="1150.5" y="434.83">Entry</text>
-    <text x="1150.5" y="525.33">Entry</text>
-    <text x="1150.5" y="615.83">…</text>
-    <text x="1150.5" y="706.33">Entry</text>
-    <text x="1802.5" y="707.96">Entry</text>
-    <text x="1802.5" y="798.71">Entry</text>
-    <text x="1802.5" y="889.46">…</text>
-    <text x="1802.5" y="980.21">Entry</text>
-    <text x="2453.5" y="974.96">Entry</text>
-    <text x="2453.5" y="1065.7">Entry</text>
-    <text x="2453.5" y="1156.45">…</text>
-    <text x="2453.5" y="1247.2">Entry</text>
-    <text x="499.5" y="73">L0 MAPT</text>
-    <text x="1150.5" y="337">L1 MAPT</text>
-    <text x="1802.5" y="610">L2 MAPT</text>
-    <text x="2453.5" y="876">L3 MAPT</text>
-    <text x="122" y="239">UBA</text>
-    <text x="122" y="283">[47:39]</text>
-    <text x="824" y="519">UBA</text>
-    <text x="824" y="563">[38:30]</text>
-    <text x="1475" y="783">UBA</text>
-    <text x="1475" y="827">[29:21]</text>
-    <text x="2127" y="1050">UBA</text>
-    <text x="2127" y="1094">[20:12]</text>
-  </g>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="34" fill="#1b1a19" text-anchor="middle">
-    <text x="853" y="101">已到最后一级</text>
-    <text x="853" y="349">未到最后一级</text>
-    <text x="1520" y="377">已到最后一级</text>
-    <text x="1520" y="627">未到最后一级</text>
-    <text x="2159" y="645">已到最后一级</text>
-    <text x="2159" y="896">未到最后一级</text>
-    <text x="2845" y="908">校验通过</text>
-    <text x="2829" y="1158">校验未通过</text>
-  </g>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="41" fill="#1b1a19" text-anchor="start">
-    <text x="1031" y="83">• TokenValue</text>
-    <text x="1031" y="129">• 排他性指示位</text>
-    <text x="1031" y="175">• 访问类型</text>
-    <text x="1684" y="372">• TokenValue</text>
-    <text x="1684" y="418">• 排他性指示位</text>
-    <text x="1684" y="464">• 访问类型</text>
-    <text x="2336" y="637">• TokenValue</text>
-    <text x="2336" y="683">• 排他性指示位</text>
-    <text x="2336" y="729">• 访问类型</text>
-    <text x="2975" y="900">• TokenValue</text>
-    <text x="2975" y="946">• 排他性指示位</text>
-    <text x="2975" y="992">• 访问类型</text>
-    <text x="2975" y="1163">地址范围校验</text>
-    <text x="2975" y="1208">未通过</text>
+  <g transform="scale(7.4711111111)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="6" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="3.15" markerHeight="2.5829999999999997" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#33343d"/>
+        </marker>
+      </defs>
+      <g id="l0-mapt">
+        <text x="64" y="9.8" font-size="6">L0 MAPT</text>
+        <g id="l0-mapt-entry-1">
+          <rect x="47" y="15" width="34" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="64" y="23.045" font-size="5.7">Entry</text>
+        </g>
+        <g id="l0-mapt-entry-2">
+          <rect x="47" y="27.1" width="34" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="64" y="35.145" font-size="5.7">Entry</text>
+        </g>
+        <g id="l0-mapt-entry-3">
+          <rect x="47" y="39.2" width="34" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="64" y="47.245" font-size="5.7">…</text>
+        </g>
+        <g id="l0-mapt-entry-4">
+          <rect x="47" y="51.300000000000004" width="34" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="64" y="59.345" font-size="5.7">Entry</text>
+        </g>
+      </g>
+      <g id="l0-uba-input">
+        <path id="l0-uba-input-connector" d="M34 33.15H47" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="16" y="32.15" font-size="5.6">UBA</text>
+        <text x="16" y="38.534" font-size="5.6">[47:39]</text>
+      </g>
+      <path id="l0-permission-trunk" d="M81 33.15H100" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="l0-pass">
+        <path id="l0-pass-connector" d="M100 33.15V16.6H130" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="115" y="12.6" font-size="5.2">已到最后一级</text>
+      </g>
+      <g id="l0-continue">
+        <path id="l0-continue-connector" d="M100 33.15V50H134" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="117" y="46.5" font-size="5.2">未到最后一级</text>
+      </g>
+      <g id="l0-permission-result">
+        <text x="137" y="11.6" font-size="5.45" text-anchor="start">• TokenValue</text>
+        <text x="137" y="17.813" font-size="5.45" text-anchor="start">• 排他性指示位</text>
+        <text x="137" y="24.026" font-size="5.45" text-anchor="start">• 访问类型</text>
+      </g>
+      <g id="l1-mapt">
+        <text x="153.5" y="44.8" font-size="6">L1 MAPT</text>
+        <g id="l1-mapt-entry-1">
+          <rect x="134" y="50" width="39" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="153.5" y="58.045" font-size="5.7">Entry</text>
+        </g>
+        <g id="l1-mapt-entry-2">
+          <rect x="134" y="62.1" width="39" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="153.5" y="70.145" font-size="5.7">Entry</text>
+        </g>
+        <g id="l1-mapt-entry-3">
+          <rect x="134" y="74.2" width="39" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="153.5" y="82.245" font-size="5.7">…</text>
+        </g>
+        <g id="l1-mapt-entry-4">
+          <rect x="134" y="86.3" width="39" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="153.5" y="94.345" font-size="5.7">Entry</text>
+        </g>
+      </g>
+      <g id="l1-uba-input">
+        <path id="l1-uba-input-connector" d="M121 68.15H134" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="103" y="67.15" font-size="5.6">UBA</text>
+        <text x="103" y="73.534" font-size="5.6">[38:30]</text>
+      </g>
+      <path id="l1-permission-trunk" d="M173 68.15H186" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="l1-pass">
+        <path id="l1-pass-connector" d="M186 68.15V51.6H216" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="201" y="47.6" font-size="5.2">已到最后一级</text>
+      </g>
+      <g id="l1-continue">
+        <path id="l1-continue-connector" d="M186 68.15V87H221" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="203.5" y="81.5" font-size="5.2">未到最后一级</text>
+      </g>
+      <g id="l1-permission-result">
+        <text x="223" y="46.6" font-size="5.45" text-anchor="start">• TokenValue</text>
+        <text x="223" y="52.813" font-size="5.45" text-anchor="start">• 排他性指示位</text>
+        <text x="223" y="59.026" font-size="5.45" text-anchor="start">• 访问类型</text>
+      </g>
+      <g id="l2-mapt">
+        <text x="241" y="81.8" font-size="6">L2 MAPT</text>
+        <g id="l2-mapt-entry-1">
+          <rect x="221" y="87" width="40" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="241" y="95.045" font-size="5.7">Entry</text>
+        </g>
+        <g id="l2-mapt-entry-2">
+          <rect x="221" y="99.1" width="40" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="241" y="107.145" font-size="5.7">Entry</text>
+        </g>
+        <g id="l2-mapt-entry-3">
+          <rect x="221" y="111.19999999999999" width="40" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="241" y="119.245" font-size="5.7">…</text>
+        </g>
+        <g id="l2-mapt-entry-4">
+          <rect x="221" y="123.29999999999998" width="40" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="241" y="131.345" font-size="5.7">Entry</text>
+        </g>
+      </g>
+      <g id="l2-uba-input">
+        <path id="l2-uba-input-connector" d="M208 105.15H221" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="190" y="104.15" font-size="5.6">UBA</text>
+        <text x="190" y="110.534" font-size="5.6">[29:21]</text>
+      </g>
+      <path id="l2-permission-trunk" d="M261 105.15H269" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="l2-pass">
+        <path id="l2-pass-connector" d="M269 105.15V88.6H299" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="284" y="84.6" font-size="5.2">已到最后一级</text>
+      </g>
+      <g id="l2-continue">
+        <path id="l2-continue-connector" d="M269 105.15V122H309" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="289" y="118.5" font-size="5.2">未到最后一级</text>
+      </g>
+      <g id="l2-permission-result">
+        <text x="306" y="83.6" font-size="5.45" text-anchor="start">• TokenValue</text>
+        <text x="306" y="89.813" font-size="5.45" text-anchor="start">• 排他性指示位</text>
+        <text x="306" y="96.026" font-size="5.45" text-anchor="start">• 访问类型</text>
+      </g>
+      <g id="l3-mapt">
+        <text x="328.5" y="116.8" font-size="6">L3 MAPT</text>
+        <g id="l3-mapt-entry-1">
+          <rect x="309" y="122" width="39" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="328.5" y="130.045" font-size="5.7">Entry</text>
+        </g>
+        <g id="l3-mapt-entry-2">
+          <rect x="309" y="134.1" width="39" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="328.5" y="142.145" font-size="5.7">Entry</text>
+        </g>
+        <g id="l3-mapt-entry-3">
+          <rect x="309" y="146.2" width="39" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="328.5" y="154.245" font-size="5.7">…</text>
+        </g>
+        <g id="l3-mapt-entry-4">
+          <rect x="309" y="158.29999999999998" width="39" height="12.1" fill="white" stroke="#262b4d" stroke-width="0.67"/>
+          <text x="328.5" y="166.345" font-size="5.7">Entry</text>
+        </g>
+      </g>
+      <g id="l3-uba-input">
+        <path id="l3-uba-input-connector" d="M296 140.15H309" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="278" y="139.15" font-size="5.6">UBA</text>
+        <text x="278" y="145.534" font-size="5.6">[20:12]</text>
+      </g>
+      <path id="l3-permission-trunk" d="M348 140.15H361" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+      <g id="l3-pass">
+        <path id="l3-pass-connector" d="M361 140.15V123.6H391" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="376" y="119.6" font-size="5.2">校验通过</text>
+      </g>
+      <g id="l3-continue">
+        <path id="l3-continue-connector" d="M361 140.15V157H395" marker-end="url(#arrow)" fill="none" stroke="#33343d" stroke-width="0.78" stroke-linejoin="round"/>
+        <text x="378" y="153" font-size="5.2">校验未通过</text>
+      </g>
+      <g id="l3-permission-result">
+        <text x="398" y="118.6" font-size="5.45" text-anchor="start">• TokenValue</text>
+        <text x="398" y="124.813" font-size="5.45" text-anchor="start">• 排他性指示位</text>
+        <text x="398" y="131.026" font-size="5.45" text-anchor="start">• 访问类型</text>
+      </g>
+      <g id="address-range-failure">
+        <text x="398" y="155" font-size="5.45" text-anchor="start">地址范围校验</text>
+        <text x="398" y="161.213" font-size="5.45" text-anchor="start">未通过</text>
+      </g>
+    </g>
   </g>
 </svg>
-
