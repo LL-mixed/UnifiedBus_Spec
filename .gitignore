@@ -13,6 +13,9 @@ main.pdf
 # cmake build directory
 build/
 
+# SVG figures printed to PDF by the build (Inkscape)
+figures/svgpdf/
+
 # python cache (convert_ub.py imports)
 __pycache__/
 *.pyc

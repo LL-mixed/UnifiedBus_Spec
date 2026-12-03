@@ -11,19 +11,46 @@ find_program(XELATEX_EXECUTABLE
 )
 message(STATUS "Using xelatex: ${XELATEX_EXECUTABLE}")
 
+# prints each SVG figure (figures/svg) to the PDF page the document includes (figures/svgpdf)
+find_program(INKSCAPE_EXECUTABLE
+  NAMES inkscape
+  HINTS /Applications/Inkscape.app/Contents/MacOS
+  REQUIRED
+)
+message(STATUS "Using inkscape: ${INKSCAPE_EXECUTABLE}")
+
 set(TARGET ${CMAKE_SOURCE_DIR}/main.pdf)
 
 file(GLOB CHAPTER_SOURCES ${CMAKE_SOURCE_DIR}/chapters/*.tex)
 file(GLOB FRONT_SOURCES ${CMAKE_SOURCE_DIR}/front/*.tex)
-# SVG redraws and the PDFs Chrome printed from them (figures/svg, figures/svgpdf), TikZ redraws and
-# LaTeX tables (figures/tikz), the chapter-heading ornament (figures/tikz/heading_rule.tex), and --
-# should the converter still write any -- bitmaps and vector fragments cut from the source PDF
-file(GLOB_RECURSE FIGURE_SOURCES
+# the SVG redraws (figures/svg), each printed by Inkscape to figures/svgpdf/<chapter>/<name>.pdf -- a
+# build product, not kept in git, printed again when its SVG is newer; TikZ redraws and LaTeX tables
+# (figures/tikz), the chapter-heading ornament (figures/tikz/heading_rule.tex), and -- should the
+# converter still write any -- bitmaps and vector fragments cut from the source PDF
+file(GLOB SVG_SOURCES ${CMAKE_SOURCE_DIR}/figures/svg/*/*.svg)
+set(FIGURE_SOURCES ${SVG_SOURCES})
+foreach(svg ${SVG_SOURCES})
+  get_filename_component(name ${svg} NAME_WE)
+  get_filename_component(chapter ${svg} PATH)
+  get_filename_component(chapter ${chapter} NAME)
+  set(pdf ${CMAKE_SOURCE_DIR}/figures/svgpdf/${chapter}/${name}.pdf)
+  add_custom_command(
+    OUTPUT ${pdf}
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_SOURCE_DIR}/figures/svgpdf/${chapter}
+    COMMAND ${INKSCAPE_EXECUTABLE} --export-area-page --export-type=pdf --export-filename=${pdf} ${svg}
+    DEPENDS ${svg}
+    COMMENT "Printing figures/svg/${chapter}/${name}.svg to PDF"
+    VERBATIM
+  )
+  list(APPEND FIGURE_SOURCES ${pdf})
+endforeach()
+file(GLOB_RECURSE OTHER_FIGURE_SOURCES
   ${CMAKE_SOURCE_DIR}/figures/*.png
   ${CMAKE_SOURCE_DIR}/figures/*.pdf
   ${CMAKE_SOURCE_DIR}/figures/*.tex
-  ${CMAKE_SOURCE_DIR}/figures/*.svg
 )
+list(FILTER OTHER_FIGURE_SOURCES EXCLUDE REGEX "/figures/svgpdf/")
+list(APPEND FIGURE_SOURCES ${OTHER_FIGURE_SOURCES})
 
 add_custom_command(
   OUTPUT ${TARGET}
