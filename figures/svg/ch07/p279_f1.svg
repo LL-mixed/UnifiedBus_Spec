@@ -1,54 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch07/p279_f1 的 SVG 重绘。画布 = 矢量片段 figures/ch07/p279_f1.pdf 的页面 (271.36 x 28.52 bp), 坐标单位 bp, viewBox 0 0 271.36 28.52, 1 px = 1.00375 pt (TeX pt); 片段里可见的只有一张内嵌位图 (790 x 62 px, 放在 (5.00, 4.00)-(266.36, 24.52) bp), 位图部分在嵌套 <svg> 里按源像素坐标绘制。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 0.991; 文字 4 处, 最小 IoU 0.61; 字体 Avenir Next。-->
-<!-- 其中 3 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- Management 事务请求包，按源 PDF 重绘为独立字段。 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="271.360pt" height="28.520pt" viewBox="0 0 271.36 28.52">
-  <svg x="5.000" y="4.000" width="261.360" height="20.520" viewBox="0 0 790 62">
-    <line x1="212" y1="5.05" x2="387.48" y2="5.05" stroke="#060606" stroke-width="2.1" stroke-dasharray="7.38 6.34"/>
-    <path d="M 208.56 47.94 L 209.06 49.44 L 216.44 49.06 L 215.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 222.56 47.94 L 223.06 49.44 L 230.44 49.06 L 229.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 236.56 47.94 L 237.06 49.44 L 244.44 49.06 L 243.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 250.56 47.94 L 251.06 49.44 L 258.44 49.06 L 257.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 264.56 47.94 L 265.06 49.44 L 272.44 49.06 L 271.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 278.56 47.94 L 279.06 49.44 L 286.44 49.06 L 285.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 292.56 47.94 L 293.06 49.44 L 300.44 49.06 L 299.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 306.56 47.94 L 307.06 49.44 L 314.44 49.06 L 313.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 320.56 47.94 L 321.06 49.44 L 328.44 49.06 L 327.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 334.56 47.94 L 335.06 49.44 L 342.44 49.06 L 341.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 348.56 47.94 L 349.06 49.44 L 356.44 49.06 L 355.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 362.56 47.94 L 363.06 49.44 L 370.44 49.06 L 369.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 376.56 47.94 L 377.06 49.44 L 384.44 49.06 L 383.94 47.56 Z" fill="#060606" fill-rule="evenodd"/>
-    <path d="M 208.56 46.94 L 208.69 48.31 L 215.44 48.44 L 215.69 50.31 L 217.44 50.06 L 216.31 46.69 Z" fill="#BEBEBE" fill-rule="evenodd"/>
-    <path d="M 222.56 46.94 L 222.69 48.31 L 229.44 48.44 L 229.69 50.31 L 231.44 50.06 L 230.31 46.69 Z" fill="#BEBEBE" fill-rule="evenodd"/>
-    <path d="M 236.56 46.94 L 236.69 48.31 L 243.44 48.44 L 243.69 50.31 L 245.44 50.06 L 244.31 46.69 Z" fill="#BEBEBE" fill-rule="evenodd"/>
-    <path d="M 250.56 46.94 L 250.69 48.31 L 257.44 48.44 L 257.69 50.31 L 259.44 50.06 L 258.31 46.69 Z" fill="#BEBEBE" fill-rule="evenodd"/>
-    <path d="M 264.56 46.94 L 264.69 48.31 L 271.44 48.44 L 271.69 50.31 L 273.44 50.06 L 272.31 46.69 Z" fill="#BEBEBE" fill-rule="evenodd"/>
-    <path d="M 207.56 47.94 L 209.06 50.44 L 216.44 50.06 L 215.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 221.56 47.94 L 223.06 50.44 L 230.44 50.06 L 229.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 235.56 47.94 L 237.06 50.44 L 244.44 50.06 L 243.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 249.56 47.94 L 251.06 50.44 L 258.44 50.06 L 257.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 263.56 47.94 L 265.06 50.44 L 272.44 50.06 L 271.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 277.56 47.94 L 279.06 50.44 L 286.44 50.06 L 285.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 291.56 47.94 L 293.06 50.44 L 300.44 50.06 L 299.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 306.56 48.94 L 307.06 50.44 L 314.44 50.06 L 313.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 320.56 48.94 L 321.06 50.44 L 328.44 50.06 L 327.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 334.56 48.94 L 335.06 50.44 L 342.44 50.06 L 341.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 348.56 48.94 L 349.06 50.44 L 356.44 50.06 L 355.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 362.56 48.94 L 363.06 50.44 L 370.44 50.06 L 369.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <path d="M 376.56 48.94 L 377.06 50.44 L 384.44 50.06 L 383.94 48.56 Z" fill="#363636" fill-rule="evenodd"/>
-    <line x1="0" y1="5.09" x2="206" y2="5.09" stroke="#060606" stroke-width="2.03"/>
-    <line x1="394" y1="5.09" x2="791" y2="5.09" stroke="#060606" stroke-width="2.03"/>
-    <line x1="0" y1="48.77" x2="203" y2="48.77" stroke="#060606" stroke-width="2.03"/>
-    <line x1="391" y1="48.76" x2="791" y2="48.76" stroke="#060606" stroke-width="2.04"/>
-    <line x1="1" y1="5" x2="1" y2="51" stroke="#060606" stroke-width="2"/>
-    <line x1="198.25" y1="5" x2="198.25" y2="51" stroke="#060606" stroke-width="2"/>
-    <line x1="395.51" y1="5" x2="395.51" y2="51" stroke="#060606" stroke-width="2"/>
-    <line x1="592.76" y1="5" x2="592.76" y2="51" stroke="#060606" stroke-width="2"/>
-    <line x1="790" y1="5" x2="790" y2="51" stroke="#060606" stroke-width="1.99"/>
-    <text x="99" y="38" font-family="'Avenir Next'" font-size="31.07" fill="#363636" text-anchor="middle">BTAH</text>
-    <text x="296.5" y="37.45" font-family="'Avenir Next'" font-size="30.30" fill="#363636" text-anchor="middle">UDETAH</text>
-    <text x="493.5" y="37.47" font-family="'Avenir Next'" font-size="29.57" fill="#363636" text-anchor="middle">MGMTETAH</text>
-    <text x="691" y="38" font-family="'Avenir Next'" font-size="31.07" fill="#363636" text-anchor="middle">PLD</text>
-  </svg>
+  <g transform="scale(0.3015111111)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="31" fill="#171717" text-anchor="middle" transform="translate(-10 -29)">
+      <g id="packet-btah">
+        <rect x="27" y="48" width="216.5" height="47" fill="white" stroke="#171717" stroke-width="2.1"/>
+        <text x="135.25" y="82.35">BTAH</text>
+      </g>
+      <g id="packet-udetah">
+        <rect x="243.5" y="48" width="216.5" height="47" fill="white" stroke="#171717" stroke-width="2.1" stroke-dasharray="8 5"/>
+        <text x="351.75" y="82.35">UDETAH</text>
+      </g>
+      <g id="packet-mgmtetah">
+        <rect x="460" y="48" width="216.5" height="47" fill="white" stroke="#171717" stroke-width="2.1"/>
+        <text x="568.25" y="82.35">MGMTETAH</text>
+      </g>
+      <g id="packet-pld">
+        <rect x="676.5" y="48" width="216.5" height="47" fill="white" stroke="#171717" stroke-width="2.1"/>
+        <text x="784.75" y="82.35">PLD</text>
+      </g>
+    </g>
+  </g>
 </svg>

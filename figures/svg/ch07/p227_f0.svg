@@ -1,203 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch07/p227_f0 的 SVG 重绘。坐标 = 源位图像素 (x 向右, y 向下), viewBox 0 0 W H, 1 px = 0.40708 pt (TeX pt); 画布宽高 = 自然尺寸。-->
-<!-- 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 16 处, 最小 IoU 0.89; 字体 Arial。-->
-<!-- 验收: 严格判据通过 (图形墨迹 IoU >= 0.98, 颜色、填充、每处文字的读法与位置均核对)。-->
+<!-- 图 7-1，按源 PDF 第 227 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="271.320pt" height="150.869pt" viewBox="0 0 669 372">
-<polyline points="93,179.5 642.07,179.5" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-dasharray="122.26 19.85" stroke-linejoin="round"/>
-<polyline points="96,181.5 640,181.5" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-dasharray="118 24" stroke-linejoin="round"/>
-<polyline points="96,223.5 640,223.5" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-dasharray="117.5 25" stroke-linejoin="round"/>
-<polyline points="93.76,225.5 642.05,225.5" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-dasharray="122.15 19.9" stroke-linejoin="round"/>
-<polyline points="96,276.5 640,276.5" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-dasharray="118 24" stroke-linejoin="round"/>
-<polyline points="93,278.5 642.08,278.5" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-dasharray="122.59 19.83" stroke-linejoin="round"/>
-<polyline points="5.97,91.5 470.27,91.5" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="486.93,91.5 669,91.5" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="7,300.5 486,300.5" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="5.5,0 5.5,91.03" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="5.5,299.86 5.5,372" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="93.5,179 93.5,225.24" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="93.5,247 93.5,279" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="95.5,249 95.5,276" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="215.5,179.85 215.5,225.1" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="215.5,247 215.5,278.17" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="237.5,249.74 237.5,275.12" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="377.5,179.9 377.5,225.07" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="377.5,247.76 377.5,278.1" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="469.5,1 469.5,90" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="486.5,0 486.5,91.07" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="486.5,301 486.5,371" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="498.5,249 498.5,276" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="500.5,179.73 500.5,225.19" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="500.5,247 500.5,279" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="520.5,181 520.5,226" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="520.5,247 520.5,277" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="522.5,249 522.5,277" fill="none" stroke="#A7A7A7" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="500.5,298.5 507.5,299.5 500.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="500.5,298.5 507.5,299.5 500.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="512.5,298.5 518.5,298.5" fill="none" stroke="#A7A7A7" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="530.5,298.5 523.5,299.5 530.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="530.5,298.5 523.5,299.5 530.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="535.5,299.5 542.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.9" stroke-linejoin="round"/>
-<polyline points="542.5,298.5 536.5,298.5" fill="none" stroke="#A7A7A7" stroke-width="0.9" stroke-linejoin="round"/>
-<polyline points="547.5,298.5 553.5,298.5" fill="none" stroke="#A7A7A7" stroke-width="0.9" stroke-linejoin="round"/>
-<polyline points="554.5,299.5 547.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.9" stroke-linejoin="round"/>
-<polyline points="559.5,298.5 566.5,299.5 559.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="559.5,298.5 566.5,299.5 559.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="571.5,298.5 577.5,298.5" fill="none" stroke="#A7A7A7" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="589.5,298.5 582.5,299.5 589.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="589.5,298.5 582.5,299.5 589.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="594.5,299.5 601.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.9" stroke-linejoin="round"/>
-<polyline points="601.5,298.5 595.5,298.5" fill="none" stroke="#A7A7A7" stroke-width="0.9" stroke-linejoin="round"/>
-<polyline points="607.5,300.5 612.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.93" stroke-linejoin="round"/>
-<polyline points="608.5,298.5 606.5,299.5 607.5,298.5" fill="none" stroke="#A7A7A7" stroke-width="0.93" stroke-linejoin="round"/>
-<polyline points="613.5,300.5 612.5,298.5 613.5,299.5" fill="none" stroke="#A7A7A7" stroke-width="0.93" stroke-linejoin="round"/>
-<polyline points="618.5,298.5 625.5,299.5 618.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="618.5,298.5 625.5,299.5 618.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="630.5,298.5 636.5,298.5" fill="none" stroke="#A7A7A7" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="642.5,298.5 648.5,298.5" fill="none" stroke="#A7A7A7" stroke-width="0.98" stroke-linejoin="round"/>
-<polyline points="660.5,298.5 653.5,299.5 660.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="660.5,298.5 653.5,299.5 660.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.8" stroke-linejoin="round"/>
-<polyline points="666.06,298.5 668.94,298.5" fill="none" stroke="#A7A7A7" stroke-width="1.88" stroke-linejoin="round"/>
-<polyline points="512.5,300.5 518.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.85" stroke-linejoin="round"/>
-<polyline points="571.5,300.5 577.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.85" stroke-linejoin="round"/>
-<polyline points="630.5,300.5 636.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.85" stroke-linejoin="round"/>
-<polyline points="642.5,300.5 648.5,300.5" fill="none" stroke="#A7A7A7" stroke-width="0.85" stroke-linejoin="round"/>
-<polygon points="235,247 235,277 236.99,277 236.76,247" fill="#515151"/>
-<polygon points="356,247 356,277 358,277 357.84,247" fill="#515151"/>
-<polyline points="252.5,45.5 267.43,45.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="7,90.65 471,90.65" fill="none" stroke="#515151" stroke-width="1.3" stroke-linejoin="round"/>
-<polyline points="488,90.65 668,90.65" fill="none" stroke="#515151" stroke-width="1.3" stroke-linejoin="round"/>
-<polyline points="7,103.5 667,103.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="4.97,287.5 669,287.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="7,299.79 487.38,299.79" fill="none" stroke="#515151" stroke-width="1.57" stroke-linejoin="round"/>
-<polyline points="249,336.5 263.26,336.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="6.36,1 6.36,90" fill="none" stroke="#515151" stroke-width="1.29" stroke-linejoin="round"/>
-<polyline points="6.5,104 6.5,286" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="6.36,301 6.36,371" fill="none" stroke="#515151" stroke-width="1.29" stroke-linejoin="round"/>
-<polyline points="213.5,181 213.5,224" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="213.5,249 213.5,277" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="235.5,179.7 235.5,225.22" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="357.5,179.67 357.5,225.24" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="379.5,181 379.5,224" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="379.5,249 379.5,277" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="470.36,0 470.36,91.14" fill="none" stroke="#515151" stroke-width="1.29" stroke-linejoin="round"/>
-<polyline points="487.27,1 487.27,90" fill="none" stroke="#515151" stroke-width="1.46" stroke-linejoin="round"/>
-<polyline points="487.27,299.62 487.27,372" fill="none" stroke="#515151" stroke-width="1.46" stroke-linejoin="round"/>
-<polyline points="640.5,181 640.5,223" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="640.5,249 640.5,277" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="667.5,104 667.5,286" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="667.5,300.5 668.5,303.5" fill="none" stroke="#515151" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="501.5,305.5 500.5,311.5" fill="none" stroke="#515151" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="667.5,309.5 667.5,314.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="500.5,317.44 500.5,323.56" fill="none" stroke="#515151" stroke-width="1.12" stroke-linejoin="round"/>
-<polyline points="667.5,321.5 667.5,326.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="500.5,329.44 500.5,335.56" fill="none" stroke="#515151" stroke-width="1.11" stroke-linejoin="round"/>
-<polyline points="668.5,332.5 667.5,338.5" fill="none" stroke="#515151" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="500.5,341.5 501.5,347.5" fill="none" stroke="#515151" stroke-width="0.97" stroke-linejoin="round"/>
-<polyline points="667.5,344.45 667.5,350.55" fill="none" stroke="#515151" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="500.5,353.5 500.5,358.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="667.5,356.5 668.5,362.5" fill="none" stroke="#515151" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="501.5,364.5 500.5,370.5" fill="none" stroke="#515151" stroke-width="0.98" stroke-linejoin="round"/>
-<polyline points="667.5,368.5 665.5,370.5" fill="none" stroke="#515151" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="502.5,370.5 505.5,370.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="511.45,370.5 517.55,370.5" fill="none" stroke="#515151" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="523.5,370.5 529.5,370.5" fill="none" stroke="#515151" stroke-width="0.96" stroke-linejoin="round"/>
-<polyline points="535.5,370.5 541.5,371.5" fill="none" stroke="#515151" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="547.5,370.5 552.5,370.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="564.5,370.5 558.5,371.5" fill="none" stroke="#515151" stroke-width="0.97" stroke-linejoin="round"/>
-<polyline points="576.5,370.5 570.5,371.5" fill="none" stroke="#515151" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="582.5,370.5 588.5,370.5" fill="none" stroke="#515151" stroke-width="0.96" stroke-linejoin="round"/>
-<polyline points="594.5,370.5 600.5,371.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="606.5,370.5 612.5,371.5" fill="none" stroke="#515151" stroke-width="0.97" stroke-linejoin="round"/>
-<polyline points="618.5,370.5 623.5,370.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="635.5,370.5 629.5,371.5" fill="none" stroke="#515151" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="641.5,370.5 647.5,370.5" fill="none" stroke="#515151" stroke-width="0.96" stroke-linejoin="round"/>
-<polyline points="653.5,370.5 659.5,371.5" fill="none" stroke="#515151" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="95,248 641,248" fill="none" stroke="#040404" stroke-width="2" stroke-dasharray="119 23" stroke-linejoin="round"/>
-<polyline points="93.61,180.52 642.08,180.52" fill="none" stroke="#040404" stroke-width="1.7" stroke-dasharray="121.58 20.83" stroke-linejoin="round"/>
-<polyline points="93.62,224.38 642.08,224.38" fill="none" stroke="#040404" stroke-width="1.72" stroke-dasharray="121.57 20.83" stroke-linejoin="round"/>
-<polyline points="93.61,277.52 642.08,277.52" fill="none" stroke="#040404" stroke-width="1.7" stroke-dasharray="121.58 20.83" stroke-linejoin="round"/>
-<polyline points="5.89,0.5 470,0.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="486.8,0.5 669,0.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="252.49,44.45 267.44,44.45" fill="none" stroke="#040404" stroke-width="1.11" stroke-linejoin="round"/>
-<polyline points="6,102.49 669,102.49" fill="none" stroke="#040404" stroke-width="1.03" stroke-linejoin="round"/>
-<polyline points="4.96,286.45 669,286.45" fill="none" stroke="#040404" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="249,335.45 263.26,335.45" fill="none" stroke="#040404" stroke-width="1.09" stroke-linejoin="round"/>
-<polyline points="5.87,371.5 487,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="5.48,103 5.48,287.58" fill="none" stroke="#040404" stroke-width="1.03" stroke-linejoin="round"/>
-<polyline points="94.49,179.67 94.49,225.24" fill="none" stroke="#040404" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="94.49,248 94.49,278.37" fill="none" stroke="#040404" stroke-width="1.7" stroke-linejoin="round"/>
-<polyline points="214.29,179.67 214.29,225.24" fill="none" stroke="#040404" stroke-width="1.74" stroke-linejoin="round"/>
-<polyline points="214.29,248 214.29,278.37" fill="none" stroke="#040404" stroke-width="1.74" stroke-linejoin="round"/>
-<polyline points="236.55,179.67 236.55,225.24" fill="none" stroke="#040404" stroke-width="1.11" stroke-linejoin="round"/>
-<polyline points="236.55,248 236.55,278.37" fill="none" stroke="#040404" stroke-width="1.11" stroke-linejoin="round"/>
-<polyline points="356.47,179.67 356.47,225.24" fill="none" stroke="#040404" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="356.47,248 356.47,278.37" fill="none" stroke="#040404" stroke-width="1.06" stroke-linejoin="round"/>
-<polyline points="378.45,179.68 378.45,225.23" fill="none" stroke="#040404" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="378.45,248 378.45,278.35" fill="none" stroke="#040404" stroke-width="1.1" stroke-linejoin="round"/>
-<polyline points="499.44,179.67 499.44,225.24" fill="none" stroke="#040404" stroke-width="1.71" stroke-linejoin="round"/>
-<polyline points="499.44,248 499.44,278.37" fill="none" stroke="#040404" stroke-width="1.71" stroke-linejoin="round"/>
-<polyline points="521.37,179.67 521.37,225.24" fill="none" stroke="#040404" stroke-width="1.72" stroke-linejoin="round"/>
-<polyline points="521.37,248 521.37,278.37" fill="none" stroke="#040404" stroke-width="1.72" stroke-linejoin="round"/>
-<polyline points="641.54,179.69 641.54,225.22" fill="none" stroke="#040404" stroke-width="1.07" stroke-linejoin="round"/>
-<polyline points="641.54,248 641.54,278.35" fill="none" stroke="#040404" stroke-width="1.07" stroke-linejoin="round"/>
-<polyline points="668.5,0 668.5,91.14" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="668.5,101.97 668.5,287" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="501.5,299.5 506.5,299.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="512.5,299.5 518.5,299.5" fill="none" stroke="#040404" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="524.5,299.5 529.5,299.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="536.5,299.5 541.5,299.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="548.5,299.5 553.5,299.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="560.5,299.5 565.5,299.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="571.5,299.5 577.5,299.5" fill="none" stroke="#040404" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="583.5,299.5 588.5,299.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="595.5,299.5 600.5,299.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="607.5,299.5 612.5,299.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="619.5,299.5 624.5,299.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="630.5,299.5 636.5,299.5" fill="none" stroke="#040404" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="642.5,299.5 648.5,299.5" fill="none" stroke="#040404" stroke-width="0.98" stroke-linejoin="round"/>
-<polyline points="654.5,299.5 659.5,299.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="668.5,300 668.5,303" fill="none" stroke="#040404" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="501.5,306.5 501.5,311.5" fill="none" stroke="#040404" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="668.5,309.5 668.5,314.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="501.5,318.5 501.5,323.5" fill="none" stroke="#040404" stroke-width="0.97" stroke-linejoin="round"/>
-<polyline points="668.5,321.5 668.5,326.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="501.5,329.5 501.5,334.5" fill="none" stroke="#040404" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="668.5,333.5 668.5,338.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="501.5,341.5 501.5,346.5" fill="none" stroke="#040404" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="668.5,345.5 668.5,350.5" fill="none" stroke="#040404" stroke-width="0.98" stroke-linejoin="round"/>
-<polyline points="501.5,353.5 501.5,358.5" fill="none" stroke="#040404" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="668.5,356.5 668.5,361.5" fill="none" stroke="#040404" stroke-width="0.99" stroke-linejoin="round"/>
-<polyline points="502.46,371.5 505.54,371.5" fill="none" stroke="#040404" stroke-width="1.09" stroke-linejoin="round"/>
-<polyline points="501.5,365.46 501.5,370.54" fill="none" stroke="#040404" stroke-width="1.09" stroke-linejoin="round"/>
-<polyline points="668.5,368.34 668.5,370.5 665.35,371.55" fill="none" stroke="#040404" stroke-width="1.32" stroke-linejoin="round"/>
-<polyline points="512.5,371.5 517.5,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="523.5,371.5 529.5,371.5" fill="none" stroke="#040404" stroke-width="0.98" stroke-linejoin="round"/>
-<polyline points="535.5,371.5 540.5,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="547.5,371.5 552.5,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="559.5,371.5 564.5,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="571.5,371.5 576.5,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="582.5,371.5 588.5,371.5" fill="none" stroke="#040404" stroke-width="0.98" stroke-linejoin="round"/>
-<polyline points="594.5,371.5 599.5,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="606.5,371.5 611.5,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="618.5,371.5 623.5,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="630.5,371.5 635.5,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="641.5,371.5 647.5,371.5" fill="none" stroke="#040404" stroke-width="0.98" stroke-linejoin="round"/>
-<polyline points="653.5,371.5 658.5,371.5" fill="none" stroke="#040404" stroke-width="1" stroke-linejoin="round"/>
-<text x="51.63" y="208.19" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.82" fill="#515151" text-anchor="middle">事务类型</text>
-<text x="48.72" y="252.62" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="18.74" font-weight="bold" fill="#515151" text-anchor="middle">事务服务</text>
-<text x="49.42" y="274.74" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="19.14" fill="#515151" text-anchor="middle">模式</text>
-<text x="232.78" y="54.1" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="25.57" fill="#040404" text-anchor="middle">功能层</text>
-<text x="153.89" y="210.08" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.99" fill="#040404" text-anchor="middle">内存事务</text>
-<text x="154.43" y="269.21" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.22" fill="#040404" text-anchor="middle">ROI</text>
-<text x="337.73" y="146.15" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.28" font-weight="bold" fill="#040404" text-anchor="middle">事务层</text>
-<text x="295.05" y="209.7" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.03" font-weight="bold" fill="#515151" text-anchor="middle">消息事务</text>
-<text x="296.5" y="269.26" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.35" fill="#040404" text-anchor="middle">ROT</text>
-<text x="228.86" y="345.33" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="26.09" fill="#040404" text-anchor="middle">传输层</text>
-<text x="438.41" y="209.68" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.23" fill="#040404" text-anchor="middle">维护事务</text>
-<text x="438.63" y="269.22" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.22" fill="#040404" text-anchor="middle">ROL</text>
-<text x="571.04" y="53.2" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="24.05" fill="#040404" text-anchor="middle">UBFM</text>
-<text x="581.13" y="209.62" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="22.03" font-weight="bold" fill="#515151" text-anchor="middle">管理事务</text>
-<text x="581.36" y="269.23" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.30" fill="#040404" text-anchor="middle">UNO</text>
-<text x="583.27" y="342.19" font-family="Arial, 'Heiti SC', 'PingFang HK', 'PingFang SC', sans-serif" font-size="21.57" fill="#040404" text-anchor="middle">TP Bypass</text>
+  <g transform="scale(0.7433333333)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="27" fill="#171717" text-anchor="middle" transform="translate(-10 -29)">
+      <g id="functional-layer">
+        <rect x="18" y="30" width="625" height="121" fill="white" stroke="#171717" stroke-width="1.9"/>
+        <text x="330.5" y="101.72" font-size="33">功能层</text>
+      </g>
+      <g id="ubfm">
+        <rect x="665" y="30" width="244" height="121" fill="white" stroke="#171717" stroke-width="1.9"/>
+        <text x="787" y="101.72" font-size="33">UBFM</text>
+      </g>
+      <g id="transaction-layer">
+        <rect x="18" y="167" width="891" height="247" fill="white" stroke="#171717" stroke-width="2.4"/>
+        <text x="465" y="226" font-size="33" font-weight="bold">事务层</text>
+        <g id="transaction-types">
+          <text x="80" y="309" font-size="23">事务类型</text>
+          <g id="transaction-type-1">
+            <rect x="137" y="272" width="162" height="59" fill="white" stroke="#171717" stroke-width="1.9"/>
+            <text x="218" y="311.02" font-size="28">内存事务</text>
+          </g>
+          <g id="transaction-type-2">
+            <rect x="328.4" y="272" width="162" height="59" fill="white" stroke="#171717" stroke-width="1.9"/>
+            <text x="409.4" y="311.02" font-size="28">消息事务</text>
+          </g>
+          <g id="transaction-type-3">
+            <rect x="519.8" y="272" width="162" height="59" fill="white" stroke="#171717" stroke-width="1.9"/>
+            <text x="600.8" y="311.02" font-size="28">维护事务</text>
+          </g>
+          <g id="transaction-type-4">
+            <rect x="711.2" y="272" width="162" height="59" fill="white" stroke="#171717" stroke-width="1.9"/>
+            <text x="792.2" y="311.02" font-size="28">管理事务</text>
+          </g>
+        </g>
+        <g id="transaction-service-modes">
+          <text x="77" y="369" font-size="23">事务服务</text>
+          <text x="77" y="397" font-size="23">模式</text>
+          <g id="roi">
+            <rect x="137" y="362" width="162" height="40" fill="white" stroke="#171717" stroke-width="1.9"/>
+            <text x="218" y="391.18" font-size="27">ROI</text>
+          </g>
+          <g id="rot">
+            <rect x="328.4" y="362" width="162" height="40" fill="white" stroke="#171717" stroke-width="1.9"/>
+            <text x="409.4" y="391.18" font-size="27">ROT</text>
+          </g>
+          <g id="rol">
+            <rect x="519.8" y="362" width="162" height="40" fill="white" stroke="#171717" stroke-width="1.9"/>
+            <text x="600.8" y="391.18" font-size="27">ROL</text>
+          </g>
+          <g id="uno">
+            <rect x="711.2" y="362" width="162" height="40" fill="white" stroke="#171717" stroke-width="1.9"/>
+            <text x="792.2" y="391.18" font-size="27">UNO</text>
+          </g>
+        </g>
+      </g>
+      <g id="transport-layer">
+        <rect x="18" y="432" width="647" height="96" fill="white" stroke="#171717" stroke-width="1.9"/>
+        <text x="341.5" y="491.22" font-size="33">传输层</text>
+      </g>
+      <g id="tp-bypass">
+        <rect x="684" y="432" width="224" height="96" fill="white" stroke="#171717" stroke-width="1.9" stroke-dasharray="9 7"/>
+        <text x="796" y="489.86" font-size="29">TP Bypass</text>
+      </g>
+    </g>
+  </g>
 </svg>
-

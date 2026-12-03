@@ -1,19 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch07/p229_f2：矢量片段 figures/ch07/p229_f2.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 29.5 bp), 坐标单位 bp, viewBox 0 0 495 29.5, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.998 (容差 1 像素: 1.000); 文字 0 段, 各段墨迹中心最大偏移 0.00 bp; 图形路径 11 条; 裁剪掉的正文行区域 4 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="29.5pt" viewBox="0 0 495 29.5">
-<defs><clipPath id="page"><rect x="0" y="0" width="4.4" height="29.5"/><rect x="476.05" y="0" width="18.95" height="29.5"/><rect x="4.4" y="-0" width="471.65" height="5.75"/><rect x="4.4" y="22.71" width="471.65" height="6.79"/></clipPath></defs>
-<g clip-path="url(#page)">
-<path d="M1.25 2.5L69.25 2.5L69.25 26.5L1.25 26.5Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M69.7 2.5L133.7 2.5L133.7 26.5L69.7 26.5Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M134.15 2.5L370.85 2.5L370.85 26.5L134.15 26.5Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M371.3 2.5L494.2 2.5L494.2 26.5L371.3 26.5Z" fill="#D9D9D9" fill-rule="evenodd"/>
-<path d="M0.64 2.26L494.76 2.26" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M0.64 26.66L494.76 26.66" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1 1.9L1 26.3" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M69.45 1.9L69.45 26.3" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M133.9 1.9L133.9 26.3" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M371.05 1.9L371.05 26.3" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M494.4 1.9L494.4 26.3" fill="none" stroke="#000000" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="bevel"/>
-</g>
+<!-- 表 7-1 BTAH 域段表头，按源 PDF 核对单元格和字段修订。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="24.4pt" viewBox="0 0 495 24.4">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="0" y="0" width="68.759" height="24.4" fill="#d9d9d9" stroke="#202020" stroke-width="0.42"/>
+        <text x="34.38" y="15.75" font-weight="bold">域段名</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="68.759" y="0" width="64.628" height="24.4" fill="#d9d9d9" stroke="#202020" stroke-width="0.42"/>
+        <text x="101.073" y="15.75" font-weight="bold">位宽（bits）</text>
+      </g>
+      <g id="row-1-field-3">
+        <rect x="133.386" y="0" width="237.803" height="24.4" fill="#d9d9d9" stroke="#202020" stroke-width="0.42"/>
+        <text x="252.287" y="15.75" font-weight="bold">完整 BTAH 域段描述</text>
+      </g>
+      <g id="row-1-field-4">
+        <rect x="371.19" y="0" width="123.81" height="24.4" fill="#d9d9d9" stroke="#202020" stroke-width="0.42"/>
+        <text x="433.095" y="15.75" font-weight="bold">精简 BTAH 域段描述</text>
+      </g>
+    </g>
+  </g>
 </svg>

@@ -1,25 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 图 7-33，按源 PDF 第 273 页人工核对和重绘。画布沿用原 SVG 尺寸。-->
 <svg xmlns="http://www.w3.org/2000/svg" width="312.120pt" height="165.424pt" viewBox="0 0 900 477">
-  <defs>
-    <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" markerWidth="13" markerHeight="13" refX="13" refY="6.5" viewBox="0 0 13 13">
-      <path d="M0 0 L13 6.5 L0 13 Z" fill="#1b1a19" stroke="none"/>
-    </marker>
-  </defs>
-  <defs><marker id="gray-arrow" markerUnits="userSpaceOnUse" orient="auto" markerWidth="13" markerHeight="13" refX="13" refY="6.5" viewBox="0 0 13 13"><path d="M0 0L13 6.5L0 13Z" fill="#6d6d6d"/></marker></defs>
-  <g fill="none" stroke="#202020" stroke-width="2.7">
-    <path d="M194.5 51V475 M846 51V475"/>
-    <path d="M86 78H194.5" marker-end="url(#arrow)"/>
-  </g>
-  <g fill="none" stroke="#6d6d6d" stroke-width="3.3">
-    <path d="M194.5 78L846 251" marker-end="url(#gray-arrow)"/>
-    <path d="M846 251L194.5 395" marker-end="url(#gray-arrow)"/>
-  </g>
-  <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="22" fill="#1b1a19" text-anchor="middle">
-    <text x="202" y="34" font-size="25">Initiator</text>
-    <text x="844" y="34" font-size="25">Target</text>
-    <text x="102" y="69">Atomic_sync</text>
-    <text x="296" y="91" text-anchor="start" transform="rotate(15 296 91)">BTAH.TAOpcode=Atomic_sync;BTAH.INI_TASSN=1</text>
-    <text x="211" y="380" text-anchor="start" transform="rotate(-12.4 211 380)">ATAH.TAOpcode=Atomic_resp, ATAH.INI_TASSN=1</text>
+  <g transform="scale(2)">
+    <g font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.6" fill="#171717" text-anchor="middle">
+      <defs>
+        <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="5.5" markerHeight="4.7" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#54585b"/>
+        </marker>
+        <marker id="black-arrow" markerUnits="userSpaceOnUse" markerWidth="6.4" markerHeight="5.5" refX="9.6" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10" preserveAspectRatio="none">
+          <path d="M0 0L10 5 0 10Z" fill="#171717"/>
+        </marker>
+      </defs>
+      <g id="initiator">
+        <text x="97" y="11.5" font-size="12.5">Initiator</text>
+        <path id="initiator-lifeline" d="M97 23V236" fill="none" stroke="#171717" stroke-width="1.05" stroke-linejoin="round"/>
+      </g>
+      <g id="target">
+        <text x="423" y="11.5" font-size="12.5">Target</text>
+        <path id="target-lifeline" d="M423 25V235" fill="none" stroke="#171717" stroke-width="1.05" stroke-linejoin="round"/>
+      </g>
+      <g id="operation">
+        <path id="operation-arrow" d="M44 39H97" marker-end="url(#black-arrow)" fill="none" stroke="#171717" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="52" y="35" font-size="10.1">Atomic_sync</text>
+      </g>
+      <g id="message-1">
+        <path id="message-1-connector" d="M97 39L423 126" marker-end="url(#arrow)" fill="none" stroke="#54585b" stroke-width="0.95" stroke-linejoin="round"/>
+        <text x="266.52" y="78.24" font-size="10.6" transform="rotate(14.942 266.52 84.24)">BTAH.TAOpcode=Atomic_sync; BTAH.INI_TASSN=1</text>
+      </g>
+      <g id="message-2">
+        <path id="message-2-connector" d="M423 126L97 196" marker-end="url(#arrow)" fill="none" stroke="#54585b" stroke-width="0.95" stroke-linejoin="round"/>
+        <text x="227.4" y="163" font-size="10.6" transform="rotate(-12.119 227.4 168)">ATAH.TAOpcode=Atomic_resp, ATAH.INI_TASSN=1</text>
+      </g>
+    </g>
   </g>
 </svg>

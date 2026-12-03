@@ -1,16 +1,164 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch07/p242_f1：矢量片段 figures/ch07/p242_f1.pdf 的页面原样改写为 SVG。画布 = 片段页 (495 x 20.24 bp), 坐标单位 bp, viewBox 0 0 495 20.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、MicrosoftYaHei-Bold、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.987 (容差 1 像素: 1.000); 文字 4 段, 各段墨迹中心最大偏移 0.07 bp; 图形路径 7 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="495pt" height="20.24pt" viewBox="0 0 495 20.24">
-<path d="M1.06 -0.11L494.29 -0.11" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.06 20.34L494.29 20.34" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M1.3 -0.35L1.3 20.1" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M124.45 -0.35L124.45 20.1" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M247.65 -0.35L247.65 20.1" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M370.85 -0.35L370.85 20.1" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M494.05 -0.35L494.05 20.1" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 6.96 12 15 20.88" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(49.48 13.86)">Byte0</text>
-<text x="0 6.96 12.12 15.12 21" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(172.6 13.86)">Byte1</text>
-<text x="0 6.96 12 15 20.88" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(295.84 13.86)">Byte2</text>
-<text x="0 6.96 12.12 15.12 21" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#000000" transform="translate(418.96 13.86)">Byte3</text>
+<!-- 图 7-13 OFSTETAH，源 PDF 第 242–243 页，按源 PDF 核对单元格和字段修订。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="61.6pt" viewBox="0 0 495 61.6">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="0" y="0" width="123.712" height="20.45" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="61.856" y="13.775">Byte0</text>
+      </g>
+      <g id="row-1-field-2">
+        <rect x="123.712" y="0" width="123.763" height="20.45" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="185.594" y="13.775">Byte1</text>
+      </g>
+      <g id="row-1-field-3">
+        <rect x="247.475" y="0" width="123.763" height="20.45" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="309.356" y="13.775">Byte2</text>
+      </g>
+      <g id="row-1-field-4">
+        <rect x="371.237" y="0" width="123.763" height="20.45" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="433.119" y="13.775">Byte3</text>
+      </g>
+    </g>
+    <g id="row-2">
+      <g id="row-2-field-1">
+        <rect x="0" y="20.45" width="15.42" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="7.71" y="34.275">7</text>
+      </g>
+      <g id="row-2-field-2">
+        <rect x="15.42" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="23.155" y="34.275">6</text>
+      </g>
+      <g id="row-2-field-3">
+        <rect x="30.89" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="38.625" y="34.275">5</text>
+      </g>
+      <g id="row-2-field-4">
+        <rect x="46.361" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="54.096" y="34.275">4</text>
+      </g>
+      <g id="row-2-field-5">
+        <rect x="61.831" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="69.566" y="34.275">3</text>
+      </g>
+      <g id="row-2-field-6">
+        <rect x="77.301" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="85.036" y="34.275">2</text>
+      </g>
+      <g id="row-2-field-7">
+        <rect x="92.772" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="100.507" y="34.275">1</text>
+      </g>
+      <g id="row-2-field-8">
+        <rect x="108.242" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="115.977" y="34.275">0</text>
+      </g>
+      <g id="row-2-field-9">
+        <rect x="123.712" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="131.447" y="34.275">7</text>
+      </g>
+      <g id="row-2-field-10">
+        <rect x="139.183" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="146.918" y="34.275">6</text>
+      </g>
+      <g id="row-2-field-11">
+        <rect x="154.653" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="162.388" y="34.275">5</text>
+      </g>
+      <g id="row-2-field-12">
+        <rect x="170.123" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="177.858" y="34.275">4</text>
+      </g>
+      <g id="row-2-field-13">
+        <rect x="185.594" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="193.329" y="34.275">3</text>
+      </g>
+      <g id="row-2-field-14">
+        <rect x="201.064" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="208.799" y="34.275">2</text>
+      </g>
+      <g id="row-2-field-15">
+        <rect x="216.534" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="224.269" y="34.275">1</text>
+      </g>
+      <g id="row-2-field-16">
+        <rect x="232.005" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="239.74" y="34.275">0</text>
+      </g>
+      <g id="row-2-field-17">
+        <rect x="247.475" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="255.21" y="34.275">7</text>
+      </g>
+      <g id="row-2-field-18">
+        <rect x="262.945" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="270.68" y="34.275">6</text>
+      </g>
+      <g id="row-2-field-19">
+        <rect x="278.416" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="286.151" y="34.275">5</text>
+      </g>
+      <g id="row-2-field-20">
+        <rect x="293.886" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="301.621" y="34.275">4</text>
+      </g>
+      <g id="row-2-field-21">
+        <rect x="309.356" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="317.091" y="34.275">3</text>
+      </g>
+      <g id="row-2-field-22">
+        <rect x="324.826" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="332.561" y="34.275">2</text>
+      </g>
+      <g id="row-2-field-23">
+        <rect x="340.297" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="348.032" y="34.275">1</text>
+      </g>
+      <g id="row-2-field-24">
+        <rect x="355.767" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="363.502" y="34.275">0</text>
+      </g>
+      <g id="row-2-field-25">
+        <rect x="371.237" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="378.972" y="34.275">7</text>
+      </g>
+      <g id="row-2-field-26">
+        <rect x="386.708" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="394.443" y="34.275">6</text>
+      </g>
+      <g id="row-2-field-27">
+        <rect x="402.178" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="409.913" y="34.275">5</text>
+      </g>
+      <g id="row-2-field-28">
+        <rect x="417.648" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="425.383" y="34.275">4</text>
+      </g>
+      <g id="row-2-field-29">
+        <rect x="433.119" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="440.854" y="34.275">3</text>
+      </g>
+      <g id="row-2-field-30">
+        <rect x="448.589" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="456.324" y="34.275">2</text>
+      </g>
+      <g id="row-2-field-31">
+        <rect x="464.059" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="471.794" y="34.275">1</text>
+      </g>
+      <g id="row-2-field-32">
+        <rect x="479.53" y="20.45" width="15.47" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="487.265" y="34.275">0</text>
+      </g>
+    </g>
+    <g id="row-3">
+      <g id="row-3-field-1">
+        <rect x="0" y="41" width="123.712" height="20.6" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="61.856" y="54.85">RSVD</text>
+      </g>
+      <g id="row-3-field-2">
+        <rect x="123.712" y="41" width="371.288" height="20.6" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="309.356" y="54.85">Offset</text>
+      </g>
+    </g>
+  </g>
 </svg>

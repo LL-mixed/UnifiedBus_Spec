@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 图 ch07/p246_f0：矢量片段 figures/ch07/p246_f0.pdf 的页面原样改写为 SVG。画布 = 片段页 (51.29 x 22.24 bp), 坐标单位 bp, viewBox 0 0 51.29 22.24, 1 px = 1.00375 pt (TeX pt)。文字与图形取自源页面该区域本身（未做 OCR）：每个 <text> 的 x 列表给出各字形的基线原点；片段里的字体 Arial-BoldMT、ArialMT、SimHei 在打印版里由系统同名字体或黑体/宋体替代。-->
-<!-- 与被替换的片段按 4 倍渲染核对: 墨迹重合率 0.988 (容差 1 像素: 1.000); 文字 1 段, 各段墨迹中心最大偏移 0.01 bp; 图形路径 3 条; 裁剪掉的正文行区域 0 块。-->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="51.29pt" height="22.24pt" viewBox="0 0 51.29 22.24">
-<path d="M4.96 12.41L46.36 12.41" fill="none" stroke="#00CCFF" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-220.73 0.75L272.35 0.75" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<path d="M-220.73 21.3L272.35 21.3" fill="none" stroke="#000000" stroke-width="0.48" stroke-linecap="butt" stroke-linejoin="bevel"/>
-<text x="0 7.56 15.12 18 23.88 29.76 32.64 38.4" y="0" font-family="'Arial', 'Helvetica', 'sans-serif'" font-size="10.45" fill="#00CCFF" transform="translate(5 14.86)">UD[31:0]</text>
+<!-- 图 7-17 UDETAH 标记删除的旧格式，按源 PDF 核对单元格和字段修订。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="495pt" height="20.55pt" viewBox="0 0 495 20.55">
+  <g id="fields" font-family="Arial, Heiti SC, PingFang SC, sans-serif" font-size="10.4" fill="#171717" text-anchor="middle">
+    <g id="row-1">
+      <g id="row-1-field-1">
+        <rect x="0" y="0" width="495" height="20.55" fill="#ffffff" stroke="#202020" stroke-width="0.42"/>
+        <text x="247.5" y="13.825" fill="#00a0bd">UD[31:0]</text>
+        <path d="M226.95 10.825H268.05" fill="none" stroke="#00a0bd" stroke-width="0.62"/>
+      </g>
+    </g>
+  </g>
 </svg>
