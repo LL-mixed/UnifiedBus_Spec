@@ -7,7 +7,7 @@ INKSCAPE ?= $(or $(shell command -v inkscape || \
   command -v /Applications/Inkscape.app/Contents/MacOS/inkscape),inkscape)
 TEXFLAGS  = -interaction nonstopmode
 
-.PHONY: all pdf figures clean distclean
+.PHONY: all pdf figures check-longtable clean distclean
 
 all: pdf
 
@@ -25,6 +25,10 @@ FIGURES  = $(SVG_PDF) figures/tikz/heading_rule.tex $(wildcard figures/tikz/*/*.
            $(filter-out figures/svgpdf/%,$(wildcard figures/*/*.png figures/*/*.pdf))
 
 figures: $(FIGURES)
+
+check-longtable:
+	@mkdir -p build
+	"$(XELATEX)" $(TEXFLAGS) -halt-on-error -output-directory=build tools/test_longtable_compat.tex
 
 figures/svgpdf/%.pdf: figures/svg/%.svg
 	@command -v "$(INKSCAPE)" >/dev/null || { \

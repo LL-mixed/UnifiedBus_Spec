@@ -1,0 +1,12 @@
+% Older longtable output routines append \vss to the repeated footer.
+% Use the finite shrink from LaTeX issue #1907. The token match leaves
+% already-fixed routines and all other output code intact.
+\ExplSyntaxOn
+\makeatletter
+\regex_replace_all:nnN
+  { \c{copy}\c{LT@foot}\c{vss} }
+  { \c{copy}\c{LT@foot}\c{vskip}\c{z@}\c{@plus}1fil
+    \c{@minus}\c{normalbaselineskip} }
+  \LT@output
+\makeatother
+\ExplSyntaxOff

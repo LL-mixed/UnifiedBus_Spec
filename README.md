@@ -57,6 +57,9 @@ Helvetica Neue、Menlo 等）用到的字体只有 macOS 才有：在 macOS 上�
 
 精简版 TeX Live 可通过 tlmgr 安装 xecjk、l3experimental、accsupp 包以支持中文修订标记。
 
+构建会自动修正旧版 longtable 分页时的无限收缩胶问题。可用
+`make check-longtable` 在当前的 TeX 环境中单独验证跨页表格。
+
 ### 方式一：make
 
 ```sh

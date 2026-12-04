@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage{longtable}
+\input{front/longtable-compat}
+
+\ExplSyntaxOn
+\makeatletter
+\regex_count:nVN { \c{copy}\c{LT@foot}\c{vss} } \LT@output \l_tmpa_int
+\int_compare:nNnT { \l_tmpa_int } > { 0 }
+  {
+    \PackageError{longtable-compat}{Infinite~shrink~remains~in~the~footer}
+      {The~longtable~compatibility~patch~must~match~the~installed~routine.}
+  }
+\makeatother
+\ExplSyntaxOff
+
+\setlength{\textheight}{110pt}
+\newcommand{\testrows}{%
+  A & First row \\
+  B & Second row \\
+  C & Third row \\
+  D & Fourth row \\}
+
+\begin{document}
+\begin{longtable}{ll}
+Field & Description \\
+\endhead
+Continued & on the next page \\
+\endfoot
+End & of table \\
+\endlastfoot
+\testrows\testrows\testrows\testrows
+\end{longtable}
+\end{document}
