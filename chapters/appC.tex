@@ -14,10 +14,9 @@ Globally Unique Identifier（GUID）是 Entity 的永久身份标识，每个 En
 \hline
 位宽(bit) & 16 & 16 & 4 & 4 & 24 & 64 \\
 \hline
-\end{tabular}
+\end{tabular}\par
+\captionof{figure}{图C-1 GUID 结构}
 \end{center}
-
-\begin{center}\captionof{figure}{图C-1 GUID 结构}\end{center}
 
 \begin{enumerate}[label=\arabic*.]
 \item Sequence Number：64 bits，序列号，由厂商自定义。
@@ -37,6 +36,7 @@ UB 设备可实现为不同的物理形态，可以是独立的 SoC（independen
 Class Code 标识 Entity 声明的功能或服务，分为 Base Code 和 Sub Code，各 8 bits。
 
 \begin{center}
+\renewcommand{\arraystretch}{0.91}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{164pt}|>{\raggedright\arraybackslash}p{146pt}|>{\raggedright\arraybackslash}p{146pt}@{}|}
 \hline
 \multicolumn{3}{l}{\textbf{\textbf{Class Code [15:0]}}} \\

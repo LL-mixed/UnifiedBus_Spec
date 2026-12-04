@@ -27,21 +27,26 @@
 \usepackage{fancyhdr}
 \usepackage{geometry}
 
-\geometry{a4paper,left=57pt,right=57pt,top=71pt,bottom=42pt,
-  headheight=14pt,headsep=30.1pt,footskip=12.9pt}
+% Reserve space above the footer while keeping its baseline near the source position.
+\geometry{a4paper,left=57pt,right=57pt,top=71pt,bottom=72pt,
+  headheight=14pt,headsep=30.1pt,footskip=41.5pt}
 
 \captionsetup{labelformat=empty,font=small}
 
+\definecolor{ubred}{HTML}{C00000}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\fontsize{9.9}{12}\selectfont\nouppercase{\leftmark}}
-\fancyfoot[L]{\hspace*{-5.1pt}\fontsize{9.9}{12}\selectfont unifiedbus.com}
-\fancyfoot[R]{\fontsize{9.9}{12}\selectfont\hspace*{-5.1pt}\thepage}
+\fancyfootoffset[L]{5.3pt}
+\fancyfootoffset[R]{-5.3pt}
+\fancyfoot[L]{\sffamily\fontsize{9.9}{12}\selectfont unifiedbus.com}
+\fancyfoot[R]{\sffamily\fontsize{9.9}{12}\selectfont\thepage}
 \renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.72bp}
+\renewcommand{\footruleskip}{5.15pt}
+\renewcommand{\footrule}{{\color{ubred}\hrule width\headwidth height\footrulewidth}}
 
 % heading sizes: 22 / 16 / 14 / 12 / 11 pt
-\definecolor{ubred}{HTML}{C00000}
 \definecolor{ublink}{HTML}{00CCFF}
 % chapter-heading ornament (figures/tikz/heading_rule.tex): colours of the bitmap it replaces
 \definecolor{ubhrred}{HTML}{CE0007}

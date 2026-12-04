@@ -91,11 +91,11 @@ TAver & 2 & Transaction version，Transaction 协议版本号，\newline{}当前
 \end{tabular}
 \end{center}
 
-\begin{center}
-\begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{205pt}|>{\raggedright\arraybackslash}p{93pt}@{}|}
+\begin{longtable}{|@{}l|c|>{\raggedright\arraybackslash}p{205pt}|>{\raggedright\arraybackslash}p{93pt}@{}|}
 \hline
 \textbf{域段名} & \textbf{位宽（\textbf{bits}）} & \textbf{完整\textbf{BTAH} 域段描述} & \textbf{精简\textbf{BTAH} 域段描述} \\
 \hline
+\endhead
 EE\allowbreak{}\_bits & 2 & Execution Environment bits，执行环境标识位，用\newline{}于标识事务来源的执行环境的安全属性：\newline{}\textbullet{}2’b00：Reserved。\newline{}\textbullet{}2’b01：Non-\allowbreak{}TEE。\newline{}\textbullet{}2’b10：Reserved。\newline{}\textbullet{}2’b11：TEE。 & 同左 \\
 \hline
 TV\_EN & 1 & TVETAH enable，表示TVETAH 头的启用情况：\newline{}\textbullet{}1’b0：不携带TVETAH 头。\newline{}\textbullet{}1’b1：携带TVETAH 头。 & \ubAdded{CFG=9 时，该域段可联}\newline{}\textcolor{ubc0}{合CFG=9 的}\newline{}\ubAdded{MAETAH.\allowbreak{}Affinit}\ubDeleted{f}\ubAdded{y\allowbreak{}\_hint}\newline{}\ubAdded{共同指示Target 数据访}\newline{}\ubAdded{问或处理的亲和性}\ubDeleted{同左} \\
@@ -110,8 +110,7 @@ INI\allowbreak{}\_TASSN & 16 & Initiator Transaction Segment Sequence\newline{}N
 \hline
 No\allowbreak{}\_TAACK & 1 & 是否返回Transaction Acknowledgement\newline{}（TAACK），仅传输层使用CTP 时有效：\newline{}\textbullet{}1’b0：需要返回TAACK。\newline{}\textbullet{}1’b1：不需要返回TAACK。 & 无此域段 \\
 \hline
-\end{tabular}
-\end{center}
+\end{longtable}
 
 \begin{center}
 \begin{tabular}{|@{}l|c|>{\raggedright\arraybackslash}p{218pt}|>{\raggedright\arraybackslash}p{106pt}@{}|}
