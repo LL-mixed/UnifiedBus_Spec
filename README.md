@@ -48,7 +48,7 @@ Inkscape 打印）、`figures/tikz/<chapter>/` 里有没有同名的 `.tex`（�
 ## 构建
 
 要求 TeX Live（ctex、tikz、longtable、colortbl、enumitem、fancyhdr、xeCJKfntef 等包）、Inkscape（把 SVG 插图打印成
-PDF；`make INKSCAPE=<路径>` 或 `cmake -DINKSCAPE_EXECUTABLE=<路径>` 可指定），以及中文 TeX 文档
+PDF），以及中文 TeX 文档
 所需的系统字体（macOS：Songti / PingFang）。TikZ 重绘的图内文字使用 macOS 系统字体
 （Arial、Helvetica 等），字体缺失时自动回退为文档的无衬线字体。SVG 插图的字体回退栈同样是按 macOS 写的
 （Arial、Helvetica Neue、Gill Sans、Heiti SC、PingFang SC 等），其中不少图（Avenir Next、Gill Sans、
@@ -64,6 +64,11 @@ make            # 等价于 make pdf
 make clean
 ```
 
+`make` 优先从 `PATH` 查找 XeLaTeX 和 Inkscape。macOS 上也会查找 MacTeX 的
+`/Library/TeX/texbin`、`~/texlive/bin/` 下的 macOS TeX Live 目录，以及
+`/Applications/Inkscape.app`。自定义安装路径可用 `make XELATEX=<可执行文件路径>`
+或 `make INKSCAPE=<可执行文件路径>` 指定。
+
 ### 方式二：cmake
 
 ```sh
@@ -71,7 +76,11 @@ cmake -B build
 cmake --build build --target pdf
 ```
 
+CMake 可用 `-DINKSCAPE_EXECUTABLE=<可执行文件路径>` 指定 Inkscape。
+
 ### 方式三：手动
+
+以下命令使用 `PATH` 中的 `xelatex`。
 
 ```sh
 xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉引用
