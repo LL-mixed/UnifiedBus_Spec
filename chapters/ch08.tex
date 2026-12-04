@@ -22,13 +22,13 @@ UB 功能层也提供了三种高级功能，包括统一远程过程调用（UR
 
 内存段访问时，内存访问发起方（User）为 Initiator，向事务层提交事务请求，内存段提供方（Home）为 Target，接收并处理 Initiator 发起的内存事务。
 
-Home 侧在内存段创建过程中，UMMU 为该内存段配置地址转换表 MATT 和权限校验表 MAPT 的过程具体可见内存管理章节（见\textcolor{ubc0}{9.4} 节）。
+Home 侧在内存段创建过程中，UMMU 为该内存段配置地址转换表 MATT 和权限校验表 MAPT 的过程具体可见内存管理章节（见\ubAdded{9.4} 节）。
 
 Home 侧删除内存段时，要保证 UB 网络中残留的与该内存段相关的事务层包不会导致数据不一致。因此，在清理 UMMU 内表项之前，需要注意与该内存段相关的所有内存访问事务都已经被处理完成。
 
 \subsubsection{内存段使用}
 
-Initiator 访问 Target 内存段前，需要先从 Target 获取内存段信息，获取方式见 8.2.5 节\textcolor{ubc0}{。}
+Initiator 访问 Target 内存段前，需要先从 Target 获取内存段信息，获取方式见 8.2.5 节\ubAdded{。}
 
 Initiator 获取到内存段信息后，有两种使用方式：
 
@@ -175,7 +175,7 @@ Initiator 和 Target 需要交换信息，包括内存段以及 Jetty 的信息�
 
 公知 Jetty 是指 Initiator 通过约定或配置的方式获取到的 Target Jetty。Target 在创建公知 Jetty 时，可指定公知 Jetty 号，Initiator 使用本地 Jetty 与 Target 的公知 Jetty 交互。公知 Jetty 只能被某个进程独占，如果有多个 Target 进程，则创建公知 Jetty 时应指定不同的 Jetty 号。预留的公知 Jetty 编号如下表所示。
 
-\begin{center}\small 表8-1 公知 Jetty 编号\end{center}%
+\begin{center}\small\phantomsection 表8-1 公知 Jetty 编号\end{center}%
 \addcontentsline{lot}{table}{表8-1 公知 Jetty 编号}
 
 \begin{center}
@@ -452,7 +452,7 @@ URPC 支持如下三种参数传递方式：
 
 更多 URPC 参数传递方式的特点以及适用场景如下：
 
-\begin{center}\small 表8-2 URPC 参数传递方式适用场景\end{center}%
+\begin{center}\small\phantomsection 表8-2 URPC 参数传递方式适用场景\end{center}%
 \addcontentsline{lot}{table}{表8-2 URPC 参数传递方式适用场景}
 
 \begin{center}

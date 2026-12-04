@@ -27,9 +27,9 @@ Home-\allowbreak{}User 访问模型如图 9-1 所示：
 \includegraphics{figures/svgpdf/ch09/p299_f0.pdf}
 \end{center}
 
-\begin{center}\small 图9-1 Home-\allowbreak{}User 访问模型\end{center}
+\begin{center}\captionof{figure}{图9-1 Home-\allowbreak{}User 访问模型}\end{center}
 
-注①：Home-\allowbreak{}User 访问模型提供了一种简化模式。该模式下，内存访问请求无需携带 EID，Home 侧 UMMU 的处理流程也会做对应的简化处理。
+注\textcircled{\scriptsize 1}：Home-\allowbreak{}User 访问模型提供了一种简化模式。该模式下，内存访问请求无需携带 EID，Home 侧 UMMU 的处理流程也会做对应的简化处理。
 
 \section{UB 内存描述符}
 
@@ -84,7 +84,7 @@ UMMU 以 Home 侧 Entity 为粒度进行配置。配置信息存放在 TECT 中�
 \includegraphics{figures/svgpdf/ch09/p301_f1.pdf}
 \end{center}
 
-\begin{center}\small 图9-4 配置查找示意\end{center}
+\begin{center}\captionof{figure}{图9-4 配置查找示意}\end{center}
 
 TECTE 的数据结构格式如图 9-5 所示。下文中标记为 IMPL\allowbreak{}\_DEF 的位域（段）为协议开放给具体的实现可自行定义的部分。
 
@@ -96,7 +96,7 @@ TECTE 的数据结构格式如图 9-5 所示。下文中标记为 IMPL\allowbrea
 
 TECTE 数据结构格式中的各域段含义见表 9-1。
 
-\begin{center}\small 表9-1 目标实例配置表表项域段描述\end{center}%
+\begin{center}\small\phantomsection 表9-1 目标实例配置表表项域段描述\end{center}%
 \addcontentsline{lot}{table}{表9-1 目标实例配置表表项域段描述}
 
 \begin{center}
@@ -104,7 +104,7 @@ TECTE 数据结构格式中的各域段含义见表 9-1。
 \hline
 \textbf{域段名称} & \textbf{位宽（\textbf{Bits}）} & \textbf{描述} \\
 \hline
-V & 1 & Valid，指示当前TECTE 是否有效。\newline{}1'b0：无效，此时忽略TECTE 中其它域段信息；\newline{}1'b1：有效。\newline{}若内存访问命中的TECTE.\allowbreak{}V==1'b0，则本次内存访问将被终止，向\newline{}User 返回错误信息，并上报\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TECT} 事件。\textcolor{ubc0}{事件类型与含义}\newline{}\textcolor{ubc0}{可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的A.6.1。} \\
+V & 1 & Valid，指示当前TECTE 是否有效。\newline{}1'b0：无效，此时忽略TECTE 中其它域段信息；\newline{}1'b1：有效。\newline{}若内存访问命中的TECTE.\allowbreak{}V==1'b0，则本次内存访问将被终止，向\newline{}User 返回错误信息，并上报\ubAdded{E\allowbreak{}\_BAD\allowbreak{}\_TECT} 事件。\ubAdded{事件类型与含义}\newline{}\ubAdded{可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的A.6.1。} \\
 \hline
 ST\allowbreak{}\_MODE & 3 & Stage Mode，指示地址转换Stage 1 和Stage 2 的启用情况。\newline{}3'b000\textasciitilde{}3'b100：无效取值，直接向User 返回错误信息，但UMMU\newline{}不上报事件。\newline{}3'b101：仅启用Stage 1；\newline{}3'b110：仅启用Stage 2；\newline{}3'b111：Stage 1 和Stage 2 均启用。\newline{}若UMMU 不支持Stage 1，则取值3'b1x1 非法；\newline{}若UMMU 不支持Stage 2，则取值3'b11x 非法；\newline{}若UMMU 不支持安全态下的Stage 2，则安全态的TECTE 取值\newline{}3'b11x 非法。\newline{}当出现非法取值时，本次内存访问将被终止，向User 返回错误信息，\newline{}并上报\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TECT} 事件。 \\
 \hline
@@ -132,7 +132,7 @@ EM\_EN & 1 & Event Merge Enable，表示事件合并的启用情况。\newline{}
 \hline
 S2\allowbreak{}\_VMID & 16 & Stage 2 Virtual Machine Identifier，用于区分TLB entries 所对应的\newline{}虚拟机。 \\
 \hline
-TCT\allowbreak{}\_NUM & 5 & TCT Number，表示TCT\allowbreak{}\_PTR 所指向的TCTE 数量，具体为\newline{}2TCT\allowbreak{}\_NUM。\newline{}若Stage 1 未启用，则该域段会被忽略。\newline{}若Stage 1 启用，若TCT\allowbreak{}\_NUM==0，则该内存访问将被终止，并上\newline{}报\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOKENID} 事件。当TCT\allowbreak{}\_NUM>\allowbreak{}0 时，若内存访问提供\newline{}的TokenID 超出此域段指定的范围，则内存访问将被终止，并上报\newline{}\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOKENID} 事件。\textcolor{ubc0}{事件类型与含义可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的}\newline{}\textcolor{ubc0}{A.6.2。} \\
+TCT\allowbreak{}\_NUM & 5 & TCT Number，表示TCT\allowbreak{}\_PTR 所指向的TCTE 数量，具体为\newline{}2TCT\allowbreak{}\_NUM。\newline{}若Stage 1 未启用，则该域段会被忽略。\newline{}若Stage 1 启用，若TCT\allowbreak{}\_NUM==0，则该内存访问将被终止，并上\newline{}报\ubAdded{E\allowbreak{}\_BAD\allowbreak{}\_TOKENID} 事件。当TCT\allowbreak{}\_NUM>\allowbreak{}0 时，若内存访问提供\newline{}的TokenID 超出此域段指定的范围，则内存访问将被终止，并上报\newline{}\ubAdded{E\allowbreak{}\_BAD\allowbreak{}\_TOKENID} 事件。\ubAdded{事件类型与含义可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的}\newline{}\textcolor{ubc0}{A.6.2。} \\
 \hline
 \end{tabular}
 \end{center}
@@ -142,9 +142,9 @@ TCT\allowbreak{}\_NUM & 5 & TCT Number，表示TCT\allowbreak{}\_PTR 所指向�
 \hline
 \textbf{域段名称} & \textbf{位宽（\textbf{Bits}）} & \textbf{描述} \\
 \hline
-TCT\allowbreak{}\_PTR & 46 & TCT Pointer，Stage 1 对应的TCT 信息所在位置指针，该域段为地\newline{}址指针的TCT\allowbreak{}\_PTR[\allowbreak{}51:6]。默认地址64 Bytes 对齐。\newline{}如果Stage 1 未启用，则该域段被忽略。\newline{}如果启用Stage 2，若该域段表示Intermediate Physical Address\newline{}（IPA），则该域段范围不能超过Intermediate Physical Address Size\newline{}（IPAS），若该域段表示Physical Address（PA），则其范围不能\newline{}超过Physical Address Size（PAS）。\textcolor{ubc0}{若超出取值范围，则上报}\newline{}\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOKENID 事件。} \\
+TCT\allowbreak{}\_PTR & 46 & TCT Pointer，Stage 1 对应的TCT 信息所在位置指针，该域段为地\newline{}址指针的TCT\allowbreak{}\_PTR[\allowbreak{}51:6]。默认地址64 Bytes 对齐。\newline{}如果Stage 1 未启用，则该域段被忽略。\newline{}如果启用Stage 2，若该域段表示Intermediate Physical Address\newline{}（IPA），则该域段范围不能超过Intermediate Physical Address Size\newline{}（IPAS），若该域段表示Physical Address（PA），则其范围不能\newline{}超过Physical Address Size（PAS）。\ubAdded{若超出取值范围，则上报}\newline{}\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOKENID 事件。} \\
 \hline
-TCT\allowbreak{}\_FMT & 2 & TCT Format，UMMU 上下文查找启用时，所用的TCT 的组织形式。\newline{}2'b00：线性TCT，使用TokenID[\allowbreak{}TECTE.\allowbreak{}TCT\allowbreak{}\_NUM-\allowbreak{}1:0]进行索引；\newline{}2'b01：两级TCT，其中L2 TCT 所包含表项数量为64；\newline{}2'b10\textasciitilde{}2'b11：保留。\newline{}当支持并启用多个TokenID 时，支持的范围为2-220 个TokenID。\newline{}若Stage 1 未启用，则该域段被忽略\textcolor{ubc0}{，如果当前处理的内存访问请}\newline{}\textcolor{ubc0}{求携带TokenID，则该事务将被终止，并上报E\allowbreak{}\_BAD\allowbreak{}\_TOKENID 事}\newline{}\textcolor{ubc0}{件}。 \\
+TCT\allowbreak{}\_FMT & 2 & TCT Format，UMMU 上下文查找启用时，所用的TCT 的组织形式。\newline{}2'b00：线性TCT，使用TokenID[\allowbreak{}TECTE.\allowbreak{}TCT\allowbreak{}\_NUM-\allowbreak{}1:0]进行索引；\newline{}2'b01：两级TCT，其中L2 TCT 所包含表项数量为64；\newline{}2'b10\textasciitilde{}2'b11：保留。\newline{}当支持并启用多个TokenID 时，支持的范围为2-220 个TokenID。\newline{}若Stage 1 未启用，则该域段被忽略\ubAdded{，如果当前处理的内存访问请}\newline{}\ubAdded{求携带TokenID，则该事务将被终止，并上报E\allowbreak{}\_BAD\allowbreak{}\_TOKENID 事}\newline{}\textcolor{ubc0}{件}。 \\
 \hline
 TCT\allowbreak{}\_STALL\allowbreak{}\_E\newline{}N & 1 & TCT Stall Enable，表示当芯片支持Stall 能力时，是否启用事件上\newline{}报。\newline{}1'b0：不启用事件上报；\newline{}1'b1：启用事件上报。 \\
 \hline
@@ -211,7 +211,7 @@ MTM\_GP & 8 & Memory Traffic Monitoring Group。 \\
 
 UMMU 经过配置查找获得 TECTE 后，通过其中的 ST\allowbreak{}\_MODE 域段获得对应 Entity 的 Stage 1 地址转换启用情况。
 
-当 Entity 启用 Stage 1 地址转换时，UMMU 根据 TokenID 查询 TCT，获取所访问内存段的上下文信息，包括 Stage 1 地址转换流程相关信息、权限校验启用情况等。TCT 的基地址记录在 TECTE.\allowbreak{}TCT\allowbreak{}\_P\textcolor{ubc0}{TRtr}域段。TCT 包含线性 TCT 和两级 TCT 两种形式，由 TECTE.\allowbreak{}TCT\allowbreak{}\_FMT 域段决定。
+当 Entity 启用 Stage 1 地址转换时，UMMU 根据 TokenID 查询 TCT，获取所访问内存段的上下文信息，包括 Stage 1 地址转换流程相关信息、权限校验启用情况等。TCT 的基地址记录在 TECTE.\allowbreak{}TCT\allowbreak{}\_P\ubAdded{TR}\ubDeleted{tr}域段。TCT 包含线性 TCT 和两级 TCT 两种形式，由 TECTE.\allowbreak{}TCT\allowbreak{}\_FMT 域段决定。
 
 当 Entity 未启用 Stage 1 地址转换时，UMMU 不执行上下文查找。
 
@@ -232,11 +232,11 @@ TCTE 的数据结构格式如图 9-7 所示。
 \resizebox{0.95\textwidth}{!}{\includegraphics{figures/svgpdf/ch09/p308_f1.pdf}}
 \end{center}
 
-\begin{center}\small 图9-7 目标上下文表表项\end{center}
+\begin{center}\captionof{figure}{图9-7 目标上下文表表项}\end{center}
 
 TCTE 数据结构中各域段含义见表 9-2。
 
-\begin{center}\small 表9-2 目标上下文表表项域段描述\end{center}%
+\begin{center}\small\phantomsection 表9-2 目标上下文表表项域段描述\end{center}%
 \addcontentsline{lot}{table}{表9-2 目标上下文表表项域段描述}
 
 \begin{center}
@@ -244,11 +244,11 @@ TCTE 数据结构中各域段含义见表 9-2。
 \hline
 \textbf{域段名称} & \textbf{位宽（\textbf{Bits}）} & \textbf{描述} \\
 \hline
-V & 1 & Valid，指示当前TCT Entry 是否有效。\newline{}1'b0：当前TCTE 无效；\newline{}1'b1：当前TCTE 有效。\newline{}当上下文查找获得的TCTE.V==1'b0 时，需要终止当前内存访问，\newline{}并上报\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TCT} 事件。\textcolor{ubc0}{事件类型与含义可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的}\newline{}\textcolor{ubc0}{A.6.3。} \\
+V & 1 & Valid，指示当前TCT Entry 是否有效。\newline{}1'b0：当前TCTE 无效；\newline{}1'b1：当前TCTE 有效。\newline{}当上下文查找获得的TCTE.V==1'b0 时，需要终止当前内存访问，\newline{}并上报\ubAdded{E\allowbreak{}\_BAD\allowbreak{}\_TCT} 事件。\ubAdded{事件类型与含义可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的}\newline{}\textcolor{ubc0}{A.6.3。} \\
 \hline
 ENDI & 1 & Endianness，指示Stage 1 地址转换表和Stage 1 权限表的大小端\newline{}模式。\newline{}1'b0：小端模式；\newline{}1'b1：大端模式。\newline{}注：如果TCTE.\allowbreak{}MATTWD==1'b1，该域段保留。 \\
 \hline
-GPAS & 3 & Guest Physical Address Size，指示MATT 和MAPT 基地址（通常\newline{}为PA）的位宽：\newline{}3'b000: 32 bits\newline{}3'b001: 36 bits\newline{}3'b010: 40 bits\newline{}3'b011: 42 bits\newline{}3'b100: 44 bits\newline{}3'b101: 48 bits\newline{}3'b110\textasciitilde{}3'b111: 保留\newline{}注：Stage 1 地址转换完成后通过GPAS 来检查输出地址范围，如果超出范围\newline{}\textcolor{ubc0}{或[51:eff\allowbreak{}\_GPAS]不为0} 则会上报\textcolor{ubc0}{E\allowbreak{}\_A\allowbreak{}\_ADDR\allowbreak{}\_SIZE} 事件\textcolor{ubc0}{。如果[51:eff\allowbreak{}\_GPAS]}\newline{}\textcolor{ubc0}{不为0 则上报事件}，其中eff\allowbreak{}\_GPAS 为该域段表示实际位宽。\textcolor{ubc0}{事件类型与含义}\newline{}\textcolor{ubc0}{可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的A.6.5。} \\
+GPAS & 3 & Guest Physical Address Size，指示MATT 和MAPT 基地址（通常\newline{}为PA）的位宽：\newline{}3'b000: 32 bits\newline{}3'b001: 36 bits\newline{}3'b010: 40 bits\newline{}3'b011: 42 bits\newline{}3'b100: 44 bits\newline{}3'b101: 48 bits\newline{}3'b110\textasciitilde{}3'b111: 保留\newline{}注：Stage 1 地址转换完成后通过GPAS 来检查输出地址范围，如果超出范围\newline{}\ubAdded{或[51:eff\allowbreak{}\_GPAS]不为0} 则会上报\ubAdded{E\allowbreak{}\_A\allowbreak{}\_ADDR\allowbreak{}\_SIZE} 事件\ubDeleted{。如果[51:eff\allowbreak{}\_GPAS]}\newline{}\ubDeleted{不为0 则上报事件}，其中eff\allowbreak{}\_GPAS 为该域段表示实际位宽。\ubAdded{事件类型与含义}\newline{}\ubAdded{可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的A.6.5。} \\
 \hline
 AFFD & 1 & Access Flag Fault Disable，指示是否禁用Stage 1“Access”标识\newline{}位故障上报。\newline{}当硬件未启用“Access”标识位自动更新功能时，若访问到\newline{}MATTE.\allowbreak{}AF==1'b0 的MATTE 时，行为如下：\newline{}1'b0：“Access”标识位上报故障，其处理行为由TCTE.\allowbreak{}FBS 和\newline{}TCTE.\allowbreak{}FBR 决定；\newline{}1'b1：“Access”标识位不上报故障。\newline{}注：TCTE.\allowbreak{}HAF==1'b1 时，该域段被忽略。 \\
 \hline
@@ -284,19 +284,19 @@ MAC\_EN & 1 & MAC Enable，表示当前TokenValue 校验模式：\newline{}1'b0�
 \hline
 \textbf{域段名称} & \textbf{位宽（\textbf{Bits}）} & \textbf{描述} \\
 \hline
-E\_Bit & 1 & Exclusive-\allowbreak{}Bit，校验规则见节9.\allowbreak{}4.\allowbreak{}4.\allowbreak{}3.\allowbreak{}3。\newline{}当E\_Bit 校验失败时，需上报\textcolor{ubc0}{E\allowbreak{}\_EBIT\allowbreak{}\_DENY} 事件。\textcolor{ubc0}{事件类型与含}\newline{}\textcolor{ubc0}{义可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的A.6.8。} \\
+E\_Bit & 1 & Exclusive-\allowbreak{}Bit，校验规则见节9.\allowbreak{}4.\allowbreak{}4.\allowbreak{}3.\allowbreak{}3。\newline{}当E\_Bit 校验失败时，需上报\ubAdded{E\allowbreak{}\_EBIT\allowbreak{}\_DENY} 事件。\ubAdded{事件类型与含}\newline{}\ubAdded{义可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的A.6.8。} \\
 \hline
 SZ & 6 & Size，UBA 的最大位宽，位宽数值为64-SZ。\newline{}注：SZ 的有效范围由寄存器和所在系统架构决定。 \\
 \hline
 TGS & 2 & Translation Granule Size，指示当前地址转换表的粒度。\newline{}注：具体取值对应的转换粒度协议不做定义，由系统架构定义。 \\
 \hline
-MATTWD & 1 & MATT Walk Disable，指示是否禁用MATT 进行地址转换：\newline{}1'b0：使用MATT 进行地址转换；\newline{}1'b1：不使用MATT 进行地址转换。TLB 未命中时上报\newline{}\textcolor{ubc0}{E\allowbreak{}\_A\allowbreak{}\_TRANSLATION} 事件，此时TCTE.\allowbreak{}SZ/\allowbreak{}TGS/\allowbreak{}TTBA 域段将被忽\newline{}略。\textcolor{ubc0}{事件类型与含义可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的A.6.4。} \\
+MATTWD & 1 & MATT Walk Disable，指示是否禁用MATT 进行地址转换：\newline{}1'b0：使用MATT 进行地址转换；\newline{}1'b1：不使用MATT 进行地址转换。TLB 未命中时上报\newline{}\ubAdded{E\allowbreak{}\_A\allowbreak{}\_TRANSLATION} 事件，此时TCTE.\allowbreak{}SZ/\allowbreak{}TGS/\allowbreak{}TTBA 域段将被忽\newline{}略。\ubAdded{事件类型与含义可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节的A.6.4。} \\
 \hline
 MTM\_ID & 16 & Memory Traffic Monitoring ID\newline{}当TECTE.\allowbreak{}TCT\allowbreak{}\_MTM\allowbreak{}\_EN==1'b0 时，忽略该域段。 \\
 \hline
 MTM\_GP & 8 & Memory Traffic Monitoring Group\newline{}当TECTE.\allowbreak{}TCT\allowbreak{}\_MTM\allowbreak{}\_EN==1'b0 时，忽略该域段。 \\
 \hline
-MATTBA & 48 & Add\textcolor{ubc0}{e}r\textcolor{ubc0}{e}ss of MATT Base，bits[\allowbreak{}51:4]\newline{}TCTE.\allowbreak{}MATTWD==1'b1 时，该域段忽略。 \\
+MATTBA & 48 & Add\ubDeleted{e}r\ubAdded{e}ss of MATT Base，bits[\allowbreak{}51:4]\newline{}TCTE.\allowbreak{}MATTWD==1'b1 时，该域段忽略。 \\
 \hline
 NS & 1 & Non-\allowbreak{}Secure，指示访问MATT 指向的starting level 转换表的\newline{}memory Non-\allowbreak{}Secure 属性：\newline{}1'b0：Non-\allowbreak{}Secure；\newline{}1'b1：Secure。\newline{}注：该域段只有当从安全TECTE 访问时使用，否则忽略该域段。 \\
 \hline
@@ -354,7 +354,7 @@ L1 TCT Descriptor 数据结构格式如图 9-9 所示。
 
 L1 TCT Descriptor 数据结构格式中各域段含义见表 9-3。
 
-\begin{center}\small 表9-3 L1 目标上下文表表项域段描述\end{center}%
+\begin{center}\small\phantomsection 表9-3 L1 目标上下文表表项域段描述\end{center}%
 \addcontentsline{lot}{table}{表9-3 L1 目标上下文表表项域段描述}
 
 \begin{center}
@@ -364,9 +364,9 @@ L1 TCT Descriptor 数据结构格式中各域段含义见表 9-3。
 \hline
  & V & 1 & Valid，指示当前L1 TCT Descriptor 是否有效。\newline{}1'b0：无效，此时忽略其它域段信息；\newline{}1'b1：有效。 \\
 \hline
- & L2TCTPtr & 40 & L2 TCT Pointer，表示L2 TCT 的基地址中的[51:12]位。\newline{}若启用Stage 2，则该域段配置值不能超过IPAS；若未启用Stage 2，\newline{}则该域段配置值不能超过PAS。\textcolor{ubc0}{若超出取值范围，则上报}\newline{}\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOKENID 事件。} \\
+ & L2TCTPtr & 40 & L2 TCT Pointer，表示L2 TCT 的基地址中的[51:12]位。\newline{}若启用Stage 2，则该域段配置值不能超过IPAS；若未启用Stage 2，\newline{}则该域段配置值不能超过PAS。\ubAdded{若超出取值范围，则上报}\newline{}\textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOKENID 事件。} \\
 \hline
-\multicolumn{4}{l}{L2 TCTE 的数据结构格式和域段含义与\textcolor{ubc0}{线性TCTEL1 TCT Descriptor} 相同。} \\
+\multicolumn{4}{l}{L2 TCTE 的数据结构格式和域段含义与\ubAdded{线性TCTE}\ubDeleted{L1 TCT Descriptor} 相同。} \\
 \hline
 \end{tabular}
 \end{center}
@@ -447,7 +447,7 @@ MAPT 采用一个或多个连续内存块（MAPT Block）进行存放。TCTE 中
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 若L(x-1) MAPTE.\allowbreak{}N 取值为1b'’b0，则：Lx MAPT 基地址 = L(x-1)\_Block\allowbreak{}\_BA + L(x-1) MAPTE.\allowbreak{}Next\allowbreak{}\_Level\allowbreak{}\_Offset ，其中L(x-1)\_Block\allowbreak{}\_BA 为 L(x-1) MAPT 所在内存块基地址。
-\item 若L(x-1) MAPTE.\allowbreak{}N 取值为1b'’b1，则：Lx MAPT 基地址= Next\allowbreak{}\_Block\allowbreak{}\_BA + L(x-1) MAPTE.\allowbreak{}Next\allowbreak{}\_Level\allowbreak{}\_Offset，其中 Next\allowbreak{}\_Block\allowbreak{}\_BA为 Lx MAPT 所在内存块基地址，可以 L(x-1) MAPTE.\allowbreak{}Next\allowbreak{}\_Level\allowbreak{}\_Index 为索引从 MAPT\textcolor{ubc0}{ Base} Block\textcolor{ubc0}{ Table} 中获得。
+\item 若L(x-1) MAPTE.\allowbreak{}N 取值为1b'’b1，则：Lx MAPT 基地址= Next\allowbreak{}\_Block\allowbreak{}\_BA + L(x-1) MAPTE.\allowbreak{}Next\allowbreak{}\_Level\allowbreak{}\_Offset，其中 Next\allowbreak{}\_Block\allowbreak{}\_BA为 Lx MAPT 所在内存块基地址，可以 L(x-1) MAPTE.\allowbreak{}Next\allowbreak{}\_Level\allowbreak{}\_Index 为索引从 MAPT\ubDeleted{ Base} Block\ubAdded{ Table} 中获得。
 \end{itemize}
 
 MAPT Block Table Entry 数据结构格式如图 9-15 所示。
@@ -460,7 +460,7 @@ MAPT Block Table Entry 数据结构格式如图 9-15 所示。
 
 MAPT Block Table Entry 数据结构格式中各域段含义见表 9-4。
 
-\begin{center}\small 表9-4 内存访问权限表 Block Table 表项域段描述\end{center}%
+\begin{center}\small\phantomsection 表9-4 内存访问权限表 Block Table 表项域段描述\end{center}%
 \addcontentsline{lot}{table}{表9-4 内存访问权限表 Block Table 表项域段描述}
 
 \begin{center}
@@ -468,7 +468,7 @@ MAPT Block Table Entry 数据结构格式中各域段含义见表 9-4。
 \hline
 \textbf{域段名称} & \textbf{位宽（\textbf{Bits}）} & \textbf{描述} \\
 \hline
-V & 1 & Valid，指示当前表项是否有效:\newline{}1\textcolor{ubc0}{b'’b}0：无效；\newline{}1\textcolor{ubc0}{b'’b}1：有效。 \\
+V & 1 & Valid，指示当前表项是否有效:\newline{}1\ubDeleted{b'}\ubAdded{’b}0：无效；\newline{}1\ubDeleted{b'}\ubAdded{’b}1：有效。 \\
 \hline
 MAPT\allowbreak{}\_BA & 43 & MAPT Block Address，表示MAPT Block 基地址中的[47:5]。 \\
 \hline
@@ -513,7 +513,7 @@ UMAPTE 数据结构格式如图 9-19 所示。
 
 UMAPTE 数据结构格式中各域段含义见表 9-5。
 
-\begin{center}\small 表9-5 唯一内存访问权限表表项域段描述\end{center}%
+\begin{center}\small\phantomsection 表9-5 唯一内存访问权限表表项域段描述\end{center}%
 \addcontentsline{lot}{table}{表9-5 唯一内存访问权限表表项域段描述}
 
 \begin{center}
@@ -521,7 +521,7 @@ UMAPTE 数据结构格式中各域段含义见表 9-5。
 \hline
 \textbf{域段名称} & \textbf{位宽（\textbf{Bits}）} & \textbf{描述} \\
 \hline
-V & 1 & Valid，指示当前UMAPTE 是否有效。\newline{}1'b0：UMAPTE 无效；\newline{}1'b1：UMAPTE 有效。\newline{}当UMAPTE.\allowbreak{}V==1'b0 时，本次内存访问将被终止，向User 返回错误信\newline{}息，并上报\textcolor{ubc0}{E\allowbreak{}\_P\allowbreak{}\_CFG\allowbreak{}\_ERROR} 事件。\textcolor{ubc0}{事件类型与含义可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2}\newline{}\textcolor{ubc0}{节的A.6.6。} \\
+V & 1 & Valid，指示当前UMAPTE 是否有效。\newline{}1'b0：UMAPTE 无效；\newline{}1'b1：UMAPTE 有效。\newline{}当UMAPTE.\allowbreak{}V==1'b0 时，本次内存访问将被终止，向User 返回错误信\newline{}息，并上报\ubAdded{E\allowbreak{}\_P\allowbreak{}\_CFG\allowbreak{}\_ERROR} 事件。\ubAdded{事件类型与含义可参考10.\allowbreak{}6.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2}\newline{}\textcolor{ubc0}{节的A.6.6。} \\
 \hline
 E\_Bit & 1 & Exclusive-\allowbreak{}Bit，校验规则见节9.\allowbreak{}4.\allowbreak{}4.\allowbreak{}3.\allowbreak{}3。\newline{}当E\_Bit 校验失败时，需上报\textcolor{ubc0}{E\allowbreak{}\_EBIT\allowbreak{}\_DENY} 事件。 \\
 \hline
@@ -539,7 +539,7 @@ Base & 48 & 表示该UMAPTE 对应地址范围的起始地址。 \\
 \hline
 TOKEN\allowbreak{}\_CHK & 1 & Token Check，指示是否需要做访问凭据校验：\newline{}1'b0：不需要做访问凭据校验；\newline{}1'b1：需要做访问凭据校验。\newline{}\textcolor{ubc0}{若TOKEN\allowbreak{}\_CHK=\allowbreak{}1’b1 且访问凭据校验失败，则本次内存访问将被终止，}\newline{}\textcolor{ubc0}{并上报E\allowbreak{}\_P\allowbreak{}\_PERMISSION 事件。} \\
 \hline
-Limit & 48 & 表示该UMAPTE 对应地址范围的地址上限。\textcolor{ubc0}{若本次访存请求的UBA 不}\newline{}\textcolor{ubc0}{在[Base,\allowbreak{}Limit]区间内时，则本次内存访问将被终止，并上报}\newline{}\textcolor{ubc0}{E\allowbreak{}\_P\allowbreak{}\_PERMISSION 事件。} \\
+Limit & 48 & 表示该UMAPTE 对应地址范围的地址上限。\ubAdded{若本次访存请求的UBA 不}\newline{}\ubAdded{在[Base,\allowbreak{}Limit]区间内时，则本次内存访问将被终止，并上报}\newline{}\textcolor{ubc0}{E\allowbreak{}\_P\allowbreak{}\_PERMISSION 事件。} \\
 \hline
 TokenVal0 & 32 & 用于校验的主TokenValue。 \\
 \hline
@@ -631,7 +631,7 @@ TokenVal1 & 32 & 用于校验的备TokenValue。 \\
 
 MAPTE 数据结构格式中各域段含义见表 9-6。
 
-\begin{center}\small 表9-6 多级 MAPT 下各级 MAPTE 域段描述\end{center}%
+\begin{center}\small\phantomsection 表9-6 多级 MAPT 下各级 MAPTE 域段描述\end{center}%
 \addcontentsline{lot}{table}{表9-6 多级 MAPT 下各级 MAPTE 域段描述}
 
 \begin{center}
@@ -665,7 +665,7 @@ TOKEN\allowbreak{}\_CHK & 1 & Token Check，指示是否需要做访问凭据校
 \hline
 Base & 48 & Range table 权限地址范围的Base 地址信息（4KB 粒度）：\newline{}Level 0 查表时，base[\allowbreak{}38:0]有效；\newline{}Level 1 查表时，base[\allowbreak{}29:0]有效；\newline{}Level 2 查表时，base[\allowbreak{}20:0]有效；\newline{}Level 3 查表时，base[\allowbreak{}11:0]有效；\newline{}Range table 权限地址范围的Base 地址信息（2MB 粒度）：\newline{}Level 0 查表时，base[\allowbreak{}38:0]有效；\newline{}Level 1 查表时，base[\allowbreak{}29:0]有效；\newline{}Level 2 查表时，base[\allowbreak{}20:0]有效；\newline{}无Level 3。 \\
 \hline
-Limit & 48 & Range table 权限地址范围的Limit 地址信息（4KB 粒度）：\newline{}Level 0 查表时，limit[\allowbreak{}38:0]有效；\newline{}Level 1 查表时，limit[\allowbreak{}29:0]有效；\newline{}Level 2 查表时，limit[\allowbreak{}20:0]有效；\newline{}Level 3 查表时，limit[\allowbreak{}11:0]有效；\newline{}Range table 权限地址范围的Limit 地址信息（2MB 粒度）：\newline{}Level 0 查表时，limit[\allowbreak{}38:0]有效；\newline{}Level 1 查表时，limit[\allowbreak{}29:0]有效；\newline{}Level 2 查表时，limit[\allowbreak{}20:0]有效；\newline{}无Level 3。\newline{}\textcolor{ubc0}{若查表至最后一级时且UBA 仍不在[Base,\allowbreak{}Limit]区间内，则本次内存}\newline{}\textcolor{ubc0}{访问将被终止，并上报E\allowbreak{}\_P\allowbreak{}\_PERMISSION 事件。} \\
+Limit & 48 & Range table 权限地址范围的Limit 地址信息（4KB 粒度）：\newline{}Level 0 查表时，limit[\allowbreak{}38:0]有效；\newline{}Level 1 查表时，limit[\allowbreak{}29:0]有效；\newline{}Level 2 查表时，limit[\allowbreak{}20:0]有效；\newline{}Level 3 查表时，limit[\allowbreak{}11:0]有效；\newline{}Range table 权限地址范围的Limit 地址信息（2MB 粒度）：\newline{}Level 0 查表时，limit[\allowbreak{}38:0]有效；\newline{}Level 1 查表时，limit[\allowbreak{}29:0]有效；\newline{}Level 2 查表时，limit[\allowbreak{}20:0]有效；\newline{}无Level 3。\newline{}\ubAdded{若查表至最后一级时且UBA 仍不在[Base,\allowbreak{}Limit]区间内，则本次内存}\newline{}\textcolor{ubc0}{访问将被终止，并上报E\allowbreak{}\_P\allowbreak{}\_PERMISSION 事件。} \\
 \hline
 TokenVal0 & 32 & 用于校验的主TokenValue。 \\
 \hline
@@ -734,7 +734,7 @@ UMMU 经过上下文查找获得 TCTE 后，应根据以下规则对 Input.\allo
 \item 若 Input.\allowbreak{}E\allowbreak{}\_Bit 取值为 1'b0 且 TCTE.\allowbreak{}E\allowbreak{}\_Bit 取值为 1'b1 ，则此次访问未通过权限校验，需上报\textcolor{ubc0}{E\allowbreak{}\_EBIT\allowbreak{}\_DENY} 事件。
 \end{enumerate}
 
-\begin{center}\small 表9-7 TCTE 排他性校验规则\end{center}%
+\begin{center}\small\phantomsection 表9-7 TCTE 排他性校验规则\end{center}%
 \addcontentsline{lot}{table}{表9-7 TCTE 排他性校验规则}
 
 \begin{center}
@@ -758,7 +758,7 @@ UMMU 经过权限查找获得 MAPTE 后，应根据以下规则对 Input.\allowb
 \item 若 Input.\allowbreak{}E\allowbreak{}\_Bit 取值为 1'b0 且 MAPTE.\allowbreak{}E\allowbreak{}\_Bit 取值为 1'b1 ，则此次访问未通过权限校验，需上报\textcolor{ubc0}{E\allowbreak{}\_EBIT\allowbreak{}\_DENY} 事件。
 \end{enumerate}
 
-\begin{center}\small 表9-8 MAPTE 排他性校验规则\end{center}%
+\begin{center}\small\phantomsection 表9-8 MAPTE 排他性校验规则\end{center}%
 \addcontentsline{lot}{table}{表9-8 MAPTE 排他性校验规则}
 
 \begin{center}
@@ -819,14 +819,15 @@ L0 Page Table 中可能包含的表项类型有：
 \includegraphics{figures/svgpdf/ch09/p328_f0.pdf}
 \end{center}
 
-图\textbf{9-27} L0 Page Table 查找结果为 L0 PTE 时，UB Decoder 整体转换流程
+\begin{center}\captionof{figure}{图9-27 L0 Page Table 查找结果为 L0 PTE 时，UB Decoder 整体转换流程}\end{center}
 
 \begin{center}
 \vspace{2pt}
 \includegraphics{figures/svgpdf/ch09/p328_f1.pdf}
+\captionof{figure}{图9-28 L0 Page Table 查找结果为 L0 PTRE 时，UB Decoder 转换流程}
 \end{center}
 
-图\textbf{9-28} L0 Page Table 查找结果为 L0 PTRE 时，UB Decoder 转换流程L0 PTE 和 L0 PTRE 均包含 L1 Page Table 的基地址。对于以下场景，UB Decoder 需要继续查找 L1 Page Table。
+L0 PTE 和 L0 PTRE 均包含 L1 Page Table 的基地址。对于以下场景，UB Decoder 需要继续查找 L1 Page Table。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item L0 Page Table 查找结果为L0 PTE 时，需要使用PA[31:20]查找L1 Page Table。

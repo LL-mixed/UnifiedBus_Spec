@@ -28,7 +28,7 @@ UB 网卡的网络侧端口使用 UB 链路，UB 链路可直接对接 IP 网络
 \captionof{figure}{图F-2 基于 UB 链路的管理协议包格式}
 \end{center}
 
-\begin{center}\small 表F-1 管理协议包头域段\end{center}%
+\begin{center}\small\phantomsection 表F-1 管理协议包头域段\end{center}%
 \addcontentsline{lot}{table}{表F-1 管理协议包头域段}
 
 \begin{center}
@@ -45,9 +45,9 @@ SGUID & 128 & Source GUID，源网络设备GUID，用于指示发送数据包的
 \end{tabular}
 \end{center}
 
-承载在 UB 链路上的管理协议，链路层包头中应将 LPH.\allowbreak{}CFG 设置为 5，不同管理协议的数据包采用Protocol 域段区分，支持的管理协议如\textcolor{ubc0}{表 F-2 所示。：}
+承载在 UB 链路上的管理协议，链路层包头中应将 LPH.\allowbreak{}CFG 设置为 5，不同管理协议的数据包采用Protocol 域段区分，支持的管理协议如\ubAdded{表 F-2 所示。}\ubDeleted{：}
 
-\begin{center}\small 表F-2 管理协议\end{center}%
+\begin{center}\small\phantomsection 表F-2 管理协议\end{center}%
 \addcontentsline{lot}{table}{表F-2 管理协议}
 
 \begin{center}
@@ -101,11 +101,11 @@ UB DHCP client 与直连的 relay/\allowbreak{}server 之间交互消息采用�
 \begin{enumerate}[label=\arabic*.]
 \item LPH.\allowbreak{}CFG = 5；
 \item Protocol = 0x0100 标识 DHCPv4; Protocol = 0x0101 标识 DHCPv6；
-\item DGUID：目的网络设备 GUID 或知名 GUID，长度为 128 bits，使用知名 GUID 时其低 16 bits\textcolor{ubc0}{为 0x0100（DHCPv4）或 0x0101（DHCPv6）；}
+\item DGUID：目的网络设备 GUID 或知名 GUID，长度为 128 bits，使用知名 GUID 时其低 16 bits\ubAdded{为 0x0100（DHCPv4）或 0x0101（DHCPv6）；}
 \item SGUID：为发出 DHCP 的网络设备 GUID，长度为 128 bits。；
 \end{enumerate}
 
-\textcolor{ubc0}{DGUID：目的网络设备 GUID 或知名 GUID，长度为 128 bits，使用知名 GUID 时其低 16 bits 为 0x0100}\textcolor{ubc0}{（DHCPv4）或 0x0101（DHCPv6）。}
+\textcolor{ubc0}{DGUID：目的网络设备 GUID 或知名 GUID，长度为 128 bits，使用知名 GUID 时其低 16 bits 为 0x0100}\ubDeleted{（DHCPv4）或 0x0101（DHCPv6）。}
 
 DHCP PDU 域段遵循以下规则：
 
@@ -160,7 +160,7 @@ IP notify 的 PDU 格式如下：
 
 \subsection{UB 链路发现协议}
 
-\textcolor{ubc0}{ULDP（UB Link Discovery Protocol）是 UB 链路链路层发现协议，可以将本端设备的管理标识信息}\textcolor{ubc0}{组织起来，并发布给自己的邻居设备。ULDP 基于链路层发现协议（IEEE Std802.\allowbreak{}1AB\ensuremath{^{TM}} - 2016），将}\textcolor{ubc0}{LLDPDU（Link Layer Discovery Protocol Data Unit）基于 UB 链路承载，封装格式如下：}
+\ubAdded{ULDP（UB Link Discovery Protocol）是 UB 链路链路层发现协议，可以将本端设备的管理标识信息}\textcolor{ubc0}{组织起来，并发布给自己的邻居设备。ULDP 基于链路层发现协议（IEEE Std802.\allowbreak{}1AB\ensuremath{^{TM}} - 2016），将}\ubAdded{LLDPDU（Link Layer Discovery Protocol Data Unit）基于 UB 链路承载，封装格式如下：}
 
 \begin{center}
 \vspace{2pt}
@@ -186,7 +186,7 @@ ULAP(\allowbreak{}UB Link Aggregation Protocol)是 UB 链路动态聚合与解�
 \includegraphics[width=283pt]{figures/svgpdf/appF/p559_f2.pdf}
 \end{center}
 
-\begin{center}\small 图F-9 ULAP 封装格式\end{center}
+\begin{center}\captionof{figure}{图F-9 ULAP 封装格式}\end{center}
 
 其中，域段填充信息如下：
 

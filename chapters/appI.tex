@@ -42,7 +42,7 @@ Function Defined 值为 2 时，启用本扩展头。
 \captionof{figure}{图I-2 URPC PLOG EXT Request 域段}
 \end{center}
 
-\begin{center}\small 表I-1 URPC PLOG EXT Request 域段\end{center}%
+\begin{center}\small\phantomsection 表I-1 URPC PLOG EXT Request 域段\end{center}%
 \addcontentsline{lot}{table}{表I-1 URPC PLOG EXT Request 域段}
 
 \begin{center}
@@ -75,7 +75,7 @@ User Data Offset & 16 & 用户数据区域相对扩展头起始的偏移\newline
 \hline
 DMA's Count & 16 & \textbullet{}0：用户数据区域采用User Data 格式；\newline{}\textbullet{}>0：用户数据区区域采用Data SGL 格式，指示Data SGL 的\newline{}SGE 数量； \\
 \hline
-Local Queue ID & 16 & 本地Q\textcolor{ubc0}{e}ueue 的ID，进程内唯一，用于远端回复时作为索引关联本\newline{}地Queue 的上下文信息（例如：可用的tjetty）\newline{}0 为无效值 \\
+Local Queue ID & 16 & 本地Q\ubDeleted{e}ueue 的ID，进程内唯一，用于远端回复时作为索引关联本\newline{}地Queue 的上下文信息（例如：可用的tjetty）\newline{}0 为无效值 \\
 \hline
 Server's URPC\newline{}Channel & 24 & Server 为Client 的连接分配的Channel ID \\
 \hline
@@ -92,7 +92,7 @@ FC(\allowbreak{}Flow Control\newline{}Flag) & 2 & 流控标记：\newline{}\text
 \hline
 DMA Redirect & 1 & 开启DMA 的目的端重定向到第三方（除Client/\allowbreak{}Server 外）能力，\newline{}具体目的端根据Data DMA's UB EID Index 索引确定：\newline{}\textbullet{}0：关闭到第三方UB 设备DMA 的能力，默认DMA 目的地是\newline{}Client 端UB 设备；\newline{}\textbullet{}1：开启到第三方UB 设备DMA 的能力； \\
 \hline
-Local Queue\newline{}TokenValue & 32 & 本地Q\textcolor{ubc0}{e}ueue 的TokenValue 值，响应返回时用于校验Queue 的合\newline{}法性 \\
+Local Queue\newline{}TokenValue & 32 & 本地Q\ubDeleted{e}ueue 的TokenValue 值，响应返回时用于校验Queue 的合\newline{}法性 \\
 \hline
 Security Head & 28 * 8 & 开启加解密和完整性校验时存放IV (12 byte) + TAG (16 byte) 信息 \\
 \hline
@@ -123,7 +123,7 @@ Data DMA's Flag & 4 & 数据DMA 的属性标记：\newline{}\textbullet{}0: Read
 \captionof{figure}{图I-3 URPC PLOG EXT Response 域段}
 \end{center}
 
-\begin{center}\small 表I-2 URPC PLOG EXT Response 域段\end{center}%
+\begin{center}\small\phantomsection 表I-2 URPC PLOG EXT Response 域段\end{center}%
 \addcontentsline{lot}{table}{表I-2 URPC PLOG EXT Response 域段}
 
 \begin{center}
@@ -209,7 +209,7 @@ User Data & - & 返回时响应携带的用户数据 \\
 \includegraphics{figures/svgpdf/appI/p580_f1.pdf}
 \end{center}
 
-\begin{center}\small 图I-7 URPC PLOG 传输模式 3\end{center}
+\begin{center}\captionof{figure}{图I-7 URPC PLOG 传输模式 3}\end{center}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item Caller 发起Call Function，传递响应Data 地址；
@@ -245,7 +245,7 @@ User Data & - & 返回时响应携带的用户数据 \\
 \item Server 执行函数后，使用Write 语义将响应数据写入响应Data 的地址；
 \end{itemize}
 
-\begin{center}\small 表I-3 Data Mode\end{center}%
+\begin{center}\small\phantomsection 表I-3 Data Mode\end{center}%
 \addcontentsline{lot}{table}{表I-3 Data Mode}
 
 \begin{center}
@@ -256,7 +256,7 @@ User Data & - & 返回时响应携带的用户数据 \\
 \hline
 Mode0：\newline{}Send(\allowbreak{}Push) & 小IO Request 传输 & \textbullet{}数据直传，仅需0.5 个RTT 完成传输，时延低；\newline{}\textbullet{}Server 需预占足量接收内存，内存占用大，利用\newline{}率低； \\
 \hline
-Mode1：\newline{}Send(\allowbreak{}Push or Pull) & 小IO Request 传输 & \textbullet{}Server 内存足够时，数据直传，仅需0.5 个\newline{}R\textcolor{ubc0}{TR}T 完成传输，时延低；\newline{}\textbullet{}Push 和Pull 模式切换处理流程复杂，且两种\newline{}模式性能存在差距，造成访存时延抖动，0.5 或\newline{}者1.5 个RTT 完成Request 传输；\newline{}\textbullet{}Server 无需预占大量内存用于接收Request，\newline{}不足时可灵活切换为pull 模式； \\
+Mode1：\newline{}Send(\allowbreak{}Push or Pull) & 小IO Request 传输 & \textbullet{}Server 内存足够时，数据直传，仅需0.5 个\newline{}R\ubAdded{T}\ubDeleted{R}T 完成传输，时延低；\newline{}\textbullet{}Push 和Pull 模式切换处理流程复杂，且两种\newline{}模式性能存在差距，造成访存时延抖动，0.5 或\newline{}者1.5 个RTT 完成Request 传输；\newline{}\textbullet{}Server 无需预占大量内存用于接收Request，\newline{}不足时可灵活切换为pull 模式； \\
 \hline
 Mode2：\newline{}Send+\allowbreak{}Read & 大IO Request 传输 & \textbullet{}需1.5 个RTT 完成Request 传输；\newline{}\textbullet{}Server 无需预占大量内存用于接收Request； \\
 \hline

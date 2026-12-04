@@ -7,6 +7,7 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage[table]{xcolor}
+\usepackage{xeCJKfntef}
 \usepackage{multirow}
 \usepackage{colortbl}
 \usepackage{tabularx}
@@ -20,8 +21,9 @@
 \usepackage{enumitem}
 \usepackage{amssymb,amsmath}
 \usepackage{textcomp}
-\usepackage[hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksdepth=4]{hyperref}
 \setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{4}
 \usepackage{fancyhdr}
 \usepackage{geometry}
 
@@ -97,12 +99,30 @@
   },
   paragraph = {
     format = {\fontsize{11}{13}\selectfont\bfseries},
+    runin = false,
     beforeskip = {0pt},
     afterskip = {4pt},
   },
 }
 
 \input{front/colors}
+
+\DeclareRobustCommand{\ubAdded}[1]{\textcolor{ubc0}{\CJKunderline{#1}}}
+\DeclareRobustCommand{\ubDeleted}[1]{\textcolor{ubc0}{\CJKsout{#1}}}
+
+% Fixed-width bit columns for packet layouts with merged fields.
+\newenvironment{ubbitlayout}[1]{%
+  \small\sffamily
+  \setlength{\tabcolsep}{0pt}%
+  \begin{tabular}{|*{#1}{>{\centering\arraybackslash}m{\dimexpr.95\linewidth/#1-\arrayrulewidth\relax}|}}%
+}{\end{tabular}}
+\newcommand{\ubField}[2]{\multicolumn{#1}{|c|}{#2}}
+\newcommand{\ubVerticalField}[1]{\rotatebox[origin=c]{90}{\hspace{.55em}#1\hspace{.55em}}}
+\newcommand{\ubByteColumns}{%
+  \ubField{8}{Byte0} & \ubField{8}{Byte1} &
+  \ubField{8}{Byte2} & \ubField{8}{Byte3}}
+\newcommand{\ubByteBits}{7 & 6 & 5 & 4 & 3 & 2 & 1 & 0}
+\newcommand{\ubBitColumns}{\ubByteBits & \ubByteBits & \ubByteBits & \ubByteBits}
 
 \begin{document}
 

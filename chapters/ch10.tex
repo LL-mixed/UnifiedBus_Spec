@@ -21,7 +21,7 @@ UB 定义了一套错误处理和事件通知机制，一个设备在运行过�
 \input{figures/tikz/ch10/p330_f0.tex}
 \end{center}
 
-\begin{center}\small 图10-1 UB Domain 示意图\end{center}
+\begin{center}\captionof{figure}{图10-1 UB Domain 示意图}\end{center}
 
 如上图所示，一个 UB Domain 的范围可以对应于物理世界中的一个超节点或一台服务器，包含若干个支持不同功能或服务的 UBPU。在 UB Domain 内，支持使用任意拓扑连接 UBPU，允许系统资源进行任意组合。
 
@@ -161,7 +161,7 @@ UB Partition 是一组 Entity 的集合，一个 Entity 属于且仅属于一个
 \includegraphics{figures/svgpdf/ch10/p335_f1.pdf}
 \end{center}
 
-\begin{center}\small 图10-8 基于 MMIO 的功能调用示意图\end{center}
+\begin{center}\captionof{figure}{图10-8 基于 MMIO 的功能调用示意图}\end{center}
 
 如上图所示，Entity a 注册给 UBPU 使用时，UBPU 拥有 Entity a 的部分管理权限。在 UBPU 将 Entity a 的资源空间映射到其自身内存地址空间的 MMIO 空间后，处理器可以通过读写 MMIO 空间的方式实现对Entity a 声明的功能或服务的调用。当 UBPU 将访问凭据授权给 Entity b 后，Entity b 可以通过 DMA 等方式读写 Entity a 资源空间实现对 Entity a 声明的功能或服务的调用。
 
@@ -193,7 +193,7 @@ UB 定义了 Type 1 和 Type 2 两种中断实现方式，在实际部署中应�
 
 \subsubsection{Type 1 中断寄存器}
 
-\begin{center}\small 表10-1 Type 1 中断配置寄存器组\end{center}%
+\begin{center}\small\phantomsection 表10-1 Type 1 中断配置寄存器组\end{center}%
 \addcontentsline{lot}{table}{表10-1 Type 1 中断配置寄存器组}
 
 \begin{center}
@@ -207,13 +207,7 @@ CFG1\allowbreak{}\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 1 中断�
 \item Interrupt Enable：软件配置该寄存器控制 Entity 中断功能是否启用。
 \item Interrupt Number：指示 Entity 支持的中断向量数量。
 \item Interrupt Enable Number：软件将 Entity 启用的中断向量数量配置到该寄存器。
-\item Interrupt Data：软件将中断向量的起始编号配置到该寄存器，Entity 上报中断时 USI 消息应携带对应的中断向量编号，规则如下：(1) 当启用 1 个中断向量时，Entity 上报的中断数据为 X，X 为配置到 Interrupt Data 寄存器的值。(2) 当启用 N 个中断向量时，Entity 上报的中断数据为[X，X+N-1], 取值与中断向量顺序对应，
-\end{enumerate}
-
-X 为配置到 Interrupt Data 寄存器的值
-
-\begin{enumerate}[label=\arabic*.]
-\setcounter{enumi}{4}
+\item Interrupt Data：软件将中断向量的起始编号配置到该寄存器，Entity 上报中断时 USI 消息应携带对应的中断向量编号，规则如下：(1) 当启用 1 个中断向量时，Entity 上报的中断数据为 X，X 为配置到 Interrupt Data 寄存器的值。(2) 当启用 N 个中断向量时，Entity 上报的中断数据为[X，X+N-1], 取值与中断向量顺序对应， X 为配置到 Interrupt Data 寄存器的值
 \item Interrupt Address：软件将中断子系统分配的中断地址配置到该寄存器，Entity 上报的中断信息应写入到该地址指示的内存中。Entity 发送 USI 消息时，使用 Interrupt Address 寄存器的值作为 UBA，DEID 使用 CFG0 的 UEID 寄存器值，TokenID 使用 CFG1 的 DEV\allowbreak{}\_TOKEN\allowbreak{}\_ID 寄存器值。
 \item Interrupt ID：软件将中断子系统分配的中断标识配置到该寄存器，Entity 上报中断时 USI 消息应携带 Interrupt ID。
 \item Interrupt Mask：软件配置该寄存器控制 Entity 对应的中断上报是否被屏蔽，32 bits 分别对应 32个中断向量编号，bit 0 描述中断向量 0，bit 1 描述中断向量 1，依次类推。当中断向量没有启用时，该寄存器对应的 bit 无实际意义。
@@ -234,7 +228,7 @@ X 为配置到 Interrupt Data 寄存器的值
 
 \paragraph{中断能力寄存器组}
 
-\begin{center}\small 表10-2 Type 2 中断能力寄存器组\end{center}%
+\begin{center}\small\phantomsection 表10-2 Type 2 中断能力寄存器组\end{center}%
 \addcontentsline{lot}{table}{表10-2 Type 2 中断能力寄存器组}
 
 \begin{center}
@@ -261,7 +255,7 @@ CFG1\allowbreak{}\_CAP Bitmap 寄存器指示 Entity 是否支持 Type 2 中断�
 
 \paragraph{中断地址表}
 
-\begin{center}\small 表10-3 Type 2 中断地址表结构\end{center}%
+\begin{center}\small\phantomsection 表10-3 Type 2 中断地址表结构\end{center}%
 \addcontentsline{lot}{table}{表10-3 Type 2 中断地址表结构}
 
 \begin{center}
@@ -296,7 +290,7 @@ M & Interrupt Address & RSVD & Valid & TokenID & DEID & RSVD \\
 
 \paragraph{中断向量表}
 
-\begin{center}\small 表10-4 Type 2 中断向量表结构\end{center}%
+\begin{center}\small\phantomsection 表10-4 Type 2 中断向量表结构\end{center}%
 \addcontentsline{lot}{table}{表10-4 Type 2 中断向量表结构}
 
 \begin{center}
@@ -351,23 +345,19 @@ N & Interrupt Data & RSVD & Mask & Address Index \\
 \subsubsection{中断消息}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{4.0pt}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{43pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{32}{l}{Interrupt ID} \\
+\ubField{32}{Interrupt ID} \\
 \hline
-\multicolumn{32}{l}{Interrupt Data} \\
+\ubField{32}{Interrupt Data} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-12 USI 消息 PDU 格式}
 \end{center}
-
-\begin{center}\small 图10-12 USI 消息 PDU 格式\end{center}
 
 Interrupt ID：标识上报中断的 Entity 身份，Entity 发送 USI 消息时使用 CFG1 中 Interrupt ID 寄存器的值。
 
@@ -431,17 +421,9 @@ Target 在处理事务请求过程中发生错误时，可将错误信息携带�
 配置空间是 Entity 开放给 UBFM 和具有其使用权的 UBPU 的配置管理接口，存储设备的能力、状态、配置等信息。具有 Entity 使用权的 UBPU 拥有其部分管理权限，简称为 User。UBFM 与 User 的管理权限不同，说明如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item CFG0：UBFM 具有读写权限，User 仅具有读权限，不具有写权限。(1) 管理消息的 NTH.\allowbreak{}Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.\allowbreak{}Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的
+\item CFG0：UBFM 具有读写权限，User 仅具有读权限，不具有写权限。(1) 管理消息的 NTH.\allowbreak{}Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.\allowbreak{}Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的 UPI 时，具有读权限，不具有写权限。管理消息的 UPI 与 Entity 的 UPI 不匹配时，则为非法命令。
+\item CFG1：UBFM 具有读写权限，User 具有读写权限。(1) 管理消息的 NTH.\allowbreak{}Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.\allowbreak{}Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的 UPI 时，具有读写权限。管理消息的 UPI 与 Entity 的 UPI 不匹配时，则为非法命令。
 \end{enumerate}
-
-UPI 时，具有读权限，不具有写权限。管理消息的 UPI 与 Entity 的 UPI 不匹配时，则为非法命令。
-
-\begin{enumerate}[label=\arabic*.]
-\setcounter{enumi}{1}
-\item CFG1：UBFM 具有读写权限，User 具有读写权限。(1) 管理消息的 NTH.\allowbreak{}Mgmt 为 1，表示该管理命令由 UBFM 发出，具有读写权限。(2) 管理消息的 NTH.\allowbreak{}Mgmt 为 0，表示该管理命令由 User 发出。管理消息的 UPI 匹配 Entity 的
-\end{enumerate}
-
-UPI 时，具有读写权限。管理消息的 UPI 与 Entity 的 UPI 不匹配时，则为非法命令。
 
 \subsubsection{访问机制}
 
@@ -465,7 +447,7 @@ UPI 时，具有读写权限。管理消息的 UPI 与 Entity 的 UPI 不匹配�
 
 本规范将配置空间分为若干片区间，每片区间称为 Slice，存在强相关性的寄存器被定义在同一个 Slice内。如上图所示，Slice 由 Header 和 Body 组成，Header 定义版本号和该 Slice 实际占用的地址空间，Body内排布该 Slice 的寄存器，Offset Address 的单位为 4 Bytes。Slice 的地址空间为 1 KB 或 1 GB，ROUTE TABLE Slice 的地址空间为 1 GB，其余 Slice 的地址空间固定为 1 KB。
 
-\begin{center}\small 表10-5 Slice Header 寄存器定义\end{center}%
+\begin{center}\small\phantomsection 表10-5 Slice Header 寄存器定义\end{center}%
 \addcontentsline{lot}{table}{表10-5 Slice Header 寄存器定义}
 
 \begin{center}
@@ -482,7 +464,7 @@ Slice Version & 3:0 & Slice 的版本号 & RO & 0x0 & - \\
 
 访问 Slice 中未定义的地址空间时，即访问偏移地址位于[X,0xFF]或[X,\allowbreak{}0xFFF\allowbreak{}\_FFFF]范围内的地址空间，返回全 0 值，其中 X 为 Slice Used Size 寄存器的值。
 
-\begin{center}\small 表10-6 配置空间 Slice 的地址空间定义\end{center}%
+\begin{center}\small\phantomsection 表10-6 配置空间 Slice 的地址空间定义\end{center}%
 \addcontentsline{lot}{table}{表10-6 配置空间 Slice 的地址空间定义}
 
 \begin{center}
@@ -561,7 +543,7 @@ CFG0\allowbreak{}\_PORT0\allowbreak{}\_CAP & 0x0002\allowbreak{}\_0100 & 0x0002\
 \hline
  & 0x0002\allowbreak{}\_0B00 & 0x0002\allowbreak{}\_0BFF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP11\allowbreak{}\_DATA\allowbreak{}\_RATE8 \\
 \hline
- & 0x0002\allowbreak{}\_0C00 & 0x0002\allowbreak{}\_0CFF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP12\_\textcolor{ubc0}{DATA\allowbreak{}\_RATE9R}\newline{}\textcolor{ubc0}{SVD} \\
+ & 0x0002\allowbreak{}\_0C00 & 0x0002\allowbreak{}\_0CFF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP12\_\ubAdded{DATA\allowbreak{}\_RATE9}\ubDeleted{R}\newline{}\textcolor{ubc0}{SVD} \\
 \hline
  & 0x0002\allowbreak{}\_0D00 & 0x0002\allowbreak{}\_0DFF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP13\allowbreak{}\_RSVD \\
 \hline
@@ -581,7 +563,7 @@ CFG0\allowbreak{}\_PORT0\allowbreak{}\_CAP & 0x0002\allowbreak{}\_0100 & 0x0002\
 \hline
  & 0x0002\allowbreak{}\_1500 & 0x0002\allowbreak{}\_15FF & CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP21\allowbreak{}\_PORT\allowbreak{}\_ERR\allowbreak{}\_RE\newline{}CORD \\
 \hline
- & \textcolor{ubc0}{0x0002\allowbreak{}\_1600} & \textcolor{ubc0}{0x0002\allowbreak{}\_16FF} & \textcolor{ubc0}{CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP22\allowbreak{}\_DATA\allowbreak{}\_RATE10} \\
+ & \ubAdded{0x0002\allowbreak{}\_1600} & \ubAdded{0x0002\allowbreak{}\_16FF} & \ubAdded{CFG0\allowbreak{}\_PORT\allowbreak{}\_CAP22\allowbreak{}\_DATA\allowbreak{}\_RATE10} \\
 \hline
  & \ldots{} & \ldots{} &  \\
 \hline
@@ -625,7 +607,7 @@ CFG0\allowbreak{}\_BASIC 中 Route Table Supported 寄存器指示 CFG0\allowbre
 
 \subsubsection{配置空间寄存器属性}
 
-\begin{center}\small 表10-7 配置空间寄存器属性定义\end{center}%
+\begin{center}\small\phantomsection 表10-7 配置空间寄存器属性定义\end{center}%
 \addcontentsline{lot}{table}{表10-7 配置空间寄存器属性定义}
 
 \begin{center}
@@ -773,25 +755,21 @@ User 可将 Entity 资源空间以 MMIO 方式映射到自身的内存地址空�
 UBFM 在发起枚举时，UB Controller 和 UB Switch 还未被配置 CNA，枚举消息不具备通过路由转发直达的能力。枚举管理消息采用源路由进行转发，Scan Header 作为枚举管理消息的源路由扩展网络头，格式如下：
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{3.7pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{11}{l}{RSVD} & R & \multicolumn{4}{l}{Type} & \multicolumn{8}{l}{Hops} & \multicolumn{8}{l}{Step} \\
+\ubField{11}{RSVD} & \ubField{1}{R} & \ubField{4}{Type} & \ubField{8}{Hops} & \ubField{8}{Step} \\
 \hline
-\multicolumn{32}{l}{Forward Path} \\
+\ubField{32}{Forward Path} \\
 \hline
-\multicolumn{32}{l}{Return Path} \\
+\ubField{32}{Return Path} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-22 Scan Header 格式}
 \end{center}
-
-\begin{center}\small 图10-22 Scan Header 格式\end{center}
 
 UB Controller 和 UB Switch 收到枚举管理消息后，根据 Scan Header 的指示进行转发或响应，各域段定义如下：
 
@@ -809,21 +787,17 @@ UB Controller 和 UB Switch 收到枚举管理消息后，根据 Scan Header 的
 Scan PDU 承载枚举管理命令，首 DW 定义如下：
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{4.1pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{\ldots{}} & \multicolumn{8}{l}{\ldots{}} \\
+\ubField{8}{Version} & \ubField{8}{CMD} & \ubField{8}{\ldots{}} & \ubField{8}{\ldots{}} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-23 Scan PDU 首 DW 格式}
 \end{center}
-
-\begin{center}\small 图10-23 Scan PDU 首 DW 格式\end{center}
 
 Scan PDU 的前 2 个字节为命令头，用以识别不同的管理命令。
 
@@ -832,7 +806,7 @@ Scan PDU 的前 2 个字节为命令头，用以识别不同的管理命令。
 \item CMD: 长度为 8 bits，管理命令字，支持用户在自定义编码区定制命令
 \end{enumerate}
 
-\begin{center}\small 表10-8 管理命令字\end{center}%
+\begin{center}\small\phantomsection 表10-8 管理命令字\end{center}%
 \addcontentsline{lot}{table}{表10-8 管理命令字}
 
 \begin{center}
@@ -878,33 +852,29 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \end{enumerate}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{3.9pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{Opcode} & \multicolumn{8}{l}{Status} \\
+\ubField{8}{Version} & \ubField{8}{CMD} & \ubField{8}{Opcode} & \ubField{8}{Status} \\
 \hline
-\multicolumn{8}{l}{MSGQ\allowbreak{}\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
+\ubField{8}{MSGQ\_ID} & \ubField{8}{Length} & \ubField{16}{MSN} \\
 \hline
-\multicolumn{32}{l}{GUID0} \\
+\ubField{32}{GUID0} \\
 \hline
-\multicolumn{32}{l}{GUID1} \\
+\ubField{32}{GUID1} \\
 \hline
-\multicolumn{32}{l}{GUID2} \\
+\ubField{32}{GUID2} \\
 \hline
-\multicolumn{32}{l}{GUID3} \\
+\ubField{32}{GUID3} \\
 \hline
-\multicolumn{32}{l}{Resp\allowbreak{}\_content} \\
+\ubField{32}{Resp\_content} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-25 拓扑查询响应 Scan PDU 格式}
 \end{center}
-
-\begin{center}\small 图10-25 拓扑查询响应 Scan PDU 格式\end{center}
 
 目的节点收到拓扑查询请求后收集本节点的设备信息，向 UBFM 返回拓扑查询响应。拓扑查询响应 Scan PDU 格式由上表所示：
 
@@ -916,23 +886,19 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 (3) Opcode：长度为 8 bits，操作码，0：拓扑查询响应。(4) Status：长度为 8 bits，完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}1 节。(5) MSGQ\allowbreak{}\_ID：长度为 8 bits，返回拓扑查询请求携带的 MSGQ\allowbreak{}\_ID。(6) Length：长度为 8 bits，指示该消息携带的 PDU 长度，单位是 4 字节。(7) MSN：长度为 16 bits，返回拓扑查询请求携带的 MSN。(8) GUID：长度为 128 bits，本节点的 GUID。(9) Resp\allowbreak{}\_content：拓扑查询响应的具体内容由多个连续 TLV 组成，TLV 结构如下：
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{4.2pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{8}{l}{Type} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{Value} \\
+\ubField{8}{Type} & \ubField{8}{Length} & \ubField{16}{Value} \\
 \hline
-\multicolumn{32}{l}{Value} \\
+\ubField{32}{Value} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-26 拓扑查询响应的 TLV 结构}
 \end{center}
-
-\begin{center}\small 图10-26 拓扑查询响应的 TLV 结构\end{center}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item Type：TLV 信息类型（详细定义见下述列表），决定Value 域段如何解析。
@@ -940,7 +906,7 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \item Value：该TLV 携带的信息。
 \end{itemize}
 
-\begin{center}\small 表10-9 拓扑查询响应的 TLV 类型\end{center}%
+\begin{center}\small\phantomsection 表10-9 拓扑查询响应的 TLV 类型\end{center}%
 \addcontentsline{lot}{table}{表10-9 拓扑查询响应的 TLV 类型}
 
 \begin{center}
@@ -972,21 +938,17 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 目的节点可以根据需要选择响应消息中携带的 TLV 类型和数量，下述为响应消息各类型 TLV 的详细定义：
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{3.8pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{8}{l}{0} & \multicolumn{8}{l}{4} & \multicolumn{8}{l}{Total\allowbreak{}\_slice} & \multicolumn{8}{l}{Slice\allowbreak{}\_ID} \\
+\ubField{8}{0} & \ubField{8}{4} & \ubField{8}{Total\_slice} & \ubField{8}{Slice\_ID} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-27 分片信息}
 \end{center}
-
-\begin{center}\small 图10-27 分片信息\end{center}
 
 若设备信息总量大于一个拓扑查询响应消息的承载能力时，目的节点应将信息划分为固定的分片，并根据 UBFM 的查询请求返回指定分片的内容。
 
@@ -996,23 +958,19 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \end{itemize}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{45pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{8}{l}{1} & \multicolumn{8}{l}{8} & \multicolumn{16}{l}{Total\allowbreak{}\_num\allowbreak{}\_ports} \\
+\ubField{8}{1} & \ubField{8}{8} & \ubField{16}{Total\_num\_ports} \\
 \hline
-\multicolumn{16}{l}{Num\allowbreak{}\_port\allowbreak{}\_TLV} & \multicolumn{16}{l}{RSVD} \\
+\ubField{16}{Num\_port\_TLV} & \ubField{16}{RSVD} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-28 端口数量信息}
 \end{center}
-
-\begin{center}\small 图10-28 端口数量信息\end{center}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item Total\allowbreak{}\_num\allowbreak{}\_ports：长度为16 bits，目的节点的端口总数。
@@ -1081,44 +1039,27 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \end{enumerate}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{4.1pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{Opcode} & \multicolumn{8}{l}{Status} \\
+\ubField{8}{Version} & \ubField{8}{CMD} & \ubField{8}{Opcode} & \ubField{8}{Status} \\
 \hline
-\multicolumn{8}{l}{MSGQ\allowbreak{}\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
+\ubField{8}{MSGQ\_ID} & \ubField{8}{Length} & \ubField{16}{MSN} \\
 \hline
-\multicolumn{32}{l}{GUID0} \\
+\ubField{32}{GUID0} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\ubField{32}{GUID1} \\
+\hline
+\ubField{32}{GUID2} \\
+\hline
+\ubField{32}{GUID3} \\
+\hline
+\end{ubbitlayout}
+\captionof{figure}{图10-32 配置 CNA 响应 Scan PDU 格式}
 \end{center}
-
-\begin{center}
-\scriptsize
-\setlength{\tabcolsep}{4.2pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
-\hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
-\hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
-\hline
-\multicolumn{32}{l}{GUID1} \\
-\hline
-\multicolumn{32}{l}{GUID2} \\
-\hline
-\multicolumn{32}{l}{GUID3} \\
-\hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
-\end{center}
-
-\begin{center}\small 图10-32 配置 CNA 响应 Scan PDU 格式\end{center}
 
 目的节点收到配置 CNA 请求后完成地址配置，向 UBFM 返回配置响应。配置 CNA 响应 Scan PDU格式由上表所示：(1) CMD：1。(2) Opcode：操作码，0：配置完成确认。(3) Status：完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见 10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}1 节。(4) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(5) MSGQ\allowbreak{}\_ID：返回配置 CNA 请求携带的 MSGQ\allowbreak{}\_ID。(6) MSN：返回配置 CNA 请求携带的 MSN。(7) GUID：本节点的 GUID。
 
@@ -1148,33 +1089,29 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 \end{enumerate}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{4.1pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{8}{l}{Version} & \multicolumn{8}{l}{CMD} & \multicolumn{8}{l}{Opcode} & \multicolumn{8}{l}{Status} \\
+\ubField{8}{Version} & \ubField{8}{CMD} & \ubField{8}{Opcode} & \ubField{8}{Status} \\
 \hline
-\multicolumn{8}{l}{MSGQ\allowbreak{}\_ID} & \multicolumn{8}{l}{Length} & \multicolumn{16}{l}{MSN} \\
+\ubField{8}{MSGQ\_ID} & \ubField{8}{Length} & \ubField{16}{MSN} \\
 \hline
-\multicolumn{32}{l}{GUID0} \\
+\ubField{32}{GUID0} \\
 \hline
-\multicolumn{32}{l}{GUID1} \\
+\ubField{32}{GUID1} \\
 \hline
-\multicolumn{32}{l}{GUID2} \\
+\ubField{32}{GUID2} \\
 \hline
-\multicolumn{32}{l}{GUID3} \\
+\ubField{32}{GUID3} \\
 \hline
-\multicolumn{8}{l}{RSVD} & \multicolumn{24}{l}{CNA} \\
+\ubField{8}{RSVD} & \ubField{24}{CNA} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-34 查询 CNA 响应 Scan PDU 格式}
 \end{center}
-
-\begin{center}\small 图10-34 查询 CNA 响应 Scan PDU 格式\end{center}
 
 查询 CNA 响应 Scan PDU 格式由上表所示：(1) CMD：2。(2) Opcode：操作码， 0：查询响应。(3) Length：指示该消息携带的 PDU 长度，单位是 4 字节。(4) MSGQ\allowbreak{}\_ID：返回查询 CNA 请求携带的 MSGQ\allowbreak{}\_ID。(5) MSN：返回查询 CNA 请求携带的 MSN。(6) GUID：本节点的 GUID。(7) Status：完成状态，0：成功；1\textasciitilde{}255：失败，值标识错误码，错误码定义见 10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}1 节。
 
@@ -1182,22 +1119,19 @@ UBFM 发送拓扑查询请求，拓扑查询请求 Scan PDU 格式由上表所�
 
 \paragraph{Management Extended TAH（MGMTETAH）}
 
-\begin{center}\small 表10-10 MGMTETAH 格式\end{center}%
+\begin{center}\small\phantomsection 表10-10 MGMTETAH 格式\end{center}%
 \addcontentsline{lot}{table}{表10-10 MGMTETAH 格式}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{32pt}|c|c|c|c|c|c|>{\centering\arraybackslash}p{14pt}|c|c|c|c|c|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{48pt}|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7  &  6  &  5  &  4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{4}{p{76pt}}{Sub\newline{}Code[3:0] } & \multicolumn{3}{l}{Code[2:0]} & p\newline{}s\newline{}R & \multicolumn{8}{l}{Status[\allowbreak{}7:0]} & \multicolumn{4}{l}{RSVD} & \multicolumn{12}{l}{PDU Length[\allowbreak{}11:0]} \\
+\ubField{4}{Sub Code[3:0]} & \ubField{3}{Code[2:0]} & \ubField{1}{\ubVerticalField{Rsp}} & \ubField{8}{Status[7:0]} & \ubField{4}{RSVD} & \ubField{12}{PDU Length[11:0]} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
 \end{center}
 
 MGMTETAH 格式如上表所示，各域段定义如下：
@@ -1210,7 +1144,7 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 \item PDU Length：命令消息携带 PDU 的长度，单位 Byte，范围支持 0-1024。
 \end{enumerate}
 
-\begin{center}\small 表10-11 MGMTETAH Code and Sub Code 编码\end{center}%
+\begin{center}\small\phantomsection 表10-11 MGMTETAH Code and Sub Code 编码\end{center}%
 \addcontentsline{lot}{table}{表10-11 MGMTETAH Code and Sub Code 编码}
 
 \begin{center}
@@ -1318,23 +1252,19 @@ MGMTETAH 格式如上表所示，各域段定义如下：
 Error Message 用于上报 C 类错误事件给 UBFM，Correctable Error event、Non-\allowbreak{}Fatal Uncorrectable Error event、Fatal Uncorrectable Error event 的 PDU 格式均相同。
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{3.9pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{8}{l}{RSVD} & \multicolumn{24}{l}{SCNA} \\
+\ubField{8}{RSVD} & \ubField{24}{SCNA} \\
 \hline
-EL & \multicolumn{15}{l}{RSVD} & \multicolumn{16}{l}{Port\allowbreak{}\_idx} \\
+\ubField{1}{EL} & \ubField{15}{RSVD} & \ubField{16}{Port\_idx} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-35 Error Message PDU 格式}
 \end{center}
-
-\begin{center}\small 图10-35 Error Message PDU 格式\end{center}
 
 Error Message PDU 格式如上表所示，各域段定义如下：
 
@@ -1447,37 +1377,33 @@ Resource Space Information Exchange 请求消息 PDU 如上表所示，各域段
 (2) ERS0\allowbreak{}\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(3) ERS1\allowbreak{}\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(4) ERS2\allowbreak{}\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{4.1pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{32}{l}{ERS0\allowbreak{}\_SS} \\
+\ubField{32}{ERS0\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS0\allowbreak{}\_SA0} \\
+\ubField{32}{ERS0\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS0\allowbreak{}\_SA1} \\
+\ubField{32}{ERS0\_SA1} \\
 \hline
-\multicolumn{32}{l}{ERS1\allowbreak{}\_SS} \\
+\ubField{32}{ERS1\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS1\allowbreak{}\_SA0} \\
+\ubField{32}{ERS1\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS1\allowbreak{}\_SA1} \\
+\ubField{32}{ERS1\_SA1} \\
 \hline
-\multicolumn{32}{l}{ERS2\allowbreak{}\_SS} \\
+\ubField{32}{ERS2\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS2\allowbreak{}\_SA0} \\
+\ubField{32}{ERS2\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS2\allowbreak{}\_SA1} \\
+\ubField{32}{ERS2\_SA1} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-43 Resource Space Information Exchange 响应消息 PDU 格式}
 \end{center}
-
-\begin{center}\small 图10-43 Resource Space Information Exchange 响应消息 PDU 格式\end{center}
 
 Resource Space Information Exchange 响应消息 PDU 如上表所示，各域段定义如下：(1) ERS0\allowbreak{}\_SS：资源空间 0 的大小，域段长度为 4 Bytes，单位为 SYS\allowbreak{}\_PGS；若不存在 RS0，则该域段值为 0；(2) ERS1\allowbreak{}\_SS：资源空间 1 的大小，域段长度为 4 Bytes，单位为 SYS\allowbreak{}\_PGS；若不存在 RS1，则该域段值为 0；(3) ERS2\allowbreak{}\_SS：资源空间 2 的大小，域段长度为 4 Bytes，单位为 SYS\allowbreak{}\_PGS；若不存在 RS2，则该域段值为 0；(4) ERS0\allowbreak{}\_SA：资源空间 0 的起始地址，域段长度为 8 Bytes；(5) ERS1\allowbreak{}\_SA：资源空间 1 的起始地址，域段长度为 8 Bytes；(6) ERS2\allowbreak{}\_SA：资源空间 2 的起始地址，域段长度为 8 Bytes；
 
@@ -1487,37 +1413,27 @@ Resource Space Information Exchange 响应消息 PDU 如上表所示，各域段
 \end{enumerate}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{53pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|>{\raggedright\arraybackslash}p{58pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{32}{l}{RSVD} \\
+\ubField{32}{RSVD} \\
 \hline
-\multicolumn{16}{l}{MUE nums} & \multicolumn{16}{l}{Entity nums} \\
+\ubField{16}{MUE nums} & \ubField{16}{Entity nums} \\
 \hline
-\multicolumn{16}{l}{MUE0’s end UE idx} & \multicolumn{16}{l}{MUE0’s start UE idx} \\
+\ubField{16}{MUE0’s end UE idx} & \ubField{16}{MUE0’s start UE idx} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\ubField{16}{MUE1’s end UE idx} & \ubField{16}{MUE1’s start UE idx} \\
+\hline
+\ubField{32}{\ldots{}} \\
+\hline
+\ubField{16}{MUEx’s end UE idx} & \ubField{16}{MUEx’s start UE idx} \\
+\hline
+\end{ubbitlayout}
+\captionof{figure}{图10-44 Entity 信息获取响应消息 PDU 格式}
 \end{center}
-
-\begin{center}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{206pt}|c|>{\raggedright\arraybackslash}p{227pt}@{}|}
-\hline
-\textbf{MUE1’s end UE idx} &  & \textbf{MUE1’s start UE idx} \\
-\hline
- & \ldots{} &  \\
-\hline
-MUEx’s end UE idx &  & MUEx’s start UE idx \\
-\hline
-\end{tabular}
-\end{center}
-
-\begin{center}\small 图10-44 Entity 信息获取响应消息 PDU 格式\end{center}
 
 Entity 信息获取请求消息不携带 PDU，Entity 信息获取响应消息 PDU 如上表所示，各域段定义如下：(1) Entity nums：Entity 总数，域段长度为 2 Bytes；(2) MUE nums：MUE 数量，域段长度为 2 Bytes；(3) MUE[i]’s start UE idx：第 i 个 MUE 拥有的 UE 起始索引；若该域段值等于 i，表示未绑定UE 到该 MUE 上，域段长度为 2 Bytes；(4) MUE[i]’s end UE idx：第 i 个 MUE 拥有的 UE 终止索引；若该域段值等于 i，表示未绑定 UE到该 MUE 上，域段长度为 2 Bytes。
 
@@ -1527,25 +1443,21 @@ Entity 信息获取请求消息不携带 PDU，Entity 信息获取响应消息 P
 \end{enumerate}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{3.6pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\allowbreak{}\_num} & \multicolumn{16}{l}{RSVD} \\
+\ubField{1}{D} & \ubField{7}{RSVD} & \ubField{8}{Port\_num} & \ubField{16}{RSVD} \\
 \hline
-\multicolumn{16}{l}{Port\allowbreak{}\_idx0} & \multicolumn{16}{l}{Port\allowbreak{}\_idx1} \\
+\ubField{16}{Port\_idx0} & \ubField{16}{Port\_idx1} \\
 \hline
-\multicolumn{16}{l}{Port\allowbreak{}\_idx2} & \multicolumn{16}{l}{\ldots{}} \\
+\ubField{16}{Port\_idx2} & \ubField{16}{\ldots{}} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-45 链路邻居查询请求消息 PDU 格式}
 \end{center}
-
-\begin{center}\small 图10-45 链路邻居查询请求消息 PDU 格式\end{center}
 
 链路邻居查询请求消息 PDU 如上表所示，各域段定义如下：(1) D（Discrete）：指示查询模式，域段长度为 1 bit; - 0：针对连续端口号的批量查询，Port\allowbreak{}\_idx0 表示起始端口号，Port\allowbreak{}\_idx1 表示结束端口号；
 
@@ -1558,7 +1470,7 @@ D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\allowbreak{}\_num} & \mul
 \includegraphics[width=0.95\textwidth]{figures/svgpdf/ch10/p366_f0.pdf}
 \end{center}
 
-\begin{center}\small 图10-46 链路邻居查询响应消息 PDU 格式\end{center}
+\begin{center}\captionof{figure}{图10-46 链路邻居查询响应消息 PDU 格式}\end{center}
 
 链路邻居查询响应消息 PDU 如上表所示，各域段定义如下：Port\allowbreak{}\_info TLVs：响应消息返回的一个或多个 TLV，格式定义见 10.\allowbreak{}4.\allowbreak{}3.\allowbreak{}2 节拓扑查询。
 
@@ -1578,23 +1490,19 @@ D & \multicolumn{7}{l}{RSVD} & \multicolumn{8}{l}{Port\allowbreak{}\_num} & \mul
 Token 校验配置请求消息 PDU 如上表所示，各域段定义如下：Check\allowbreak{}\_En：是否启用 Token 校验，域段长度为 1 bit；0：关闭；1：启用。
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{3.6pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{12}{l}{RSVD} & \multicolumn{20}{l}{TokenID} \\
+\ubField{12}{RSVD} & \ubField{20}{TokenID} \\
 \hline
-\multicolumn{32}{l}{TokenValue} \\
+\ubField{32}{TokenValue} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-48 Token 校验配置响应消息 PDU 格式}
 \end{center}
-
-\begin{center}\small 图10-48 Token 校验配置响应消息 PDU 格式\end{center}
 
 Token 校验配置响应消息 PDU 如上表所示，各域段定义如下：
 
@@ -1610,65 +1518,61 @@ Token 校验配置响应消息 PDU 如上表所示，各域段定义如下：
 \end{enumerate}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{3.8pt}
-\begin{tabular}{|@{}>{\raggedright\arraybackslash}p{27pt}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-D\newline{}V\newline{}S\newline{}R & \multicolumn{15}{l}{UPI} & \multicolumn{16}{l}{Entity\allowbreak{}\_idx} \\
+\ubField{1}{\ubVerticalField{RSVD}} & \ubField{15}{UPI} & \ubField{16}{Entity\_idx} \\
 \hline
-\multicolumn{32}{l}{EID0} \\
+\ubField{32}{EID0} \\
 \hline
-\multicolumn{32}{l}{EID1} \\
+\ubField{32}{EID1} \\
 \hline
-\multicolumn{32}{l}{EID2} \\
+\ubField{32}{EID2} \\
 \hline
-\multicolumn{32}{l}{EID3} \\
+\ubField{32}{EID3} \\
 \hline
-\multicolumn{32}{l}{GUID0} \\
+\ubField{32}{GUID0} \\
 \hline
-\multicolumn{32}{l}{GUID1} \\
+\ubField{32}{GUID1} \\
 \hline
-\multicolumn{32}{l}{GUID2} \\
+\ubField{32}{GUID2} \\
 \hline
-\multicolumn{32}{l}{GUID3} \\
+\ubField{32}{GUID3} \\
 \hline
-\multicolumn{8}{l}{RSVD} & \multicolumn{24}{l}{CNA} \\
+\ubField{8}{RSVD} & \ubField{24}{CNA} \\
 \hline
-\multicolumn{32}{l}{UEID0} \\
+\ubField{32}{UEID0} \\
 \hline
-\multicolumn{32}{l}{UEID1} \\
+\ubField{32}{UEID1} \\
 \hline
-\multicolumn{32}{l}{UEID2} \\
+\ubField{32}{UEID2} \\
 \hline
-\multicolumn{32}{l}{UEID3} \\
+\ubField{32}{UEID3} \\
 \hline
-\multicolumn{32}{l}{ERS0\allowbreak{}\_SS} \\
+\ubField{32}{ERS0\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS0\allowbreak{}\_SA0} \\
+\ubField{32}{ERS0\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS0\allowbreak{}\_SA1} \\
+\ubField{32}{ERS0\_SA1} \\
 \hline
-\multicolumn{32}{l}{ERS1\allowbreak{}\_SS} \\
+\ubField{32}{ERS1\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS1\allowbreak{}\_SA0} \\
+\ubField{32}{ERS1\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS1\allowbreak{}\_SA1} \\
+\ubField{32}{ERS1\_SA1} \\
 \hline
-\multicolumn{32}{l}{ERS2\allowbreak{}\_SS} \\
+\ubField{32}{ERS2\_SS} \\
 \hline
-\multicolumn{32}{l}{ERS2\allowbreak{}\_SA0} \\
+\ubField{32}{ERS2\_SA0} \\
 \hline
-\multicolumn{32}{l}{ERS2\allowbreak{}\_SA1} \\
+\ubField{32}{ERS2\_SA1} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-49 Entity 注册请求 PDU 格式}
 \end{center}
-
-\begin{center}\small 图10-49 Entity 注册请求 PDU 格式\end{center}
 
 Entity 注册请求消息 PDU 如上表所示，各域段定义如下：
 
@@ -1720,37 +1624,33 @@ Entity 注销请求消息 PDU 如上表所示，各域段定义如下：(1) EID�
 \end{enumerate}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{4.1pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{32}{l}{GUID0} \\
+\ubField{32}{GUID0} \\
 \hline
-\multicolumn{32}{l}{GUID1} \\
+\ubField{32}{GUID1} \\
 \hline
-\multicolumn{32}{l}{GUID2} \\
+\ubField{32}{GUID2} \\
 \hline
-\multicolumn{32}{l}{GUID3} \\
+\ubField{32}{GUID3} \\
 \hline
-\multicolumn{32}{l}{EID0} \\
+\ubField{32}{EID0} \\
 \hline
-\multicolumn{32}{l}{EID1} \\
+\ubField{32}{EID1} \\
 \hline
-\multicolumn{32}{l}{EID2} \\
+\ubField{32}{EID2} \\
 \hline
-\multicolumn{32}{l}{EID3} \\
+\ubField{32}{EID3} \\
 \hline
-\multicolumn{17}{l}{RSVD} & \multicolumn{15}{l}{UPI} \\
+\ubField{17}{RSVD} & \ubField{15}{UPI} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-51 Bus Instance 创建请求消息 PDU 格式}
 \end{center}
-
-\begin{center}\small 图10-51 Bus Instance 创建请求消息 PDU 格式\end{center}
 
 Bus Instance 创建请求消息 PDU 如上表所示，各域段定义如下：
 
@@ -1768,27 +1668,23 @@ Bus Instance 创建请求消息 PDU 如上表所示，各域段定义如下：
 \end{enumerate}
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{4.2pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{32}
 \hline
-\multicolumn{8}{l}{\textbf{Byte 0}} & \multicolumn{8}{l}{\textbf{Byte 1}} & \multicolumn{8}{l}{\textbf{Byte 2}} & \multicolumn{8}{l}{\textbf{Byte 3}} \\
+\ubByteColumns \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubBitColumns \\
 \hline
-\multicolumn{32}{l}{GUID0} \\
+\ubField{32}{GUID0} \\
 \hline
-\multicolumn{32}{l}{GUID1} \\
+\ubField{32}{GUID1} \\
 \hline
-\multicolumn{32}{l}{GUID2} \\
+\ubField{32}{GUID2} \\
 \hline
-\multicolumn{32}{l}{GUID3} \\
+\ubField{32}{GUID3} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图10-52 Bus Instance 销毁请求消息 PDU 格式}
 \end{center}
-
-\begin{center}\small 图10-52 Bus Instance 销毁请求消息 PDU 格式\end{center}
 
 Bus Instance 销毁请求消息 PDU 如上表所示，各域段定义如下：GUID：Bus Instance 的 GUID，域段长度为 128 bits;
 
@@ -2062,7 +1958,7 @@ Non-\allowbreak{}Fatal Uncorrectable Error（NFUE）和 Fatal Uncorrectable Erro
 
 \paragraph{A 类错误列表}
 
-\begin{center}\small 表10-12 A 类错误列表\end{center}%
+\begin{center}\small\phantomsection 表10-12 A 类错误列表\end{center}%
 \addcontentsline{lot}{table}{表10-12 A 类错误列表}
 
 \begin{longtable}{|@{}l|>{\raggedright\arraybackslash}p{71pt}|>{\raggedright\arraybackslash}p{154pt}|>{\raggedright\arraybackslash}p{164pt}@{}|}
@@ -2102,28 +1998,28 @@ A.5 & Transaction\newline{}Ack Timeout & 事务应答超时。 & A 类：通过C
 \hline
 \textbf{错误编号} & \textbf{错误类型} & \textbf{错误含义} & \textbf{错误类别及行为} \\
 \hline
-\textcolor{ubc0}{A.6.1} & \textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TEC}\newline{}\textcolor{ubc0}{T} & \textcolor{ubc0}{配置查找获取的TECTE 无效或}\newline{}\textcolor{ubc0}{有非法配置。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.1} & \textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TEC}\newline{}\textcolor{ubc0}{T} & \ubAdded{配置查找获取的TECTE 无效或}\newline{}\textcolor{ubc0}{有非法配置。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.2} & \textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOK}\newline{}\textcolor{ubc0}{ENID} & \textcolor{ubc0}{满足下列任意情况则会上报该事}\newline{}\textcolor{ubc0}{件：}\newline{}\textcolor{ubc0}{1.\allowbreak{}Stage 1 未启用且当前内存访问}\newline{}\textcolor{ubc0}{请求携带TokenID；}\newline{}\textcolor{ubc0}{2.\allowbreak{}TECTE.\allowbreak{}TCT\allowbreak{}\_MAXNUM==1'b0}\newline{}\textcolor{ubc0}{；}\newline{}\textcolor{ubc0}{3.\allowbreak{}TokenID>=TECTE.\allowbreak{}TCT\allowbreak{}\_MAX}\newline{}\textcolor{ubc0}{NUM；}\newline{}\textcolor{ubc0}{4.两级TCT 中L1 TCTD 无效，或}\newline{}\textcolor{ubc0}{包含的L2TCT\allowbreak{}\_PTR 超过规定范}\newline{}\textcolor{ubc0}{围。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.2} & \textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TOK}\newline{}\textcolor{ubc0}{ENID} & \ubAdded{满足下列任意情况则会上报该事}\newline{}\textcolor{ubc0}{件：}\newline{}\ubAdded{1.\allowbreak{}Stage 1 未启用且当前内存访问}\newline{}\ubAdded{请求携带TokenID；}\newline{}\ubAdded{2.\allowbreak{}TECTE.\allowbreak{}TCT\allowbreak{}\_MAXNUM==1'b0}\newline{}\textcolor{ubc0}{；}\newline{}\ubAdded{3.\allowbreak{}TokenID>=TECTE.\allowbreak{}TCT\allowbreak{}\_MAX}\newline{}\textcolor{ubc0}{NUM；}\newline{}\ubAdded{4.两级TCT 中L1 TCTD 无效，或}\newline{}\ubAdded{包含的L2TCT\allowbreak{}\_PTR 超过规定范}\newline{}\textcolor{ubc0}{围。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.3} & \textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TCT} & \textcolor{ubc0}{上下文查找获取的TCTE 无效或}\newline{}\textcolor{ubc0}{有非法配置。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.3} & \textcolor{ubc0}{E\allowbreak{}\_BAD\allowbreak{}\_TCT} & \ubAdded{上下文查找获取的TCTE 无效或}\newline{}\textcolor{ubc0}{有非法配置。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.4} & \textcolor{ubc0}{E\allowbreak{}\_A\allowbreak{}\_TRANSL}\newline{}\textcolor{ubc0}{ATION} & \textcolor{ubc0}{在地址转换时提供的地址超出}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}NS\allowbreak{}\_S2\allowbreak{}\_TSZ/}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}S\allowbreak{}\_S2\allowbreak{}\_TSZ/}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}NS\allowbreak{}\_S2\allowbreak{}\_SL/}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}S\allowbreak{}\_S2\allowbreak{}\_SL//TCTE.\allowbreak{}SZ 规}\newline{}\textcolor{ubc0}{定，或者对应表项无效。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.4} & \ubAdded{E\allowbreak{}\_A\allowbreak{}\_TRANSL}\newline{}\textcolor{ubc0}{ATION} & \ubAdded{在地址转换时提供的地址超出}\newline{}\ubAdded{TECTE.\allowbreak{}NS\allowbreak{}\_S2\allowbreak{}\_TSZ/}\newline{}\ubAdded{TECTE.\allowbreak{}S\allowbreak{}\_S2\allowbreak{}\_TSZ/}\newline{}\ubAdded{TECTE.\allowbreak{}NS\allowbreak{}\_S2\allowbreak{}\_SL/}\newline{}\ubAdded{TECTE.\allowbreak{}S\allowbreak{}\_S2\allowbreak{}\_SL/}\ubDeleted{/}\ubAdded{TCTE.\allowbreak{}SZ 规}\newline{}\ubAdded{定，或者对应表项无效。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.5} & \textcolor{ubc0}{E\allowbreak{}\_A\allowbreak{}\_ADDR\_}\newline{}\textcolor{ubc0}{SIZE} & \textcolor{ubc0}{地址转换获得的地址超出}\newline{}\textcolor{ubc0}{TECTE.\allowbreak{}S2\allowbreak{}\_PAS 和TCTE.\allowbreak{}GPAS}\newline{}\textcolor{ubc0}{规定地址范围。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.5} & \textcolor{ubc0}{E\allowbreak{}\_A\allowbreak{}\_ADDR\_}\newline{}\textcolor{ubc0}{SIZE} & \ubAdded{地址转换获得的地址超出}\newline{}\ubAdded{TECTE.\allowbreak{}S2\allowbreak{}\_PAS 和TCTE.\allowbreak{}GPAS}\newline{}\textcolor{ubc0}{规定地址范围。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.6} & \textcolor{ubc0}{E\allowbreak{}\_P\allowbreak{}\_CFG\allowbreak{}\_E}\newline{}\textcolor{ubc0}{RROR} & \textcolor{ubc0}{权限查找过程中，相关数据结配}\newline{}\textcolor{ubc0}{置异常。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.6} & \textcolor{ubc0}{E\allowbreak{}\_P\allowbreak{}\_CFG\allowbreak{}\_E}\newline{}\textcolor{ubc0}{RROR} & \ubAdded{权限查找过程中，相关数据结配}\newline{}\textcolor{ubc0}{置异常。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.7} & \textcolor{ubc0}{E\allowbreak{}\_P\allowbreak{}\_PERMIS}\newline{}\textcolor{ubc0}{SION} & \textcolor{ubc0}{权限校验未通过。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.7} & \ubAdded{E\allowbreak{}\_P\allowbreak{}\_PERMIS}\newline{}\textcolor{ubc0}{SION} & \textcolor{ubc0}{权限校验未通过。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
-\textcolor{ubc0}{A.6.8} & \textcolor{ubc0}{E\allowbreak{}\_EBIT\allowbreak{}\_DEN}\newline{}\textcolor{ubc0}{Y} & \textcolor{ubc0}{排他性校验未通过。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
+\textcolor{ubc0}{A.6.8} & \ubAdded{E\allowbreak{}\_EBIT\allowbreak{}\_DEN}\newline{}\textcolor{ubc0}{Y} & \textcolor{ubc0}{排他性校验未通过。} & \textcolor{ubc0}{A 类，通过EQE 上报错误。} \\
 \hline
 \end{tabular}
 \end{center}
 
 \paragraph{B 类错误列表}
 
-\begin{center}\small 表10-13 B 类错误列表\end{center}%
+\begin{center}\small\phantomsection 表10-13 B 类错误列表\end{center}%
 \addcontentsline{lot}{table}{表10-13 B 类错误列表}
 
 \begin{center}
@@ -2164,7 +2060,7 @@ C 类错误根据影响范围可区分为 Port 级和设备级。当错误无法
 
 C 类错误主要出现在物理层、数据链路层和网络层，物理层和数据链路层的所有错误均为 Port 级，错误记录到 Uncorrectable Error Status 或 Correctable Error Status 寄存器。
 
-\begin{center}\small 表10-14 C 类错误列表\end{center}%
+\begin{center}\small\phantomsection 表10-14 C 类错误列表\end{center}%
 \addcontentsline{lot}{table}{表10-14 C 类错误列表}
 
 \begin{center}

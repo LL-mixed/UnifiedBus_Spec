@@ -4,7 +4,7 @@
 
 \section{目的}
 
-本文档定义灵衢基础规范\textcolor{ubc0}{2.1} 版本，包括灵衢系统组成、协议、以及编程模型等。本文档帮助读者理解符合灵衢基础规范的设备和系统的交互行为、互操作要求、编程模型、资源管理等。
+本文档定义灵衢基础规范\ubAdded{2.1} 版本，包括灵衢系统组成、协议、以及编程模型等。本文档帮助读者理解符合灵衢基础规范的设备和系统的交互行为、互操作要求、编程模型、资源管理等。
 
 本文档读者对象包括但不限于如下群体：
 
@@ -29,39 +29,39 @@
 \begin{enumerate}[label=\arabic*.]
 \item IANA 地址解析协议（ARP）参数（Address Resolution Protocol (ARP) Parameters）
 \item IANA 服务名称与传输协议端口号注册表（Service Name and Transport Protocol Port Number Registry）
-\item IEEE Std 802.\allowbreak{}1ABTM - 2016 工作站和介质接入控制连接发现（ IEEE Standard for Local and \textcolor{ubc0}{Metropolitan Area Networks – Station and Media Access Control Connectivity Discovery）}
-\item IEEE Std 802.\allowbreak{}1AXTM - 2020 链路聚合（ IEEE Standard for Local and Metropolitan Area \textcolor{ubc0}{Networks--Link Aggregation）}
+\item[\ubAdded{3.}] \ubAdded{IEEE Std 802.1AB\texttrademark{} - 2016 工作站和介质接入控制连接发现（IEEE Standard for Local and Metropolitan Area Networks – Station and Media Access Control Connectivity Discovery）}
+\addtocounter{enumi}{1}
+\item[\ubAdded{4.}] \ubAdded{IEEE Std 802.1AX\texttrademark{} - 2020 链路聚合（IEEE Standard for Local and Metropolitan Area Networks--Link Aggregation）}
+\addtocounter{enumi}{1}
 \item IEEE Std 802.3™- 2022 IEEE 以太网标准（IEEE Standard for Ethernet）
-\end{enumerate}
-
-\begin{enumerate}[label=\arabic*.]
-\setcounter{enumi}{5}
 \item IEEE Std 802.\allowbreak{}3ck™ ‐ 2022 IEEE 以太网每通道 100Gb/\allowbreak{}s 物理层标准（ IEEE Standard for Ethernet Amendment 4: Physical Layer Specifications and Management Parameters for 100 Gb/s, 200 Gb/s, and 400 Gb/s Electrical Interfaces Based on 100 Gb/s Signaling）
-\item IEEE Std 802.\allowbreak{}3dj™ IEEE 以太网每通道 200Gb/\allowbreak{}s 物理层标准（ IEEE Standard for Ethernet \textcolor{ubc0}{Amendment 13: Media Access Control Parameters for 1.6 Tb/s and Physical Layers and} \textcolor{ubc0}{Management Parameters for 200 Gb/s, 400 Gb/s, 800 Gb/s, and 1.6 Tb/s Operation）}
+\item \ubAdded{IEEE Std 802.3dj\texttrademark{} IEEE 以太网每通道 200Gb/s 物理层标准（IEEE Standard for Ethernet Amendment 13: Media Access Control Parameters for 1.6 Tb/s and Physical Layers and Management Parameters for 200 Gb/s, 400 Gb/s, 800 Gb/s, and 1.6 Tb/s Operation）}
 \end{enumerate}
 
-\textcolor{ubc0}{IEEE 802.\allowbreak{}1AX-\allowbreak{}2020 链路聚合（ IEEE Standard for Local and Metropolitan Area Networks--Link} \textcolor{ubc0}{Aggregation）}
+\ubDeleted{IEEE 802.1AX-2020 链路聚合（IEEE Standard for Local and Metropolitan Area Networks--Link Aggregation）}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{7}
 \item IETF RFC 768 用户数据报协议（User Datagram Protocol (UDP)）
-\item IETF RFC 791 互联网协议（Internet Protocol）
-\item IETF RFC 2131 动态主机配置协议（Dynamic Host Configuration Protocol）
+\item[\ubAdded{9.}] IETF RFC 791 互联网协议（Internet Protocol）
+\addtocounter{enumi}{1}
+\item[\ubAdded{10.}] \ubAdded{IETF RFC 2131 动态主机配置协议（Dynamic Host Configuration Protocol）}
+\addtocounter{enumi}{1}
 \item IETF RFC 8200 互联网协议版本 6（Internet Protocol, Version 6 (IPv6) Specification）
 \end{enumerate}
 
-\textcolor{ubc0}{IETF RFC 2131 动态主机配置协议 (Dynamic Host Configuration Protocol)}
+\ubDeleted{IETF RFC 2131 动态主机配置协议 (Dynamic Host Configuration Protocol)}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{11}
 \item IETF RFC 8415 IPv6 动态主机配置协议 (Dynamic Host Configuration Protocol for IPv6)
 \item DMTF DSP0236 管理组件传输协议（MCTP）基础规范（Management Component Transport Protocol (MCTP) Base Specification）
 \item DMTF DSP0274 安全协议与数据模型（ SPDM ）规范（ Security Protocol and Data Model (SPDM) Specification）
-\item IETF RFC 9334 远程证明程序架构（Remote ATtestation procedureS (RATS) Architecture）
+\item \ubAdded{IETF RFC 9334 远程证明程序架构（Remote ATtestation procedureS (RATS) Architecture）}
 \item GM/T 0002-\allowbreak{}2012 SM4 分组密码算法
 \item NIST SP 800-\allowbreak{}38D 推荐使用分组密码操作模式：伽罗瓦 / 计数器模式（ GCM ）和 GMAC（ Recommendation for Block Cipher Modes of Operation: Galois/\allowbreak{}Counter Mode (GCM) and GMAC）
 \item OIF CEI-\allowbreak{}112G-\allowbreak{}LINEAR-\allowbreak{}PAM4 112G 线性光学组件电气标准
-\item OIF CEI-\allowbreak{}224G-\allowbreak{}LINEAR-\allowbreak{}PAM4 224G 线性光学组件电气标准
+\item \ubAdded{OIF CEI-224G-LINEAR-PAM4 224G 线性光学组件电气标准}
 \end{enumerate}
 
 \section{术语定义}

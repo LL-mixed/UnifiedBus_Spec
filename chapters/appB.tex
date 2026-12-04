@@ -8,7 +8,7 @@
 
 UB 包格式根据数据链路层包头中的 CFG 域段值分成几种类型，有些类型根据协议包头域段进一步细分，如下表：
 
-\begin{center}\small 表B-1 基于 LPH.\allowbreak{}CFG 值的包分类\end{center}%
+\begin{center}\small\phantomsection 表B-1 基于 LPH.\allowbreak{}CFG 值的包分类\end{center}%
 \addcontentsline{lot}{table}{表B-1 基于 LPH.\allowbreak{}CFG 值的包分类}
 
 \begin{center}
@@ -17,7 +17,7 @@ UB 包格式根据数据链路层包头中的 CFG 域段值分成几种类型，
 \hline
 \textbf{\textbf{CFG}} & \textbf{包类型判别} & \textbf{说明} \\
 \hline
-0 & CFG==0 & 数据链路层控制块，用于UB 链路两个端口\newline{}之间\textcolor{ubc0}{的}的控制，状态及配置信息交互。 \\
+0 & CFG==0 & 数据链路层控制块，用于UB 链路两个端口\newline{}之间\ubDeleted{的}的控制，状态及配置信息交互。 \\
 \hline
 3 & （CFG==3）\&（（非UDP 包）|（UDP 目的\newline{}Port != 4792）） & TCP/IP 协议栈包，基于IPv4。 \\
 \hline
@@ -111,7 +111,7 @@ UB 支持 TCP/IP 协议栈，NTH 采用 TCP/IP 协议栈网络层包头，LPH.\a
 
 LPH.\allowbreak{}CFG==5 的包是网络控制包。
 
-网络控制包支持 UB 网络对接 IP 网络管理协议\textcolor{ubc0}{和网络层可靠重路由，其格式详见附录 F.2 和 5.\allowbreak{}3.\allowbreak{}9.\allowbreak{}5}\textcolor{ubc0}{节，其格式详见附录 F.2}。
+网络控制包支持 UB 网络对接 IP 网络管理协议\ubAdded{和网络层可靠重路由，其格式详见附录 F.2 和 5.3.9.4 节}\ubDeleted{，其格式详见附录 F.2}。
 
 \subsection{LPH.\allowbreak{}CFG==6 包格式}
 
@@ -178,15 +178,15 @@ CTPH.\allowbreak{}NLP==3，带 CIPH，通过 CIPH 指示后续包格式：
 \includegraphics[width=0.95\textwidth]{figures/svgpdf/appB/p417_f3.pdf}
 \end{center}
 
-图\textbf{B-9} 基于 24-bit CNA 地址+CIPH+\allowbreak{}CTPH+\allowbreak{}UPIH+\allowbreak{}EIDH 包格式
+\begin{center}\captionof{figure}{图B-9 基于 24-bit CNA 地址+CIPH+\allowbreak{}CTPH+\allowbreak{}UPIH+\allowbreak{}EIDH 包格式}\end{center}
 
 基于\textbf{24-bit CNA} 地址及\textbf{RTP} 的\textbf{UB} 包格式（\textbf{NTH.\allowbreak{}NLP==3'b010}）：
 
 除使用基于 24-bit CNA 地址的 NTH 外，此模式的包格式种类及各域段含义都和基于 IP 地址的 UB 包格式（LPH.\allowbreak{}CFG==3,4）相同，参考基于 IP 地址的 UB 包格式（LPH.\allowbreak{}CFG==3,4）。
 
-\textcolor{ubc0}{基于}\textcolor{ubc0}{\textbf{24-bit CNA}}\textcolor{ubc0}{ 地址，}\textcolor{ubc0}{\textbf{TP Bypass}}\textcolor{ubc0}{ 的}\textcolor{ubc0}{\textbf{UB}}\textcolor{ubc0}{ 包格式（}\textcolor{ubc0}{\textbf{NTH.\allowbreak{}NLP==3'b100}}\textcolor{ubc0}{）：}
+\ubAdded{基于}\ubAdded{\textbf{24-bit CNA}}\ubAdded{ 地址，}\ubAdded{\textbf{TP Bypass}}\ubAdded{ 的}\ubAdded{\textbf{UB}}\ubAdded{ 包格式（}\ubAdded{\textbf{NTH.\allowbreak{}NLP==3'b100}}\ubAdded{）：}
 
-\textcolor{ubc0}{此类包无传输层包头，无 EIDH、UPIH、ICRC。}
+\ubAdded{此类包无传输层包头，无 EIDH、UPIH、ICRC。}
 
 \begin{center}
 \vspace{2pt}
@@ -233,7 +233,7 @@ Response without payload 包格式（Write Response，Atomic Store Response）�
 \includegraphics[width=166pt]{figures/svgpdf/appB/p418_f4.pdf}
 \end{center}
 
-\begin{center}\small 图B-14 CFG9 Response without payload 包格式\end{center}
+\begin{center}\captionof{figure}{图B-14 CFG9 Response without payload 包格式}\end{center}
 
 \subsection{传输层包格式}
 
@@ -258,21 +258,19 @@ UPIH 格式和定义如下：
 \end{center}
 
 \begin{center}
-\scriptsize
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{16}
 \hline
- &  &  & \multicolumn{2}{l}{\textbf{Byte0}} &  &  &  &  &  &  & \multicolumn{2}{l}{\textbf{Byte1}} &  &  &  \\
+\ubField{8}{Byte0} & \ubField{8}{Byte1} \\
 \hline
-7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+\ubByteBits & \ubByteBits \\
 \hline
- &  &  &  &  &  &  & \multicolumn{2}{l}{UPI[15:0]} &  &  &  &  &  &  &  \\
+\ubField{16}{UPI[15:0]} \\
 \hline
-\end{tabular}
+\end{ubbitlayout}
+\captionof{figure}{图B-16 UPIH 16 Bits 格式}
 \end{center}
 
-\begin{center}\small 图B-16 UPIH 16 Bits 格式\end{center}
-
-\begin{center}\small 表B-2 UPIH 域段\end{center}%
+\begin{center}\small\phantomsection 表B-2 UPIH 域段\end{center}%
 \addcontentsline{lot}{table}{表B-2 UPIH 域段}
 
 \begin{center}
@@ -304,16 +302,16 @@ EID 头格式和定义如下：
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/svgpdf/appB/p420_f0.pdf}
-\par\small 图B-17 EIDH 128 Bits 格式
+\captionof{figure}{图B-17 EIDH 128 Bits 格式}
 \end{center}
 
 \begin{center}
 \vspace{2pt}
 \includegraphics[width=0.95\textwidth]{figures/svgpdf/appB/p420_f1.pdf}
-\par\small 图B-18 EIDH 20 Bits 格式
+\captionof{figure}{图B-18 EIDH 20 Bits 格式}
 \end{center}
 
-\begin{center}\small 表B-3 EIDH 域段\end{center}%
+\begin{center}\small\phantomsection 表B-3 EIDH 域段\end{center}%
 \addcontentsline{lot}{table}{表B-3 EIDH 域段}
 
 \begin{center}

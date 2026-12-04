@@ -45,7 +45,7 @@ UB 的不对称链路支持静态配置，也支持在不中断业务时动态�
 
 物理层支持两种模式，如下表所示：
 
-\begin{center}\small 表3-1 UB 物理层模式\end{center}%
+\begin{center}\small\phantomsection 表3-1 UB 物理层模式\end{center}%
 \addcontentsline{lot}{table}{表3-1 UB 物理层模式}
 
 \begin{center}
@@ -53,9 +53,9 @@ UB 的不对称链路支持静态配置，也支持在不中断业务时动态�
 \hline
 \textbf{模式} & \textbf{PHY Mode-1} & \textbf{PHY Mode-2} \\
 \hline
-数据速率（\textbf{Gbps}） & 4.0，自定义速率\textcolor{ubc0}{（支持224.0），}\newline{}\textcolor{ubc0}{256.0} & 2.\allowbreak{}578125，25.\allowbreak{}78125，53.125，106.25\textcolor{ubc0}{，212.5} \\
+数据速率（\textbf{Gbps}） & 4.0，自定义速率\ubAdded{（支持224.0），}\newline{}\textcolor{ubc0}{256.0} & 2.\allowbreak{}578125，25.\allowbreak{}78125，53.125，106.25\ubAdded{，212.5} \\
 \hline
-调制模式 & 4.0 Gbps：NRZ\newline{}自定义速率：NRZ 或PAM4 & 2.\allowbreak{}578125/\allowbreak{}25.\allowbreak{}78125 Gbps：NRZ\newline{}53.\allowbreak{}125/\allowbreak{}106.\allowbreak{}25\textcolor{ubc0}{/212.5} Gbps：PAM4 \\
+调制模式 & 4.0 Gbps：NRZ\newline{}自定义速率：NRZ 或PAM4 & 2.\allowbreak{}578125/\allowbreak{}25.\allowbreak{}78125 Gbps：NRZ\newline{}53.\allowbreak{}125/\allowbreak{}106.\allowbreak{}25\ubAdded{/212.5} Gbps：PAM4 \\
 \hline
 \end{tabular}
 \end{center}
@@ -65,9 +65,9 @@ Port 在系统上电前应配置成某一种物理层模式，系统上电后不
 UB 物理层支持的电气特征如下：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 在DAC 电缆、背板、有重定时的光模块场景，PHY Mode-2 中数据速率的电气特征可参考IEEE Std 802.3™‐2022\textcolor{ubc0}{ 及,}IEEE Std 802.\allowbreak{}3ck™‐2022\textcolor{ubc0}{ 及 IEEE Std 802.\allowbreak{}3dj™}。
-\item 在无重定时的线性光组件场景，106.25 Gbps 速率的电气特征可参考OIF CEI-\allowbreak{}112G-\allowbreak{}LINEAR-\allowbreak{}PAM4\textcolor{ubc0}{，212.5 Gbps 速率的电气特征可参考 OIF CEI-\allowbreak{}224G-\allowbreak{}LINEAR-\allowbreak{}PAM4}。
-\item UB 可选的在背板场景支持最高速率224.0 118Gbps 速率，其电气特征可参考OIF-\allowbreak{}CEI-\allowbreak{}06 最大\textcolor{ubc0}{插损 40dB(\allowbreak{}bump2bump,@奈奎斯特频率)}。
+\item 在DAC 电缆、背板、有重定时的光模块场景，PHY Mode-2 中数据速率的电气特征可参考IEEE Std 802.3™‐2022\ubDeleted{ 及}\ubAdded{,}IEEE Std 802.\allowbreak{}3ck™‐2022\ubAdded{ 及 IEEE Std 802.\allowbreak{}3dj™}。
+\item 在无重定时的线性光组件场景，106.25 Gbps 速率的电气特征可参考OIF CEI-\allowbreak{}112G-\allowbreak{}LINEAR-\allowbreak{}PAM4\ubAdded{，212.5 Gbps 速率的电气特征可参考 OIF CEI-\allowbreak{}224G-\allowbreak{}LINEAR-\allowbreak{}PAM4}。
+\item UB 可选的在背板场景支持最高速率224.0 118Gbps 速率，其电气特征可参考OIF-\allowbreak{}CEI-\allowbreak{}06 最大\ubDeleted{插损 40dB(\allowbreak{}bump2bump,@奈奎斯特频率)}。
 \item UB 可选的在DAC 电缆场景支持最大插损42dB(\allowbreak{}bump2bump,@奈奎斯特频率)。
 \end{itemize}
 
@@ -91,7 +91,7 @@ UB 物理层支持的电气特征如下：
 
 \subsubsection{前向纠错编码}
 
-PCS 使用 RS（Reed-\allowbreak{}Solomon）码字进行编码。RS 码字工作在有限域空间。编码器对接收到的 K个 FEC 消息符号进行编码，生成 N-K 个校验符号，组成 N 个 RS FEC 符号，得到 RS(\allowbreak{}N,\allowbreak{}K,\allowbreak{}T)的 RS FEC码字\textcolor{ubc0}{，其中 T 是该码字能够纠正的最大错误符号数目}。
+PCS 使用 RS（Reed-\allowbreak{}Solomon）码字进行编码。RS 码字工作在有限域空间。编码器对接收到的 K个 FEC 消息符号进行编码，生成 N-K 个校验符号，组成 N 个 RS FEC 符号，得到 RS(\allowbreak{}N,\allowbreak{}K,\allowbreak{}T)的 RS FEC码字\ubAdded{，其中 T 是该码字能够纠正的最大错误符号数目}。
 
 RS FEC 编码器工作在有限域 $\mathrm{GF}(2^{m})$，其中 m 为每个 RS FEC 符号中含有的比特数。
 
@@ -105,11 +105,11 @@ RS FEC 编码器工作在有限域 $\mathrm{GF}(2^{m})$，其中 m 为每个 RS 
 
 \textcolor{ubc0}{如果使能了 FEC，任何时候发送端和对应的接收端均应使用相同的 FEC 模式。}
 
-\textcolor{ubc0}{当速率小于或等于 Data Rate 8 时，PCS 默认使用 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)\allowbreak{}FEC 模式；当速率大于或等于}\textcolor{ubc0}{Data Rate 9 时，PCS 默认使用 RS(\allowbreak{}256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8)}FEC 模式。本规范支持在链路训练阶段进行 FEC 模式协商及正常工作时进行动态 FEC 模式切换。
+\ubAdded{当速率小于或等于 Data Rate 8 时，PCS 默认使用 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)\allowbreak{}FEC 模式；当速率大于或等于}\ubAdded{Data Rate 9 时，PCS 默认使用 RS(\allowbreak{}256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8)}FEC 模式。本规范支持在链路训练阶段进行 FEC 模式协商及正常工作时进行动态 FEC 模式切换。
 
 各种 RS FEC 模式如下表所示：
 
-\begin{center}\small 表3-2 RS FEC 模式列表\end{center}%
+\begin{center}\small\phantomsection 表3-2 RS FEC 模式列表\end{center}%
 \addcontentsline{lot}{table}{表3-2 RS FEC 模式列表}
 
 \begin{center}
@@ -128,24 +128,26 @@ RS FEC 编码器工作在有限域 $\mathrm{GF}(2^{m})$，其中 m 为每个 RS 
 
 \paragraph{RS FEC 编码}
 
+\newcommand{\fecParityCount}{\text{\ubDeleted{\ensuremath{2T}}\ubAdded{\ensuremath{N-K}}}}
+
 RS\textcolor{ubc0}{(128,\allowbreak{}120)} FEC 码字的生成多项式 $g(x)$ 如下所示：
 
 \begin{equation*}
 g(x) = \prod_{j=0}^{2T-1} (x - \alpha^{j}) = g_{2T}x^{2T} + g_{2T-1}x^{2T-1} + \cdots + g_{1}x + g_{0}
 \end{equation*}
 
-\textcolor{ubc0}{对于 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)及 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)，上式中 T 均取值为 4，即编码时 RS(\allowbreak{}128,\allowbreak{}120, T=2)模式}\textcolor{ubc0}{下的 8 个校验符号与 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)模式下的 8 个校验符号的生成方法和数值相同。}
+\ubAdded{对于 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)及 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)，上式中 T 均取值为 4，即编码时 RS(\allowbreak{}128,\allowbreak{}120, T=2)模式}\textcolor{ubc0}{下的 8 个校验符号与 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)模式下的 8 个校验符号的生成方法和数值相同。}
 
-\textcolor{ubc0}{RS(\allowbreak{}256,\allowbreak{}240) FEC 码字是扩展码字，它是在 RS(\allowbreak{}255,\allowbreak{}240) FEC 码字的基础上增加一个全局校验符号}\textcolor{ubc0}{得到。}
+\ubAdded{RS(\allowbreak{}256,\allowbreak{}240) FEC 码字是扩展码字，它是在 RS(\allowbreak{}255,\allowbreak{}240) FEC 码字的基础上增加一个全局校验符号}\textcolor{ubc0}{得到。}
 
-\textcolor{ubc0}{RS(\allowbreak{}255,\allowbreak{}240)\allowbreak{}FEC 码字的生成多项式如下所示：}
+\ubAdded{RS(\allowbreak{}255,\allowbreak{}240)\allowbreak{}FEC 码字的生成多项式如下所示：}
 
 \begin{equation*}
 \color{ubc0}
 g(x) = \prod_{j=1}^{15} (x - \alpha^{j}) = g_{15}x^{15} + g_{14}x^{14} + \cdots + g_{1}x + g_{0}
 \end{equation*}
 
-其中，$\alpha$为 $\mathrm{GF}(2^{m})$ 的本原多项式的根。对于 $\mathrm{GF}(2^{8})$ 有限域，其本原多项式为$\alpha = x^{8} + x^{4} + x^{3} + x^{2} + 1$\textcolor{ubc0}{。：}
+其中，$\alpha$ 为 $\mathrm{GF}(2^{m})$ 的本原多项式的根。对于 $\mathrm{GF}(2^{8})$ 有限域，其本原多项式为 $\alpha = x^{8} + x^{4} + x^{3} + x^{2} + 1$\ubDeleted{。}\ubAdded{：}
 
 \begin{equation*}
 \color{ubc0}
@@ -155,18 +157,20 @@ q(x) = x^{8} + x^{4} + x^{3} + x^{2} + 1
 RS FEC 的消息多项式用 $m(x)$ 表示，其表达式如下：
 
 \begin{equation*}
-m(x) = m_{K-1}x^{N-1} + m_{K-2}x^{N-2} + \cdots + m_{1}x^{2TN-K+1} + m_{0}x^{2TN-K}
+m(x) = m_{K-1}x^{N-1} + m_{K-2}x^{N-2} + \cdots
+       + m_{1}x^{\fecParityCount+1} + m_{0}x^{\fecParityCount}
 \end{equation*}
 
 其中第 i 个消息符号$m_{i} = m_{i,7}\alpha^{7} + m_{i,6}\alpha^{6} + \cdots + m_{i,1}\alpha + m_{i,0}$，消息符号输入到 RS FEC 编码的顺序为$m_{K-1}, m_{K-2}, \ldots, m_{1}, m_{0}$。
 
-RS FEC 校验多项式 $p(x)$ 的表达式如下，系数由$p_{2TN-K-1}, p_{2TN-K-2}, \ldots, p_{0}$组成：
+RS FEC 校验多项式 $p(x)$ 的表达式如下，系数由 $p_{\fecParityCount-1}, p_{\fecParityCount-2}, \ldots, p_{0}$ 组成：
 
 \begin{equation*}
-p(x) = p_{2TN-K-1}x^{2TN-K-1} + p_{2TN-K-2}x^{2TN-K-2} + \cdots + p_{1}x + p_{0}
+p(x) = p_{\fecParityCount-1}x^{\fecParityCount-1}
+       + p_{\fecParityCount-2}x^{\fecParityCount-2} + \cdots + p_{1}x + p_{0}
 \end{equation*}
 
-校验多项式由消息多项式$m(x)$\textcolor{ubc0}{乘以}\textcolor{ubc0}{$x^{N-K}$后}除以生成多项式$g(x)$取余得到\textcolor{ubc0}{。：}
+校验多项式由消息多项式 $m(x)$ \ubAdded{乘以 $x^{N-K}$ 后}除以生成多项式 $g(x)$ 取余得到\ubDeleted{。}\ubAdded{：}
 
 \begin{equation*}
 \color{ubc0}
@@ -177,7 +181,7 @@ p(x) = (m(x) \cdot x^{N-K}) \bmod g(x)
 
 \begin{equation*}
 \color{ubc0}
-p_{+} = \sum_{i=0}^{239} m_{i} + \sum_{i=0}^{14} p_{i}
+p_{+} = \left(\sum_{i=0}^{239} m_{i}\right) + \left(\sum_{i=0}^{14} p_{i}\right)
 \end{equation*}
 
 \textcolor{ubc0}{上式中的加法为有限域}\textcolor{ubc0}{ $\mathrm{GF}(2^{m})$上的加法。}
@@ -190,15 +194,15 @@ RS FEC 编码器电路如下图所示\textcolor{ubc0}{，图中的加法和乘�
 \captionof{figure}{图3-4 RS FEC 编码电路}
 \end{center}
 
-RS FEC 编码后的符号从先到后依次是：m\ensuremath{_{K-1}},m\ensuremath{_{K-2}},\ldots{},m\ensuremath{_{0}},p\textcolor{ubc0}{\ensuremath{_{2TN-K}}}\ensuremath{_{-1}},\ldots{},p\ensuremath{_{0}}。
+RS FEC 编码后的符号从先到后依次是：$m_{K-1}, m_{K-2}, \ldots, m_0, p_{\fecParityCount-1}, \ldots, p_0$。
 
 \textcolor{ubc0}{对于 RS(\allowbreak{}128,\allowbreak{}120)，其编码后的符号从先到后依次是：m\ensuremath{_{119}},m\ensuremath{_{118}},\ldots{},m\ensuremath{_{0}},p\ensuremath{_{7}},\ldots{},p\ensuremath{_{0}}。}
 
-\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240)，一个码字由一个 RS(\allowbreak{}255,\allowbreak{}240)码字和一个全局校验符号组成，其编码后的符号从}\textcolor{ubc0}{先到后依次是：m\ensuremath{_{239}},m\ensuremath{_{238}},\ldots{},m\ensuremath{_{0}},p\ensuremath{_{14}},\ldots{},p\ensuremath{_{0}},p\ensuremath{_{+}}。}
+\ubAdded{对于 RS(\allowbreak{}256,\allowbreak{}240)，一个码字由一个 RS(\allowbreak{}255,\allowbreak{}240)码字和一个全局校验符号组成，其编码后的符号从}\textcolor{ubc0}{先到后依次是：m\ensuremath{_{239}},m\ensuremath{_{238}},\ldots{},m\ensuremath{_{0}},p\ensuremath{_{14}},\ldots{},p\ensuremath{_{0}},p\ensuremath{_{+}}。}
 
-\textcolor{ubc0}{RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}FEC} 编码器生成多项式系数表如下：
+\ubAdded{RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}}\ubDeleted{FEC} 编码器生成多项式系数表如下：
 
-\begin{center}\small 表3-3 RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}FEC 编码器生成多项式系数表 gi (十进制)\end{center}%
+\begin{center}\small\phantomsection 表3-3 RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}FEC 编码器生成多项式系数表 gi (十进制)\end{center}%
 \addcontentsline{lot}{table}{表3-3 RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}FEC 编码器生成多项式系数表 gi (十进制)}
 
 \begin{center}
@@ -212,9 +216,9 @@ gi & 24 & 200 & 173 & 239 & 54 & 81 & 11 & 255 & 1 \\
 \end{tabular}
 \end{center}
 
-\textcolor{ubc0}{RS(\allowbreak{}255,\allowbreak{}240)编码器生成多项式系数表如下：}
+\ubAdded{RS(\allowbreak{}255,\allowbreak{}240)编码器生成多项式系数表如下：}
 
-\begin{center}\small 表3-4 RS(\allowbreak{}255,\allowbreak{}240)编码器生成多项式系数表 gi (十进制)\end{center}%
+\begin{center}\small\phantomsection 表3-4 RS(\allowbreak{}255,\allowbreak{}240)编码器生成多项式系数表 gi (十进制)\end{center}%
 \addcontentsline{lot}{table}{表3-4 RS(\allowbreak{}255,\allowbreak{}240)编码器生成多项式系数表 gi (十进制)}
 
 \begin{center}
@@ -228,33 +232,33 @@ gi & 24 & 200 & 173 & 239 & 54 & 81 & 11 & 255 & 1 \\
 \end{tabular}
 \end{center}
 
-\textcolor{ubc0}{UB 支持的 FEC 工作在有限域 GF(2\ensuremath{^{8}})，根据纠错能力的不同分为 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)和 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)}\textcolor{ubc0}{两种模式，分别具有纠正 4 个符号和 2 个符号的能力。}
+\ubDeleted{UB 支持的 FEC 工作在有限域 $\mathrm{GF}(2^8)$，根据纠错能力的不同分为 RS(128,120,T=4) 和 RS(128,120,T=2) 两种模式，分别具有纠正 4 个符号和 2 个符号的能力。}
 
-\textcolor{ubc0}{编码时 RS(\allowbreak{}128,\allowbreak{}120, T=2)模式下的 8 个校验符号与 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)模式下的 8 个校验符号的生成方}\textcolor{ubc0}{法和数值相同。}
+\ubDeleted{编码时 RS(128,120,T=2) 模式下的 8 个校验符号与 RS(128,120,T=4) 模式下的 8 个校验符号的生成方法和数值相同。}
 
-\textcolor{ubc0}{如果使能了 FEC，任何时候发送端和对应的接收端均应使用相同的 FEC 模式。}
+\ubDeleted{如果使能了 FEC，任何时候发送端和对应的接收端均应使用相同的 FEC 模式。}
 
-\textcolor{ubc0}{PCS 默认支持 RS（128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4）FEC 模式，支持在链路训练阶段进行模式协商及正常工作时进行}\textcolor{ubc0}{动态模式切换。}
+\ubDeleted{PCS 默认支持 RS（128,120,T=4）FEC 模式，支持在链路训练阶段进行模式协商及正常工作时进行动态模式切换。}
 
-\textcolor{ubc0}{对应的 RS FEC 码字如下表所示：}
+\ubDeleted{对应的 RS FEC 码字如下表所示：}
 
-\begin{center}\small RS FEC 码字列表\end{center}
+\begin{center}\small \ubDeleted{RS FEC 码字列表}\end{center}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{289pt}|c|c|c|c@{}|}
 \hline
-\textbf{\textcolor{ubc0}{\textbf{FEC}}\textcolor{ubc0}{ 模式}} & \textbf{\textcolor{ubc0}{\textbf{N}}} & \textbf{\textcolor{ubc0}{\textbf{K}}} & \textbf{\textcolor{ubc0}{\textbf{T}}} & \textbf{\textcolor{ubc0}{\textbf{m}}} \\
+\textbf{\ubDeleted{FEC 模式}} & \textbf{\ubDeleted{N}} & \textbf{\ubDeleted{K}} & \textbf{\ubDeleted{T}} & \textbf{\ubDeleted{m}} \\
 \hline
-\textcolor{ubc0}{RS（128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2）} & \textcolor{ubc0}{128} & \textcolor{ubc0}{120} & \textcolor{ubc0}{2} & \textcolor{ubc0}{8} \\
+\ubDeleted{RS（128,120,T=2）} & \ubDeleted{128} & \ubDeleted{120} & \ubDeleted{2} & \ubDeleted{8} \\
 \hline
-\textcolor{ubc0}{RS（128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4）} & \textcolor{ubc0}{128} & \textcolor{ubc0}{120} & \textcolor{ubc0}{4} & \textcolor{ubc0}{8} \\
+\ubDeleted{RS（128,120,T=4）} & \ubDeleted{128} & \ubDeleted{120} & \ubDeleted{4} & \ubDeleted{8} \\
 \hline
 \end{tabular}
 \end{center}
 
 \subsubsection{Pre-\allowbreak{}FEC 分发}
 
-Pre-\allowbreak{}FEC 分发规则如下所示，其中 m\ensuremath{_{A}}、m\ensuremath{_{B}} 表示不同的 FEC 编码器的消息符号，每个 FEC 编码器包含 K 个消息符号，i =（0 : K-1）表示 RS FEC 消息符号的索引，每个 FEC 符号包含 m 比特。对于 RS\textcolor{ubc0}{（(}128,\allowbreak{}120\textcolor{ubc0}{）)}，K=120，m=8\textcolor{ubc0}{；对于 RS（(256,\allowbreak{}240）)，K=240，m=8}。
+Pre-\allowbreak{}FEC 分发规则如下所示，其中 m\ensuremath{_{A}}、m\ensuremath{_{B}} 表示不同的 FEC 编码器的消息符号，每个 FEC 编码器包含 K 个消息符号，i =（0 : K-1）表示 RS FEC 消息符号的索引，每个 FEC 符号包含 m 比特。对于 RS\textcolor{ubc0}{（(}128,\allowbreak{}120\ubDeleted{）}\ubAdded{)}，K=120，m=8\ubAdded{；对于 RS}\ubDeleted{（}\ubAdded{(256,\allowbreak{}240}\ubDeleted{）}\ubAdded{)，K=240，m=8}。
 
 PCS 支持一个编码器（FEC 非交织模式）或者两个编码器（FEC 交织模式）。
 
@@ -272,7 +276,7 @@ mB<K-1-i> = tx_data<(2m*i+2m-1) : (2m*i+m)>
 
 \subsubsection{Post-\allowbreak{}FEC 分发}
 
-C\ensuremath{_{A}}、C\ensuremath{_{B}} 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 N 个 FEC 符号（对 RS(\allowbreak{}128,\allowbreak{}120）,N=128\textcolor{ubc0}{；}\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240)，N=256)）}，Lane<\allowbreak{}j,\allowbreak{}i>代表编码器分发到 Lanej 上的第 i 个符号，LaneNum 表示 TX包括的 Lane 数量。
+C\ensuremath{_{A}}、C\ensuremath{_{B}} 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 N 个 FEC 符号（对 RS(\allowbreak{}128,\allowbreak{}120）,N=128\textcolor{ubc0}{；}\ubAdded{对于 RS(\allowbreak{}256,\allowbreak{}240)，N=256)}\ubDeleted{）}，Lane<\allowbreak{}j,\allowbreak{}i>代表编码器分发到 Lanej 上的第 i 个符号，LaneNum 表示 TX包括的 Lane 数量。
 
 FEC 符号分发规则如下：
 
@@ -307,9 +311,9 @@ for j=0 to (LaneNum -1)
         Lane<j*2+1,i> = CA<(N-1)-i*(LaneNum/2)-j>
 \end{verbatim}
 
-\textcolor{ubc0}{以}RS\textcolor{ubc0}{(（}128,\allowbreak{}120\textcolor{ubc0}{)）为例，的}Post-\allowbreak{}FEC 符号分发示意图如\textcolor{ubc0}{图 3-5 和图 3-6 图 3-5 和图 3-6} 所示。C\ensuremath{_{A}}、C\ensuremath{_{B}} 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 128 个符号，由 120 个消息符号 m\ensuremath{_{119}}\textasciitilde{}m\ensuremath{_{0}}和 8 个校验符号 p\ensuremath{_{7}}\textasciitilde{}p\ensuremath{_{0}} 组成。
+\ubAdded{以}RS\ubAdded{(}\ubDeleted{（}128,\allowbreak{}120\ubAdded{)}\ubDeleted{）}\ubAdded{为例，}\ubDeleted{的}Post-\allowbreak{}FEC 符号分发示意图如\ubAdded{图 3-5 和图 3-6 }\ubDeleted{图 3-5 和图 3-6} 所示。C\ensuremath{_{A}}、C\ensuremath{_{B}} 是不同的 FEC 编码器输出的码字，每个 FEC 码字中包含 128 个符号，由 120 个消息符号 m\ensuremath{_{119}}\textasciitilde{}m\ensuremath{_{0}}和 8 个校验符号 p\ensuremath{_{7}}\textasciitilde{}p\ensuremath{_{0}} 组成。
 
-下图以 x8 链路示例\textcolor{ubc0}{RS(\allowbreak{}128,\allowbreak{}120)}FEC 非交织时的符号分发：
+下图以 x8 链路示例\ubAdded{RS(\allowbreak{}128,\allowbreak{}120)}FEC 非交织时的符号分发：
 
 \begin{center}
 \vspace{2pt}
@@ -317,7 +321,7 @@ for j=0 to (LaneNum -1)
 \captionof{figure}{图3-5 非交织 FEC 模式下 Post-\allowbreak{}FEC 符号到 Lane 分发示意图（x8）}
 \end{center}
 
-下图以 x8 链路示例\textcolor{ubc0}{RS(\allowbreak{}128,\allowbreak{}120)}FEC 交织时的符号分发：
+下图以 x8 链路示例\ubAdded{RS(\allowbreak{}128,\allowbreak{}120)}FEC 交织时的符号分发：
 
 \begin{center}
 \vspace{2pt}
@@ -351,7 +355,7 @@ TX 和 RX 方向的扰码规则应保持一致，扰码规则如下：
 
 当 AMCTL 锁定之后，接收侧根据各条 Lane 收到 AMCTL with SDF 的时序对各条 Lane 进行对齐处理，消除 Lane 之间的 skew。PCS 在不同速率下支持的最大 skew 如下表所示。
 
-\begin{center}\small 表3-5 RX Lane 在 deskew buffer 处的最大 skew 要求\end{center}%
+\begin{center}\small\phantomsection 表3-5 RX Lane 在 deskew buffer 处的最大 skew 要求\end{center}%
 \addcontentsline{lot}{table}{表3-5 RX Lane 在 deskew buffer 处的最大 skew 要求}
 
 \begin{center}
@@ -378,7 +382,7 @@ PCS Lane 的接收序号与发送侧的发送序号可以不同，AMCTL 中携�
 
 在静态配置时，Port 两端的 Lane 顺序静态配置好。静态配置全乱序应设置自定义信号通知 LMSM，以使 LMSM 不进行自适应调整。
 
-在自适应调整时，Primary Port 应根据收到的 AMCTL.\allowbreak{}LID 调整本端的 TX 和 RX 的 Lane 顺序来适配Secondary Port 的 Lane 顺序，Secondary Port 保持不变。\textcolor{ubc0}{自适应调整的全乱序场景中链路两个方向的 Lane}\textcolor{ubc0}{乱序顺序应保持相同。}
+在自适应调整时，Primary Port 应根据收到的 AMCTL.\allowbreak{}LID 调整本端的 TX 和 RX 的 Lane 顺序来适配Secondary Port 的 Lane 顺序，Secondary Port 保持不变。\ubAdded{自适应调整的全乱序场景中链路两个方向的 Lane}\ubAdded{乱序顺序应保持相同。}
 
 \subsubsection{解交织}
 
@@ -386,13 +390,22 @@ PCS Lane 的接收序号与发送侧的发送序号可以不同，AMCTL 中携�
 
 \subsubsection{FEC 解码}
 
-RS FEC 译码器根据 FEC 码字长度接收一个完整的 FEC 帧（对于 RS\textcolor{ubc0}{(（}128\textcolor{ubc0}{,，}120\textcolor{ubc0}{)）}，一个完整的FEC 帧应包含 128 个 Symbol\textcolor{ubc0}{；对于 RS(\allowbreak{}256,\allowbreak{}240)，一个完整的 FEC 帧应包含 256 个 Symbol}），进行纠错译码，并删除发送侧生成的校验位。号对应的多项式为当 RS(\allowbreak{}128,\allowbreak{}120)工作在纠错能力r(x)=r\_127\ensuremath{\cdot}x\textasciicircum{}127+\allowbreak{}r\allowbreak{}\_126\ensuremath{\cdot}x\textasciicircum{}126+\allowbreak{}T=\allowbreak{}4 的模式下, 也写作\ensuremath{\cdots}+r\_1\ensuremath{\cdot}x+\allowbreak{}r\allowbreak{}\_0RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4) ，其中 r\_i，接收端接收到的 表示收到的第 i128 个符号 个符
+RS FEC 译码器根据 FEC 码字长度接收一个完整的 FEC 帧（对于 RS(128,120)，一个完整的 FEC 帧应包含 128 个 Symbol\ubAdded{；对于 RS(256,240)，一个完整的 FEC 帧应包含 256 个 Symbol}），进行纠错译码，并删除发送侧生成的校验位。
 
-(0<=i<=127)，r\_127 代表首个收到的符号，r\_0 代表最晚收到的符号。解码过程首先计算 8 个校正子，即第 j 个校正子 S\_j 利用公式 S\_j=r(\ensuremath{\alpha}\textasciicircum{}j )计算(0<=j<8)。
+当 RS(128,120) 工作在纠错能力 $T=4$ 的模式下，也写作 RS(128,120,$T=4$)，接收端接收到的 128 个符号对应的多项式为
+\begin{equation*}
+r(x) = r_{127}x^{127} + r_{126}x^{126} + \cdots + r_1x + r_0 .
+\end{equation*}
+其中 $r_i$ 表示收到的第 $i$ 个符号（$0 \leq i \leq 127$），$r_{127}$ 代表首个收到的符号，$r_0$ 代表最晚收到的符号。解码过程首先计算 8 个校正子，即第 $j$ 个校正子利用公式 $S_j=r(\alpha^j)$ 计算（$0 \leq j < 8$）。
 
-当 RS(\allowbreak{}128,\allowbreak{}120)工作在纠错能力 T=2 的模式下, 也写作 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2)（即只具有 2 个符号的纠错能力），在接收端计算校正子时仅计算 4 个校正子即 S\_j=r(\ensuremath{\alpha}\textasciicircum{}j )，其中(0<=j<4)；另外 4 个校正子 S\_j=r(\ensuremath{\alpha} \textasciicircum{}j )在解码完成之后用于验证错误是否被正确纠正时使用，其中(4<=j<8)。
+当 RS(128,120) 工作在纠错能力 $T=2$ 的模式下，也写作 RS(128,120,$T=2$)（即只具有 2 个符号的纠错能力），在接收端计算校正子时仅计算 4 个校正子，即 $S_j=r(\alpha^j)$，其中 $0 \leq j < 4$；另外 4 个校正子 $S_j=r(\alpha^j)$ 在解码完成之后用于验证错误是否被正确纠正时使用，其中 $4 \leq j < 8$。
 
-\textcolor{ubc0}{对于 RS(\allowbreak{}256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8)，接收端收到一个包含 256 个符号的 FEC 帧，用 r\_i 表示收到的第 i 个符号}\textcolor{ubc0}{(0<=i<=255)，r\_255 代表首个收到的符号，r\_0 代表最晚收到的符号。逻辑上分两部分处理，第一部分处}\textcolor{ubc0}{理前 255 个符号，这 255 个符号对应的多项式为 r(x)=r\_255\ensuremath{\cdot}x\textasciicircum{}254+\allowbreak{}r\allowbreak{}\_254\ensuremath{\cdot}x\textasciicircum{}253+\ensuremath{\cdots} +r\_2\ensuremath{\cdot}x+r\_1，此部分}\textcolor{ubc0}{计算 15 个校正子，即第 j 个校正子 S\_j 利用公式 S\_j=r(\ensuremath{\alpha}\textasciicircum{}j )计算(0<=j<15)。第二部分计算 1 个校正子 S\_ext，}\textcolor{ubc0}{此校正子等于全码字累加，即 r\allowbreak{}\_255+\allowbreak{}r\allowbreak{}\_254+\allowbreak{}r\allowbreak{}\_253+\ldots{}+r\allowbreak{}\_1+\allowbreak{}r\allowbreak{}\_0。}
+\ubAdded{对于 RS(256,240,$T=8$)，接收端收到一个包含 256 个符号的 FEC 帧，用 $r_i$ 表示收到的第 $i$ 个符号（$0 \leq i \leq 255$），$r_{255}$ 代表首个收到的符号，$r_0$ 代表最晚收到的符号。逻辑上分两部分处理，第一部分处理前 255 个符号，这 255 个符号对应的多项式为}
+\begin{equation*}
+\color{ubc0}
+r(x) = r_{255}x^{254} + r_{254}x^{253} + \cdots + r_2x + r_1 .
+\end{equation*}
+\ubAdded{此部分计算 15 个校正子，即第 $j$ 个校正子利用公式 $S_j=r(\alpha^j)$ 计算（$0 \leq j < 15$）。第二部分计算 1 个校正子 $S_{\mathrm{ext}}$，此校正子等于全码字累加，即 $r_{255}+r_{254}+r_{253}+\cdots+r_1+r_0$。}
 
 当码字所含错误符号数不大于 T 时，RS FEC 译码器应具备对全部错误符号的纠错能力。当码字所含错误符号数大于 T 时，RS FEC 译码器应给出错误符号数超过纠错能力的指示，用于标识 FEC 纠错失败。FEC 纠错失败会触发数据链路层重传机制，重传失败将触发物理层链路管理状态机进入 Retrain 状态。
 
@@ -400,7 +413,7 @@ FEC 译码器可提供链路质量监测功能。当启用此功能时，可设�
 
 \subsubsection{Post-\allowbreak{}FEC 交织}
 
-FEC 译码器的输出数据按照 m-bits 为粒度交织合并为一个数据流，恢复发送侧的原始码流，发送到数据链路层。其中 m 为每个 RS FEC 符号中所含的比特数（对于 RS\textcolor{ubc0}{(（}128,\allowbreak{}120\textcolor{ubc0}{)）和 RS(\allowbreak{}256,\allowbreak{}240)},m=8）。
+FEC 译码器的输出数据按照 m-bits 为粒度交织合并为一个数据流，恢复发送侧的原始码流，发送到数据链路层。其中 m 为每个 RS FEC 符号中所含的比特数（对于 RS\ubAdded{(}\ubDeleted{（}128,\allowbreak{}120\ubAdded{)}\ubDeleted{）}\ubAdded{和 RS(\allowbreak{}256,\allowbreak{}240)},m=8）。
 
 \subsection{帧定界与控制码字}
 
@@ -446,7 +459,7 @@ eBCH-\allowbreak{}16 编码具有检错和纠错能力，每个 eBCH-\allowbreak
 
 整个 eBCH 码字集合共 32 个，任意两个码字之间的汉明距离为 8，如下表所示。
 
-\begin{center}\small 表3-6 eBCH(\allowbreak{}16,\allowbreak{}5)码字集合\end{center}%
+\begin{center}\small\phantomsection 表3-6 eBCH(\allowbreak{}16,\allowbreak{}5)码字集合\end{center}%
 \addcontentsline{lot}{table}{表3-6 eBCH(\allowbreak{}16,\allowbreak{}5)码字集合}
 
 \scriptsize
@@ -548,7 +561,7 @@ eBCH（16,5）码字对原始比特顺序进行调整，使其在 NRZ 和 PAM4 �
 
 Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}7] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}4] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}6] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}3] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}5] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}2] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}4] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}7] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}3] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}5] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}2] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}1] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}1] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}6] Byte\allowbreak{}\_A\allowbreak{}\_new[\allowbreak{}0] = Byte\allowbreak{}\_A\allowbreak{}\_orig[\allowbreak{}0] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}7] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}7] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}6] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}5] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}5] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}4] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}4] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}3] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}3] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}2] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}2] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}1] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}1] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}6] Byte\allowbreak{}\_B\allowbreak{}\_new[\allowbreak{}0] = Byte\allowbreak{}\_B\allowbreak{}\_orig[\allowbreak{}0]用于 AMCTL 的 8 个 eBCH-\allowbreak{}16 码字及其位序调整如下表所示：
 
-\begin{center}\small 表3-7 eBCH-\allowbreak{}16 码字位序调整表\end{center}%
+\begin{center}\small\phantomsection 表3-7 eBCH-\allowbreak{}16 码字位序调整表\end{center}%
 \addcontentsline{lot}{table}{表3-7 eBCH-\allowbreak{}16 码字位序调整表}
 
 \begin{center}
@@ -618,7 +631,7 @@ eBCH(\allowbreak{}16,\allowbreak{}5)在 BCH(\allowbreak{}15,\allowbreak{}5)基�
 
 AMCTL 的结构如下表所示：
 
-\begin{center}\small 表3-8 AMCTL 域段结构表\end{center}%
+\begin{center}\small\phantomsection 表3-8 AMCTL 域段结构表\end{center}%
 \addcontentsline{lot}{table}{表3-8 AMCTL 域段结构表}
 
 \begin{center}
@@ -645,7 +658,7 @@ AMCTL 的结构如下表所示：
 
 AMCTL.\allowbreak{}LID 编码如下：
 
-\begin{center}\small 表3-9 AMCTL.\allowbreak{}LID 编码表\end{center}%
+\begin{center}\small\phantomsection 表3-9 AMCTL.\allowbreak{}LID 编码表\end{center}%
 \addcontentsline{lot}{table}{表3-9 AMCTL.\allowbreak{}LID 编码表}
 
 \begin{center}
@@ -715,7 +728,7 @@ Link 将从发送 Flit 切换到发送 LTB。
 
 AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 编码定义如下表：
 
-\begin{center}\small 表3-10 AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 编码功能映射表\end{center}%
+\begin{center}\small\phantomsection 表3-10 AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 编码功能映射表\end{center}%
 \addcontentsline{lot}{table}{表3-10 AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 编码功能映射表}
 
 \begin{center}
@@ -744,7 +757,7 @@ CW28 & CW3 & No Command \\
 
 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码如下表：
 
-\begin{center}\small 表3-11 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码功能映射表\end{center}%
+\begin{center}\small\phantomsection 表3-11 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码功能映射表\end{center}%
 \addcontentsline{lot}{table}{表3-11 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 编码功能映射表}
 
 \begin{center}
@@ -770,7 +783,7 @@ FEC Control & CW3 & CW9 & Reserved \\
 \hline
 \multicolumn{4}{l}{} \\
 \hline
-Link Width\newline{}Switch Indicator & CW3 & CW9 & \textcolor{ubc0}{xX}0（End of Data Flit） \\
+Link Width\newline{}Switch Indicator & CW3 & CW9 & \ubAdded{x}\ubDeleted{X}0（End of Data Flit） \\
 \hline
  & CW8 & CW10 & x1 \\
 \hline
@@ -1024,18 +1037,18 @@ FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 N
 
 每个 symbol 在 Lane 上的传输位序见 3.\allowbreak{}2.\allowbreak{}5.\allowbreak{}1 节。
 
-\textcolor{ubc0}{图 3-16 以 AMCTL 间插周期为 640 个 symbol 为例，说明 FEC Bypass 情况下在一个 x8 Link 上的数}\textcolor{ubc0}{据分发方式。下图中每个 AMCTL 包括一个完整的 AMCTL 结构。}
+\ubDeleted{图 3-16 以 AMCTL 间插周期为 640 个 symbol 为例，说明 FEC Bypass 情况下在一个 x8 Link 上的数}\textcolor{ubc0}{据分发方式。下图中每个 AMCTL 包括一个完整的 AMCTL 结构。}
 
-\textcolor{ubc0}{假设有 3 个数据链路层 Packet，数据链路层}每个 Packet 包括若干个 symbol，每个\textcolor{ubc0}{sS}ymbol 由 Packet No., Flit No., Symbol No.来表达（比如 P0.\allowbreak{}F1.\allowbreak{}S2 代表 Packet0 的 Flit1 中的 Symbol2）。Packet0 发在Link 上的第一个 symbol 是 P0.\allowbreak{}F0.\allowbreak{}S0，即 LPH（Link Packet Header）的 Byte0（见 4.\allowbreak{}3.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节）。\textcolor{ubc0}{数据}\textcolor{ubc0}{链路层包第一个 Flit 包括的 Symbol 表达示意图见图 3-15 图 3-15。}
+\ubDeleted{假设有 3 个数据链路层 Packet}\textcolor{ubc0}{，}\ubAdded{数据链路层}每个 Packet 包括若干个 symbol，每个\ubAdded{s}\ubDeleted{S}ymbol 由 Packet No., Flit No., Symbol No.来表达（比如 P0.\allowbreak{}F1.\allowbreak{}S2 代表 Packet0 的 Flit1 中的 Symbol2）。Packet0 发在Link 上的第一个 symbol 是 P0.\allowbreak{}F0.\allowbreak{}S0，即 LPH（Link Packet Header）的 Byte0（见 4.\allowbreak{}3.\allowbreak{}2.\allowbreak{}2.\allowbreak{}2 节）。\ubAdded{数据}\ubAdded{链路层包第一个 Flit 包括的 Symbol 表达示意图见}\ubDeleted{图 3-15 }\ubAdded{图 3-15。}
 
 \begin{center}
 \vspace{2pt}
 \input{figures/tikz/ch03/p048_f1.tex}
 \end{center}
 
-\begin{center}\small 图3-15 数据链路层包第一个 Flit Symbol 示意图\end{center}
+\begin{center}\captionof{figure}{图3-15 数据链路层包第一个 Flit Symbol 示意图}\end{center}
 
-\textcolor{ubc0}{图 3-16 以 RS(\allowbreak{}128,\allowbreak{}120)，AMCTL 间插周期为 640 个 symbol 为例，说明 FEC Bypass 情况下在一个}\textcolor{ubc0}{x8 Link 上的数据分发方式。下图中每个 AMCTL 包括一个完整的 AMCTL 结构。}
+\ubAdded{图 3-16 以 RS(\allowbreak{}128,\allowbreak{}120)，AMCTL 间插周期为 640 个 symbol 为例，说明 FEC Bypass 情况下在一个}\textcolor{ubc0}{x8 Link 上的数据分发方式。下图中每个 AMCTL 包括一个完整的 AMCTL 结构。}
 
 每个 Null Block 包括一个 Flit，Null Block 的 Symbol 表达为 NB.Sx。
 
@@ -1057,7 +1070,7 @@ FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 N
 
 \paragraph{FEC 交织模式下 Symbol 分发}
 
-\textcolor{ubc0}{以 RS(\allowbreak{}128,\allowbreak{}120)为例，}从数据链路层来的数据以及 Null Block 以 8 比特为粒度从 S0 开始顺序分发到各 FEC 编码器，FEC 编码器附加校验符号 p\ensuremath{_{7}}\textasciitilde{}p\ensuremath{_{0}}（p\ensuremath{_{7}} 是 MSB）后，各编码器将本 FEC 帧符号交织发送到各 Lane 上。
+\ubAdded{以 RS(\allowbreak{}128,\allowbreak{}120)为例，}从数据链路层来的数据以及 Null Block 以 8 比特为粒度从 S0 开始顺序分发到各 FEC 编码器，FEC 编码器附加校验符号 p\ensuremath{_{7}}\textasciitilde{}p\ensuremath{_{0}}（p\ensuremath{_{7}} 是 MSB）后，各编码器将本 FEC 帧符号交织发送到各 Lane 上。
 
 每个符号在 Lane 上的比特传输顺序见 3.\allowbreak{}2.\allowbreak{}5.\allowbreak{}1 节。
 
@@ -1074,7 +1087,7 @@ FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 N
 \includegraphics{figures/svgpdf/ch03/p050_f1.pdf}
 \end{center}
 
-\begin{center}\small 图3-18 RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}FEC 交织在 x8 链路上符号分发示意图\end{center}
+\begin{center}\captionof{figure}{图3-18 RS(\allowbreak{}128,\allowbreak{}120)\allowbreak{}FEC 交织在 x8 链路上符号分发示意图}\end{center}
 
 上述示例中 FEC 符号在 Lane 上的成帧示意图如下：
 
@@ -1086,7 +1099,7 @@ FEC Bypass 模式下每个 symbol 的长度是一个 Byte。首先传输的是 N
 
 \paragraph{FEC 模式非交织模式下 Symbol 分发}
 
-\textcolor{ubc0}{以 RS(\allowbreak{}128,\allowbreak{}120)为例，}FEC 非交织模式分发规则如下图所示：
+\ubAdded{以 RS(\allowbreak{}128,\allowbreak{}120)为例，}FEC 非交织模式分发规则如下图所示：
 
 \begin{center}
 \vspace{2pt}
@@ -1144,7 +1157,7 @@ PAM4 信号有四个电平，每个电平映射到 2 比特，从低到高为 00
 
 下面是格雷编码映射表：
 
-\begin{center}\small 表3-12 PAM4 编码和电平映射表\end{center}%
+\begin{center}\small\phantomsection 表3-12 PAM4 编码和电平映射表\end{center}%
 \addcontentsline{lot}{table}{表3-12 PAM4 编码和电平映射表}
 
 \begin{center}
@@ -1245,9 +1258,9 @@ LTB 中的 Reserved bit 要求如下：
 
 \textbf{ELTB}：用于在 Equalization 状态中进行链路均衡协商。
 
-上述 LTB 格式及其域段详细定义如下面\textcolor{ubc0}{表 3-13\textasciitilde{}表 3-16 表 3-12\textasciitilde{}表 3-15} 所示。
+上述 LTB 格式及其域段详细定义如下面\ubAdded{表 3-13\textasciitilde{}表 3-16 }\ubDeleted{表 3-12\textasciitilde{}表 3-15} 所示。
 
-\begin{center}\small 表3-13 DLTB 定义表\end{center}%
+\begin{center}\small\phantomsection 表3-13 DLTB 定义表\end{center}%
 \addcontentsline{lot}{table}{表3-13 DLTB 定义表}
 
 \begin{center}
@@ -1291,7 +1304,7 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 5 & \textbf{Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1}\newline{}每个比特值为1’b1 表示支持相应的速率等级，为1’b0 表示不支持相应的速率等级。\newline{}\textbf{Bit 0:} Data Rate 0 (PHY Mode-1：4.0 Gbps；PHY Mode-2：2.\allowbreak{}578125 Gbps)。\newline{}\textbf{Bit 1:} Data Rate 1 (Reserved)。\newline{}\textbf{Bit 2:} Data Rate 2 (PHY Mode-2：25.\allowbreak{}78125 Gbps)。\newline{}\textbf{Bit 3:} Data Rate 3 （PHY Mode-1：自定义速率1）。\newline{}\textbf{Bit 4:} Data Rate 4 (PHY Mode-2：53.125 Gbps)。\newline{}\textbf{Bit 5:} Data Rate 5（PHY Mode-1：自定义速率2）。\newline{}\textbf{Bit 6:} Data Rate 6 (Reserved)。\newline{}\textbf{Bit 7:} Data Rate 7 (PHY Mode-1：自定义速率3)。 \\
 \hline
-6 & \textbf{Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2}\newline{}\textbf{Bit 0:} Data Rate 8 (PHY Mode-2：106.25 Gbps)。\newline{}\textcolor{ubc0}{\textbf{Bit 1:}}\textcolor{ubc0}{ Data Rate 9 (PHY Mode-1：自定义速率4（224.0 Gbps）)。}\newline{}\textcolor{ubc0}{\textbf{Bit 2:}}\textcolor{ubc0}{ Data Rate 10 (PHY Mode-1：256.0 Gbps；PHY Mode-2：212.5 Gbps)。}\newline{}Bits [7:\textcolor{ubc0}{13}]: Reserved。 \\
+6 & \textbf{Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2}\newline{}\textbf{Bit 0:} Data Rate 8 (PHY Mode-2：106.25 Gbps)。\newline{}\ubAdded{\textbf{Bit 1:}}\ubAdded{ Data Rate 9 (PHY Mode-1：自定义速率4（224.0 Gbps）)。}\newline{}\ubAdded{\textbf{Bit 2:}}\ubAdded{ Data Rate 10 (PHY Mode-1：256.0 Gbps；PHY Mode-2：212.5 Gbps)。}\newline{}Bits [7:\ubDeleted{1}\ubAdded{3}]: Reserved。 \\
 \hline
 \end{tabular}
 \end{center}
@@ -1301,7 +1314,7 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 \textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-7 & \textbf{FEC\allowbreak{}\_Mode\allowbreak{}\_Support}\newline{}\textbf{Bit 0:} RS (128, 120, T=2)。\newline{}1’b0：不支持此FEC 模式；\newline{}1’b1：支持此FEC 模式。\newline{}\textbf{Bit 1:} RS (128, 120, T=4)。\newline{}1’b0：不支持此FEC 模式；\newline{}1’b1：支持此FEC 模式。\newline{}\textcolor{ubc0}{\textbf{Bit 2:}}\textcolor{ubc0}{ RS (256, 240, T=8)。}\newline{}\textcolor{ubc0}{1’b0：不支持此FEC 模式；}\newline{}\textcolor{ubc0}{1’b1：支持此FEC 模式。}\newline{}Bits [7:\textcolor{ubc0}{23}]: Reserved。 \\
+7 & \textbf{FEC\allowbreak{}\_Mode\allowbreak{}\_Support}\newline{}\textbf{Bit 0:} RS (128, 120, T=2)。\newline{}1’b0：不支持此FEC 模式；\newline{}1’b1：支持此FEC 模式。\newline{}\textbf{Bit 1:} RS (128, 120, T=4)。\newline{}1’b0：不支持此FEC 模式；\newline{}1’b1：支持此FEC 模式。\newline{}\ubAdded{\textbf{Bit 2:}}\ubAdded{ RS (256, 240, T=8)。}\newline{}\textcolor{ubc0}{1’b0：不支持此FEC 模式；}\newline{}\textcolor{ubc0}{1’b1：支持此FEC 模式。}\newline{}Bits [7:\ubDeleted{2}\ubAdded{3}]: Reserved。 \\
 \hline
 8 & \textbf{Bit 0: Port\allowbreak{}\_Type}\newline{}1'b0: Secondary Port；\newline{}1'b1: Primary Port。\newline{}\textbf{Bits [7:1]: PortNego\allowbreak{}\_Random\allowbreak{}\_Value}\newline{}1-127, NULL；\newline{}NULL 值为0。 \\
 \hline
@@ -1330,7 +1343,7 @@ LTB 中的 Reserved bit 要求如下：
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-14 CLTB 定义表\end{center}%
+\begin{center}\small\phantomsection 表3-14 CLTB 定义表\end{center}%
 \addcontentsline{lot}{table}{表3-14 CLTB 定义表}
 
 \begin{center}
@@ -1370,7 +1383,7 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 5 & Reserved \\
 \hline
-6 & \textbf{EQ\allowbreak{}\_Mode\allowbreak{}\_Ctrl}\newline{}\textbf{Bits [1:0]: EQ\allowbreak{}\_Mode}\newline{}2'b00: Full\allowbreak{}\_EQ\newline{}2'b01: Only\allowbreak{}\_Highest\allowbreak{}\_Data\allowbreak{}\_Rate\allowbreak{}\_EQ\newline{}2'b10: Skip\allowbreak{}\_EQ\newline{}2'b11: Reserved\newline{}当变量LinkUp==0 且支持Data Rate 1 或者更高速率时，此域段用于Config 状态进\newline{}行均衡模式协商确定。\newline{}\textbf{Bits [4:2]: FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl}\newline{}3’b000: FEC Bypass\newline{}3’b001: RS\textcolor{ubc0}{（(}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2\textcolor{ubc0}{）)}\newline{}3’b010: RS\textcolor{ubc0}{（(}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4\textcolor{ubc0}{）)}\newline{}\textcolor{ubc0}{3’b011: RS（(256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8）)}\newline{}Others: Reserved\newline{}\textbf{Bit 5}：\textbf{FEC\allowbreak{}\_Interleave\allowbreak{}\_Ctrl}\newline{}1’b1: Enable FEC Interleave\newline{}1’b0: Disable FEC Interleave\newline{}Bits [7:6]: Reserved \\
+6 & \textbf{EQ\allowbreak{}\_Mode\allowbreak{}\_Ctrl}\newline{}\textbf{Bits [1:0]: EQ\allowbreak{}\_Mode}\newline{}2'b00: Full\allowbreak{}\_EQ\newline{}2'b01: Only\allowbreak{}\_Highest\allowbreak{}\_Data\allowbreak{}\_Rate\allowbreak{}\_EQ\newline{}2'b10: Skip\allowbreak{}\_EQ\newline{}2'b11: Reserved\newline{}当变量LinkUp==0 且支持Data Rate 1 或者更高速率时，此域段用于Config 状态进\newline{}行均衡模式协商确定。\newline{}\textbf{Bits [4:2]: FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl}\newline{}3’b000: FEC Bypass\newline{}3’b001: RS\ubDeleted{（}\ubAdded{(}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}2\ubDeleted{）}\ubAdded{)}\newline{}3’b010: RS\ubDeleted{（}\ubAdded{(}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4\ubDeleted{）}\ubAdded{)}\newline{}\ubAdded{3’b011: RS}\ubDeleted{（}\ubAdded{(256,\allowbreak{}240,\allowbreak{}T=\allowbreak{}8}\ubDeleted{）}\ubAdded{)}\newline{}Others: Reserved\newline{}\textbf{Bit 5}：\textbf{FEC\allowbreak{}\_Interleave\allowbreak{}\_Ctrl}\newline{}1’b1: Enable FEC Interleave\newline{}1’b0: Disable FEC Interleave\newline{}Bits [7:6]: Reserved \\
 \hline
 \end{tabular}
 \end{center}
@@ -1405,7 +1418,7 @@ LTB 中的 Reserved bit 要求如下：
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-15 RLTB 定义表\end{center}%
+\begin{center}\small\phantomsection 表3-15 RLTB 定义表\end{center}%
 \addcontentsline{lot}{table}{表3-15 RLTB 定义表}
 
 \begin{center}
@@ -1451,9 +1464,9 @@ LTB 中的 Reserved bit 要求如下：
 \hline
 \textbf{\textbf{Symbol} 号} & \textbf{描述} \\
 \hline
-6 & \textbf{Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2}\newline{}\textbf{Bit 0:} Data Rate 8 Supported (PHY Mode-2 106.25 Gbps)\newline{}\textcolor{ubc0}{\textbf{Bit 1:}}\textcolor{ubc0}{ Data Rate 9 (PHY Mode-1：自定义速率4（224.0 Gbps）)}\newline{}\textcolor{ubc0}{\textbf{Bit 2:}}\textcolor{ubc0}{ Data Rate 10 (PHY Mode-1：256.0 Gbps；PHY Mode-2：212.5 Gbps)}\newline{}Bits [6:\textcolor{ubc0}{13}]: Reserved\newline{}\textbf{Bit 7: Change\allowbreak{}\_Speed} 当链路想启动切速时有效（值为1’b1）。 \\
+6 & \textbf{Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2}\newline{}\textbf{Bit 0:} Data Rate 8 Supported (PHY Mode-2 106.25 Gbps)\newline{}\textcolor{ubc0}{\textbf{Bit 1:}}\textcolor{ubc0}{ Data Rate 9 (PHY Mode-1：自定义速率4（224.0 Gbps）)}\newline{}\textcolor{ubc0}{\textbf{Bit 2:}}\textcolor{ubc0}{ Data Rate 10 (PHY Mode-1：256.0 Gbps；PHY Mode-2：212.5 Gbps)}\newline{}Bits [6:\ubDeleted{1}\ubAdded{3}]: Reserved\newline{}\textbf{Bit 7: Change\allowbreak{}\_Speed} 当链路想启动切速时有效（值为1’b1）。 \\
 \hline
-7 & \textbf{Bits [2:0}]:\textbf{ FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl}\newline{}3’b000: FEC Bypass\newline{}3’b001: RS(128, 120, T=2)\newline{}3’b010: RS(128, 120, T=4)\newline{}\textcolor{ubc0}{3’b011: RS(256, 240, T=8）)}\newline{}Others:Reserved\newline{}\textbf{Bit 3: FEC/\allowbreak{}CRC\allowbreak{}\_Mode\allowbreak{}\_Reject}\newline{}1’b0: 不拒绝；\newline{}1’b1: 拒绝。\newline{}\textbf{Bits [5:4]: Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status}\newline{}2’b00: 不测量BER，或者使用软件配置的FEC 模式；\newline{}2’b01: 开始测量BER；\newline{}2’b10: 完成测量BER；\newline{}2’b11: Reserved。\newline{}\textbf{Bit 6:} FEC\allowbreak{}\_Interleave\allowbreak{}\_Enable\newline{}1’b0: 不使能FEC 交织；\newline{}1’b1: 使能FEC 交织。\newline{}\textbf{Bit 7:} FEC\allowbreak{}\_Interleave\allowbreak{}\_Ctrl\allowbreak{}\_Reject\newline{}1’b0: 不拒绝；\newline{}1’b1: 拒绝。 \\
+7 & \textbf{Bits [2:0}]:\textbf{ FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl}\newline{}3’b000: FEC Bypass\newline{}3’b001: RS(128, 120, T=2)\newline{}3’b010: RS(128, 120, T=4)\newline{}\ubAdded{3’b011: RS(256, 240, T=8}\ubDeleted{）}\ubAdded{)}\newline{}Others:Reserved\newline{}\textbf{Bit 3: FEC/\allowbreak{}CRC\allowbreak{}\_Mode\allowbreak{}\_Reject}\newline{}1’b0: 不拒绝；\newline{}1’b1: 拒绝。\newline{}\textbf{Bits [5:4]: Pre-\allowbreak{}FEC\allowbreak{}\_BER\allowbreak{}\_Measurement\allowbreak{}\_Status}\newline{}2’b00: 不测量BER，或者使用软件配置的FEC 模式；\newline{}2’b01: 开始测量BER；\newline{}2’b10: 完成测量BER；\newline{}2’b11: Reserved。\newline{}\textbf{Bit 6:} FEC\allowbreak{}\_Interleave\allowbreak{}\_Enable\newline{}1’b0: 不使能FEC 交织；\newline{}1’b1: 使能FEC 交织。\newline{}\textbf{Bit 7:} FEC\allowbreak{}\_Interleave\allowbreak{}\_Ctrl\allowbreak{}\_Reject\newline{}1’b0: 不拒绝；\newline{}1’b1: 拒绝。 \\
 \hline
 8 & Bits [7:0]: Reserved \\
 \hline
@@ -1482,7 +1495,7 @@ LTB 中的 Reserved bit 要求如下：
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-16 ELTB 定义表\end{center}%
+\begin{center}\small\phantomsection 表3-16 ELTB 定义表\end{center}%
 \addcontentsline{lot}{table}{表3-16 ELTB 定义表}
 
 \begin{center}
@@ -1559,13 +1572,13 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 
 速率为 53.125 Gbps 时包括 4 个 EEIB；
 
-速率为 106.25 Gbps\textcolor{ubc0}{、212.5 Gbps、224.0 Gbps、256.0 Gbps} 时包括 8 个 EEIB。
+速率为 106.25 Gbps\ubAdded{、212.5 Gbps、224.0 Gbps、256.0 Gbps} 时包括 8 个 EEIB。
 
 一个 EEIB 序列中的 EEIB 背对背不中断传输才能被认为是一个 EEIB 序列。
 
-\textcolor{ubc0}{TX 应发送至少 1 个 EEIB 序列以唤醒对端处于电气空闲状态的 RX 通道（例如快速动态链路宽度切换}\textcolor{ubc0}{的升 Lane 场景）。}
+\ubAdded{TX 应发送至少 1 个 EEIB 序列以唤醒对端处于电气空闲状态的 RX 通道（例如快速动态链路宽度切换}\ubAdded{的升 Lane 场景）。}
 
-\begin{center}\small 表3-17 2.\allowbreak{}578125/\allowbreak{}4.\allowbreak{}0 Gbps 的 EEIB 序列（NRZ）\end{center}%
+\begin{center}\small\phantomsection 表3-17 2.\allowbreak{}578125/\allowbreak{}4.\allowbreak{}0 Gbps 的 EEIB 序列（NRZ）\end{center}%
 \addcontentsline{lot}{table}{表3-17 2.\allowbreak{}578125/\allowbreak{}4.\allowbreak{}0 Gbps 的 EEIB 序列（NRZ）}
 
 \begin{center}
@@ -1580,7 +1593,7 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-18 25.\allowbreak{}78125 Gbps 的 EEIB 序列（NRZ）\end{center}%
+\begin{center}\small\phantomsection 表3-18 25.\allowbreak{}78125 Gbps 的 EEIB 序列（NRZ）\end{center}%
 \addcontentsline{lot}{table}{表3-18 25.\allowbreak{}78125 Gbps 的 EEIB 序列（NRZ）}
 
 \begin{center}
@@ -1595,7 +1608,7 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-19 53.125 Gbps 的 EEIB 序列（PAM4）\end{center}%
+\begin{center}\small\phantomsection 表3-19 53.125 Gbps 的 EEIB 序列（PAM4）\end{center}%
 \addcontentsline{lot}{table}{表3-19 53.125 Gbps 的 EEIB 序列（PAM4）}
 
 \begin{center}
@@ -1610,7 +1623,7 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-20 106.25 Gbps 的 EEIB 序列（PAM4）\end{center}%
+\begin{center}\small\phantomsection 表3-20 106.25 Gbps 的 EEIB 序列（PAM4）\end{center}%
 \addcontentsline{lot}{table}{表3-20 106.25 Gbps 的 EEIB 序列（PAM4）}
 
 \begin{center}
@@ -1625,8 +1638,8 @@ EEIB（Exit Electrical Idle Block）是一种低频码型，以确保接收器�
 \end{tabular}
 \end{center}
 
-\begin{center}\small 表3-1 212.\allowbreak{}5/\allowbreak{}224.\allowbreak{}0/\allowbreak{}256.\allowbreak{}0 Gbps 的 EEIB（PAM4）\end{center}%
-\addcontentsline{lot}{table}{表3-1 212.\allowbreak{}5/\allowbreak{}224.\allowbreak{}0/\allowbreak{}256.\allowbreak{}0 Gbps 的 EEIB（PAM4）}
+\begin{center}\small\phantomsection 表3-21 212.5/224.0/256.0 Gbps 的 EEIB（PAM4）\end{center}%
+\addcontentsline{lot}{table}{表3-21 212.5/224.0/256.0 Gbps 的 EEIB（PAM4）}
 
 \begin{center}
 \small
@@ -1799,7 +1812,7 @@ UB 支持在 Link\allowbreak{}\_Active 状态快速降 Lane，降 Lane 过程通
 
 步骤 2 PortB 在所有激活的 Lane 上使用 AMCTL 向对端发起快速降 Lane 流程，AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE 置为 Remote TX Link Width Switch Indicator，AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 置为目标 Link Width。
 
-步骤 3 PortA 在任意激活的 Lane 上收到携带 Remote TX Link Width Switch Indicator 的 AMCTL\textcolor{ubc0}{，}，则根据 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 指示，降低本端 TX Lane 宽度，以降 Lane 到 x2 为例，在 Lane0-\allowbreak{}Lane1上发送 AMCTL，AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE==Link Width Switch Indicator，AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL==x2；在Lane2-\allowbreak{}Lane3 上发送 AMCTL with EEI 后，Lane2-\allowbreak{}Lane3 进入电气空闲。
+步骤 3 PortA 在任意激活的 Lane 上收到携带 Remote TX Link Width Switch Indicator 的 AMCTL\ubDeleted{，}，则根据 AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL 指示，降低本端 TX Lane 宽度，以降 Lane 到 x2 为例，在 Lane0-\allowbreak{}Lane1上发送 AMCTL，AMCTL.\allowbreak{}CTRL\allowbreak{}\_TYPE==Link Width Switch Indicator，AMCTL.\allowbreak{}CTRL\allowbreak{}\_DETAIL==x2；在Lane2-\allowbreak{}Lane3 上发送 AMCTL with EEI 后，Lane2-\allowbreak{}Lane3 进入电气空闲。
 
 步骤 4 PortB 收到 AMCTL 中携带的降 Lane 指示后，PortB 的 Deskew 按 AMCTL 中指示的目标宽度执行，按照 x2 接收数据，流程结束。
 
@@ -1809,7 +1822,7 @@ UB Link 支持速率协商。
 
 链路使用 Data Rate 0 作为初始数据速率开始链路训练， Port 在 Discovery 状态期间通过DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 及 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2（symbol 5 和 symbol 6）广播其全部支持的速率，Link 的两端 Port 通过 LMSM 进行速率协商，并在 Retrain 状态之后改变到两端广播都支持的共同最高新速率。如果新速率协商失败，LMSM 将切换回旧速率。
 
-\textcolor{ubc0}{对于}工作在光链路模式\textcolor{ubc0}{或者固定速率模式}的链路\textcolor{ubc0}{不支持速率协商}，\textcolor{ubc0}{两端需要静态配置速率。其速率}在链路训练期间及训练完成后\textcolor{ubc0}{速率}固定不变，从始至终保持目标链路速率。例如一个光链路模式的链路目标速率是 53.125 Gbps，链路训练从始至终都使用 53.125 Gbps 速率。
+\ubDeleted{对于}工作在光链路模式\ubAdded{或者固定速率模式}的链路\ubAdded{不支持速率协商}，\ubAdded{两端需要静态配置速率。其速率}在链路训练期间及训练完成后\ubDeleted{速率}固定不变，从始至终保持目标链路速率。例如一个光链路模式的链路目标速率是 53.125 Gbps，链路训练从始至终都使用 53.125 Gbps 速率。
 
 一个 Port 只支持 TX 和 RX 工作在同一个速率，不支持 TX 和 RX 工作在不同速率。
 
@@ -1821,8 +1834,8 @@ TX 边每条 Lane 上发送的 AMCTL 不翻转，如果对端 RX 检测到某条
 
 在 PAM4 模式，执行 Gray 解码之前完成 Lane 极性翻转。翻转时每一个 bit 直接翻转，如下表所示：
 
-\begin{center}\small 表3-2 PAM4 Lane 极性翻转示例\end{center}%
-\addcontentsline{lot}{table}{表3-2 PAM4 Lane 极性翻转示例}
+\begin{center}\small\phantomsection 表3-22 PAM4 Lane 极性翻转示例\end{center}%
+\addcontentsline{lot}{table}{表3-22 PAM4 Lane 极性翻转示例}
 
 \begin{center}
 \small
@@ -1847,7 +1860,7 @@ TX 边每条 Lane 上发送的 AMCTL 不翻转，如果对端 RX 检测到某条
 
 有些情况下为了板级布线方便，两个 Port 之间的 Lane 连接顺序可以被翻转。比如对于一个 x4 Link，PortA 的 TX0，TX1，TX2，TX3 连接到 PortB 的 RX3，RX2，RX1，RX0；PortA 的 RX0，RX1，RX2，RX3 连接到 PortB 的 TX3，TX2，TX1，TX0。
 
-Port 在 Probe\textcolor{ubc0}{ 或者 Discovery} 状态期间检测及调整 Lane0 的位置。详情见 3.\allowbreak{}4.\allowbreak{}3.\allowbreak{}2\textcolor{ubc0}{ 及 3.\allowbreak{}4.\allowbreak{}3.\allowbreak{}4} 节。
+Port 在 Probe\ubAdded{ 或者 Discovery} 状态期间检测及调整 Lane0 的位置。详情见 3.\allowbreak{}4.\allowbreak{}3.\allowbreak{}2\ubAdded{ 及 3.\allowbreak{}4.\allowbreak{}3.\allowbreak{}4} 节。
 
 Primary Port 和 Secondary Port 都应支持 Lane 顺序翻转特性。
 
@@ -1921,14 +1934,11 @@ UB LMSM 状态说明如下。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 退出复位后LMSM 进入Link\allowbreak{}\_Idle 状态，在此状态全部的TX Lanes 处于电气空闲状态。
-\item LMSM 在此状态依据两个Port 之间的连接类型来决定是否bypass Probe 状态：− AC 耦合模式：TX 发出检测脉冲，通过 RC 电路（resistor-\allowbreak{}capacitor circuit）来检测对端接收
+\item LMSM 在此状态依据两个 Port 之间的连接类型来决定是否 bypass Probe 状态：
+\begin{itemize}[label=--,leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item AC 耦合模式：TX 发出检测脉冲，通过 RC 电路（resistor-\allowbreak{}capacitor circuit）来检测对端接收器是否存在。此模式需要进入 Probe 状态。
+\item 光链路模式：这种模式不发出检测脉冲来检测对端接收器是否存在，此模式 bypass Probe 状态。
 \end{itemize}
-
-器是否存在。此模式需要进入 Probe 状态。
-
-− 光链路模式：这种模式不发出检测脉冲来检测对端接收器是否存在，此模式 bypass Probe 状态。
-
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 在此状态变量初始化如下：光链路模式下变量 over\allowbreak{}\_fibre\allowbreak{}\_optical\allowbreak{}\_enable 置为 1；其它情况下置为 0。光链路模式下或者链路不支持速率切换时，变量 fix\allowbreak{}\_data\allowbreak{}\_rate\allowbreak{}\_mode 置为 1；否则置为 0。固定速率模式下变量 bypass\allowbreak{}\_equalization 置为 1 ；其它情况下置为 0 。当变量bypass\allowbreak{}\_equalization 为 1 时，LMSM 不应经过 Equalization 状态。光链路模式下，或者无法或不需要支持 Probe 时，变量 bypass\allowbreak{}\_Probe 置为 1；其它情况下置为 0。当变量 bypass\allowbreak{}\_Probe 为 1 时，LMSM 不应经过 Probe 状态。变量 Tx\_M 等于寄存器 PHY Link Control 1 中 Target TX Link Width 域段的值。变量 Rx\_N 等于寄存器 PHY Link Control 1 中 Target RX Link Width 域段的值。注：在 PHY Mode-2 时，Tx\_M 等于Rx\_N。变量 LinkUp = 0；
 \end{itemize}
 
@@ -1988,7 +1998,7 @@ Probe 的子状态描述如下：
 
 超时值如下：
 
-Data rate <= Data Rate 4：48ms Data Rate 4 < Data rate <= Data Rate 6： 72ms Data Rate 6 < Data rate <= Data Rate\textcolor{ubc0}{ 810}： 120ms
+Data rate <= Data Rate 4：48ms Data Rate 4 < Data rate <= Data Rate 6： 72ms Data Rate 6 < Data rate <= Data Rate\ubDeleted{ 8}\ubAdded{10}： 120ms
 
 \subsubsection{Discovery}
 
@@ -2002,7 +2012,7 @@ Data rate <= Data Rate 4：48ms Data Rate 4 < Data rate <= Data Rate 6： 72ms D
 
 NULL。
 
-− DLTB.\allowbreak{}Lane\allowbreak{}\_ID 值设置为当前 Lane 的物理 Lane ID。− DLTB.\allowbreak{}TLW 设置为最新的 Tx\_M。− DLTB.\allowbreak{}RLW 设置为 Rx\_N。− DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播包括本 Port 不准备使用的速率在内的所有支持的速率。− DLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Support symbol 广播本 Port 支持的所有 FEC 模式。− Primary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 1；Secondary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 0。− 如果端口类型协商没有被激活，则 DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 设置为 NULL。−\textcolor{ubc0}{当前 Link 的 Logic Lane0 的 DLTB.\allowbreak{}Lane\allowbreak{}\_ID 设为 0DLTB.\allowbreak{}RX\allowbreak{}\_Lane0\allowbreak{}\_ID 应设置为当前 Link 的}\textcolor{ubc0}{逻辑 Lane0 所在的物理 Lane ID}。
+− DLTB.\allowbreak{}Lane\allowbreak{}\_ID 值设置为当前 Lane 的物理 Lane ID。− DLTB.\allowbreak{}TLW 设置为最新的 Tx\_M。− DLTB.\allowbreak{}RLW 设置为 Rx\_N。− DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_1 和 DLTB.\allowbreak{}Data\allowbreak{}\_Rate\allowbreak{}\_Support\allowbreak{}\_2 广播包括本 Port 不准备使用的速率在内的所有支持的速率。− DLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Support symbol 广播本 Port 支持的所有 FEC 模式。− Primary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 1；Secondary Port 设置 DLTB.\allowbreak{}Port\allowbreak{}\_Type 为 0。− 如果端口类型协商没有被激活，则 DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 设置为 NULL。−\ubDeleted{当前 Link 的 Logic Lane0 的 DLTB.\allowbreak{}Lane\allowbreak{}\_ID 设为 0}\ubAdded{DLTB.\allowbreak{}RX\allowbreak{}\_Lane0\allowbreak{}\_ID 应设置为当前 Link 的}\ubAdded{逻辑 Lane0 所在的物理 Lane ID}。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 如果收到的DLTB 中Port\allowbreak{}\_Type 和发送的Port\allowbreak{}\_Type 一样，则端口类型协商功能被激活。本Port产生一个 7 比特的随机数，并填入它发送的 DLTB.\allowbreak{}PortNego\allowbreak{}\_Random\allowbreak{}\_Value 域段。
@@ -2047,14 +2057,9 @@ NULL。
 \paragraph{Config.\allowbreak{}Active}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item TX 在所有于Discovery 状态中确定激活的Lane 上发送带有有效Link ID 的CLTB：− CLTB.\allowbreak{}Type = Config.\allowbreak{}Active。− CLTB.\allowbreak{}TLW 设置为变量 Tx\_M。− CLTB.\allowbreak{}RLW 设置为变量 Rx\_N。− 各个 Lane 的 Lane ID 设置为不重复的，非 NULL 的值。在同一组激活的 Lane 中，从 Lane Tx\_0
-\end{itemize}
+\item TX 在所有于Discovery 状态中确定激活的Lane 上发送带有有效Link ID 的CLTB：− CLTB.\allowbreak{}Type = Config.\allowbreak{}Active。− CLTB.\allowbreak{}TLW 设置为变量 Tx\_M。− CLTB.\allowbreak{}RLW 设置为变量 Rx\_N。− 各个 Lane 的 Lane ID 设置为不重复的，非 NULL 的值。在同一组激活的 Lane 中，从 Lane Tx\_0 到 Lane Tx\_M-1 从 0 到 M-1 的顺序分配 Lane ID。
 
-到 Lane Tx\_M-1 从 0 到 M-1 的顺序分配 Lane ID。
-
-− 根据 PHY Link Control 2 寄存器的 EQ Mode Control 域段值来设置 CLTB.\allowbreak{}EQ\allowbreak{}\_Mode 值。
-
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+根据 PHY Link Control 2 寄存器的 EQ Mode Control 域段值来设置 CLTB.\allowbreak{}EQ\allowbreak{}\_Mode 值。
 \item 如果在全部激活的Lane 上收到2 个连续的带有non-\allowbreak{}NULL Link ID 以及non-\allowbreak{}NULL Lane ID，且匹配当前 Port TX Lane 上发送的 non-\allowbreak{}NULL Link ID 和 non-\allowbreak{}NULL Lane ID 的 CLTB（或者如果支持 Lane reversal 时，匹配 reversed Lane ID），且在收到 1 个 CLTB 之后发送了至少 16 个 CLTB，且收到的连续 2 个 CLTB 满足下列全部条件，则下一个状态是 Config.\allowbreak{}Check：− CLTB.\allowbreak{}Type 是 Config.\allowbreak{}Active 或者 Config.\allowbreak{}Check。− Link ID 等于发送的 CLTB.\allowbreak{}Link\allowbreak{}\_ID。− 收到的 CLTB.\allowbreak{}TLW 等于变量 Rx\_N。− 收到的 CLTB.\allowbreak{}RLW 等于变量 Tx\_M。− Lane ID 是 non-\allowbreak{}NULL 值。
 \item 否则，满足下列任一条件时，下一个状态是Link\allowbreak{}\_Idle：− 2ms 超时。− 没有 Link 可以被配置。− 在全部激活的 Lane 上收到 2 个连续的 Discovery.\allowbreak{}Active 类型的 DLTB。
 \end{itemize}
@@ -2063,8 +2068,8 @@ Primary Port 根据己方支持的 FEC 模式以及 Secondary Port 广播支持�
 
 EQ mode 的确定由收到的两个连续的 CLTB 中的 EQ\allowbreak{}\_Mode 值以及自身发送的 CLTB 中的 EQ\allowbreak{}\_Mode值来决定，如下表：
 
-\begin{center}\small 表3-3 EQ 模式协商表\end{center}%
-\addcontentsline{lot}{table}{表3-3 EQ 模式协商表}
+\begin{center}\small\phantomsection 表3-23 EQ 模式协商表\end{center}%
+\addcontentsline{lot}{table}{表3-23 EQ 模式协商表}
 
 \begin{center}
 \begin{tabular}{|@{}>{\raggedright\arraybackslash}p{192pt}|>{\raggedright\arraybackslash}p{192pt}|c@{}|}
@@ -2164,7 +2169,7 @@ EQ mode 的确定由收到的两个连续的 CLTB 中的 EQ\allowbreak{}\_Mode �
 \item 变量LinkUp = 1b。
 \item 如果Port 想启动速率的增加或者降低，设置变量change\allowbreak{}\_speed = 1b。
 \item 如果在任何被配置的Lane 上收到一个AMCTL with EDF，则下一个状态是Retrain.\allowbreak{}Active。如果在任何被配置的 Lane 上收到一个 AMCTL with EDF，接收器数据路径应该停止处理数据。
-\item 如果在此状态时，当前操作的速率是端口两边在Retrain 状态中广播的共同最高速率（如果进入\textcolor{ubc0}{Link\allowbreak{}\_Active 之前没有进入过 Retrain 状态，则是 Discovery 状态中广播的共同最高速率，即 Data} \textcolor{ubc0}{Rate 0），在此状态时，如果是固定速率模式，或者在非固定速率模式下当前速率是两端目标速}\textcolor{ubc0}{率（即不需要跳入 Retrain 状态去切换到更高速率）}则变量 LinkReady = 1。
+\item 如果在此状态时，当前操作的速率是端口两边在Retrain 状态中广播的共同最高速率（如果进入\ubDeleted{Link\allowbreak{}\_Active 之前没有进入过 Retrain 状态，则是 Discovery 状态中广播的共同最高速率，即 Data} \ubDeleted{Rate 0），}\ubAdded{在此状态时，如果是固定速率模式，或者在非固定速率模式下当前速率是两端目标速}\ubAdded{率（即不需要跳入 Retrain 状态去切换到更高速率）}则变量 LinkReady = 1。
 \item 如果满足下列任一条件，在发送一个AMCTL with EDF 之后，下一个状态是Retrain.\allowbreak{}Active。− 如果 PHY Link Control 1 寄存器中的 Retrain Link 比特被设置为 1。− Port 想进入 Discovery 进行 Link Width 的增减，具体由特定的实现确定。− 变量 change\allowbreak{}\_speed = 1（通过 Retrain 进入 Change\allowbreak{}\_Speed 进行切速）。− 在任何 Lane 上没有收到 AMCTL with EEI ，检测到或者推断出电气空闲， Port 可能跳入
 \end{itemize}
 
@@ -2308,7 +2313,7 @@ Port Pre-\allowbreak{}FEC BER RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{
 在进入 Send\allowbreak{}\_NullBlock 时变量 changed\allowbreak{}\_speed\allowbreak{}\_retrain 和 change\allowbreak{}\_speed 复位为 0。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item Port 需要判断对端在前一个状态是否做了Pre-\allowbreak{}FEC BER 测量以及FEC 模式协商。如果做了，且接收到的 FEC 模式收益低于所要求的 FEC 模式（即 FEC 模式纠错能力不够）,则Port 需要选择使用默认的 FEC 模式并在发送的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 域段反映默认的 FEC 模式且将 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject 置为 1。否则使用对端指定的 FEC 模式，并在发送的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 中反映此 FEC 模式且将RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject 置为 0。如果对端收到的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject == 1，则对端使用默认的 FEC 模式。\textcolor{ubc0}{默认的 FEC 模}\textcolor{ubc0}{式是 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)。}
+\item Port 需要判断对端在前一个状态是否做了Pre-\allowbreak{}FEC BER 测量以及FEC 模式协商。如果做了，且接收到的 FEC 模式收益低于所要求的 FEC 模式（即 FEC 模式纠错能力不够）,则Port 需要选择使用默认的 FEC 模式并在发送的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 域段反映默认的 FEC 模式且将 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject 置为 1。否则使用对端指定的 FEC 模式，并在发送的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Ctrl 中反映此 FEC 模式且将RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject 置为 0。如果对端收到的 RLTB.\allowbreak{}FEC\allowbreak{}\_Mode\allowbreak{}\_Reject == 1，则对端使用默认的 FEC 模式。\ubDeleted{默认的 FEC 模}\ubDeleted{式是 RS(\allowbreak{}128,\allowbreak{}120,\allowbreak{}T=\allowbreak{}4)。}
 \item 如果从Link\allowbreak{}\_Active 进入Retrain 以来速率已经改变到了共同的协商速率，且在任何配置的Lane上收到一个 AMCTL with EEI 或者检测到/推断出电气空闲，且自进入 Retrain.\allowbreak{}Confirm 以来没有配置的 Lane 收到过类型为 Retrain.\allowbreak{}Confirm 的 RLTB，则下一个状态是 Change\allowbreak{}\_Speed。在离开 Change\allowbreak{}\_Speed 之后，新速率将变回到从 Link\allowbreak{}\_Active 进入 Retrain 时的速率。
 \item 如果从Link\allowbreak{}\_Active 进入Retrain 以来速率没有改变到共同的协商速率，且在任何配置的Lane 上收到一个 AMCTL with EEI 或者检测到/推断出电气空闲，且自进入 Retrain.\allowbreak{}Confirm 以来没有配置的 Lane 收到过类型为 Retrain.\allowbreak{}Confirm 或者 Retrain.\allowbreak{}EQ\allowbreak{}\_Initial 的 RLTB ，则下一个状态是Change\allowbreak{}\_Speed。在离开 Change\allowbreak{}\_Speed 之后，新速率将切换到 Data Rate 0。
 \item 否则，在48ms 超时之后：− 如果变量 fix\allowbreak{}\_data\allowbreak{}\_rate\allowbreak{}\_mode == 1，如果自进入此子状态（Retrain.\allowbreak{}Confirm）以来在任何配
@@ -2360,12 +2365,7 @@ Port Pre-\allowbreak{}FEC BER RLTB.\allowbreak{}Pre-\allowbreak{}FEC\allowbreak{
 注：如果 RX Lane 的顺序和 TX Lane 的顺序不同，则应在均衡过程中翻转均衡信息。
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item TX 在所有配置好的Lane 上发送具有以下特征的ELTB：− ELTB.\allowbreak{}Type = Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase = Coarsetune\allowbreak{}\_Active。− 每条 Lane 的 TX\allowbreak{}\_Preset 域段设置为它当前速率相应的 TX Preset 设置值。− 每条 Lane 的 Pre-\allowbreak{}Cursor 和 Post-\allowbreak{}Cursor 域段设置为它当前速率相应的 TX Pre-\allowbreak{}Cursor 和
-\end{itemize}
-
-Post-\allowbreak{}Cursor 值。
-
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item TX 在所有配置好的Lane 上发送具有以下特征的ELTB：− ELTB.\allowbreak{}Type = Equalization。− ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase = Coarsetune\allowbreak{}\_Active。− 每条 Lane 的 TX\allowbreak{}\_Preset 域段设置为它当前速率相应的 TX Preset 设置值。− 每条 Lane 的 Pre-\allowbreak{}Cursor 和 Post-\allowbreak{}Cursor 域段设置为它当前速率相应的 TX Pre-\allowbreak{}Cursor 和 Post-\allowbreak{}Cursor 值。
 \item 进入本状态后，端口允许等500ns 开始评估接收到的信息。如果 RX 完成了 AMCTL 锁定，且全部配置的 Lane 收到 2 个连续的满足以下所有条件的 ELTB，则下一个状态是 EQ.\allowbreak{}Coarsetune\allowbreak{}\_Confirm：
 \end{itemize}
 
@@ -2476,7 +2476,7 @@ Post-\allowbreak{}Cursor 值。
 \item 如果不是光链路模式，Port 需要根据以下要求在每个配置的Lane 上独立进行EQ 评估：
 \end{itemize}
 
-− 如果想使用 Preset 方式，则在发送的 ELTB 中将 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En 设置为 1，将 ELTB. \textcolor{ubc0}{Request\_}TX\allowbreak{}\_Preset 设置为希望评估的 Preset 值。− 如果想使用 coefficient 方式，则在发送的 ELTB 中将 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En 设置为 0，将Pre-\allowbreak{}Cursor 和 Post-\allowbreak{}Cursor 域段设置为希望评估的 coefficient 值。− 一旦更新了一个新 EQ 值评估请求，此请求必须保持至少 1us，或者等到这个评估完成。− 等待至少 500ns，以确保对端 Port（处于 EQ.\allowbreak{}Passive 状态的 Port）在接受请求后已经使用所请求的 EQ setting 发送码流，此后本 Port 可以通过接收码流评估当前 setting。− 如果收到 2 个满足下列条件的连续的 ELTB：
+− 如果想使用 Preset 方式，则在发送的 ELTB 中将 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En 设置为 1，将 ELTB. \ubDeleted{Request\_}TX\allowbreak{}\_Preset 设置为希望评估的 Preset 值。− 如果想使用 coefficient 方式，则在发送的 ELTB 中将 ELTB.\allowbreak{}Preset\allowbreak{}\_Mode\allowbreak{}\_En 设置为 0，将Pre-\allowbreak{}Cursor 和 Post-\allowbreak{}Cursor 域段设置为希望评估的 coefficient 值。− 一旦更新了一个新 EQ 值评估请求，此请求必须保持至少 1us，或者等到这个评估完成。− 等待至少 500ns，以确保对端 Port（处于 EQ.\allowbreak{}Passive 状态的 Port）在接受请求后已经使用所请求的 EQ setting 发送码流，此后本 Port 可以通过接收码流评估当前 setting。− 如果收到 2 个满足下列条件的连续的 ELTB：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item ELTB.\allowbreak{}Current\allowbreak{}\_EQ\allowbreak{}\_Phase == Passive\allowbreak{}\_Phase。
@@ -2513,7 +2513,7 @@ Post-\allowbreak{}Cursor 值。
 
 \section{UB Gearbox 模式}
 
-\textcolor{ubc0}{UB Gearbox 用于连接两个工作在不同速率的 UBPU，使得它们可以互相通信。以一个具有 4 条低速}\textcolor{ubc0}{Lane 的 UBPU（UBPU1）和具有 2 条高速 Lane 的 UBPU（UBPU2）为例，包括 UB Gearbox 的连接示}\textcolor{ubc0}{意图如下：}
+\ubAdded{UB Gearbox 用于连接两个工作在不同速率的 UBPU，使得它们可以互相通信。以一个具有 4 条低速}\ubAdded{Lane 的 UBPU（UBPU1）和具有 2 条高速 Lane 的 UBPU（UBPU2）为例，包括 UB Gearbox 的连接示}\textcolor{ubc0}{意图如下：}
 
 \begin{center}
 \vspace{2pt}
@@ -2521,21 +2521,21 @@ Post-\allowbreak{}Cursor 值。
 \captionof{figure}{图3-29 UB Gearbox 模式连接示意图}
 \end{center}
 
-\textcolor{ubc0}{UB Gearbox 一侧通过低速链路连接一个 UBPU，另一侧通过高速链路连接另一个 UBPU，低速链路}\textcolor{ubc0}{和高速链路的速率比为 1:2，包含的物理通道数量比为 2:1。}
+\ubAdded{UB Gearbox 一侧通过低速链路连接一个 UBPU，另一侧通过高速链路连接另一个 UBPU，低速链路}\ubAdded{和高速链路的速率比为 1:2，包含的物理通道数量比为 2:1。}
 
-\textcolor{ubc0}{UB Gearbox 不感知协议，主要功能块包括 CDR 和比特交织/解交织（bit-\allowbreak{}mux）。}
+\ubAdded{UB Gearbox 不感知协议，主要功能块包括 CDR 和比特交织/解交织（bit-\allowbreak{}mux）。}
 
-\textcolor{ubc0}{当链路中包含 UB Gearbox 时，具有高速 Lane 的 UBPU 应配置为 UB Gearbox 模式，具有低速 Lane}\textcolor{ubc0}{的 UBPU 不感知 UB Gearbox 模式。}
+\ubAdded{当链路中包含 UB Gearbox 时，具有高速 Lane 的 UBPU 应配置为 UB Gearbox 模式，具有低速 Lane}\textcolor{ubc0}{的 UBPU 不感知 UB Gearbox 模式。}
 
-\textcolor{ubc0}{UB Gearbox 模式下两个 UBPU 的物理 Lane 的调制模式均应为 PAM4 模式，不支持 NRZ 模式。}
+\ubAdded{UB Gearbox 模式下两个 UBPU 的物理 Lane 的调制模式均应为 PAM4 模式，不支持 NRZ 模式。}
 
 \subsection{比特交织/解交织}
 
-\textcolor{ubc0}{UB Gearbox 模式下，一条高速 Lane 和两条低速 Lane 之间应以比特为粒度进行交织和解交织。}
+\ubAdded{UB Gearbox 模式下，一条高速 Lane 和两条低速 Lane 之间应以比特为粒度进行交织和解交织。}
 
-\textcolor{ubc0}{UB Gearbox 应支持高速物理 Lane 和低速物理 Lane 之间的比特交织和解交织，包含高速物理 Lane}\textcolor{ubc0}{的 UBPU 应支持高速物理 Lane 和内部 Lane 之间的比特交织和解交织。}
+\ubAdded{UB Gearbox 应支持高速物理 Lane 和低速物理 Lane 之间的比特交织和解交织，包含高速物理 Lane}\ubAdded{的 UBPU 应支持高速物理 Lane 和内部 Lane 之间的比特交织和解交织。}
 
-\textcolor{ubc0}{比特交织时两条低速物理 Lane 或者两条内部 Lane 上的比特流应以比特为粒度交织发送到一条高速}\textcolor{ubc0}{物理 Lane 上，比特交织示意图如下：}
+\ubAdded{比特交织时两条低速物理 Lane 或者两条内部 Lane 上的比特流应以比特为粒度交织发送到一条高速}\ubAdded{物理 Lane 上，比特交织示意图如下：}
 
 \begin{center}
 \vspace{2pt}
@@ -2543,9 +2543,9 @@ Post-\allowbreak{}Cursor 值。
 \captionof{figure}{图3-30 UB Gearbox 模式下比特交织示意图}
 \end{center}
 
-\textcolor{ubc0}{交织时每条低速物理 Lane 或者内部 Lane 上的所有比特都固定映射到对应高速物理 Lane 上每个}\textcolor{ubc0}{PAM4 UI（Unit Interval）的低位比特，或者全部映射到高位比特。}
+\ubAdded{交织时每条低速物理 Lane 或者内部 Lane 上的所有比特都固定映射到对应高速物理 Lane 上每个}\ubAdded{PAM4 UI（Unit Interval）的低位比特，或者全部映射到高位比特。}
 
-\textcolor{ubc0}{比特解交织时一条高速物理 Lane 上的比特流应以比特为粒度解交织发送到两条低速物理 Lane 或者}\textcolor{ubc0}{两条内部 Lane 上，比特解交织示意图如下：}
+\ubAdded{比特解交织时一条高速物理 Lane 上的比特流应以比特为粒度解交织发送到两条低速物理 Lane 或者}\ubAdded{两条内部 Lane 上，比特解交织示意图如下：}
 
 \begin{center}
 \vspace{2pt}
@@ -2553,9 +2553,9 @@ Post-\allowbreak{}Cursor 值。
 \captionof{figure}{图3-31 UB Gearbox 模式下比特解交织示意图}
 \end{center}
 
-\textcolor{ubc0}{解交织时一条高速物理 Lane 上每个 PAM4 UI 的所有高位比特都映射到一条低速物理 Lane 或者内部}\textcolor{ubc0}{Lane 上，所有低位比特都映射到另一条低速物理 Lane 或者内部 Lane 上。}
+\ubAdded{解交织时一条高速物理 Lane 上每个 PAM4 UI 的所有高位比特都映射到一条低速物理 Lane 或者内部}\ubAdded{Lane 上，所有低位比特都映射到另一条低速物理 Lane 或者内部 Lane 上。}
 
-\textcolor{ubc0}{UB Gearbox 及包含高速物理 Lane 的 UBPU 交织时映射到 PAM4 UI 的高位比特或者低位比特应可配}\textcolor{ubc0}{置，但是配合解交织之后，UBPU1 的 Lane 序和 UBPU2 的内部 Lane 序应保持顺序不变，以正序举例，}\textcolor{ubc0}{如下图所示：}
+\ubAdded{UB Gearbox 及包含高速物理 Lane 的 UBPU 交织时映射到 PAM4 UI 的高位比特或者低位比特应可配}\ubAdded{置，但是配合解交织之后，UBPU1 的 Lane 序和 UBPU2 的内部 Lane 序应保持顺序不变，以正序举例，}\textcolor{ubc0}{如下图所示：}
 
 \begin{center}
 \vspace{2pt}
@@ -2563,7 +2563,7 @@ Post-\allowbreak{}Cursor 值。
 \captionof{figure}{图3-32 UB Gearbox 模式下比特交织及 Lane 编号映射示意图}
 \end{center}
 
-\textcolor{ubc0}{UB Gearbox 模式下，包含高速物理 Lane 的 UBPU 的内部 Lane 应满足如下要求：}
+\ubAdded{UB Gearbox 模式下，包含高速物理 Lane 的 UBPU 的内部 Lane 应满足如下要求：}
 
 \textcolor{ubc0}{\ensuremath{\cdot}内部 Lane 应遵守本规范物理层规定的各种编解码及链路状态管理要求；}
 
@@ -2573,15 +2573,15 @@ Post-\allowbreak{}Cursor 值。
 
 \subsection{UBPU 要求}
 
-\textcolor{ubc0}{UB Gearbox 模式下的 UBPU 应满足以下要求：}
+\ubAdded{UB Gearbox 模式下的 UBPU 应满足以下要求：}
 
 \textcolor{ubc0}{\ensuremath{\cdot}两个 UBPU 应配置为相同的物理层模式。}
 
 \textcolor{ubc0}{\ensuremath{\cdot}具有高速物理 Lane 的 UBPU 应配置为 UB Gearbox 模式，具有低速物理 Lane 的 UBPU 不感知}\textcolor{ubc0}{UB Gearbox 模式。}
 
-\textcolor{ubc0}{\ensuremath{\cdot}两个 UBPU 应遵守本规范物理层规定的各种编解码及链路状态管理要求。对于包含高速物理 Lane}\textcolor{ubc0}{的 UBPU，其物理层编解码以及链路状态管理的对象为其内部 Lane。}
+\textcolor{ubc0}{\ensuremath{\cdot}两个 UBPU 应遵守本规范物理层规定的各种编解码及链路状态管理要求。对于包含高速物理 Lane}\ubAdded{的 UBPU，其物理层编解码以及链路状态管理的对象为其内部 Lane。}
 
-\textcolor{ubc0}{\ensuremath{\cdot}进行链路训练时，包含低速物理 Lane 的 UBPU 和包含高速物理 Lane 的 UBPU 的内部 Lane 直}\textcolor{ubc0}{接进行链路训练，UB Gearbox 对它们是透明的（即 UB Gearbox 不参与链路训练）。}
+\textcolor{ubc0}{\ensuremath{\cdot}进行链路训练时，包含低速物理 Lane 的 UBPU 和包含高速物理 Lane 的 UBPU 的内部 Lane 直}\ubAdded{接进行链路训练，UB Gearbox 对它们是透明的（即 UB Gearbox 不参与链路训练）。}
 
 \textcolor{ubc0}{\ensuremath{\cdot}两个 UBPU 的 FEC 模式及交织方式应相同。}
 

@@ -21,9 +21,9 @@ UB 的安全目标在于保护通过 UB 协议栈互访的数据资产安全，�
 
 假设工作在有安全保障措施的机房中的 UBPU 不会遭受物理攻击，包括但不限于硬件插拔、故障注入等。
 
-假设\textcolor{ubc0}{部署}UBFM\textcolor{ubc0}{ 的服务器能够通过安全启动或可信启动机制校验完整性和来源真实性，并且有完整的}\textcolor{ubc0}{认证鉴权和日志审计等安全功能，确保 UBFM 部署在经验证的可信环境中。是可信的，}负责设备安装部署、运维管理的人员都是经过身份鉴别与权限校验的，实施的管理操作也是可靠的，不会滥用权限恶意配置错误参数\textcolor{ubc0}{（例如，NPI、UPI）}等。
+假设\ubAdded{部署}UBFM\ubAdded{ 的服务器能够通过安全启动或可信启动机制校验完整性和来源真实性，并且有完整的}\ubAdded{认证鉴权和日志审计等安全功能，确保 UBFM 部署在经验证的可信环境中。}\ubDeleted{是可信的，}负责设备安装部署、运维管理的人员都是经过身份鉴别与权限校验的，实施的管理操作也是可靠的，不会滥用权限恶意配置错误参数\ubAdded{（例如，NPI、UPI）}等。
 
-\textcolor{ubc0}{注：该条安全假设不适用于 11.6 章节所述的可信执行环境扩展机制。}
+\ubAdded{注：该条安全假设不适用于 11.6 }\ubDeleted{章}\ubAdded{节所述的可信执行环境扩展机制。}
 
 通过拒绝服务攻击、资源耗尽型攻击和劫持控制 UB Switch 等破坏协议工作流程，影响可用性的攻击不在本文件范围内。
 
@@ -56,9 +56,9 @@ UB 提供以下安全功能：
 \item 可信执行环境扩展：提供跨设备的可信执行环境安全扩展机制。
 \end{itemize}
 
-安全功能与安全威胁的映射关系见表 11-1，用户可根据各应用场景，对安全风险的接受程度，灵活选择部署相应的安全功能\textcolor{ubc0}{。：}
+安全功能与安全威胁的映射关系见表 11-1，用户可根据各应用场景，对安全风险的接受程度，灵活选择部署相应的安全功能\ubAdded{。}\ubDeleted{：}
 
-\begin{center}\small 表11-1 安全功能与安全威胁的映射\end{center}%
+\begin{center}\small\phantomsection 表11-1 安全功能与安全威胁的映射\end{center}%
 \addcontentsline{lot}{table}{表11-1 安全功能与安全威胁的映射}
 
 \begin{center}
@@ -89,63 +89,63 @@ UB 提供设备认证功能，包括设备接入认证和设备间互联认证�
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 远程系统管理员可以通过主板管理控制单元（Baseboard Management Controller, BMC）或其它平台可信根，在无需对系统进行物理检查的条件下，对 UBPU 进行认证。
-\item 在系统运行时/热插拔场景中，在为UBPU 的Entity 分配资源之前，UBFM 或系统管理员需要验证或\textcolor{ubc0}{主册注册}UBPU 的身份和配套固件的完整性。
+\item 在系统运行时/热插拔场景中，在为UBPU 的Entity 分配资源之前，UBFM 或系统管理员需要验证或\ubDeleted{主册}\ubAdded{注册}UBPU 的身份和配套固件的完整性。
 \item 不同UBPU 中的Entity 在通信之前，可以进行双向身份认证。
 \end{itemize}
 
 \subsection{接入认证}
 
-设备接入认证是指在 UBPU 接入 UB Domain 时，UBFM\textcolor{ubc0}{ 需要应}先对 UBPU 的身份和可信状态进行认证，认证通过后允许 UBPU 接入。UB 协议栈支持三种认证流程，第一种是 UBFM 直接认证 UBPU 身份，第二种是 UBFM 基于 UBPU 的度量启动能力并协同验证服务器（包括本地或远程证明服务器），认证设备的身份和可信状态，第三种是由管理员确定设备身份和可信状态后，向 UBFM 注册设备信息。
+设备接入认证是指在 UBPU 接入 UB Domain 时，UBFM\ubDeleted{ 需要}\ubAdded{应}先对 UBPU 的身份和可信状态进行认证，认证通过后允许 UBPU 接入。UB 协议栈支持三种认证流程，第一种是 UBFM 直接认证 UBPU 身份，第二种是 UBFM 基于 UBPU 的度量启动能力并协同验证服务器（包括本地或远程证明服务器），认证设备的身份和可信状态，第三种是由管理员确定设备身份和可信状态后，向 UBFM 注册设备信息。
 
-UBFM 直接认证 UBPU 身份，即 UBFM 向 UBPU 发送身份认证挑战请求，获取 UBPU 的数字证书，通过验证数字证书确认 UBPU 的身份\textcolor{ubc0}{，具体过程可参考 DSP0274 SPDM 规范}。
+UBFM 直接认证 UBPU 身份，即 UBFM 向 UBPU 发送身份认证挑战请求，获取 UBPU 的数字证书，通过验证数字证书确认 UBPU 的身份\ubAdded{，具体过程可参考 DSP0274 SPDM 规范}。
 
-在基于度量启动的认证方式中，UBFM 认证的内容可包含 UBPU 的身份和固件与配套软件的度量值等，认证过程\textcolor{ubc0}{可参考 RFC9334，由 UBFM 作为依赖方（Relying Party），UBPU 作为证明者(Attester)，验证}\textcolor{ubc0}{服务器作为验证者(Verifier)，采用护照模式或背调模式，验证 UBPU 的身份及可信状态。包括 UBFM 发起}\textcolor{ubc0}{认证请求，获取 UBPU 的完整性度量报告、UBPU 身份证书链、度量报告签名等，UBFM 通过本地或者远}\textcolor{ubc0}{程证明机制验证度量报告中的度量值，以认证 UBPU，并为认证通过的 UBPU 颁发经过 UBFM 签名的认}\textcolor{ubc0}{证凭据。当 UBPU 退出 UB Domain 时，UBFM 注销其认证凭据。}
+在基于度量启动的认证方式中，UBFM 认证的内容可包含 UBPU 的身份和固件与配套软件的度量值等，认证过程\ubAdded{可参考 RFC9334，由 UBFM 作为依赖方（Relying Party），UBPU 作为证明者(Attester)，验证}\ubAdded{服务器作为验证者(Verifier)，采用护照模式或背调模式，验证 UBPU 的身份及可信状态。}\ubDeleted{包括 UBFM 发起}\ubDeleted{认证请求，获取 UBPU 的完整性度量报告、UBPU 身份证书链、度量报告签名等，UBFM 通过本地或者远}\ubDeleted{程证明机制验证度量报告中的度量值，以认证 UBPU，并为认证通过的 UBPU 颁发经过 UBFM 签名的认}\ubDeleted{证凭据。当 UBPU 退出 UB Domain 时，UBFM 注销其认证凭据。}
 
-\textcolor{ubc0}{此外，考虑到 UB Domain 内可能存在大量具有相同固件和配套软件的同质化 UBPU，UBFM 对设备}\textcolor{ubc0}{的认证过程可以做简化和加速，认证过程见图 11-1，核心步骤如下：}
+\ubDeleted{此外，考虑到 UB Domain 内可能存在大量具有相同固件和配套软件的同质化 UBPU，UBFM 对设备}\ubDeleted{的认证过程可以做简化和加速，认证过程见图 11-1，核心步骤如下：}
 
-\textcolor{ubc0}{UBPU 在启动过程中，生成固件和配套软件的度量值，见图 11-1 的步骤 1。}
+\ubDeleted{UBPU 在启动过程中，生成固件和配套软件的度量值，见图 11-1 的步骤 1。}
 
-\textcolor{ubc0}{UBFM 向 UBPU 发起认证挑战请求，获取 UBPU 的度量报告摘要以及 UBPU 对摘要和挑战随机数的}\textcolor{ubc0}{数字签名，见图 11-1 的步骤 2、3。}
+\ubDeleted{UBFM 向 UBPU 发起认证挑战请求，获取 UBPU 的度量报告摘要以及 UBPU 对摘要和挑战随机数的}\ubDeleted{数字签名，见图 11-1 的步骤 2、3。}
 
-\textcolor{ubc0}{UBFM 验证 UBPU 度量报告摘要的数字签名后，判断该摘要所对应的度量值是否与已验证过的 UBPU}\textcolor{ubc0}{的度量值相同，如果 UBPU 发送的度量报告摘要与已经验证过的度量报告不相同，则需获取 UBPU 的完}
+\ubDeleted{UBFM 验证 UBPU 度量报告摘要的数字签名后}\textcolor{ubc0}{，}\ubDeleted{判断该摘要所对应的度量值是否与已验证过的 UBPU}\ubDeleted{的度量值相同，如果 UBPU 发送的度量报告摘要与已经验证过的度量报告不相同，则需获取 UBPU 的完}
 
-\textcolor{ubc0}{整度量报告，并提交验证服务器对比验证，验证通过则为 UBPU 颁发经过 UBFM 签名的认证凭据，见图}\textcolor{ubc0}{11-1 的步骤 4.1、5、6、7、8 和 9.1。}
+\ubDeleted{整度量报告，并提交验证服务器对比验证，验证通过则为 UBPU 颁发经过 UBFM 签名的认证凭据，见图}\ubDeleted{11-1 的步骤 4.1、5、6、7、8 和 9.1。}
 
-\textcolor{ubc0}{如果 UBFM 判断 UBPU 发送的度量报告摘要与已验证过的度量报告相同，则可以跳过获取完整度量}\textcolor{ubc0}{报告和提交验证服务器对比验证过程，直接为 UBPU 颁发经过 UBFM 签名的认证凭据，见图 11-1 的步骤}\textcolor{ubc0}{4.2 和 9.2。}
+\ubDeleted{如果 UBFM 判断 UBPU 发送的度量报告摘要与已验证过的度量报告相同，则可以跳过获取完整度量}\ubDeleted{报告和提交验证服务器对比验证过程，直接为 UBPU 颁发经过 UBFM 签名的认证凭据，见图 11-1 的步骤}\textcolor{ubc0}{4.2 和 9.2。}
 
-\textcolor{ubc0}{UBFM 还可以生成集群度量报告（多个 UBFM 实例可分别为其管理的子集群生成度量报告），包括}\textcolor{ubc0}{但不限于集群中的 UBPU 列表和每一种独特 UBPU 对应的度量报告等，以供用户或管理员对集群中 UBPU}\textcolor{ubc0}{整体进行快速验证。}
+\ubDeleted{UBFM 还可以生成集群度量报告（多个 UBFM 实例可分别为其管理的子集群生成度量报告），包括}\ubDeleted{但不限于集群中的 UBPU 列表和每一种独特 UBPU 对应的度量报告等}\textcolor{ubc0}{，}\ubDeleted{以供用户或管理员对集群中 UBPU}\textcolor{ubc0}{整体进行快速验证。}
 
-\textcolor{ubc0}{注：图 11-1 中步骤 2、6、7 和 8 可参考 DSP0274 SPDM 规范。}
+\ubDeleted{注：图 11-1 中步骤 2、6、7 和 8 可参考 DSP0274 SPDM 规范。}
 
 \textcolor{ubc0}{设备接入认证}考虑到部分 UBPU 可能不具备度量启动能力，UB 允许由管理员确定 UBPU 的身份和配套固件完整性后，在 UBFM 中注册设备信息，允许其加入 UB Domain。由 UBFM 为 UBPU 颁发经过 UBFM 数字签名的设备认证凭据。当 UBPU 退出 UB Domain 或认证凭据失效时，UBFM 注销其认证凭据。
 
 \subsection{互联认证}
 
-设备间互联认证是指 UBPU 之间通信时，设备间\textcolor{ubc0}{宜}进行双向身份认证。设备间互联认证可基于数字证书等设备身份进行认证，可选增加对设备的完整性度量报告等进行认证，还可以通过验证由 UBFM 为UBPU 颁发的经过数字签名的认证凭据，验证设备身份和可信状态。
+设备间互联认证是指 UBPU 之间通信时，设备间\ubAdded{宜}进行双向身份认证。设备间互联认证可基于数字证书等设备身份进行认证，可选增加对设备的完整性度量报告等进行认证，还可以通过验证由 UBFM 为UBPU 颁发的经过数字签名的认证凭据，验证设备身份和可信状态。
 
 \section{资源分区隔离}
 
 \subsection{Entity 分区隔离}
 
-UB 协议栈\textcolor{ubc0}{应}通过 UB 分区实现 Entity 分区隔离，UPI 标识了一组 Entity 的集合，在 UB Domain 内\textcolor{ubc0}{应}具有唯一性，用于实现 Entity 粒度的资源隔离，能够帮助用户实现不同业务功能的安全隔离。UPI 的定义见 10.3.2 节，UPI 对应的包格式见附录 B.3。
+UB 协议栈\ubAdded{应}通过 UB 分区实现 Entity 分区隔离，UPI 标识了一组 Entity 的集合，在 UB Domain 内\ubAdded{应}具有唯一性，用于实现 Entity 粒度的资源隔离，能够帮助用户实现不同业务功能的安全隔离。UPI 的定义见 10.3.2 节，UPI 对应的包格式见附录 B.3。
 
-UPI\textcolor{ubc0}{ 应}由 UBFM 管理并配置，不接受其它组件修改配置 UPI 值，UBFM 会对 UPI 及 Entity 所属分区的映射关系进行安全管理，确保 UPI 能够正确地下发到合法的 Entity。发送侧基于 UBFM 分配的 UPI 值组装数据包的 UPI 域段，接收侧实现 UB 协议栈的硬件解析出数据包中的 UPI，并与 UBFM 配置的 UPI进行对比校验，校验一致，才处理和响应该数据包。
+UPI\ubAdded{ 应}由 UBFM 管理并配置，不接受其它组件修改配置 UPI 值，UBFM 会对 UPI 及 Entity 所属分区的映射关系进行安全管理，确保 UPI 能够正确地下发到合法的 Entity。发送侧基于 UBFM 分配的 UPI 值组装数据包的 UPI 域段，接收侧实现 UB 协议栈的硬件解析出数据包中的 UPI，并与 UBFM 配置的 UPI进行对比校验，校验一致，才处理和响应该数据包。
 
 注：上述过程适用于 Entity 之间的数据通信，UBFM 发出的数据包不受 UPI 校验约束。
 
 \subsection{网络分区隔离}
 
-UB 协议栈\textcolor{ubc0}{应}通过 NPI 实现网络分区隔离，协议在网络层定义 NPI，NPI 在 UB Domain 内\textcolor{ubc0}{应}具有唯一性。NPI 支持可信配置，可用于物理机用户隔离、网络平面隔离和交换机控制面访问隔离等多种场景。NPI的域段定义和校验机制见 5.\allowbreak{}3.\allowbreak{}3.\allowbreak{}1 节。
+UB 协议栈\ubAdded{应}通过 NPI 实现网络分区隔离，协议在网络层定义 NPI，NPI 在 UB Domain 内\ubAdded{应}具有唯一性。NPI 支持可信配置，可用于物理机用户隔离、网络平面隔离和交换机控制面访问隔离等多种场景。NPI的域段定义和校验机制见 5.\allowbreak{}3.\allowbreak{}3.\allowbreak{}1 节。
 
 \section{访问控制}
 
 \subsection{应用场景}
 
-UB 提供了事务层的访问控制功能，访问控制功能的应用场景见表 11-2，包括内存\textcolor{ubc0}{访问事务}和\textcolor{ubc0}{Jetty}\textcolor{ubc0}{访问消息事务}两个场景。\textcolor{ubc0}{内存访问场景内存事务中}的访问控制功能实现依赖于 UMMU 的权限控制表，见9.4.4 节，UMMU 权限控制表与地址翻译表独立，内存访问时权限校验与地址翻译分别处理，当两者均操作成功则允许内存访问，否则拒绝内存访问。
+UB 提供了事务层的访问控制功能，访问控制功能的应用场景见表 11-2，包括内存\ubDeleted{访问}\ubAdded{事务}和\ubDeleted{Jetty}\ubDeleted{访问}\ubAdded{消息事务}两个场景。\ubDeleted{内存访问场景}\ubAdded{内存事务中}的访问控制功能实现依赖于 UMMU 的权限控制表，见9.4.4 节，UMMU 权限控制表与地址翻译表独立，内存访问时权限校验与地址翻译分别处理，当两者均操作成功则允许内存访问，否则拒绝内存访问。
 
-\textcolor{ubc0}{注：11.4 节仅适用于 URMA 编程模型的内存事务。}
+\ubAdded{注：11.4 节仅适用于 URMA 编程模型的内存事务。}
 
-\begin{center}\small 表11-2 访问控制功能应用场景\end{center}%
+\begin{center}\small\phantomsection 表11-2 访问控制功能应用场景\end{center}%
 \addcontentsline{lot}{table}{表11-2 访问控制功能应用场景}
 
 \begin{center}
@@ -162,7 +162,7 @@ UB 提供了事务层的访问控制功能，访问控制功能的应用场景�
 
 \subsection{功能原理}
 
-以\textcolor{ubc0}{内存访问内存事务}为例，UB 的访问控制功能原理如下：
+以\ubDeleted{内存访问}\ubAdded{内存事务}为例，UB 的访问控制功能原理如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item User 申请访问 Home 特定内存段时，Home 验证 User 身份后，向 User 返回 TokenID 和一个随机数作为 TokenValue。
@@ -173,22 +173,22 @@ UB 提供了事务层的访问控制功能，访问控制功能的应用场景�
 
 注 2：在一定的时间窗内，Home 发生虚拟机重启或应用进程重启等情况，可能导致过时的数据包访问目的资源引发数据错误，应采取相应措施，避免此类情况发生，例如，在 Home 重启后，Home 立即更新 TokenValue。
 
-注 3：Home 可能为多个访问相同内存段并具有相同操作权限的 User，返回相同的 TokenID 和 TokenValue，也允许多个 User 之间共享 TokenID、TokenV\textcolor{ubc0}{a}l\textcolor{ubc0}{a}ue 和内存段等信息，共享方式包括但不限于一个 User 申请获得内存段的访问权限后，将内存段和 TokenID 广播给其他 User，其他 User 如需获得访问权限，则进一步向已获得访问权限的 User申请获得 TokenValue 信息（可加密传输）。
+注 3：Home 可能为多个访问相同内存段并具有相同操作权限的 User，返回相同的 TokenID 和 TokenValue，也允许多个 User 之间共享 TokenID、TokenV\ubAdded{a}l\ubDeleted{a}ue 和内存段等信息，共享方式包括但不限于一个 User 申请获得内存段的访问权限后，将内存段和 TokenID 广播给其他 User，其他 User 如需获得访问权限，则进一步向已获得访问权限的 User申请获得 TokenValue 信息（可加密传输）。
 
-\textcolor{ubc0}{内存访问场景内存事务中}，UMMU 在基于 TokenValue 访问权限管控的基础上，提供 E\_Bit，User 能否访问 Home 内存段还需受 E\_Bit 校验约束，E\_Bit 校验规则见 9.\allowbreak{}4.\allowbreak{}4.\allowbreak{}3.\allowbreak{}3 节。
+\ubDeleted{内存访问场景}\ubAdded{内存事务中}，UMMU 在基于 TokenValue 访问权限管控的基础上，提供 E\_Bit，User 能否访问 Home 内存段还需受 E\_Bit 校验约束，E\_Bit 校验规则见 9.\allowbreak{}4.\allowbreak{}4.\allowbreak{}3.\allowbreak{}3 节。
 
-UB Domain 边界，需对基于 IP 地址的数据包进行过滤，可配置仅允许 E\_Bit 为 0 且携带 Token\textcolor{ubc0}{Value}的数据包进入。
+UB Domain 边界，需对基于 IP 地址的数据包进行过滤，可配置仅允许 E\_Bit 为 0 且携带 Token\ubDeleted{Value}的数据包进入。
 
 \subsection{权限分配流程}
 
-UB 访问控制功能在\textcolor{ubc0}{内存事务中内存访问场景}的核心工作流程如下：
+UB 访问控制功能在\ubAdded{内存事务中}\ubDeleted{内存访问场景}的核心工作流程如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item User 向 Home 申请访问权限时，由 Home 验证 User 身份成功后，Home 为 User 注册申请相关资源，获得 TokenID、内存段 Segment、操作权限集合 Segment\allowbreak{}\_permission 及其 TokenValue（可选），并将 TokenID、内存段 Segment、操作权限集合 Segment\allowbreak{}\_permission 及其 TokenValue（可选）安全传回 User。
 \item User 发起对 Home 的内存访问时，User 在数据包中携带 TokenID、内存地址、操作类型信息及TokenValue（可选）域段，Home 侧依赖 UMMU 校验对应 TokenID 是否存在对应表项，并且对比数据包中的 TokenValue 域段与页表项中的存储的 TokenValue 是否相同，基于比对结果判断User 能否访问目标内存地址。
 \end{enumerate}
 
-UB 访问控制功能在\textcolor{ubc0}{消息事务 Jetty 访问}场景的核心工作流程如下：
+UB 访问控制功能在\ubAdded{消息事务 }\ubDeleted{Jetty 访问}场景的核心工作流程如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item Initiator 在访问 Target 之前，向 Target 申请 TCID 和 TokenValue ， Target 生成 TCID 和TokenValue 后，将 TCID 和 TokenValue 安全地传回 Initiator。
@@ -220,15 +220,15 @@ User 之间共享获得），包括 TokenID 和相应的 TokenValue。
 
 (2) Home 更新 TokenValue，向权限持续有效的 User 分发更新后的 Tokenvalue，权限失效的User 将不会收到更新后的 TokenValue。(3) Home 仅接受基于更新后的 TokenValue 申请内存访问，从而实现无效化未收到更新后的TokenValue 的 User 的内存访问权限。
 
-注：\textcolor{ubc0}{消息事务的 Jetty 访问场景，}权限无效化流程与上述过程类似。
+注：\ubAdded{消息事务的 }\ubDeleted{Jetty 访问场景，}权限无效化流程与上述过程类似。
 
 示例：
 
-权限组内，对 User1 的用户粒度权限无效化示例见\textcolor{ubc0}{图 11-1 图 11-2}。具体步骤如下：
+权限组内，对 User1 的用户粒度权限无效化示例见\ubAdded{图 11-1 }\ubDeleted{图 11-2}。具体步骤如下：
 
 \begin{enumerate}[label=\arabic*.]
-\item 时间点 1：User1、User2、User3 均申请获得 Home1 的 TokenID1 和主访问凭据 A-\allowbreak{}TokenValue，后续 User1、User2、User3 通过 TokenID1、A-\allowbreak{}TokenValue 访问 Home\textcolor{ubc0}{1}对应内存，Home\textcolor{ubc0}{1}同时维护备访问凭据 B-\allowbreak{}TokenValue。
-\item 时间点 2：Home1 向 User2、User3 发送 B-\allowbreak{}TokenValue，User2、User3 基于 B-\allowbreak{}TokenValue 作为访问凭据；Home1未向 User1 发送 B-\allowbreak{}TokenValue；过渡阶段（具体过渡时长由 Home\textcolor{ubc0}{1}决定），Home\textcolor{ubc0}{1}权限页表同时支持 A-\allowbreak{}TokenValue和 B-\allowbreak{}TokenValue 的校验，校验成功则允许访问内存；对于高安全业务场景，Home\textcolor{ubc0}{1} 也可以直接将主访问凭据即A-\allowbreak{}TokenValue 更新为 B-\allowbreak{}Tokenvalue ，仅向 User2 和 User3 发送 B-\allowbreak{}TokenValue ，并将备访问凭据更新为C-\allowbreak{}Tokenvalue，使得 User1 立即失去对 Home\textcolor{ubc0}{1} 的访问权限。
+\item 时间点 1：User1、User2、User3 均申请获得 Home1 的 TokenID1 和主访问凭据 A-\allowbreak{}TokenValue，后续 User1、User2、User3 通过 TokenID1、A-\allowbreak{}TokenValue 访问 Home\ubDeleted{1}对应内存，Home\ubDeleted{1}同时维护备访问凭据 B-\allowbreak{}TokenValue。
+\item 时间点 2：Home1 向 User2、User3 发送 B-\allowbreak{}TokenValue，User2、User3 基于 B-\allowbreak{}TokenValue 作为访问凭据；Home1未向 User1 发送 B-\allowbreak{}TokenValue；过渡阶段（具体过渡时长由 Home\ubDeleted{1}决定），Home\ubDeleted{1}权限页表同时支持 A-\allowbreak{}TokenValue和 B-\allowbreak{}TokenValue 的校验，校验成功则允许访问内存；对于高安全业务场景，Home\ubDeleted{1} 也可以直接将主访问凭据即A-\allowbreak{}TokenValue 更新为 B-\allowbreak{}Tokenvalue ，仅向 User2 和 User3 发送 B-\allowbreak{}TokenValue ，并将备访问凭据更新为C-\allowbreak{}Tokenvalue，使得 User1 立即失去对 Home\ubDeleted{1} 的访问权限。
 \item 时间点 3：经过过渡阶段后，Home1 将主访问凭据 A-\allowbreak{}TokenValue 替换为 B-\allowbreak{}TokenValue，同时生成 C-\allowbreak{}TokenValue作为新的备访问凭据；此时，任何基于 A-\allowbreak{}TokenValue 的访问权限校验失败，从而完成对 User1 的访问权限无效\textcolor{ubc0}{化。}
 \end{enumerate}
 
@@ -242,9 +242,9 @@ User 之间共享获得），包括 TokenID 和相应的 TokenValue。
 
 \subsection{应用场景}
 
-对于数据通路不可信场景，\textcolor{ubc0}{需应}对总线上传输的数据包提供基于密码学的机密性和完整性保护（Confidential\textcolor{ubc0}{ity} and Integrity Protection，CIP），抵御窃听、篡改或恶意注入等安全威胁。
+对于数据通路不可信场景，\ubDeleted{需}\ubAdded{应}对总线上传输的数据包提供基于密码学的机密性和完整性保护（Confidential\ubAdded{ity} and Integrity Protection，CIP），抵御窃听、篡改或恶意注入等安全威胁。
 
-注：数据通路不可信，即\textcolor{ubc0}{数据面端到端数据通路（包括物理线路和中间交换转发设备）存在近端物理窃听敏感数据、}\textcolor{ubc0}{Switch 攻击者可能通过硬件探针、恶意中继芯片等，在数据传输过程中窃听、篡改或重排数据包，甚至通过劫持控制 Switch}\textcolor{ubc0}{或篡改 Switch 固件，实现数据包主动}恶意转发或路由表\textcolor{ubc0}{被恶意}篡改\textcolor{ubc0}{等，}使得数据包传到第三方等\textcolor{ubc0}{安全风险}。
+注：数据通路不可信，即\ubDeleted{数据面端到端数据通路（包括物理线路和中间交换转发设备）存在近端物理窃听敏感数据、}\ubDeleted{Switch }\ubAdded{攻击者可能通过硬件探针、恶意中继芯片等，在数据传输过程中窃听、篡改或重排数据包，甚至通过劫持控制 Switch}\ubAdded{或篡改 Switch 固件，实现数据包}\ubDeleted{主动}恶意转发或路由表\ubDeleted{被恶意}篡改\ubAdded{等，}使得数据包传到第三方等\ubDeleted{安全风险}。
 
 UB CIP 提供端到端的事务层包粒度的数据通路保护，实现事务层包的机密性、完整性和抗重放攻击保护。
 
@@ -254,7 +254,7 @@ UB CIP 机制仅保护源 Entity 与目的 Entity 之间传输的数据安全，
 
 \subsubsection{信道建立流程}
 
-CIP 功能核心目的在于保护数据面事务层包，还需要控制面建立 CIP 信道配合。控制面 CIP 信道建立主要是指对源和目的 Entity 的密钥配置；对于集中式方式，可以由域管理者通过带内或带外信道实现密钥配置；对于分布式方式，可以由通信双方的 Entity 进行密钥协商；支持用户自定义其它方式。集中式 CIP信道建立流程见\textcolor{ubc0}{图 11-2 图 11-3}，步骤描述如下：
+CIP 功能核心目的在于保护数据面事务层包，还需要控制面建立 CIP 信道配合。控制面 CIP 信道建立主要是指对源和目的 Entity 的密钥配置；对于集中式方式，可以由域管理者通过带内或带外信道实现密钥配置；对于分布式方式，可以由通信双方的 Entity 进行密钥协商；支持用户自定义其它方式。集中式 CIP信道建立流程见\ubAdded{图 11-2 }\ubDeleted{图 11-3}，步骤描述如下：
 
 \begin{center}
 \vspace{2pt}
@@ -272,7 +272,7 @@ CIP 功能核心目的在于保护数据面事务层包，还需要控制面建�
 
 注：上述步骤 1\textasciitilde{}4 也可以参考 DSP0274 SPDM 规范。
 
-分布式的 CIP 信道建立流程见图 11-\textcolor{ubc0}{43}，步骤描述如下：
+分布式的 CIP 信道建立流程见图 11-\ubDeleted{4}\ubAdded{3}，步骤描述如下：
 
 \begin{center}
 \vspace{2pt}
@@ -313,9 +313,9 @@ CIP 功能核心目的在于保护数据面事务层包，还需要控制面建�
 
 \subsubsection{校验方式}
 
-当启用 CIP 时，数据包\textcolor{ubc0}{应}携带完整性校验值（Integrity Check Value，ICV）域段，ICV 的计算\textcolor{ubc0}{应}依据CIP 控制寄存器所配置的密码算法，计算数据包中 CIPH 到 PLD 之间域段的消息鉴别码。当前，协议定义当密码算法为 AES-\allowbreak{}256-\allowbreak{}GCM 或 SM4-\allowbreak{}128-\allowbreak{}GCM 时，ICV 值\textcolor{ubc0}{应}为 96 bits，建议取消息鉴别码的低 96 bits。协议支持用户自定义密码算法套件，当密码算法不为 AES-\allowbreak{}256-\allowbreak{}GCM 或 SM4-\allowbreak{}128-\allowbreak{}GCM 时，ICV 位宽\textcolor{ubc0}{应长}\textcolor{ubc0}{度}依据所选算法确定；通常，ICV 位宽为 32 bits 的整倍数。
+当启用 CIP 时，数据包\ubAdded{应}携带完整性校验值（Integrity Check Value，ICV）域段，ICV 的计算\ubAdded{应}依据CIP 控制寄存器所配置的密码算法，计算数据包中 CIPH 到 PLD 之间域段的消息鉴别码。当前，协议定义当密码算法为 AES-\allowbreak{}256-\allowbreak{}GCM 或 SM4-\allowbreak{}128-\allowbreak{}GCM 时，ICV 值\ubAdded{应}为 96 bits，建议取消息鉴别码的低 96 bits。协议支持用户自定义密码算法套件，当密码算法不为 AES-\allowbreak{}256-\allowbreak{}GCM 或 SM4-\allowbreak{}128-\allowbreak{}GCM 时，ICV 位宽\ubAdded{应}\ubDeleted{长}\ubDeleted{度}依据所选算法确定；通常，ICV 位宽为 32 bits 的整倍数。
 
-CIP 校验仅允许在 ICV 校验成功后才释放事务层包并执行后续操作。在计算该完整性校验 ICV 值的所有事务层包被接收并且完整性检查通过为止，接收方不得释放事务层包，因此接收方\textcolor{ubc0}{需要应}至少缓存当前事务层包，以确保不会丢失数据。当发生校验错误时，\textcolor{ubc0}{通常建议宜}立即停止该包所请求的操作，以此保证安全强度不降低。
+CIP 校验仅允许在 ICV 校验成功后才释放事务层包并执行后续操作。在计算该完整性校验 ICV 值的所有事务层包被接收并且完整性检查通过为止，接收方不得释放事务层包，因此接收方\ubDeleted{需要}\ubAdded{应}至少缓存当前事务层包，以确保不会丢失数据。当发生校验错误时，\ubDeleted{通常建议}\ubAdded{宜}立即停止该包所请求的操作，以此保证安全强度不降低。
 
 接收方 Entity 校验逻辑如下：
 
@@ -344,15 +344,15 @@ CIP 加密通信密钥的生命周期是有限的，根据实际的加密吞吐�
 
 \subsection{应用场景}
 
-TEE 是基于\textcolor{ubc0}{UBPU 中的}硬件资源隔离形成的一个安全区域，TEE 中的内存空间和寄存器等，都无法被 TEE 之外的操作系统\textcolor{ubc0}{、或}虚拟化管理软件\textcolor{ubc0}{等不在 TEE 的 TCB 内的软件访问等进程访问}，结合可信验证和密码技术，确保 TEE 中加载的代码和数据的机密性和完整性\textcolor{ubc0}{都}得到保护。
+TEE 是基于\ubAdded{UBPU 中的}硬件资源隔离形成的一个安全区域，TEE 中的内存空间和寄存器等，都无法被 TEE 之外的操作系统\ubDeleted{、}\ubAdded{或}虚拟化管理软件\ubAdded{等不在 TEE 的 TCB 内的软件访问}\ubDeleted{等进程访问}，结合可信验证和密码技术，确保 TEE 中加载的代码和数据的机密性和完整性\ubDeleted{都}得到保护。
 
-随着大模型训练与推理等高算力需求应用发展，TEE 将逐渐从单处理器扩展至多处理器甚至互联的计算集群\textcolor{ubc0}{。本节将描述如何基于 UB 实现不同 UBPU 中的 TEE 之间安全、高效地数据交互，实现跨 UBPU}\textcolor{ubc0}{的 TEE 扩展，包括基本的概念和模型、核心功能描述和交互流程等}。
+随着大模型训练与推理等高算力需求应用发展，TEE 将逐渐从单处理器扩展至多处理器甚至互联的计算集群\ubDeleted{。本节将描述如何基于 UB 实现不同 UBPU 中的 TEE 之间安全、高效地数据交互，实现跨 UBPU}\ubDeleted{的 TEE 扩展，包括基本的概念和模型、核心功能描述和交互流程等}。
 
 \subsection{互联模型}
 
 \subsubsection{组件介绍}
 
-本节定义 UB Domain 中\textcolor{ubc0}{跨 UBPU 的}TEE 扩展模型，见\textcolor{ubc0}{图 11-4 图 11-5}。在该模型中，根据资源访问关系，分为 User 和 Home，User 为访问请求的发起方，Home 为访问请求的响应方。
+本节定义 UB Domain 中\ubDeleted{跨 UBPU 的}TEE 扩展模型，见\ubAdded{图 11-4 }\ubDeleted{图 11-5}。在该模型中，根据资源访问关系，分为 User 和 Home，User 为访问请求的发起方，Home 为访问请求的响应方。
 
 \begin{center}
 \vspace{2pt}
@@ -370,11 +370,11 @@ TEE 是基于\textcolor{ubc0}{UBPU 中的}硬件资源隔离形成的一个安�
 \item 可信扩展组件：可信扩展组件应是UB Controller 和UMMU 中支持TEE 和EE\allowbreak{}\_bits 安全扩展的部分，实现 UTEI 和 HTEI 的安全通信，根据 UBFM 下发的安全配置策略，对 UBPU 向外发送和接收的数据包进行安全管控，即使是 UBPU 内的 UTM 或者 HTM，都无法关闭或者绕过其安全检查。
 \end{itemize}
 
-\textcolor{ubc0}{\textbf{UBFM}}\textcolor{ubc0}{：UB Domain 的管理角色，负责设备互联和资源管理，参与 UB Domain 所有 Entity 的安全状}\textcolor{ubc0}{态配置}\textcolor{ubc0}{\textbf{OS}}\textcolor{ubc0}{：UBPU 中的通用操作系统，为 TEE 之外的 Entity 实例分配系统资源并加载、调度执行。}
+\ubDeleted{\textbf{UBFM}}\ubDeleted{：UB Domain 的管理角色，负责设备互联和资源管理，参与 UB Domain 所有 Entity 的安全状}\textcolor{ubc0}{态配置}\ubDeleted{\textbf{OS}}\ubDeleted{：UBPU 中的通用操作系统，为 TEE 之外的 Entity 实例分配系统资源并加载、调度执行。}
 
-\textcolor{ubc0}{\textbf{Normal EI}}\textcolor{ubc0}{：UBPU 中 TEE 之外的 Entity 实例。}
+\ubDeleted{\textbf{Normal EI}}\ubDeleted{：UBPU 中 TEE 之外的 Entity 实例。}
 
-在上述组件中，UTM 或 HTM 配置 Entity 的安全状态，\textcolor{ubc0}{从而建立使之能够接入}UTEI 或 HTEI，配置UMMU，使之能够翻译 TEE UB 地址空间。同一 UPI 内的 UTEI 和 HTEI 之间可以建立安全互联，建议不同业务使用不同的 UPI。
+在上述组件中，UTM 或 HTM 配置 Entity 的安全状态，\ubAdded{从而建立}\ubDeleted{使之能够接入}UTEI 或 HTEI，配置UMMU，使之能够翻译 TEE UB 地址空间。同一 UPI 内的 UTEI 和 HTEI 之间可以建立安全互联，建议不同业务使用不同的 UPI。
 
 \subsubsection{信任模型}
 
@@ -418,10 +418,10 @@ TEE 可信扩展功能支持两种模式，分别能够应对的安全威胁见�
 \end{itemize}
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
-\item 增强模式：考虑数据通路不可信更强的威胁假设，即存在物理链路攻击以及对UBPU 或UB Switch\textcolor{ubc0}{的篡改、或替换等攻击}，因此，需要在基础模式基础之上，采用 CIP 保护 UTEI 和 HTEI 通信数据的机密性和完整性，并采用可信验证机制验证 UTEI 和 HTEI 的可信状态。
+\item 增强模式：考虑数据通路不可信更强的威胁假设，即存在物理链路攻击以及对UBPU 或UB Switch\ubDeleted{的篡改、或替换等攻击}，因此，需要在基础模式基础之上，采用 CIP 保护 UTEI 和 HTEI 通信数据的机密性和完整性，并采用可信验证机制验证 UTEI 和 HTEI 的可信状态。
 \end{itemize}
 
-\begin{center}\small 表11-3 两种互联模式的区别\end{center}%
+\begin{center}\small\phantomsection 表11-3 两种互联模式的区别\end{center}%
 \addcontentsline{lot}{table}{表11-3 两种互联模式的区别}
 
 \begin{center}
@@ -446,7 +446,7 @@ TEE 之外的组件（例如，UBPU 中的通用OS、\newline{}Normal EI 等）�
 
 \subsubsection{基础模式}
 
-基础模式下的可信执行环境扩展机制交互流程见\textcolor{ubc0}{图 11-5 图 11-6}，具体包括如下四个核心步骤：
+基础模式下的可信执行环境扩展机制交互流程见\ubAdded{图 11-5 }\ubDeleted{图 11-6}，具体包括如下四个核心步骤：
 
 1.\textbf{Entity} 实例建立UTEI 和 HTEI 的资源划分与管理采用资源授权机制，即由 UBFM 发起请求，实现对 TEE 的资源（CPU、内存等）划分，由 UTM 和 HTM 对请求的合法性进行检查，检查通过后，建立 UTEI或 HTEI。
 
@@ -455,7 +455,7 @@ TEE 之外的组件（例如，UBPU 中的通用OS、\newline{}Normal EI 等）�
 \item 安全状态配置UTM 和 HTM 对可信扩展组件进行安全配置，包括 UTEI 或 HTEI 安全状态、UTEI 或 HTEI 对应的 UPI 配置。
 \end{enumerate}
 
-3.\textbf{UBPU} 可信验证UBPU 可信验证依赖 UBPU 的硬件可信根和可信度量能力，用于验证 UBPU 中的固件、操作系统与 TEE 的完整性。验证方对 UBPU 发起度量挑战，请求中可以引入随机数防止重放攻击。UBPU响应度量挑战请求，对 UBPU 中需要验证的信息进行度量并基于私钥对度量值签名。验证方收到\textcolor{ubc0}{经过}签名的度量值后，与验证服务器中存储的基线值进行比对。若一致，说明 UBPU 中的固件与 TEE 环境符合预期，可执行后续任务。
+3.\textbf{UBPU} 可信验证UBPU 可信验证依赖 UBPU 的硬件可信根和可信度量能力，用于验证 UBPU 中的固件、操作系统与 TEE 的完整性。验证方对 UBPU 发起度量挑战，请求中可以引入随机数防止重放攻击。UBPU响应度量挑战请求，对 UBPU 中需要验证的信息进行度量并基于私钥对度量值签名。验证方收到\ubAdded{经过}签名的度量值后，与验证服务器中存储的基线值进行比对。若一致，说明 UBPU 中的固件与 TEE 环境符合预期，可执行后续任务。
 
 User 和 Home 度量验证的对象至少包括：UBPU 固件（包含设备驱动和 UTM 或 HTM）、OS内核、文件系统和 UTEI 或 HTEI 的安全状态配置信息等。如果 UB Switch 位于 User 与 Home 之间的互联链路上，也需要对 UB Switch 进行度量验证，度量验证的对象包括 UB Switch 固件等。
 
@@ -488,13 +488,13 @@ User 和 Home 度量验证的对象至少包括：UBPU 固件（包含设备驱�
 \item 设备可信验证与基础模式一致，见 11.\allowbreak{}6.\allowbreak{}3.\allowbreak{}1 节 3。
 \end{enumerate}
 
-4.\textbf{TEE} 可信扩展在基础模式\textcolor{ubc0}{（见 11.\allowbreak{}6.\allowbreak{}3.\allowbreak{}1 节 4）}的基础之上\textcolor{ubc0}{（见 11.\allowbreak{}6.\allowbreak{}3.\allowbreak{}1 节 4），见 11.\allowbreak{}5.\allowbreak{}2.\allowbreak{}1 节}，\textcolor{ubc0}{由 UBFM 对}\textcolor{ubc0}{UBPU 进行密钥分发和配置，}启用 CIP 功能\textcolor{ubc0}{（见 11.\allowbreak{}5.\allowbreak{}2.\allowbreak{}1 节）}，保护 UTEI 和 HTEI 通信数据的机密性和完整性。
+4.\textbf{TEE} 可信扩展在基础模式\ubAdded{（见 11.\allowbreak{}6.\allowbreak{}3.\allowbreak{}1 节 4）}的基础之上\ubDeleted{（见 11.\allowbreak{}6.\allowbreak{}3.\allowbreak{}1 节 4），见 11.\allowbreak{}5.\allowbreak{}2.\allowbreak{}1 节}，\ubDeleted{由 UBFM 对}\ubDeleted{UBPU 进行密钥分发和配置，}启用 CIP 功能\ubAdded{（见 11.\allowbreak{}5.\allowbreak{}2.\allowbreak{}1 节）}，保护 UTEI 和 HTEI 通信数据的机密性和完整性。
 
 \subsection{内存地址隔离}
 
 可信扩展组件在数据包中增加 EE\allowbreak{}\_bits 域段（域段定义见 7.2.1 节），并基于 EE\allowbreak{}\_bits 对 UB 地址空间进行安全隔离，根据实际系统设计的不同，EE\allowbreak{}\_bits 最大允许 2 比特，即可划分 4 个地址空间，其中一个属于非 TEE UB 地址空间，一个属于 TEE 地址空间，其它两个地址空间预留，可供用户扩展使用。
 
-为了实现不同安全状态 Entity 的内存地址空间隔离，需要将 UB 地址空间划分成两部分：非 TEE UB地址空间和 TEE UB 地址空间，如\textcolor{ubc0}{图 11-6 图 11-7}。
+为了实现不同安全状态 Entity 的内存地址空间隔离，需要将 UB 地址空间划分成两部分：非 TEE UB地址空间和 TEE UB 地址空间，如\ubAdded{图 11-6 }\ubDeleted{图 11-7}。
 
 \begin{center}
 \vspace{2pt}
@@ -511,35 +511,29 @@ User 和 Home 度量验证的对象至少包括：UBPU 固件（包含设备驱�
 \item Home 接收数据包时，根据数据包中的EE\allowbreak{}\_bits 选择UMMU 页表，UMMU 支持对TEE UB 地址空间的寻址。
 \end{itemize}
 
-\textcolor{ubc0}{\textbf{配置流程参考}}\textcolor{ubc0}{图 11-8 给出了云计算场景下 TEE 扩展的一种参考配置流程，用户通过 UBFM 配置 TEE 扩展流程主}\textcolor{ubc0}{要分为五步：}
+\textbf{\ubDeleted{配置流程参考}}
+
+\ubDeleted{图 11-8 给出了云计算场景下 TEE 扩展的一种参考配置流程，用户通过 UBFM 配置 TEE 扩展流程主要分为五步：}
 
 \begin{center}
 \vspace{2pt}
 \resizebox{0.95\textwidth}{!}{\includegraphics{figures/svgpdf/ch11/p404_f0.pdf}}
 \end{center}
 
-\begin{center}\small TEE 扩展配置流程参考\end{center}
+\begin{center}\small \ubDeleted{TEE 扩展配置流程参考}\end{center}
 
-\textcolor{ubc0}{资源配置：创建 User 侧或 Home 侧所需资源，配置 User 与 Home 之间的互联信道。}
+\ubDeleted{资源配置：创建 User 侧或 Home 侧所需资源，配置 User 与 Home 之间的互联信道。}
 
-\textcolor{ubc0}{创建 UTEI、HTEI：配置 UTEI、HTEI 安全状态，配置 User 侧与 Home 侧 UMMU、UB Decoder 寄}\textcolor{ubc0}{存器页表等。若用户启用增强模式，见 11.\allowbreak{}5.\allowbreak{}2.\allowbreak{}1 节为 UTEI 和 HTEI 配置通信密钥。}
+\ubDeleted{创建 UTEI、HTEI：配置 UTEI、HTEI 安全状态，配置 User 侧与 Home 侧 UMMU、UB Decoder 寄}\ubDeleted{存器页表等。若用户启用增强模式，见 11.\allowbreak{}5.\allowbreak{}2.\allowbreak{}1 节为 UTEI 和 HTEI 配置通信密钥。}
 
-\textcolor{ubc0}{用户对 TEE 环境发起度量挑战。}
+\ubDeleted{用户对 TEE 环境发起度量挑战。}
 
-\textcolor{ubc0}{用户获取度量值之后，发送给验证服务器验证度量值。}
+\ubDeleted{用户获取度量值之后，发送给验证服务器验证度量值。}
 
-\textcolor{ubc0}{用户完成度量值验证后，开始正式业务流。}
+\ubDeleted{用户完成度量值验证后，开始正式业务流。}
 
-\textcolor{ubc0}{本配置流程只作为参考流程，在实际业务中可以根据业务需求在保证方案安全性与完备性的前提下，}\textcolor{ubc0}{进行方案实现。如：}
+\ubDeleted{本配置流程只作为参考流程，在实际业务中可以根据业务需求在保证方案安全性与完备性的前提下，进行方案实现。如：}
 
-\begin{enumerate}[label=\arabic*.]
-\setcounter{enumi}{2}
-\item 项，用户可通过 UBFM 分别获取 UTEI 和 HTEI 的度量值。适用于 UBFM 分别与 User 和 Home 侧
-\end{enumerate}
+\ubDeleted{3. 项，用户可通过 UBFM 分别获取 UTEI 和 HTEI 的度量值。适用于 UBFM 分别与 User 和 Home 侧建立安全信道的场景。}
 
-\textcolor{ubc0}{建立安全信道的场景。}
-
-\begin{enumerate}[label=\arabic*.]
-\setcounter{enumi}{3}
-\item 项，UTEI 和 HTEI 可直接将度量值返回给验证服务器，验证服务器验证完成后，向用户返回验证结果。
-\end{enumerate}
+\ubDeleted{4. 项，UTEI 和 HTEI 可直接将度量值返回给验证服务器，验证服务器验证完成后，向用户返回验证结果。}

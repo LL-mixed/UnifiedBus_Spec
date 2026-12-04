@@ -16,7 +16,7 @@
 
 URPC 通过 Function 识别调用哪类 UBPU 的哪种函数，分为固定的公共函数和可部署的定制函数。公共函数（Public Method）在相同的 UBPU 类型（UBPU Class）和子类型（UBPU Subclass）中，具有统一的定义，包括函数、接口、参数等。定制函数（Customized Method）可根据场景自定义能力、接口等，URPC 协议不做约束，可以动态地在 Server/\allowbreak{}Worker 上部署和删除，供 Client 调用。
 
-\begin{center}\small 表H-1 URPC Function 域段\end{center}%
+\begin{center}\small\phantomsection 表H-1 URPC Function 域段\end{center}%
 \addcontentsline{lot}{table}{表H-1 URPC Function 域段}
 
 \begin{center}
@@ -41,23 +41,19 @@ Client 可以通过预定义的 Method 实现对 Server/\allowbreak{}Worker 的�
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 公共函数：
+\begin{itemize}[label=--,leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 0b0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000：查询 UBPU 支持的公共函数；
 \end{itemize}
-
-− 0b0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000：查询 UBPU 支持的公共函数；
-
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,parsep=0pt]
 \item 定制函数：
+\begin{itemize}[label=--,leftmargin=1.8em,itemsep=1pt,parsep=0pt]
+\item 0b1000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000：查询 UBPU 支持的定制函数；
+\item 0b1000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0001：部署新的定制函数；
+\item 0b1000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0010：删除已部署的定制函数；
+\item 0b1000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0011：查询指定名称的 Method；
+\end{itemize}
 \end{itemize}
 
-− 0b1000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000：查询 UBPU 支持的定制函数；
-
-− 0b1000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0001：部署新的定制函数；
-
-− 0b1000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0010：删除已部署的定制函数；
-
-− 0b1000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0000\allowbreak{}\_0011：查询指定名称的 Method；
-
-\begin{center}\small 表H-2 存储领域 URPC 公共 Function\end{center}%
+\begin{center}\small\phantomsection 表H-2 存储领域 URPC 公共 Function\end{center}%
 \addcontentsline{lot}{table}{表H-2 存储领域 URPC 公共 Function}
 
 \begin{center}
@@ -78,7 +74,7 @@ URPC Message 是 URPC Client 和 URPC Server 之间的交互报文，其格式�
 
 \subsection{域段定义}
 
-\begin{center}\small 表H-3 域段定义\end{center}%
+\begin{center}\small\phantomsection 表H-3 域段定义\end{center}%
 \addcontentsline{lot}{table}{表H-3 域段定义}
 
 \begin{center}
@@ -99,7 +95,7 @@ Type & 4 & 指示URPC Message 的类型格式：\newline{}\textbullet{}0：URPC 
 \captionof{figure}{图H-2 URPC Request 域段}
 \end{center}
 
-\begin{center}\small 表H-4 URPC Request 域段\end{center}%
+\begin{center}\small\phantomsection 表H-4 URPC Request 域段\end{center}%
 \addcontentsline{lot}{table}{表H-4 URPC Request 域段}
 
 \begin{center}
@@ -148,7 +144,7 @@ Inline Data & - & 在URPC Request 中直接传输的数据，包含URPC 扩展�
 \captionof{figure}{图H-3 URPC Ack 域段}
 \end{center}
 
-\begin{center}\small 表H-5 URPC Ack 域段\end{center}%
+\begin{center}\small\phantomsection 表H-5 URPC Ack 域段\end{center}%
 \addcontentsline{lot}{table}{表H-5 URPC Ack 域段}
 
 \begin{center}
@@ -177,7 +173,7 @@ Client's URPC\newline{}Channel & 24 & 指示发送URPC Request、接收URPC Ack/
 \captionof{figure}{图H-4 URPC Response 域段}
 \end{center}
 
-\begin{center}\small 表H-6 URPC Response 域段\end{center}%
+\begin{center}\small\phantomsection 表H-6 URPC Response 域段\end{center}%
 \addcontentsline{lot}{table}{表H-6 URPC Response 域段}
 
 \begin{center}

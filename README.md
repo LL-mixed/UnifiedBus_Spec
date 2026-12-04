@@ -47,13 +47,15 @@ Inkscape 打印）、`figures/tikz/<chapter>/` 里有没有同名的 `.tex`（�
 
 ## 构建
 
-要求 TeX Live（ctex、tikz、longtable、colortbl、enumitem、fancyhdr 等包）、Inkscape（把 SVG 插图打印成
+要求 TeX Live（ctex、tikz、longtable、colortbl、enumitem、fancyhdr、xeCJKfntef 等包）、Inkscape（把 SVG 插图打印成
 PDF；`make INKSCAPE=<路径>` 或 `cmake -DINKSCAPE_EXECUTABLE=<路径>` 可指定），以及中文 TeX 文档
 所需的系统字体（macOS：Songti / PingFang）。TikZ 重绘的图内文字使用 macOS 系统字体
 （Arial、Helvetica 等），字体缺失时自动回退为文档的无衬线字体。SVG 插图的字体回退栈同样是按 macOS 写的
 （Arial、Helvetica Neue、Gill Sans、Heiti SC、PingFang SC 等），其中不少图（Avenir Next、Gill Sans、
 Helvetica Neue、Menlo 等）用到的字体只有 macOS 才有：在 macOS 上打印与核对时一致，在 Windows 上 Inkscape
 会代之以 Verdana（更宽，部分图的文字会撑出格子）和 MS Gothic / 微软雅黑。
+
+精简版 TeX Live 可通过 tlmgr 安装 xecjk、l3experimental、accsupp 包以支持中文修订标记。
 
 ### 方式一：make
 
@@ -115,8 +117,8 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
   可以逐张人工重打字后入库（工具见 `tools/tikz_redraw/`）。
   章标题下的装饰横线也是矢量：`figures/tikz/heading_rule.tex`（TikZ，从源 PDF 第 12–30 页的
   4016×138 位图描出，按 597 dpi 与位图逐像素核对；生成脚本 `tools/tikz_redraw/heading_rule.py`）。
-- **标记色**：原 PDF 中的彩色修订标记（青色系）保留为
-  `\textcolor{ubcN}{...}`，颜色定义见 `front/colors.tex`。
+- **修订标记**：`\ubAdded{...}` 显示带下划线的新增文字，`\ubDeleted{...}` 显示带删除线的旧文字。
+  其余青色文字使用 `\textcolor{ubcN}{...}`，颜色定义见 `front/colors.tex`。
 - **公式**：源文档第 3 章（RS FEC / eBCH 编码）的排版公式由 `convert_ub.py`
   从字形与基线位置还原为真正的 LaTeX 数学（`amsmath`）：独立公式排为
   `equation*`，行内公式排为 `$...$`，可搜索、可复制、缩放不失真；

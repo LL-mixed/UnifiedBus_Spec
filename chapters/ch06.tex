@@ -27,7 +27,7 @@ UB 传输层为事务层提供共享传输通道（Transport Channel，TP Channe
 \item TP Bypass 无传输层特性，无传输层协议栈开销，一般配合 Load/\allowbreak{}Store 同步访问内存事务使用。
 \end{enumerate}
 
-\begin{center}\small 表6-1 不同传输模式下支持的特性\end{center}%
+\begin{center}\small\phantomsection 表6-1 不同传输模式下支持的特性\end{center}%
 \addcontentsline{lot}{table}{表6-1 不同传输模式下支持的特性}
 
 \begin{center}
@@ -107,27 +107,23 @@ RTP 使用 RTPH （Reliable Transport Header）包头，UTP 使用 UTPH （Unrel
 RTPH 格式如下：
 
 \begin{center}
-\scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{|@{}l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c@{}|}
+\begin{ubbitlayout}{33}
 \hline
- & \multicolumn{8}{l}{\textbf{Byte0}} & \multicolumn{8}{l}{\textbf{Byte1}} & \multicolumn{8}{l}{\textbf{Byte2}} & \multicolumn{8}{l}{\textbf{Byte3}} \\
+ & \ubByteColumns \\
 \hline
- & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+ & \ubBitColumns \\
 \hline
-0 & \multicolumn{8}{l}{TPOpcode} & \multicolumn{2}{l}{TPVer } & \multicolumn{2}{l}{ Padding} & \multicolumn{4}{l}{NLP} & \multicolumn{16}{l}{SrcTPN[\allowbreak{}23:8]} \\
+0 & \ubField{8}{TPOpcode} & \ubField{2}{TPVer} & \ubField{2}{\scriptsize Padding} & \ubField{4}{NLP} & \ubField{16}{SrcTPN[23:8]} \\
 \hline
-4 & \multicolumn{8}{l}{SrcTPN[\allowbreak{}7:0]} & \multicolumn{24}{l}{DstTPN} \\
+4 & \ubField{8}{SrcTPN[7:0]} & \ubField{24}{DstTPN} \\
 \hline
-8 & A & F & \multicolumn{6}{l}{Reserved} & \multicolumn{24}{l}{PSN} \\
+8 & A & F & \ubField{6}{Reserved} & \ubField{24}{PSN} \\
 \hline
-12 & \multicolumn{3}{l}{RSPST} & \multicolumn{5}{l}{RSPINFO} & \multicolumn{24}{l}{TPMSN} \\
+12 & \ubField{3}{RSPST} & \ubField{5}{RSPINFO} & \ubField{24}{TPMSN} \\
 \hline
-\end{tabular}
-\setlength{\tabcolsep}{6pt}
+\end{ubbitlayout}
+\captionof{figure}{图6-8 RTPH 格式}
 \end{center}
-
-\begin{center}\small 图6-8 RTPH 格式\end{center}
 
 UTPH 格式如下：
 
@@ -151,7 +147,7 @@ CTPH 格式如下：
 \captionof{figure}{图6-10 CTPH 格式}
 \end{center}
 
-\begin{center}\small 表6-2 RTPH/\allowbreak{}UTPH/\allowbreak{}CTPH 域段\end{center}%
+\begin{center}\small\phantomsection 表6-2 RTPH/\allowbreak{}UTPH/\allowbreak{}CTPH 域段\end{center}%
 \addcontentsline{lot}{table}{表6-2 RTPH/\allowbreak{}UTPH/\allowbreak{}CTPH 域段}
 
 
@@ -235,7 +231,7 @@ UB 可选支持多种拥塞控制算法（LDCP, CAQM, DCQCN 等，见 6.6 节）
 \captionof{figure}{图6-11 LDCP CETPH 格式图}
 \end{center}
 
-\begin{center}\small 表6-3 LDCP CETPH 域段\end{center}%
+\begin{center}\small\phantomsection 表6-3 LDCP CETPH 域段\end{center}%
 \addcontentsline{lot}{table}{表6-3 LDCP CETPH 域段}
 
 \begin{center}
@@ -256,7 +252,7 @@ UB 可选支持多种拥塞控制算法（LDCP, CAQM, DCQCN 等，见 6.6 节）
 \captionof{figure}{图6-12 CAQM CETPH 格式}
 \end{center}
 
-\begin{center}\small 表6-4 CAQM CETPH\end{center}%
+\begin{center}\small\phantomsection 表6-4 CAQM CETPH\end{center}%
 \addcontentsline{lot}{table}{表6-4 CAQM CETPH}
 
 \begin{center}
@@ -299,7 +295,7 @@ CNP（Congestion Notification Packet）是单独的拥塞通知包，其 CETPH �
 \captionof{figure}{图6-13 CNP CETPH 格式}
 \end{center}
 
-\begin{center}\small 表6-5 CNP CETPH\end{center}%
+\begin{center}\small\phantomsection 表6-5 CNP CETPH\end{center}%
 \addcontentsline{lot}{table}{表6-5 CNP CETPH}
 
 \begin{center}
@@ -323,9 +319,9 @@ Loc & 1 & 表示拥塞发生的位置。UB 可选支持。\newline{}\textbullet{
 \includegraphics[width=0.95\textwidth]{figures/svgpdf/ch06/p187_f5.pdf}
 \end{center}
 
-\begin{center}\small 图6-14 SAETPH 格式\end{center}
+\begin{center}\captionof{figure}{图6-14 SAETPH 格式}\end{center}
 
-\begin{center}\small 表6-6 SAETPH\end{center}%
+\begin{center}\small\phantomsection 表6-6 SAETPH\end{center}%
 \addcontentsline{lot}{table}{表6-6 SAETPH}
 
 \begin{center}
@@ -422,7 +418,7 @@ UB 传输层支持 GoBackN 重传和选择性重传两种重传机制，其规�
 
 UB 传输层使用的重传算法可由用户配置，且上述四种重传算法适用的场景如表 6-7 所示。当路由可能会引起乱序接收时（即通过同一 TP Channel 传输的 TP Packet 在网络中使用多路径传输，如使用逐包负载均衡），为了避免不必要的重传，一般不使用快速重传作为重传触发条件。
 
-\begin{center}\small 表6-7 重传算法推荐使用场景描述\end{center}%
+\begin{center}\small\phantomsection 表6-7 重传算法推荐使用场景描述\end{center}%
 \addcontentsline{lot}{table}{表6-7 重传算法推荐使用场景描述}
 
 \begin{center}
@@ -465,7 +461,7 @@ UB 传输层可选两种超时方式，分别为静态超时和动态超时，UB
 
 示例：动态超时时间配置示例设置 N=3，最大重传次数=7，第 1 次超时重传周期设置为 20\ensuremath{\mu}s，则 7 次重传的间隔如表 6-8 所示。
 
-\begin{center}\small 表6-8 动态超时重传间隔表\end{center}%
+\begin{center}\small\phantomsection 表6-8 动态超时重传间隔表\end{center}%
 \addcontentsline{lot}{table}{表6-8 动态超时重传间隔表}
 
 \begin{center}
@@ -641,7 +637,7 @@ Receiver 更新 EPSN 为 m+1。
 \includegraphics{figures/svgpdf/ch06/p202_f0.pdf}
 \end{center}
 
-图\textbf{6-24} GoBackN 重传-无快速重传，首次检测到 TP Packet 乱序（丢包未实际发生）传输流程
+\begin{center}\captionof{figure}{图6-24 GoBackN 重传-无快速重传，首次检测到 TP Packet 乱序（丢包未实际发生）传输流程}\end{center}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -657,7 +653,7 @@ Receiver 更新 EPSN 为 m+1。
 \includegraphics{figures/svgpdf/ch06/p203_f0.pdf}
 \end{center}
 
-图\textbf{6-25} GoBackN 重传-无快速重传，首次检测到 TP Packet 乱序（丢包实际发生）传输流程
+\begin{center}\captionof{figure}{图6-25 GoBackN 重传-无快速重传，首次检测到 TP Packet 乱序（丢包实际发生）传输流程}\end{center}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -732,7 +728,7 @@ TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet
 \includegraphics{figures/svgpdf/ch06/p208_f0.pdf}
 \end{center}
 
-图\textbf{6-27} 选择性重传-配合快速重传，非首次 TP Packet（无 MarkPSN 机制）丢失传输流程
+\begin{center}\captionof{figure}{图6-27 选择性重传-配合快速重传，非首次 TP Packet（无 MarkPSN 机制）丢失传输流程}\end{center}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -750,7 +746,7 @@ TP Packet 是否为正序包。因为 TP Receiver 维护的 EPSN=m 与 TP Packet
 \includegraphics{figures/svgpdf/ch06/p209_f0.pdf}
 \end{center}
 
-图\textbf{6-28} 选择性重传-配合快速重传，非首次 TP Packet（使用 MarkPSN 机制）丢失传输流程
+\begin{center}\captionof{figure}{图6-28 选择性重传-配合快速重传，非首次 TP Packet（使用 MarkPSN 机制）丢失传输流程}\end{center}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{3}
@@ -813,7 +809,7 @@ Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)到达 TP Receiver。
 \includegraphics{figures/svgpdf/ch06/p212_f0.pdf}
 \end{center}
 
-图\textbf{6-31} 选择性重传-无快速重传，首次 TP Packet 丢失（丢包未实际发生）传输流程
+\begin{center}\captionof{figure}{图6-31 选择性重传-无快速重传，首次 TP Packet 丢失（丢包未实际发生）传输流程}\end{center}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{1}
@@ -827,7 +823,7 @@ Packet(\allowbreak{}PSN=\allowbreak{}m+\allowbreak{}3)到达 TP Receiver。
 \includegraphics{figures/svgpdf/ch06/p213_f0.pdf}
 \end{center}
 
-图\textbf{6-32} 选择性重传-无快速重传，首次 TP Packet 丢失（丢包实际发生）传输流程
+\begin{center}\captionof{figure}{图6-32 选择性重传-无快速重传，首次 TP Packet 丢失（丢包实际发生）传输流程}\end{center}
 
 \begin{enumerate}[label=\arabic*.]
 \setcounter{enumi}{2}
@@ -863,7 +859,7 @@ TPG 是 UB 传输层可靠传输服务为事务层提供传输服务的传输通
 
 示例：TPG 多路径示例UB 可以通过建立多 TP Channel 的方式在逐流负载均衡下使用网络多路径。表 6-9 描述了 TP Sender 建立多个 TP Channel 并由 TPG 管理，在使用逐流负载均衡、packet 使用 UDP 包格式时的示例（使用 CNA 包格式时，通过指定不同LBF 字段建立不同 TP Channel，此处不赘述）：UBPU 发送端通过分别指定不同 UDP source port 对一个 UBPU 接收端建立了 TP Channel1、TP Channel2、TP Channel3、TP Channel4 共 4 个 TP Channel，并组成 TPG；其中 TP Channel1和 TP Channel2 使用相同的源物理端口 1，TP Channel3 和 TP Channel4 使用相同的源物理端口 2。
 
-\begin{center}\small 表6-9 TPG 示例\end{center}%
+\begin{center}\small\phantomsection 表6-9 TPG 示例\end{center}%
 \addcontentsline{lot}{table}{表6-9 TPG 示例}
 
 \begin{center}
@@ -924,7 +920,7 @@ UB 传输层提供拥塞控制机制用于控制 TP Sender 的发送窗口或发
 
 TP Sender 需维护 CC（Congestion Control）Context，用于控制拥塞窗口，CC Context 的维护粒度为 TP Channel，即每条 TP Channel 都有单独的 CC Context。CC Context 中与拥塞控制相关的变量见表6-10。其中数据量将传输层包头、传输层 Payload 与 ICRC 统计在内，与拥塞窗口单位一致。
 
-\begin{center}\small 表6-10 CC Context 中与拥塞控制相关的变量\end{center}%
+\begin{center}\small\phantomsection 表6-10 CC Context 中与拥塞控制相关的变量\end{center}%
 \addcontentsline{lot}{table}{表6-10 CC Context 中与拥塞控制相关的变量}
 
 \begin{center}
@@ -1010,7 +1006,7 @@ TP Sender 发送 TP Packet 时，随 TP Packet 携带窗口增加请求。具体
 
 TP Sender 接收到返还的应答包（TPACK-\allowbreak{}CC/\allowbreak{}TPNAK-\allowbreak{}CC/\allowbreak{}TPSACK-\allowbreak{}CC）时，根据 CETPH 中的 C、I、Hint 信息调整 cw 窗口的大小，窗口调整规则如表 6-11 所示：
 
-\begin{center}\small 表6-11 窗口调整规则\end{center}%
+\begin{center}\small\phantomsection 表6-11 窗口调整规则\end{center}%
 \addcontentsline{lot}{table}{表6-11 窗口调整规则}
 
 \begin{center}
@@ -1020,7 +1016,7 @@ TP Sender 接收到返还的应答包（TPACK-\allowbreak{}CC/\allowbreak{}TPNAK
 \hline
 大于0 & 0 & 降低拥塞窗口 \\
 \hline
-大于0 & 1 & 窗口同时有增量和减量，增量\textcolor{ubc0}{由}大小由CETPH.\allowbreak{}Hint 表示，减量受CETPH.\allowbreak{}C 影响 \\
+大于0 & 1 & 窗口同时有增量和减量，增量\ubDeleted{由}大小由CETPH.\allowbreak{}Hint 表示，减量受CETPH.\allowbreak{}C 影响 \\
 \hline
 0 & 1 & 增加拥塞窗口，大小由CETPH.\allowbreak{}Hint 表示 \\
 \hline
@@ -1084,7 +1080,7 @@ TP Receiver 接收 TP Packet 的处理流程如下：
 
 \begin{enumerate}[label=\arabic*.]
 \item TP Packet 接收根据 TP Packet 中的 RTPH. DstTPN 找到对应的 TP 上下文，接收对应 TP Packet。
-\item PSN 校验TP Receiver 根据维护的 EPSN 字段与 TP Packet 携带的 PSN 进行校验，具体处理逻辑见\textcolor{ubc0}{6.\allowbreak{}4.\allowbreak{}16.\allowbreak{}4.\allowbreak{}2}节。
+\item PSN 校验TP Receiver 根据维护的 EPSN 字段与 TP Packet 携带的 PSN 进行校验，具体处理逻辑见\ubAdded{6.\allowbreak{}4.\allowbreak{}1}\ubDeleted{6.\allowbreak{}4.\allowbreak{}2}节。
 \item 提交事务层将 TP Packet 中的 Payload 提交事务层。
 \end{enumerate}
 
@@ -1128,7 +1124,7 @@ TP Receiver 接收 TP Packet 的处理流程如下：
 
 \subsection{事务层 ROI、ROT 模式下交互流程}
 
-本章节以 Write 事务为例，描述事务层 ROI、ROT 模式下 RTP 传输层传输流程如图 6-34\textcolor{ubc0}{。}所示（注：此处的流程示例中事务操作大小为 2 个 TP Packet，且 Initiator 传输层和 Target 传输层发送前协商的起始PSN 为 m 和 n）。事务层的应答包为 TAACK/\allowbreak{}TANAK，值得说明的是，从传输层看，事务层下发的事务操作以及 TAACK 都由若干个 TP Packet 组成，因而在 Initiator 传输层收到承载事务层 TAACK 的事务操作时，应回复 TPACK。
+本章节以 Write 事务为例，描述事务层 ROI、ROT 模式下 RTP 传输层传输流程如图 6-34\ubDeleted{。}所示（注：此处的流程示例中事务操作大小为 2 个 TP Packet，且 Initiator 传输层和 Target 传输层发送前协商的起始PSN 为 m 和 n）。事务层的应答包为 TAACK/\allowbreak{}TANAK，值得说明的是，从传输层看，事务层下发的事务操作以及 TAACK 都由若干个 TP Packet 组成，因而在 Initiator 传输层收到承载事务层 TAACK 的事务操作时，应回复 TPACK。
 
 \begin{enumerate}[label=\arabic*.]
 \item Initiator 传输层接收事务层下发的操作并根据传输层 MTU 进行切包和封装。假设此事务操作可以用两个 TP Packet 承载，TP Sender 发送 PSN=m 和 PSN=\allowbreak{}m+\allowbreak{}1 的两个 TP Packet。
