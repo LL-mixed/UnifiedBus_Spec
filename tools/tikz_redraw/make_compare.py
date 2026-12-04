@@ -16,13 +16,17 @@ import common as C       # noqa: E402
 import tikzbuild as T       # noqa: E402
 import pymupdf       # noqa: E402
 
-WORK = "/tmp/svgpilot/fkwork"
 CMP = "/tmp/svgpilot/cmp"
 CROP = os.path.join(CMP, "crop")      # cut-outs for the zoomed crops
 GIT = ["git"]
 HALF = 236.0          # pt, width of each half (minipage)
 ZOOMH = 200.0         # pt, max height of the zoom crop
 PAGE_HALF = 236.0
+FIGURE_PREAMBLE = r"""\documentclass[oneside,a4paper]{ctexbook}
+\usepackage{tikz,graphicx,array,multirow}
+\usetikzlibrary{decorations.pathreplacing,patterns}
+\usepackage[table]{xcolor}
+"""
 
 
 def plain(s):
@@ -122,17 +126,30 @@ def fragment_source(repo, ch, name, orig):
     return True
 
 
+def render_tikz_source(path, name):
+    """Compile the current TeX figure on its own canvas for the zoomed crop."""
+    doc = os.path.join(CROP, name + "__current.tex")
+    with open(doc, "w", encoding="utf-8") as out:
+        out.write(FIGURE_PREAMBLE + r"""
+\hoffset=-1in
+\voffset=-1in
+\begin{document}
+\setbox0=\hbox{\input{%s}}
+\shipout\vbox{\offinterlineskip
+  \special{papersize=\the\wd0,\the\dimexpr\ht0+\dp0\relax}
+  \box0}
+\end{document}
+""" % path)
+    T.run_xelatex(doc, passes=1)
+    return os.path.splitext(doc)[0] + ".pdf"
+
+
 def main():
-    repo, out = sys.argv[1], sys.argv[2]
+    repo, out = os.path.abspath(sys.argv[1]), sys.argv[2]
     names = sys.argv[3:]
     os.makedirs(os.path.join(CMP, "orig"), exist_ok=True)
-    parts = [r"""\documentclass[oneside,a4paper]{ctexbook}
+    parts = [FIGURE_PREAMBLE + r"""
 \usepackage[a4paper,left=40pt,right=40pt,top=45pt,bottom=45pt,headheight=14pt]{geometry}
-\usepackage{tikz}
-\usepackage{graphicx}
-\usepackage{array}
-\usepackage[table]{xcolor}
-\usepackage{colortbl}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -147,7 +164,7 @@ def main():
 左列是源 PDF 里的内嵌位图，右列是由 convert 流程之外的工具重绘的矢量图（\verb|figures/svg/<章>/<名>.svg|，
 或早期的 \verb|figures/tikz/<章>/<名>.tex|）：线条图是 SVG 或 TikZ，网格表是普通的 LaTeX 表格（\verb|tabular|），
 图内文字都是真正的文本。
-每张图的右上角列出它与源位图逐像素核对的结果。
+有逐像素统计的图会列出对应的核对数据。
 \clearpage
 """]
     os.makedirs(CROP, exist_ok=True)
@@ -193,7 +210,8 @@ def main():
         relsrc = ("figures/svg/%s/%s.svg" if svg else "figures/tikz/%s/%s.tex") % (ch, name)
         scale = (HALF - 6.0) / natw
         parts.append(r"\hdr{%s}{%s}" % (cap.replace("#", r"\#"), relsrc.replace("_", r"\_")))
-        parts.append(r"\noindent 核对: 图形墨迹 IoU %s; 文字 %s 处, %s; 字体 %s\par" % (ink, nl, ml, fams))
+        if ink != "?":
+            parts.append(r"\noindent 核对: 图形墨迹 IoU %s; 文字 %s 处, %s; 字体 %s\par" % (ink, nl, ml, fams))
         parts.append(r"\vspace{2pt}")
         # a table file holds \par and \noindent: it goes in a \vbox wherever a box is wanted
         table = is_table(repo, ch, name)
@@ -221,11 +239,10 @@ def main():
         img = C.load_png(orig)
         pymupdf.Pixmap(pymupdf.csRGB, ix1 - ix0, iy1 - iy0, img[iy0:iy1, ix0:ix1].tobytes(), False).save(src_png)
         reg = pymupdf.Rect(ix0 * ubp, iy0 * ubp, ix1 * ubp, iy1 * ubp)
-        sdoc = pymupdf.open(fsrc if svg else os.path.join(WORK, name, name + "_doc.pdf"))
-        sp = sdoc[0] if svg else [q for q in sdoc if q.get_drawings() or q.get_text().strip()][0]
+        sdoc = pymupdf.open(fsrc if svg else render_tikz_source(fsrc, ch + "__" + name))
         cdoc = pymupdf.open()
         pg = cdoc.new_page(width=reg.width, height=reg.height)
-        pg.show_pdf_page(pg.rect, sdoc, sp.number, clip=reg)
+        pg.show_pdf_page(pg.rect, sdoc, 0, clip=reg)
         cdoc.save(tikz_pdf, garbage=3, deflate=True)
         cdoc.close()
         sdoc.close()

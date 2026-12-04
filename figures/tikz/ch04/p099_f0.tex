@@ -1,104 +1,24 @@
-% 图 ch04/p099_f0 的 TikZ 重绘。坐标 = 源位图像素 (x 向右, y 经 -y 向下), 单位见 tikzpicture 选项。
-% 与源位图逐像素核对: 图形墨迹 IoU 1.000; 文字 9 处, 最小 IoU 0.30; 字体 Helvetica, \rmfamily。
-% 其中 8 处文字的字形与替代字体不够像 (IoU < 0.80), 以文字证据通过: 源位图与渲染图在同一位置读出同样的字, 且拼写属于文档词汇或与字形逐一吻合。
-% TikZ figure redrawn from p099_f0.png (1949 x 1043 px); coordinates are source pixels, 1 px = 0.12045 pt
-%% text labels are real text; the font families below are system fonts (sans family fallback)
-\ifdefined\figfontHa\else\IfFontExistsTF{Helvetica}{\newfontfamily\figfontHa[BoldFont={Helvetica Bold}]{Helvetica}}{\def\figfontHa{\sffamily}}\fi%
-\begingroup%
-\definecolor{fc0}{HTML}{151833}%
-\definecolor{fc1}{HTML}{CED1E2}%
-\begin{tikzpicture}[x=0.12045pt, y=0.12045pt, baseline={(current bounding box.south)}]
-\path[use as bounding box] (0,0) rectangle (1949,-1043);
-\draw[fc0,line width=0.800pt] (3.00,-9.82) -- (1943.06,-9.82);
-\draw[fc0,line width=0.784pt] (3.00,-183.25) -- (1943.07,-183.25);
-\draw[fc0,line width=0.769pt] (3.00,-232.94) -- (1943.06,-232.94);
-\draw[fc0,line width=0.774pt] (73.77,-431.07) -- (699.35,-431.07);
-\draw[fc0,line width=0.774pt] (766.93,-431.07) -- (1194.34,-431.07);
-\draw[fc0,line width=0.774pt] (1256.93,-431.07) -- (1883.02,-431.07);
-\draw[fc0,line width=0.755pt] (766.91,-558.00) -- (1194.36,-558.00);
-\draw[fc0,line width=0.755pt] (1256.92,-558.00) -- (1883.01,-558.00);
-\draw[fc0,line width=0.759pt] (766.93,-626.14) -- (1194.33,-626.14);
-\draw[fc0,line width=0.759pt] (1256.92,-626.14) -- (1883.01,-626.14);
-\draw[fc0,line width=0.772pt] (73.74,-753.08) -- (699.36,-753.08);
-\draw[fc0,line width=0.772pt] (766.92,-753.08) -- (1194.36,-753.08);
-\draw[fc0,line width=0.772pt] (1256.91,-753.08) -- (1883.01,-753.08);
-\draw[fc0,line width=0.786pt] (3.00,-817.25) -- (1943.07,-817.25);
-\draw[fc0,line width=0.759pt] (3.00,-862.15) -- (1943.06,-862.15);
-\draw[fc0,line width=0.782pt] (3.00,-1035.75) -- (1943.06,-1035.75);
-\draw[fc0,line width=0.768pt] (6.19,-6.73) -- (6.19,-186.32);
-\draw[fc0,line width=0.768pt] (6.19,-229.86) -- (6.19,-820.34);
-\draw[fc0,line width=0.768pt] (6.19,-859.00) -- (6.19,-1039.00);
-\draw[fc0,line width=0.767pt] (76.82,-427.93) -- (76.82,-756.19);
-\draw[fc0,line width=0.662pt] (696.75,-427.94) -- (696.75,-756.16);
-\draw[fc0,line width=0.762pt] (770.04,-427.92) -- (770.04,-561.10);
-\draw[fc0,line width=0.762pt] (770.04,-622.99) -- (770.04,-756.18);
-\draw[fc0,line width=0.724pt] (1191.51,-427.92) -- (1191.51,-561.11);
-\draw[fc0,line width=0.724pt] (1191.51,-622.98) -- (1191.51,-756.21);
-\draw[fc0,line width=0.751pt] (1260.00,-427.93) -- (1260.00,-561.09);
-\draw[fc0,line width=0.751pt] (1260.00,-623.00) -- (1260.00,-756.17);
-\draw[fc0,line width=0.758pt] (1879.86,-427.92) -- (1879.86,-561.10);
-\draw[fc0,line width=0.758pt] (1879.86,-622.99) -- (1879.86,-756.17);
-\draw[fc0,line width=0.760pt] (1939.96,-6.71) -- (1939.96,-186.34);
-\draw[fc0,line width=0.760pt] (1939.96,-229.87) -- (1939.96,-820.36);
-\draw[fc0,line width=0.760pt] (1939.96,-859.00) -- (1939.96,-1039.00);
-\fill[fc0,even odd rule] (1135.56,-313.94) -- (1136.06,-324.44) -- (1190.44,-324.06) -- (1189.94,-313.56) -- cycle ;
-\fill[fc1] (13.34,-13.00) -- (9.00,-13.00) -- (9.00,-179.00) -- (10.15,-179.00) -- (10.04,-14.00) -- cycle;
-\fill[fc1] (769.00,-561.60) -- (769.00,-560.00) -- (1192.00,-560.00) -- (1194.00,-558.00) -- (1194.00,-560.06) -- (1191.00,-561.73) -- cycle;
-\draw[fc1,line width=0.122pt] (15.81,-13.50) -- (1937.00,-13.50);
-\draw[fc1,line width=0.120pt] (5.00,-229.50) -- (1941.00,-229.50);
-\draw[fc1,line width=0.123pt] (10.00,-236.51) -- (1937.00,-236.51);
-\draw[fc1,line width=0.125pt] (76.80,-427.48) -- (696.02,-427.48);
-\draw[fc1,line width=0.125pt] (769.76,-427.48) -- (1192.11,-427.48);
-\draw[fc1,line width=0.125pt] (1259.89,-427.48) -- (1880.23,-427.48);
-\draw[fc1,line width=0.126pt] (80.00,-434.52) -- (693.00,-434.52);
-\draw[fc1,line width=0.126pt] (773.00,-434.52) -- (1188.00,-434.52);
-\draw[fc1,line width=0.126pt] (1263.00,-434.52) -- (1876.00,-434.52);
-\draw[fc1,line width=0.123pt] (773.00,-554.49) -- (1188.00,-554.49);
-\draw[fc1,line width=0.123pt] (1263.00,-554.49) -- (1877.00,-554.49);
-\draw[fc1,line width=0.123pt] (1258.73,-561.51) -- (1881.10,-561.51);
-\draw[fc1,line width=0.123pt] (773.00,-629.51) -- (1188.00,-629.51);
-\draw[fc1,line width=0.123pt] (1263.00,-629.51) -- (1876.00,-629.51);
-\draw[fc1,line width=0.126pt] (80.00,-749.48) -- (693.00,-749.48);
-\draw[fc1,line width=0.126pt] (773.00,-749.48) -- (1188.00,-749.48);
-\draw[fc1,line width=0.126pt] (1263.00,-749.48) -- (1877.00,-749.48);
-\draw[fc1,line width=0.128pt] (74.95,-756.53) -- (698.03,-756.53);
-\draw[fc1,line width=0.128pt] (768.75,-756.53) -- (1193.18,-756.53);
-\draw[fc1,line width=0.128pt] (1257.96,-756.53) -- (1881.14,-756.53);
-\draw[fc1,line width=0.123pt] (10.00,-865.51) -- (1936.00,-865.51);
-\draw[fc1,line width=0.123pt] (9.51,-237.00) -- (9.51,-814.00);
-\draw[fc1,line width=0.123pt] (9.51,-866.00) -- (9.51,-1032.00);
-\draw[fc1,line width=0.126pt] (73.48,-428.96) -- (73.48,-755.04);
-\draw[fc1,line width=0.123pt] (766.49,-431.68) -- (766.49,-559.03);
-\draw[fc1,line width=0.123pt] (766.49,-625.69) -- (766.49,-754.21);
-\draw[fc1,line width=0.123pt] (773.51,-434.00) -- (773.51,-555.00);
-\draw[fc1,line width=0.123pt] (773.51,-629.00) -- (773.51,-750.00);
-\draw[fc1,line width=0.125pt] (1256.48,-430.91) -- (1256.48,-559.04);
-\draw[fc1,line width=0.125pt] (1256.48,-624.96) -- (1256.48,-755.04);
-\draw[fc1,line width=0.121pt] (1263.50,-434.00) -- (1263.50,-555.00);
-\draw[fc1,line width=0.121pt] (1263.50,-629.00) -- (1263.50,-750.00);
-\draw[fc1,line width=0.130pt] (1876.46,-435.00) -- (1876.46,-555.00);
-\draw[fc1,line width=0.130pt] (1876.46,-630.00) -- (1876.46,-750.00);
-\draw[fc1,line width=0.120pt] (1936.50,-13.00) -- (1936.50,-180.00);
-\draw[fc1,line width=0.120pt] (1936.50,-236.00) -- (1936.50,-814.00);
-\draw[fc1,line width=0.120pt] (1936.50,-866.00) -- (1936.50,-1032.00);
-\draw[fc1,line width=0.120pt] (1943.50,-9.69) -- (1943.50,-184.00);
-\draw[fc1,line width=0.120pt] (1943.50,-232.83) -- (1943.50,-818.00);
-\draw[fc1,line width=0.120pt] (1943.50,-861.93) -- (1943.50,-1036.09);
-\draw[fc1,line width=0.101pt,line cap=butt,line join=round] (1942.50,-185.50) -- (1940.50,-186.50);
-\draw[fc1,line width=0.096pt,line cap=butt,line join=round] (1887.50,-425.50) -- (1887.50,-427.50);
-\draw[fc1,line width=0.120pt,line cap=butt,line join=round] (698.50,-428.50) -- (699.50,-430.50);
-\draw[fc1,line width=0.111pt,line cap=butt,line join=round] (1193.50,-428.50) -- (1194.50,-430.50);
-\draw[fc1,line width=0.096pt,line cap=butt,line join=round] (1466.50,-525.50) -- (1466.50,-527.50);
-\draw[fc1,line width=0.100pt,line cap=butt,line join=round] (1192.50,-622.50) -- (1194.50,-626.50);
-\draw[fc1,line width=0.120pt,line cap=butt,line join=round] (1194.50,-752.50) -- (1194.50,-754.50);
-\node[anchor=center,inner sep=0pt,text=fc0,font=\rmfamily\fontsize{8.05}{9.66}\selectfont] at (392.89,-547.58) {控制块/数据包};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\rmfamily\fontsize{8.11}{9.73}\selectfont] at (387.35,-629.45) {发送\&处理};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\rmfamily\fontsize{9.98}{11.98}\selectfont] at (978.69,-91.46) {凶络层};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\sffamily\figfontHa\bfseries\fontsize{10.63}{12.75}\selectfont] at (985.78,-319.90) {数据链路层};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\rmfamily\fontsize{8.52}{10.23}\selectfont] at (993.95,-493.02) {CRC校验};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\rmfamily\fontsize{8.58}{10.29}\selectfont] at (984.72,-686.23) {信用流控};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\rmfamily\fontsize{9.99}{11.99}\selectfont] at (977.08,-943.30) {物理层};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\rmfamily\fontsize{8.63}{10.35}\selectfont] at (1570.63,-489.26) {虚拟通道机制};
-\node[anchor=center,inner sep=0pt,text=fc0,font=\rmfamily\fontsize{8.67}{10.41}\selectfont] at (1577.30,-685.24) {点到点重传机制};
+% Redrawn against the image on source PDF page 99.
+% Source image (1949 x 1043 px); 1 px = 0.12045 pt.
+% Coordinates below use a 750 x 401 canvas with y increasing downwards.
+\begin{tikzpicture}[
+  x=0.3130094pt, y=-0.3132901pt, baseline={(current bounding box.south)},
+  line width=0.74pt, line cap=round, line join=round, >=latex,
+  every node/.style={inner sep=0pt, align=center, font=\sffamily\fontsize{8.2}{10.2}\selectfont}
+]
+\path[use as bounding box] (0,0) rectangle (750,401);
+\foreach \x/\y/\right/\bottom in {
+  2/3/747/70, 2/89/747/314, 2/331/747/398,
+  29/165/268/290, 296/165/459/214, 296/240/459/290, 485/165/724/214, 485/240/724/290
+} {
+  \draw[blue!35!black] (\x,\y) rectangle (\right,\bottom);
+}
+\node[font=\rmfamily\fontsize{10}{12}\selectfont] at (375,36) {网络层};
+\node[font=\bfseries\heiti\fontsize{10}{12}\selectfont] at (378,124) {数据链路层};
+\node at (149,226) {控制块／数据包\\发送 \& 处理};
+\node at (378,190) {CRC 校验};
+\node at (378,265) {信用流控};
+\node at (604,190) {虚拟通道机制};
+\node at (604,265) {点到点重传机制};
+\node[font=\rmfamily\fontsize{10}{12}\selectfont] at (375,364) {物理层};
 \end{tikzpicture}%
-\endgroup

@@ -26,7 +26,7 @@ figures/svg/<chapter>/
 figures/svgpdf/<chapter>/
   pNNN_fM.pdf           上述 SVG 的打印版（构建时由 Inkscape 从 SVG 生成，不入库；文档里嵌入的是它）
 figures/tikz/<chapter>/
-  pNNN_fM.tex           保留的 20 张 TikZ 图源（矢量，文字为真文本）与 3 张普通 LaTeX 表格（tabular）
+  pNNN_fM.tex           22 张 TikZ 图源与 3 张普通 LaTeX 表格（tabular）
 figures/tikz/heading_rule.tex
                        章标题下的装饰横线（TikZ，由源 PDF 里的位图重绘；坐标 = 源位图像素）
 convert_ub.py       转换脚本（PyMuPDF）：源 PDF → chapters/*.tex + figures/
@@ -112,9 +112,8 @@ xelatex -interaction nonstopmode main.tex   # 运行 3 遍以稳定目录/交叉
      （g₀、g_{N-K-1}、p_{N-K-2}、m_{K-1} …），OCR 读不出来，60 处文字是**人工按字形与章节记号
      逐项排入**的（Times New Roman，主字母斜体，位置取各自字形的墨迹中心），线条按色阶描摹。
   4. **普通 LaTeX 表格**（3 张：有完整格线的位域/寄存器表，在 `figures/tikz/`）。
-  仍**保留 TikZ 图源**的 20 张（`figures/tikz/`）：它们本来就是矢量、文字为真文本；重绘成 SVG 后
-  不比已入库的 TikZ 版更好，或个别标签未达判据，故没有转换。描成矢量轮廓的文字如果要改成真文本，
-  可以逐张人工重打字后入库（工具见 `tools/tikz_redraw/`）。
+  **TikZ 插图**（22 张，在 `figures/tikz/`）：按源 PDF 重画。线框使用闭合路径，箭头和虚线各用一条路径，
+  标签使用可搜索、可编辑的文字。对照工具见 `tools/tikz_redraw/`。
   章标题下的装饰横线也是矢量：`figures/tikz/heading_rule.tex`（TikZ，从源 PDF 第 12–30 页的
   4016×138 位图描出，按 597 dpi 与位图逐像素核对；生成脚本 `tools/tikz_redraw/heading_rule.py`）。
 - **修订标记**：`\ubAdded{...}` 显示带下划线的新增文字，`\ubDeleted{...}` 显示带删除线的旧文字。
